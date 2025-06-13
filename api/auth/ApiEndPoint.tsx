@@ -1,0 +1,1 @@
+export const LOGIN = "user/auth/login";
