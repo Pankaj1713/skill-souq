@@ -33,7 +33,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="custom_Container flex justify-between items-center p-4 bg-white shadow fixed top-0 left-0 right-0 z-50">
+      <nav className="custom_Container flex justify-between items-center p-4 fixed top-0 left-0 right-0">
         <div className="flex justify-between items-center gap-12">
           <Link href="/">
             <img
@@ -54,7 +54,7 @@ const Navbar = () => {
             href={localIsLoggedIn ? "/message" : "/login"}
             className="text-textGray font-bold flex justify-center items-center gap-2"
           >
-             Message
+            Message
           </Link>
           <Link
             href={localIsLoggedIn ? "/notification" : "/login"}
@@ -70,9 +70,7 @@ const Navbar = () => {
           </Link>
         </div>
         {!localIsLoggedIn && (
-          <Button
-            className="hidden md:flex font-bold cursor-pointer text-white"
-          >
+          <Button className="hidden md:flex font-bold cursor-pointer text-white">
             Register/Login
           </Button>
         )}

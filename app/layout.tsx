@@ -6,12 +6,17 @@ import { Provider } from "react-redux";
 import Wrapper from "./Wrepper";
 import "./globals.css";
 import { store } from "@/store/store";
-import { Montserrat } from "next/font/google";
+import { Manrope, Montserrat } from "next/font/google";
 
-const montserrat = Montserrat({
+// const montserrat = Montserrat({
+//   subsets: ["latin"],
+//   weight: ["400", "500", "600", "700"],
+//   variable: "--font-montserrat",
+// });
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat",
+  variable: "--font-manrope",
 });
 
 export default function RootLayout({
@@ -21,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={montserrat.className}>
+      <body className={manrope.className}>
         <Toaster />
         <Provider store={store}>
           <Wrapper>{children}</Wrapper>

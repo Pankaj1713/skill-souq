@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: false,
   images: {
-    domains: ['209.126.2.133', 'localhost'],
+    domains: ["209.126.2.133", "localhost"],
   },
 };
 
