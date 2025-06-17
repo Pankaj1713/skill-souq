@@ -11,7 +11,7 @@ const WhyChooseSection = () => {
           alt="decor"
           className="absolute -top-12 left-0"
         />
-        <div className="relative z-10 text-3xl md:text-4xl font-medium text-[#0F431F] text-start leading-snug">
+        <div className="relative z-10 text-3xl md:text-4xl font-medium text-[#0F431F] dark:text-white text-start leading-snug">
           <span className="md:ml-36">
             SkillSouq gives you tools to thrive in
           </span>

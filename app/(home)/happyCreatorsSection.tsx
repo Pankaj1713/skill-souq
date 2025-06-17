@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const HappyCreatorsSection = () => {
   return (
-    <section className="bg-white py-12 px-4 md:px-8 lg:px-16">
+    <section className="bg-white dark:bg-gray-900 py-12 px-4 md:px-8 lg:px-16">
       <div className="bg-primary text-white flex flex-col items-center justify-between gap-6 py-6 px-4 rounded-lg mb-12 md:flex-row md:gap-12 md:px-20">
         <div className="w-24 h-24 relative md:w-36 md:h-36">
           <Image

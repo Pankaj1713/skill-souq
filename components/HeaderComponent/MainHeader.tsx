@@ -11,6 +11,7 @@ const Header = () => {
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -114,7 +115,30 @@ const Header = () => {
               )}
             </button>
             <FiShoppingCart size={22} className="cursor-pointer" />
-            <FiGlobe size={22} className="cursor-pointer" />
+            {/* <FiGlobe size={22} className="cursor-pointer" /> */}
+            <div className="relative">
+              <FiGlobe
+                size={22}
+                className="cursor-pointer"
+                onClick={() => setLangMenuOpen(!langMenuOpen)}
+              />
+              {langMenuOpen && (
+                <div className="absolute top-6 right-0 bg-white dark:bg-gray-800 shadow-md rounded text-sm">
+                  <button
+                    // onClick={() => switchLanguage("en")}
+                    className="block px-4 py-2 w-full text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    English
+                  </button>
+                  <button
+                    // onClick={() => switchLanguage("ar")}
+                    className="block px-4 py-2 w-full text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    العربية
+                  </button>
+                </div>
+              )}
+            </div>
 
             <Button variant="primary">Get Started</Button>
           </div>
