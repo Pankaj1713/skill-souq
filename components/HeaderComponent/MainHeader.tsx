@@ -6,6 +6,7 @@ import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
+import LanguageSelector from "./languageSelector";
 
 const Header = () => {
   const [isDark, setIsDark] = useState(false);
@@ -65,7 +66,7 @@ const Header = () => {
             <input
               type="text"
               placeholder="What do you want to learn?"
-              className="pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
+              className="pl-10 pr-4 py-2 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
             />
             <FiSearch className="absolute left-3 top-2.5 text-gray-500 dark:text-gray-400" />
           </div>
@@ -123,20 +124,10 @@ const Header = () => {
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
               />
               {langMenuOpen && (
-                <div className="absolute top-6 right-0 bg-white dark:bg-gray-800 shadow-md rounded text-sm">
-                  <button
-                    // onClick={() => switchLanguage("en")}
-                    className="block px-4 py-2 w-full text-left hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    English
-                  </button>
-                  <button
-                    // onClick={() => switchLanguage("ar")}
-                    className="block px-4 py-2 w-full text-left hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    العربية
-                  </button>
-                </div>
+                <LanguageSelector
+                  isOpen={langMenuOpen}
+                  onClose={() => setLangMenuOpen(false)}
+                />
               )}
             </div>
 

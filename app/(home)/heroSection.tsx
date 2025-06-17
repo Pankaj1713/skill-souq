@@ -26,7 +26,8 @@ const HeroSection = () => {
           </div>
           <span>Advance Your </span>
           <span className="relative inline-block">
-            <span className="bg-[#D3F98B] dark:bg-[#A2D25F] px-1">Career</span>
+            <span className="absolute inset-0 bg-[#D3F98B] dark:bg-[#A2D25F] -skew-y-6 rounded-sm" />
+            <span className="relative text-primary px-4">Career</span>
           </span>
         </div>
 

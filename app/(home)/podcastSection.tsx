@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { FaPlay, FaThumbsUp, FaClock } from "react-icons/fa";
 
@@ -37,16 +38,16 @@ const PodcastSection = () => {
   return (
     <section className="px-4 md:px-16 py-10 bg-backgroundColor dark:bg-gray-900 transition-colors duration-300">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl md:text-4xl font-medium text-gray-800 dark:text-white">
+      <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
+        <h2 className="text-2xl md:text-4xl font-medium text-gray-800 dark:text-white">
           Voices that inspire, podcast that matter.
         </h2>
-        <a
+        <Link
           href="#"
-          className="text-green-700 dark:text-green-400 font-medium hover:underline text-sm md:text-base"
+          className="text-green-700 dark:text-green-400 font-medium hover:underline text-sm sm:text-base"
         >
           See all
-        </a>
+        </Link>
       </div>
 
       {/* Podcast Cards */}
