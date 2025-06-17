@@ -25,6 +25,7 @@ export default {
         textGray: "#696E6A",
         redAlert: "#fb8888",
         backgroundColor: "#F7F6F4",
+        borderLeftcolor:"#DCE3DD",
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",

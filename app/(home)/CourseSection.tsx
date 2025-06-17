@@ -1,4 +1,5 @@
 "use client";
+import COURSES from "@/components/common/common";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FaStar } from "react-icons/fa";
@@ -9,49 +10,6 @@ const categories = [
   "Information Technology",
   "Office Productivity",
   "Health and Fitness",
-];
-
-const courses = [
-  {
-    id: 1,
-    image: "/heroSection/heroImage.png",
-    title: "Artificial Intelligence in Project Management",
-    author: "Daniel Bourke",
-    price: "Rs 2,685",
-    rating: 4.7,
-    reviews: 50,
-    views: 100,
-  },
-  {
-    id: 2,
-    image: "/heroSection/heroImage.png",
-    title: "100 Days of Code: Complete Python..",
-    author: "Johnason Doe",
-    price: "Rs 2,685",
-    rating: 4.7,
-    reviews: 50,
-    views: 100,
-  },
-  {
-    id: 3,
-    image: "/heroSection/heroImage.png",
-    title: "100 Days of Code: CompleteProgram...",
-    author: "Johnason Doe",
-    price: "Rs 2,685",
-    rating: 4.7,
-    reviews: 50,
-    views: 100,
-  },
-  {
-    id: 4,
-    image: "/heroSection/heroImage.png",
-    title: "100 Days of Code: CompleteProgram...",
-    author: "Johnason Doe",
-    price: "Rs 2,685",
-    rating: 4.7,
-    reviews: 50,
-    views: 100,
-  },
 ];
 
 export default function CourseSection() {
@@ -66,25 +24,27 @@ export default function CourseSection() {
       </h2>
 
       {/* Tabs */}
-      <div className="flex flex-wrap justify-center gap-3 mb-8">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`px-4 py-2 rounded-full border ${
-              activeCategory === cat
-                ? "bg-green-900 text-white"
-                : "bg-white text-gray-800 dark:bg-gray-900 dark:text-white"
-            }`}
-            onClick={() => setActiveCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+      <div className="overflow-x-auto">
+        <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 md:justify-center w-max md:w-full">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={`whitespace-nowrap px-4 py-2 rounded-full border shrink-0 ${
+                activeCategory === cat
+                  ? "bg-green-900 text-white"
+                  : "bg-white text-gray-800 dark:bg-gray-900 dark:text-white"
+              }`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-        {courses.map((course) => (
+        {COURSES.map((course) => (
           <div
             key={course.id}
             className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900"
