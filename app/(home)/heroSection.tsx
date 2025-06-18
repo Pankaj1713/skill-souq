@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const HeroSection = () => {
   return (
-    <section className="bg-backgroundColor h-screen dark:bg-gray-900 py:10 md:py-20 md:px-12 px-6 flex flex-col-reverse lg:flex-row items-center justify-between">
+    <section className="bg-backgroundColor h-screen dark:bg-gray-900 pt-10 md:px-12 px-6 flex flex-col-reverse lg:flex-row lg:items-center justify-between">
       {/* Left Content */}
       <div className="lg:w-1/2 text-center lg:text-left">
         <div className="text-3xl md:text-4xl font-normal text-black dark:text-white mb-4 leading-tight">
@@ -45,27 +45,27 @@ const HeroSection = () => {
       </div>
 
       {/* Right Image */}
-      <div className="lg:w-1/2 mb-8 lg:mb-0 relative">
+      <div className="lg:w-1/2 relative flex items-end h-full">
         <Image
           src="/heroSection/heroImage.png"
           width={500}
           height={500}
           alt="student girl"
-          className="mx-auto"
+          className="mx-auto xl:w-[80rem] xl:h[80rem] lg"
         />
         <Image
           src="/heroSection/smile.svg"
           width={80}
           height={80}
           alt="smile"
-          className="absolute md:top-36 md:left-8 top-20 left-0"
+          className="absolute md:top-80 xl:top-[51rem] xl:left-[0rem] md:left-14 top-20 left-0"
         />
         <Image
           src="/heroSection/bulb.svg"
           width={80}
           height={80}
           alt="bulb"
-          className="absolute md:top-4 md:right-12 -top-4 -right-2"
+          className="absolute md:top-44 xl:top-[40rem] xl:right-[0rem] md:right-20 -top-4 -right-2"
         />
       </div>
     </section>
