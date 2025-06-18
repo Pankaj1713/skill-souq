@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const HeroSection = () => {
   return (
-    <section className="bg-backgroundColor dark:bg-gray-900 px-6 py-12 flex flex-col-reverse lg:flex-row items-center justify-between">
+    <section className="bg-backgroundColor h-screen dark:bg-gray-900 py:10 md:py-20 md:px-12 px-6 flex flex-col-reverse lg:flex-row items-center justify-between">
       {/* Left Content */}
       <div className="lg:w-1/2 text-center lg:text-left">
         <div className="text-3xl md:text-4xl font-normal text-black dark:text-white mb-4 leading-tight">

@@ -3,7 +3,7 @@ import React from "react";
 
 const TestimonialSection = () => {
   return (
-    <div className="px-4 py-10 md:py-20 md:px-[250px] dark:bg-gray-900">
+    <div className="h-screen px-4 py-10 md:py-20 md:px-[250px] dark:bg-gray-900 ">
       <div className="flex items-center gap-2 mb-4">
         <Image
           src="/heroSection/quotes.png"

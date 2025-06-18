@@ -25,7 +25,7 @@ export default function CourseSection() {
 
       {/* Tabs */}
       <div className="overflow-x-auto">
-        <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 md:justify-center w-max md:w-full">
+        <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 w-max md:w-full">
           {categories.map((cat) => (
             <button
               key={cat}
