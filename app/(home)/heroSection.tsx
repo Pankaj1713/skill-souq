@@ -51,21 +51,22 @@ const HeroSection = () => {
           width={500}
           height={500}
           alt="student girl"
-          className="mx-auto xl:w-[80rem] xl:h[80rem] lg"
+          // className="mx-auto"
+          className="mx-auto md:w-full md:h-[40rem] w-[20rem] h-[20rem] object-contain"
         />
         <Image
           src="/heroSection/smile.svg"
           width={80}
           height={80}
           alt="smile"
-          className="absolute md:top-80 xl:top-[51rem] xl:left-[0rem] md:left-14 top-20 left-0"
+          className="absolute md:top-60 md:left-14 top-28 left-0"
         />
         <Image
           src="/heroSection/bulb.svg"
           width={80}
           height={80}
           alt="bulb"
-          className="absolute md:top-44 xl:top-[40rem] xl:right-[0rem] md:right-20 -top-4 -right-2"
+          className="absolute md:top-24 md:right-10 -top-0 -right-2"
         />
       </div>
     </section>
