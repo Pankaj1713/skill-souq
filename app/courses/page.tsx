@@ -1,7 +1,7 @@
 import React from "react";
-import CoursesBanner from "./coursesBanner";
-import CourseSection from "./coursesSection";
-import CourseRangeSection from "./coursesRange";
+import CoursesBanner from "../../components/courses/coursesBanner";
+import CourseSection from "../../components/courses/coursesSection";
+import CourseRangeSection from "../../components/courses/coursesRange";
 
 const Courses = () => {
   return (

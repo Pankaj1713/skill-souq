@@ -2,8 +2,9 @@
 
 import { Toaster } from "sonner";
 import { Provider } from "react-redux";
+
 import { store } from "@/store/store";
-import Wrapper from "./Wrepper"; // <-- This must also be a client component
+import Wrapper from "./Wrepper";
 
 export default function ClientProviders({
   children,

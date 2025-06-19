@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FaStar } from "react-icons/fa";
 import { FaEye } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
-import COURSES from "../../../components/common/common";
+import COURSES from "../../common/common";
 import Link from "next/link";
 
 export default function CourseSection() {
