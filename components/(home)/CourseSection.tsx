@@ -18,7 +18,7 @@ export default function CourseSection() {
   return (
     <div className="p-6 md:p-12 bg-backgroundColor dark:bg-gray-900">
       {/* Heading */}
-      <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 text-center md:text-left mb-6">
+      <h2 className="font-pepi text-3xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
         Choose From A Range Of Courses <br className="hidden md:block" />
         Available To Inspire You
       </h2>
@@ -29,7 +29,7 @@ export default function CourseSection() {
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`whitespace-nowrap px-4 py-2 rounded-full border shrink-0 ${
+              className={`text-sm font-bold whitespace-nowrap px-4 py-2 rounded-full border shrink-0 ${
                 activeCategory === cat
                   ? "bg-green-900 text-white"
                   : "bg-white text-gray-800 dark:bg-gray-900 dark:text-white"
@@ -57,7 +57,9 @@ export default function CourseSection() {
             <div className="p-4 space-y-1">
               <h3 className="font-semibold text-lg ">{course.title}</h3>
               <p className="text-textGray text-sm">{course.author}</p>
-              <p className="text-primary font-semibold">{course.price}</p>
+              <p className="text-primary text-lg font-semibold">
+                {course.price}
+              </p>
               <div className="flex justify-between">
                 <div className="flex items-center text-sm text-gray-700 gap-1">
                   <FaStar className="text-primary" />

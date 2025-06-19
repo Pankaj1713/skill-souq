@@ -11,7 +11,7 @@ const WhyChooseSection = () => {
           alt="decor"
           className="absolute -top-12 left-0"
         />
-        <div className="relative z-10 text-3xl md:text-4xl font-medium text-[#0F431F] dark:text-white text-start leading-snug">
+        <div className="font-pepi relative z-10 text-3xl md:text-4xl font-medium text-[#0F431F] dark:text-white text-start leading-snug">
           <span className="md:ml-36">
             SkillSouq gives you tools to thrive in
           </span>
@@ -21,7 +21,7 @@ const WhyChooseSection = () => {
       </div>
 
       <div>
-        <h3 className="text-2xl font-semibold mb-10 text-center md:text-end">
+        <h3 className="font-pepi text-2xl font-medium mb-10 text-center md:text-end">
           Why Choose SkillSouq
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

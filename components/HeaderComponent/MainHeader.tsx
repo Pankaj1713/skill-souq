@@ -7,12 +7,14 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import LanguageSelector from "./languageSelector";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -88,20 +90,28 @@ const Header = () => {
         <div className="hidden md:flex items-center gap-6">
           <nav className="flex items-center gap-6 font-medium">
             <Link
-              href="#"
-              className="flex items-center gap-1 hover:text-primary"
+              href="/podcast"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/podcast" ? "text-primary" : ""
+              }`}
             >
               Podcast
             </Link>
+
             <Link
               href="/courses"
-              className="flex items-center gap-1 hover:text-primary"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/courses" ? "text-primary" : ""
+              }`}
             >
               Courses
             </Link>
+
             <Link
-              href="#"
-              className="flex items-center gap-1 hover:text-primary"
+              href="/pricing"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/pricing" ? "text-primary" : ""
+              }`}
             >
               Pricing
             </Link>

@@ -8,7 +8,7 @@ const HeroSection = () => {
       {/* Left Content */}
       <div className="lg:w-1/2 text-center lg:text-left">
         <div className="text-3xl md:text-4xl lg:text-6xl font-normal text-black dark:text-white mb-4 leading-tight">
-          <div className="flex items-center">
+          <div className="flex items-center font-adieu">
             {" "}
             Master New Skills{" "}
             <span className="flex -space-x-3">

@@ -12,6 +12,8 @@ export default {
     extend: {
       fontFamily: {
         montserrat: ["var(--font-montserrat)", ...fontFamily.sans],
+        adieu: ['"GTF Adieu TRIAL"', "sans-serif"],
+        pepi: ['"Pepi"', "sans-serif"],
       },
       colors: {
         background: "hsl(var(--background))",
@@ -25,7 +27,7 @@ export default {
         textGray: "#696E6A",
         redAlert: "#fb8888",
         backgroundColor: "#F7F6F4",
-        borderLeftcolor:"#DCE3DD",
+        borderLeftcolor: "#DCE3DD",
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",

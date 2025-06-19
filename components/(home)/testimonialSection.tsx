@@ -11,12 +11,12 @@ const TestimonialSection = () => {
           height={40}
           alt="Quotes Icon"
         />
-        <h2 className="text-3xl md:text-4xl font-semibold">
+        <h2 className="font-pepi text-3xl md:text-4xl font-medium">
           Why People Love SkillSouq
         </h2>
       </div>
 
-      <p className="text-sm md:text-base text-gray-600 dark:text-gray-300">
+      <p className="text-sm text-gray-600 dark:text-gray-300">
         Read what our learners say. Real words from real people levelling up
         with SkillSouq. You will love reading how students and educators use
         SkillSouq.
