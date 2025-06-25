@@ -12,7 +12,6 @@ import Cookies from "js-cookie";
 import { Button } from "../ui/button";
 import ReviewImage from "../../app/assets/images/login-image.svg";
 import { auth } from "@/lib/firebaseConfig";
-import { useLocalGetItem } from "@/lib/localStorage";
 import { useAppSelector } from "@/store/store";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
@@ -25,8 +24,15 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const { isLoggedInValue } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
+    if(tokenValue){
     setToken(tokenValue);
+    }else{
+      const token: any = localStorage.getItem("auth-token");
+      setToken(token);
+    }
   }, [isLoggedInValue]);
+
+  console.log(isLoggedInValue, "sdfdshgfsgfhsajkg",token);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,7 +88,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
           : "bg-transparent"
       }`}
     >
-      {!token || pathname !== "/" ? (
+      {!token ? (
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link

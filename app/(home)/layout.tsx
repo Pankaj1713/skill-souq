@@ -11,6 +11,8 @@ export default function RootLayout({
   const cookieStore: any = cookies();
   const token = cookieStore.get("token")?.value;
 
+  console.log(token,"sdfhsghhhhh");
+
   return (
     <>
       <Header tokenValue={token}/>
