@@ -32,8 +32,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     }
   }, [isLoggedInValue]);
 
-  console.log(isLoggedInValue, "sdfdshgfsgfhsajkg",token);
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
@@ -88,7 +86,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
           : "bg-transparent"
       }`}
     >
-      {!token ? (
+      {!token || pathname !== "/" ? (
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
@@ -127,7 +125,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <nav className="flex items-center gap-6 font-medium">
               <Link
                 href="/podcast"
-                className={`flex items-center gap-1 hover:text-primary ${
+                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
                   pathname === "/podcast" ? "text-primary" : ""
                 }`}
               >
@@ -136,7 +134,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
               <Link
                 href="/courses"
-                className={`flex items-center gap-1 hover:text-primary ${
+                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
                   pathname === "/courses" ? "text-primary" : ""
                 }`}
               >
@@ -145,7 +143,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
               <Link
                 href="/pricing"
-                className={`flex items-center gap-1 hover:text-primary ${
+                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
                   pathname === "/pricing" ? "text-primary" : ""
                 }`}
               >
@@ -163,7 +161,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               </button> */}
               {token && (
                 <div
-                  className={`flex items-center gap-1 hover:text-primary cursor-pointer`}
+                  className={`flex items-center gap-1 hover:text-[#D3F98B] cursor-pointer`}
                   onClick={logoutUser}
                 >
                   Log out
@@ -241,26 +239,26 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <nav className="flex items-center gap-6 font-medium text-white">
               <Link
                 href="/podcast"
-                className={`flex items-center gap-1 hover:text-primary`}
+                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
               >
                 Podcast
               </Link>
 
               <Link
                 href="/courses"
-                className={`flex items-center gap-1 hover:text-primary`}
+                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
               >
                 Courses
               </Link>
 
               <Link
                 href="/pricing"
-                className={`flex items-center gap-1 hover:text-primary`}
+                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
               >
                 Pricing
               </Link>
               <div
-                className={`flex items-center gap-1 hover:text-primary cursor-pointer`}
+                className={`flex items-center gap-1 hover:text-[##D3F98B] cursor-pointer`}
                 onClick={logoutUser}
               >
                 Log out
