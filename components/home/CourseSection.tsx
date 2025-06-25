@@ -1,0 +1,53 @@
+"use client";
+
+import { useState } from "react";
+
+import COURSES from "@/components/common/common";
+import CourseCard from "../card/CourseCard";
+
+const categories = [
+  "Featured",
+  "Information Technology",
+  "Office Productivity",
+  "Health and Fitness",
+];
+
+export default function CourseSection() {
+  const [activeCategory, setActiveCategory] = useState("Featured");
+
+  return (
+    <div className="p-4 md:p-12 bg-backgroundColor dark:bg-gray-900">
+      {/* Heading */}
+      <h2 className="font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
+        Choose From A Range Of Courses <br className="hidden md:block" />
+        Available To Inspire You
+      </h2>
+
+      {/* Tabs */}
+      <div className="overflow-x-auto">
+        <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 w-max md:w-full">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={`text-sm font-bold whitespace-nowrap px-4 py-2 rounded-full border shrink-0 ${
+                activeCategory === cat
+                  ? "bg-green-900 text-white"
+                  : "bg-white text-gray-800 dark:bg-gray-900 dark:text-white"
+              }`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
+        {COURSES.map((course) => (
+         <CourseCard course={course} key={course.id} />
+        ))}
+      </div>
+    </div>
+  );
+}

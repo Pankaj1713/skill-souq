@@ -1,0 +1,42 @@
+import React from "react";
+import Image from "next/image";
+
+import HeroSection from "./HeroSection";
+import CourseTabs from "./Tabs";
+
+const CourseDetails = () => {
+  return (
+    <div>
+      <HeroSection />
+      <CourseTabs />
+      <div className="bg-primary text-white flex flex-col items-center justify-between gap-6 py-6 md:py-16 px-4 md:flex-row md:gap-12 md:px-28">
+        <div className="w-32 h-32 relative md:w-56 md:h-56">
+          <Image
+            src="/calendar.png"
+            alt="Calendar Icon"
+            fill
+            className="object-contain"
+          />
+        </div>
+
+        <div className="text-center flex flex-col items-center md:text-left md:items-end">
+          <h2 className="font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
+            Learn Skills. Level Up
+          </h2>
+          <p className="text-md mt-2 max-w-sm md:max-w-md text-end">
+            Bite-sized online courses taught by real experts. Flexible. Fun.
+            Future-ready. From design to digital marketing, explore hand-picked
+            courses made for modern learners.
+          </p>
+          <div className="w-full flex justify-center mt-4 md:justify-end md:mt-4">
+            <button className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90">
+              Try a Free Lesson
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CourseDetails;
