@@ -13,19 +13,20 @@ import { Button } from "../ui/button";
 import ReviewImage from "../../app/assets/images/login-image.svg";
 import { auth } from "@/lib/firebaseConfig";
 import { useLocalGetItem } from "@/lib/localStorage";
+import { useAppSelector } from "@/store/store";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [token, setToken] = useState(tokenValue);
   const router = useRouter();
-  const getItem = useLocalGetItem();
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const { isLoggedInValue } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
     setToken(tokenValue);
-  }, [tokenValue]);
+  }, [isLoggedInValue]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -155,13 +156,13 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )}
               </button> */}
               {token && (
-                  <div
-                    className={`flex items-center gap-1 hover:text-primary cursor-pointer`}
-                    onClick={logoutUser}
-                  >
-                    Log out
-                  </div>
-                )}
+                <div
+                  className={`flex items-center gap-1 hover:text-primary cursor-pointer`}
+                  onClick={logoutUser}
+                >
+                  Log out
+                </div>
+              )}
               {
                 <Link href={token ? "/cart" : "/login"}>
                   <FiShoppingCart size={22} className="cursor-pointer" />
@@ -179,7 +180,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     onClose={() => setLangMenuOpen(false)}
                   />
                 )} */}
-                
               </div>
 
               <Button

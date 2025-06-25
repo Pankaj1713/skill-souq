@@ -57,7 +57,6 @@ export default function LoginPage() {
         setItem("auth-token", response.data.data.token);
         setItem("loggedIn", true);
         dispatch(setLoginModal(true));
-        window.location.reload();
       } else {
         setItem("token-form", response.data.data.token);
         router.push("/onboarding");
@@ -100,7 +99,7 @@ export default function LoginPage() {
         setItem("auth-token", response.data.data.token);
         setItem("loggedIn", true);
         dispatch(setLoginModal(true));
-
+        
       } else {
 
         setItem("token-form", response.data.data.token);
