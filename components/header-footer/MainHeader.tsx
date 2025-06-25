@@ -24,9 +24,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const { isLoggedInValue } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
-    if(tokenValue){
-    setToken(tokenValue);
-    }else{
+    if (tokenValue) {
+      setToken(tokenValue);
+    } else {
       const token: any = localStorage.getItem("auth-token");
       setToken(token);
     }
@@ -186,7 +186,13 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )} */}
               </div>
 
-              <Button
+              {token && <Image
+                src={ReviewImage}
+                alt="Smile Decoration"
+                className="w-10 h-10 object-cover rounded-full"
+              />}
+
+              {!token && (<Button
                 variant="primary"
                 className="px-8 py-4"
                 onClick={() => {
@@ -194,7 +200,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 }}
               >
                 Get Started
-              </Button>
+              </Button>)}
             </div>
           </div>
         </div>
