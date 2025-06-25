@@ -1,0 +1,54 @@
+import Image from "next/image";
+import React from "react";
+
+const CoursesBanner = () => {
+  return (
+    <section className="bg-[#FAF9F7] dark:bg-gray-900 py-16 px-6 md:pl-12 md:pr-24 md:pt-20 md:pb-0">
+      <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10">
+        {/* Left Text */}
+        <div className="max-w-xl text-center md:text-left">
+          <h2 className="text-3xl md:text-4xl font-medium mb-4">
+            Choose From Courses
+          </h2>
+          <p className="text-lg">
+            Choose from a variety of available courses and get the best
+            professional experience and learn new things everyday
+          </p>
+        </div>
+
+        {/* Right Image with Icons */}
+        <div className="relative w-full md:w-1/2">
+          {/* Top-left icon */}
+          <Image
+            src="/coursesImages/leftIcon.svg"
+            alt="Top Left Icon"
+            width={40}
+            height={40}
+            className="absolute top-0 left-24 md:top-14 md:left-60"
+          />
+
+          {/* Main image */}
+          <Image
+            src="/coursesImages/courses.png"
+            alt="Students"
+            width={600}
+            height={400}
+            className="w-full h-auto object-contain"
+            priority
+          />
+
+          {/* Bottom-right icon */}
+          <Image
+            src="/coursesImages/rightIcon.svg"
+            alt="Bottom Right Icon"
+            width={40}
+            height={40}
+            className="absolute top-10 right-0 md:top-28 md:right-0"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CoursesBanner;

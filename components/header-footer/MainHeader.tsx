@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { FiSearch, FiShoppingCart, FiGlobe, FiMenu, FiX } from "react-icons/fi";
 import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 import Image from "next/image";
+
 import { Button } from "../ui/button";
-import Link from "next/link";
 import LanguageSelector from "./languageSelector";
 
 const Header = () => {
+  const router = useRouter();
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +49,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 px-6 py-4 transition-all duration-300 text-gray-800 dark:text-white ${
+      className={`fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
           ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md"
           : "bg-transparent"
@@ -59,7 +63,7 @@ const Header = () => {
           >
             {" "}
             <Image src="/logo.svg" alt="Logo" width={20} height={20} />
-            <span>SkillSouq</span>
+            <span className="font-circular font-bold">SkillSouq</span>
           </Link>
 
           <div className="relative hidden md:block">
@@ -88,20 +92,28 @@ const Header = () => {
         <div className="hidden md:flex items-center gap-6">
           <nav className="flex items-center gap-6 font-medium">
             <Link
-              href="#"
-              className="flex items-center gap-1 hover:text-primary"
+              href="/podcast"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/podcast" ? "text-primary" : ""
+              }`}
             >
               Podcast
             </Link>
+
             <Link
-              href="#"
-              className="flex items-center gap-1 hover:text-primary"
+              href="/courses"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/courses" ? "text-primary" : ""
+              }`}
             >
               Courses
             </Link>
+
             <Link
-              href="#"
-              className="flex items-center gap-1 hover:text-primary"
+              href="/pricing"
+              className={`flex items-center gap-1 hover:text-primary ${
+                pathname === "/pricing" ? "text-primary" : ""
+              }`}
             >
               Pricing
             </Link>
@@ -131,7 +143,9 @@ const Header = () => {
               )}
             </div>
 
-            <Button variant="primary">Get Started</Button>
+            <Button variant="primary" className="px-8 py-4" onClick={()=>{router.push("/login")}}>
+              Get Started
+            </Button>
           </div>
         </div>
       </div>
@@ -146,7 +160,7 @@ const Header = () => {
               Podcast
             </Link>
             <Link
-              href="#"
+              href="/courses"
               className="flex items-center gap-2 hover:text-primary"
             >
               Courses

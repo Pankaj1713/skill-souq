@@ -2,17 +2,15 @@ import Image from "next/image";
 
 const WhyChooseSection = () => {
   return (
-    <section className="bg-white py:10 md:py-20 px-6 dark:bg-gray-900">
-      <div className="relative text-center mb-16">
+    <section className="bg-white py:10 md:py-20 px-6 md:px-12 dark:bg-gray-900">
+      <div className="relative text-center mb-16 py-12 md:py-0">
         <img
           src="/heroSection/starburst.svg"
-          width={200}
-          height={200}
           alt="decor"
-          className="absolute -top-12 left-0"
+          className="absolute lg:-top-12 top-2 left-0 md:block w-[200px] h-[160px] md:w-[200px] md:h-[200px] "
         />
-        <div className="relative z-10 text-3xl md:text-4xl font-medium text-[#0F431F] dark:text-white text-start leading-snug">
-          <span className="md:ml-36">
+        <div className="font-pepi relative z-10 text-xl md:text-3xl lg:text-4xl font-medium text-[#0F431F] dark:text-white text-center leading-snug md:text-start">
+          <span className="ml-0 md:ml-36">
             SkillSouq gives you tools to thrive in
           </span>
           <br />
@@ -21,10 +19,10 @@ const WhyChooseSection = () => {
       </div>
 
       <div>
-        <h3 className="text-2xl font-semibold mb-10 text-center md:text-end">
+        <h3 className="font-pepi text-2xl font-medium mb-10 text-center md:text-end">
           Why Choose SkillSouq
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8">
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start mb-4">
               <Image

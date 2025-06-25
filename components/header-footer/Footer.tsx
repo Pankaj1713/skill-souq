@@ -1,21 +1,24 @@
 import Link from "next/link";
+
 import { Button } from "../ui/button";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white px-6 pt-12 pb-3">
-      <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row justify-between gap-12">
-        <div className="md:w-1/2">
-          <h2 className="text-xl font-semibold mb-4">
-            Building New Skills.
+    <footer className="bg-black text-white lg:px-12 px-4 pt-12 pb-3">
+      <div className="mx-auto flex flex-col md:flex-row justify-between gap-12">
+        <div className="w-full md:w-1/2">
+          <h2 className="text-sm md:text-xl font-semibold mb-4 font-pepi">
+            Building New Skills.The Future of Learning Is
             <br />
-            The Future of Learning Is Here (and It's Fun)
-            <span className="ml-2 inline-block bg-green-700 text-white font-bold text-sm px-2 py-1 rounded-full">
+            Here (and It's Fun)
+            <span className="ml-2 inline-block bg-green-700 text-[#D3F98B] font-bold text-sm rounded-full px-2 py-1">
               S
             </span>
           </h2>
           <Link href="/contact">
-            <Button variant="primary">Contact Us</Button>
+            <Button variant="primary" className="px-8 py-4">
+              Contact Us
+            </Button>
           </Link>
         </div>
 
