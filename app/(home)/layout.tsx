@@ -13,7 +13,7 @@ export default function RootLayout({
 
   return (
     <>
-      <Header token={token}/>
+      <Header tokenValue={token}/>
       {children}
       <Footer />
     </>

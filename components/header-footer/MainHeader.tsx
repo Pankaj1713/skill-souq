@@ -14,13 +14,18 @@ import ReviewImage from "../../app/assets/images/login-image.svg";
 import { auth } from "@/lib/firebaseConfig";
 import { useLocalGetItem } from "@/lib/localStorage";
 
-const Header = ({ token }: { token: string }) => {
+const Header = ({ tokenValue }: { tokenValue: string }) => {
+  const [token, setToken] = useState(tokenValue);
   const router = useRouter();
   const getItem = useLocalGetItem();
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setToken(tokenValue);
+  }, [tokenValue]);
 
   useEffect(() => {
     const handleScroll = () => {
