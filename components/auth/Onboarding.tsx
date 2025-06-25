@@ -141,6 +141,7 @@ export default function OnboardingStep1() {
       setItem("userDetails", userData);
       toast.success("Onboarding completed successfully");
       router.push("/");
+      window.location.reload();
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Something went wrong");
     } finally {
