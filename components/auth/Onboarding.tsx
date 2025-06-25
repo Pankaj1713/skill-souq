@@ -18,6 +18,12 @@ import { useRouter } from "next/navigation";
 import { useLocalRemoveItem, useLocalSetItem } from "@/lib/localStorage";
 import { useAppDispatch } from "@/store/store";
 import { setLoginModal } from "@/store/slice/authSlice";
+import {
+  INDUSTRY_OPTIONS,
+  PROFESSIONAL_GOALS_OPTIONS,
+  SKILLS_IMPROVEMENT_OPTIONS,
+  WORK_EXPERIENCE_OPTIONS,
+} from "@/lib/constant";
 
 export default function OnboardingStep1() {
   const [step, setStep] = useState(1);
@@ -110,6 +116,9 @@ export default function OnboardingStep1() {
     };
     setLoading(true);
     const token: any = localStorage.getItem("token-form");
+    const userData: any = JSON.parse(
+      localStorage.getItem("userDetails") || "{}"
+    );
     try {
       await axios.put(`${process.env.NEXT_PUBLIC_API_URL}user/edit`, payload, {
         headers: {
@@ -127,6 +136,9 @@ export default function OnboardingStep1() {
       setItem("auth-token", token);
       setItem("loggedIn", true);
       dispatch(setLoginModal(true));
+      userData.name = data.fullName;
+      userData.profileComplete = true;
+      setItem("userDetails", userData);
       toast.success("Onboarding completed successfully");
       router.push("/");
     } catch (err: any) {
@@ -140,7 +152,7 @@ export default function OnboardingStep1() {
     <div className="flex">
       <div className="w-full flex flex-col justify-center bg-white relative">
         <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <Image
               src="/logo.svg"
               alt="SkillSouq Logo"
@@ -363,9 +375,11 @@ export default function OnboardingStep1() {
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
                     >
                       <option value="">Select Industry</option>
-                      <option>Education</option>
-                      <option>IT</option>
-                      <option>Healthcare</option>
+                      {INDUSTRY_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -391,9 +405,11 @@ export default function OnboardingStep1() {
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
                     >
                       <option value="">Select Experience</option>
-                      <option>0-1 Years</option>
-                      <option>2-5 Years</option>
-                      <option>5+ Years</option>
+                      {WORK_EXPERIENCE_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -423,19 +439,11 @@ export default function OnboardingStep1() {
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
                     >
                       <option value="">Select Skills</option>
-                      <option value="Public Speaking & Presentation">
-                        Public Speaking & Presentation
-                      </option>
-                      <option value="Academic Networking">
-                        Academic Networking
-                      </option>
-                      <option value="Grant Writing">Grant Writing</option>
-                      <option value="Interdisciplinary Collaboration">
-                        Interdisciplinary Collaboration
-                      </option>
-                      <option value="Critical Thinking">
-                        Critical Thinking
-                      </option>
+                      {SKILLS_IMPROVEMENT_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -493,9 +501,11 @@ export default function OnboardingStep1() {
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
                     >
                       <option value="">Select Goal</option>
-                      <option>Promotion</option>
-                      <option>Career Switch</option>
-                      <option>Skill Building</option>
+                      {PROFESSIONAL_GOALS_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"

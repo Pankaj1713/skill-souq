@@ -41,6 +41,7 @@ export default function LoginPage() {
 
       setItem("userDetails", {
         id: response.data.data._id,
+        name: response.data.data.name,
         email: response.data.data.email,
         profileComplete: response.data.data.profileComplete,
       });
@@ -71,15 +72,21 @@ export default function LoginPage() {
   const handleGoogleLogin = async () => {
     try {
       const user = await signInWithGoogle();
-      console.log("User Info:", user);
       const payload = {
         email: user.email,
+        name: user.displayName,
         type: "google",
         loginId: user.uid,
-        name: user.displayName,
         image: user.photoURL,
       };
       const response = await socialLogin(payload);
+
+      setItem("userDetails", {
+        id: response.data.data?._id,
+        name: response.data.data?.name,
+        email: response.data.data?.email,
+        profileComplete: response.data.data?.profileComplete,
+      });
 
       if (response.data.data.profileComplete) {
         router.push("/");
@@ -93,6 +100,7 @@ export default function LoginPage() {
         setItem("loggedIn", true);
         dispatch(setLoginModal(true));
       } else {
+
         setItem("token-form", response.data.data.token);
         router.push("/onboarding");
       }

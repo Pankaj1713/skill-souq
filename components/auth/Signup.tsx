@@ -66,6 +66,13 @@ export default function SignupPage() {
       };
       const response = await socialLogin(payload);
 
+      setItem("userDetails", {
+        id: response.data.data?._id,
+        name: response.data.data?.name,
+        email: response.data.data?.email,
+        profileComplete: response.data.data?.profileComplete,
+      });
+
       if (response.data.data.profileComplete) {
         router.push("/");
         Cookies.set("token", response.data.data.token, {
