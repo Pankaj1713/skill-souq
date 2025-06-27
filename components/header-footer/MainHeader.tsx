@@ -159,14 +159,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   <MdOutlineDarkMode size={22} title="Dark mode" />
                 )}
               </button> */}
-              {token && (
-                <div
-                  className={`flex items-center gap-1 hover:text-[#D3F98B] cursor-pointer`}
-                  onClick={logoutUser}
-                >
-                  Log out
-                </div>
-              )}
               {
                 <Link href={token ? "/cart" : "/login"}>
                   <FiShoppingCart size={22} className="cursor-pointer" />
@@ -186,15 +178,15 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )} */}
               </div>
 
-              {token && (
+              {/* {token && (
                 <Image
                   src={ReviewImage}
                   alt="Smile Decoration"
                   className="w-10 h-10 object-cover rounded-full"
                 />
-              )}
+              )} */}
 
-              {!token && (
+              {!token ? (
                 <Button
                   variant="primary"
                   className="px-8 py-4"
@@ -203,6 +195,14 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   }}
                 >
                   Get Started
+                </Button>
+              ) : (
+                <Button
+                  variant="primary"
+                  className="px-8 py-4"
+                  onClick={logoutUser}
+                >
+                  Log out
                 </Button>
               )}
             </div>
@@ -249,73 +249,52 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <nav className="flex items-center gap-6 font-medium text-white">
               <Link
                 href="/podcast"
-                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Podcast
               </Link>
 
               <Link
                 href="/courses"
-                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Courses
               </Link>
 
               <Link
                 href="/pricing"
-                className={`flex items-center gap-1 hover:text-[#D3F98B]`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Pricing
               </Link>
-              <div
-                className={`flex items-center gap-1 hover:text-[##D3F98B] cursor-pointer`}
-                onClick={logoutUser}
-              >
-                Log out
-              </div>
             </nav>
 
-            <div className="flex items-center gap-4">
-              {/* <button onClick={toggleDarkMode}>
-                {isDark ? (
-                  <MdOutlineLightMode size={22} title="Light mode" />
-                ) : (
-                  <MdOutlineDarkMode
-                    size={22}
-                    title="Dark mode"
-                    color="white"
-                  />
-                )}
-              </button> */}
-              <Link href="/cart">
-                <FiShoppingCart
-                  size={22}
-                  className="cursor-pointer"
-                  color="white"
-                />
-              </Link>
+            <Link href="/cart">
+              <FiShoppingCart
+                size={22}
+                className="cursor-pointer"
+                color="white"
+              />
+            </Link>
 
-              <div className="relative">
-                {/* <FiGlobe
-                  size={22}
-                  className="cursor-pointer"
-                  onClick={() => setLangMenuOpen(!langMenuOpen)}
-                  color="white"
-                />
-                {langMenuOpen && (
-                  <LanguageSelector
-                    isOpen={langMenuOpen}
-                    onClose={() => setLangMenuOpen(false)}
-                  />
-                )} */}
-              </div>
+            <Button
+              variant="primary"
+              className="px-8 py-4"
+              onClick={logoutUser}
+            >
+              Log out
+            </Button>
 
+            {/* <div className="flex items-center gap-4">
               <Image
                 src={ReviewImage}
                 alt="Smile Decoration"
                 className="w-10 h-10 object-cover rounded-full"
               />
-            </div>
+            </div> */}
           </div>
         </div>
       )}
