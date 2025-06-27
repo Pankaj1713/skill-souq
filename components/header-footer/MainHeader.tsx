@@ -282,7 +282,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
             <Button
               variant="primary"
-              className="px-8 py-4"
+              className={`px-8 py-4 ${
+                isScrolled ? "bg-[#13311d]" : "bg-primary"
+              }`}
               onClick={logoutUser}
             >
               Log out
