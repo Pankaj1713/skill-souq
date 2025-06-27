@@ -7,10 +7,23 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import HeaderImage from "../../app/assets/images/login-home.svg";
 import { useLocalGetItem } from "@/lib/localStorage";
+import { useAppSelector } from "@/store/store";
+import GroupImage from "../../app/assets/images/hero-section-group.svg";
 
-const HeroSection = ({ token }: { token: string }) => {
+const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
+  const [token, setToken] = useState(tokenValue);
   const getItem = useLocalGetItem();
   const [userName, setUserName] = useState(null);
+  const { isLoggedInValue } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (tokenValue) {
+      setToken(tokenValue);
+    } else {
+      const token: any = localStorage.getItem("auth-token");
+      setToken(token);
+    }
+  }, [isLoggedInValue]);
 
   useEffect(() => {
     const userDetails: any = getItem("userDetails");
@@ -26,19 +39,16 @@ const HeroSection = ({ token }: { token: string }) => {
           {/* Left Content */}
           <div className="w-full lg:w-1/2 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
             <div className="text-xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-black dark:text-white mb-6 leading-tight">
-              <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
+              <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-xl sm:text-3xl md:text-4xl lg:text-6xl font-normal font-adieu">
                 Master New Skills
-                <span className="flex -space-x-3">
-                  {[1, 2, 3, 4].map((item) => (
-                    <Image
-                      key={item}
-                      src="/heroSection/heroImage.png"
-                      width={30}
-                      height={30}
-                      className="rounded-full border-2 border-white"
-                      alt={`user ${item}`}
-                    />
-                  ))}
+                <span className="">
+                  <Image
+                    src={GroupImage}
+                    width={160}
+                    height={160}
+                    className="rounded-full"
+                    alt="user"
+                  />
                 </span>
               </div>
               <div className="font-adieu mt-2">Advance Your</div>
@@ -97,7 +107,9 @@ const HeroSection = ({ token }: { token: string }) => {
             <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white mb-6 leading-tight">
               <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
                 Welcome Back,
-                <span className="flex -space-x-3 text-[#5AC485] text-2xl sm:text-3xl md:text-4xl lg:text-6xl">{userName}</span>
+                <span className="flex -space-x-3 text-[#5AC485] text-2xl sm:text-3xl md:text-4xl lg:text-6xl">
+                  {userName}
+                </span>
               </div>
               <div className="flex justify-center lg:justify-start flex-wrap">
                 <div className="font-adieu mt-2">Advance Your&nbsp;</div>

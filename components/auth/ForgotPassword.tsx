@@ -12,6 +12,8 @@ import Helix from "../../app/assets/images/helix.svg";
 import Star from "../../app/assets/images/star.svg";
 import Lines from "../../app/assets/images/lines.svg";
 import LoginSuccessful from "../../app/assets/images/loginSuccessful.svg";
+import closeEye from "../../app/assets/images/closeEye.svg";
+import openEye from "../../app/assets/images/openEye.svg";
 import {
   forgotPassword,
   resendEmail,
@@ -33,6 +35,8 @@ export default function ForgotPassword() {
   const [loading, setLoading] = useState(false);
   const [counter, setCounter] = useState(30);
   const [isResendDisabled, setIsResendDisabled] = useState(true);
+  const [showNewPassword, setShowNewPassword] = useState(true);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(true);
 
   const {
     register,
@@ -233,10 +237,16 @@ export default function ForgotPassword() {
                 Email Address
               </label>
               <input
-                {...register("email", { required: "Email is required" })}
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: "Email is invalid",
+                  },
+                })}
                 type="email"
                 placeholder="Example@gmail.com"
-                className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-green-600 mb-1"
+                className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
               />
               {errors.email && (
                 <p className="text-red-500 text-xs">{errors.email.message}</p>
@@ -273,7 +283,7 @@ export default function ForgotPassword() {
                   ref={(el) => {
                     if (el) inputRefs.current[idx] = el;
                   }}
-                  className="w-16 h-16 md:w-20 md:h-14 text-2xl text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600"
+                  className="w-16 h-16 md:w-20 md:h-14 text-2xl text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               ))}
             </div>
@@ -326,26 +336,49 @@ export default function ForgotPassword() {
                   <label className="block text-sm text-secondary mb-1">
                     Enter New Password
                   </label>
-                  <div className="relative">
+                  <div className="relative flex items-center">
                     <input
                       {...register("password", {
                         required: "Password is required",
                         minLength: {
-                          value: 6,
-                          message: "At least 6 characters",
+                          value: 8,
+                          message: "At least 8 characters",
                         },
                         pattern: {
-                          value: /^(?=.*[A-Za-z])(?=.*\d).{6,}$/,
-                          message: "Include 1 letter & 1 number",
+                          value:
+                            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
+                          message:
+                            "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
                         },
                       })}
-                      type="password"
-                      placeholder="xyz12345^&*("
-                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-green-600 mb-1"
+                      type={!showNewPassword ? "text" : "password"}
+                      placeholder="Enter New Password"
+                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
                     />
-                    <div className="absolute right-5 top-5 flex items-center">
-                      {/* eye icon omitted for brevity */}
-                    </div>
+                    <button
+                      type="button"
+                      className="absolute right-3 text-gray-600"
+                    >
+                      {showNewPassword ? (
+                        <Image
+                          src={closeEye}
+                          alt={`close`}
+                          width={24}
+                          height={24}
+                          priority
+                          onClick={() => setShowNewPassword(false)}
+                        />
+                      ) : (
+                        <Image
+                          src={openEye}
+                          alt={`close`}
+                          width={24}
+                          height={24}
+                          priority
+                          onClick={() => setShowNewPassword(true)}
+                        />
+                      )}
+                    </button>
                   </div>
                   {errors.password && (
                     <p className="text-red-500 text-xs">
@@ -357,18 +390,39 @@ export default function ForgotPassword() {
                   <label className="block text-sm text-secondary mb-1">
                     Confirm Password
                   </label>
-                  <div className="relative">
+                  <div className="relative flex items-center">
                     <input
                       {...register("confirmPassword", {
                         required: "Confirm your password",
                       })}
-                      type="password"
-                      placeholder="xyz12345^&*("
-                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-green-600 mb-1"
+                      type={!showConfirmPassword ? "text" : "password"}
+                      placeholder="Confirm Password"
+                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
                     />
-                    <div className="absolute right-5 top-5 flex items-center">
-                      {/* eye icon omitted for brevity */}
-                    </div>
+                    <button
+                      type="button"
+                      className="absolute right-3 text-gray-600"
+                    >
+                      {showConfirmPassword ? (
+                        <Image
+                          src={closeEye}
+                          alt={`close`}
+                          width={24}
+                          height={24}
+                          priority
+                          onClick={() => setShowConfirmPassword(false)}
+                        />
+                      ) : (
+                        <Image
+                          src={openEye}
+                          alt={`close`}
+                          width={24}
+                          height={24}
+                          priority
+                          onClick={() => setShowConfirmPassword(true)}
+                        />
+                      )}
+                    </button>
                   </div>
                   {errors.confirmPassword && (
                     <p className="text-red-500 text-xs">
@@ -395,7 +449,7 @@ export default function ForgotPassword() {
               Successful!
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
-              You password has been reset successfully.
+              Your password has been reset successfully.
             </p>
             <div className="flex justify-center items-center">
               <Image

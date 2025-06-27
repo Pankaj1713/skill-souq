@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -15,24 +16,28 @@ import { useLocalSetItem } from "@/lib/localStorage";
 import { useAppDispatch } from "@/store/store";
 import { setLoginModal } from "@/store/slice/authSlice";
 import { signInWithGoogle } from "@/lib/firebaseAuth";
+import closeEye from "@/app/assets/images/closeEye.svg";
+import openEye from "@/app/assets/images/openEye.svg";
 
 type FormData = {
   email: string;
   password: string;
-  terms: boolean;
 };
 
 export default function LoginPage() {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(true);
   const setItem = useLocalSetItem();
   const dispatch = useAppDispatch();
+  const [isLoading, setIsLoading] = useState(false);
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
+    setIsLoading(true);
     try {
       const response = await login({
         email: data.email,
@@ -66,10 +71,12 @@ export default function LoginPage() {
     } catch (error: any) {
       const message = error?.response?.data?.message || "Login failed!";
       toast.error(message);
+      setIsLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
+    setIsLoading(true);
     try {
       const user = await signInWithGoogle();
       const payload = {
@@ -99,14 +106,13 @@ export default function LoginPage() {
         setItem("auth-token", response.data.data.token);
         setItem("loggedIn", true);
         dispatch(setLoginModal(true));
-        
       } else {
-
         setItem("token-form", response.data.data.token);
         router.push("/onboarding");
       }
     } catch (error) {
       console.log("Login failed", error);
+      setIsLoading(false);
     }
   };
 
@@ -116,8 +122,8 @@ export default function LoginPage() {
       <div className="w-full lg:w-1/2 relative h-64 lg:h-full">
         <div className="absolute top-8 lg:top-32 left-1/2 transform -translate-x-1/2 z-10">
           <div className="md:flex items-center gap-2 hidden">
-            <Image src="/logo.svg" alt="Logo" width={30} height={30} />
-            <span className="text-2xl lg:text-4xl font-bold text-black">
+            <Image src="/logo.svg" alt="Logo" width={50} height={50} />
+            <span className="text-2xl lg:text-6xl font-bold text-black">
               SkillSouq
             </span>
           </div>
@@ -153,13 +159,13 @@ export default function LoginPage() {
                 placeholder="Example@gmail.com"
                 className={`w-full border ${
                   errors.email ? "border-red-500" : "border-gray-300"
-                } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600 mb-1`}
+                } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
-                    value: /^\S+@\S+$/i,
-                    message: "Invalid email address",
-                  },
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: "Email is invalid",
+                  }
                 })}
               />
               {errors.email && (
@@ -167,27 +173,59 @@ export default function LoginPage() {
               )}
             </div>
 
-            <div className="mb-4">
+            <div className="mb-8">
               <label
                 htmlFor="password"
                 className="block text-sm text-secondary mb-1"
               >
                 Password
               </label>
-              <input
-                type="password"
-                placeholder="********"
-                className={`w-full border ${
-                  errors.password ? "border-red-500" : "border-gray-300"
-                } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600 mb-1`}
-                {...register("password", {
-                  required: "Password is required",
-                  minLength: {
-                    value: 6,
-                    message: "Password must be at least 6 characters",
-                  },
-                })}
-              />
+              <div className="relative flex items-center">
+                <input
+                  type={!showPassword ? "text" : "password"}
+                  placeholder="********"
+                  className={`w-full border ${
+                    errors.password ? "border-red-500" : "border-gray-300"
+                  } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                  {...register("password", {
+                    required: "Password is required",
+                    minLength: {
+                      value: 8,
+                      message: "Password must be at least 8 characters",
+                    },
+                    pattern: {
+                      value:
+                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
+                      message:
+                        "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                    },
+                  })}
+                />
+                <button
+                  type="button"
+                  className="absolute right-3 text-gray-600"
+                >
+                  {showPassword ? (
+                    <Image
+                      src={closeEye}
+                      alt={`close`}
+                      width={24}
+                      height={24}
+                      priority
+                      onClick={() => setShowPassword(false)}
+                    />
+                  ) : (
+                    <Image
+                      src={openEye}
+                      alt={`close`}
+                      width={24}
+                      height={24}
+                      priority
+                      onClick={() => setShowPassword(true)}
+                    />
+                  )}
+                </button>
+              </div>
               {errors.password && (
                 <p className="text-red-500 text-xs">
                   {errors.password.message}
@@ -195,31 +233,12 @@ export default function LoginPage() {
               )}
             </div>
 
-            <div className="text-sm gap-2 mt-2 mb-8">
-              <div className="flex items-center gap-2 mb-1">
-                <input
-                  type="checkbox"
-                  id="terms"
-                  className="accent-[#D3F98B] w-5 h-5"
-                  {...register("terms", {
-                    required: "You must accept the terms",
-                  })}
-                />
-                <label htmlFor="terms" className="text-gray-600">
-                  I accept the terms & Condition
-                </label>
-              </div>
-              {errors.terms && (
-                <p className="text-red-500 text-xs">{errors.terms.message}</p>
-              )}
-            </div>
-
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isLoading}
               className="w-full bg-primary text-white py-3 px-8 rounded-md hover:bg-green-950 transition text-lg"
             >
-              {isSubmitting ? "Logging in..." : "Log In"}
+              {isLoading ? "Logging in..." : "Log In"}
             </button>
           </form>
 

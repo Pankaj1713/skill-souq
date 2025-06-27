@@ -14,7 +14,7 @@ export default function Home() {
 
   return (
     <div>
-      <HeroSection token={token} />
+      <HeroSection tokenValue={token} />
       <WhyChooseSection />
       <CourseSection />
       <TestimonialSection />

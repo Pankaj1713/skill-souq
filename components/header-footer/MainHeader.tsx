@@ -81,7 +81,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       className={`fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
           ? token && pathname === "/"
-            ? "bg-black/100 dark:bg-gray-900/80 backdrop-blur-md"
+            ? "bg-primary dark:bg-gray-900/80 backdrop-blur-md"
             : "bg-white/80"
           : "bg-transparent"
       }`}
@@ -125,27 +125,27 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <nav className="flex items-center gap-6 font-medium">
               <Link
                 href="/podcast"
-                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
-                  pathname === "/podcast" ? "text-primary" : ""
-                }`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+    ${pathname === "/podcast" ? "text-primary bg-primary/10" : "text-gray-700"}
+    hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Podcast
               </Link>
 
               <Link
                 href="/courses"
-                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
-                  pathname === "/courses" ? "text-primary" : ""
-                }`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+    ${pathname === "/courses" ? "text-primary bg-primary/10" : "text-gray-700"}
+    hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Courses
               </Link>
 
               <Link
                 href="/pricing"
-                className={`flex items-center gap-1 hover:text-[#D3F98B] ${
-                  pathname === "/pricing" ? "text-primary" : ""
-                }`}
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+    ${pathname === "/pricing" ? "text-primary bg-primary/10" : "text-gray-700"}
+    hover:text-white hover:bg-primary hover:rounded-md`}
               >
                 Pricing
               </Link>
@@ -186,21 +186,25 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )} */}
               </div>
 
-              {token && <Image
-                src={ReviewImage}
-                alt="Smile Decoration"
-                className="w-10 h-10 object-cover rounded-full"
-              />}
+              {token && (
+                <Image
+                  src={ReviewImage}
+                  alt="Smile Decoration"
+                  className="w-10 h-10 object-cover rounded-full"
+                />
+              )}
 
-              {!token && (<Button
-                variant="primary"
-                className="px-8 py-4"
-                onClick={() => {
-                  router.push("/login");
-                }}
-              >
-                Get Started
-              </Button>)}
+              {!token && (
+                <Button
+                  variant="primary"
+                  className="px-8 py-4"
+                  onClick={() => {
+                    router.push("/login");
+                  }}
+                >
+                  Get Started
+                </Button>
+              )}
             </div>
           </div>
         </div>

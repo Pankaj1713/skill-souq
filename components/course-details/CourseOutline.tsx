@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 
 const courseSections = [
   {
@@ -103,41 +104,54 @@ export default function CourseOutline() {
             </div>
 
             {/* Expanded Section */}
-            {isExpanded && section.description && (
-              <div className="pl-16 pr-4 pb-6 text-sm text-paragraph space-y-4">
-                <p>{section.description}</p>
+            <AnimatePresence initial={false}>
+              {isExpanded && section.description && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="pl-16 pr-4 pb-6 text-sm text-paragraph space-y-4">
+                    <p>{section.description}</p>
 
-                <div>
-                  <p className="font-semibold text-secondary">
-                    What’s included:-
-                  </p>
-                  <p className="text-sm text-paragraph">
-                    {section.includes.videos} videos &nbsp;|&nbsp;{" "}
-                    {section.includes.lectures} Lectures &nbsp;|&nbsp;{" "}
-                    {section.includes.assignments} assignments
-                  </p>
-                </div>
+                    <div>
+                      <p className="font-semibold text-secondary">
+                        What’s included:-
+                      </p>
+                      <p className="text-sm text-paragraph">
+                        {section.includes.videos} videos &nbsp;|&nbsp;{" "}
+                        {section.includes.lectures} Lectures &nbsp;|&nbsp;{" "}
+                        {section.includes.assignments} assignments
+                      </p>
+                    </div>
 
-                <div>
-                  <p className="font-semibold text-gray-800 mb-1">
-                    {section.includes.videos} videos • Total 20 mins
-                  </p>
-                  <ul className="space-y-1">
-                    {section.videos.map((video, i) => (
-                      <li key={i} className="text-sm text-gray-600 flex gap-2">
-                        <span>{video.title}</span>
-                        <span>• {video.time}</span>
-                        {video.preview && (
-                          <span className="text-primary font-medium">
-                            • Preview module
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            )}
+                    <div>
+                      <p className="font-semibold text-gray-800 mb-1">
+                        {section.includes.videos} videos • Total 20 mins
+                      </p>
+                      <ul className="space-y-1">
+                        {section.videos.map((video, i) => (
+                          <li
+                            key={i}
+                            className="text-sm text-gray-600 flex gap-2"
+                          >
+                            <span>{video.title}</span>
+                            <span>• {video.time}</span>
+                            {video.preview && (
+                              <span className="text-primary font-medium">
+                                • Preview module
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}
