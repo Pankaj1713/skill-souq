@@ -12,7 +12,7 @@ function MyComponent() {
 const page = () => {
   return (
     <div className="px-6 lg:px-12 my-20 lg:my-24 w-full">
-  <h4 className="text-[24px] font-medium mb-7">Shopping Cart</h4>
+  <h4 className="text-[24px] font-medium mb-7 font-pepi">Shopping Cart</h4>
 
   <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] xl:grid-cols-[70%_30%] mb-[50px] gap-4">
     {/* left section start */}
@@ -142,7 +142,7 @@ const page = () => {
   <div>
     <div className="flex space-x-3 mb-4">
       <div className="flex-1">
-        <h4 className="text-[24px] font-medium">You might also like</h4>
+        <h4 className="text-[24px] font-medium font-pepi">You might also like</h4>
       </div>
       <div>
         <button className="text-base font-bold text-[#0F431F]">See all</button>

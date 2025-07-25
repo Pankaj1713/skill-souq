@@ -42,40 +42,28 @@ const ApplyJob = ({ isOpen, onClose}: IProps) => {
           onClick={onClose}
         >
           <motion.div
-            className="bg-white rounded-2xl shadow-lg w-full max-w-lg p-8 space-y-6"
+            className="bg-white rounded-2xl shadow-lg w-[90%] max-w-[595px] p-8 space-y-6"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-xl md:text-2xl font-bold text-[#1D1E1C]">
-              Apply for job
+            <h2 className="text-[32px] font-medium text-[#1E242C] text-center font-pepi">
+            Credit Add-ons
             </h2>
-            <p className="text-sm text-[#5E5E5E]">
-              Hi! I’m excited about this opportunity and would love to be
-              considered for the role. Here’s a bit about me and why I’d be a
-              great fit.
+            <p className="text-base font-medium text-[#696E6A] text-center">
+              Add extra credits for just $2 and unlock even more courses or premium content. Perfect for when you’re ready to learn more without waiting for your monthly credits to renew.
             </p>
 
-            <textarea
-              className="w-full border px-4 py-3 rounded-lg text-[#5E5E5E] max-h-[120px] min-h-[120px] overflow-y-auto"
-              placeholder="Something about you..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-            />
-            <p className="text-sm text-[#5E5E5E]">
-              Share your experience, relevant skills, availability, and why
-              you’re interested. Feel free to ask questions or clarify any job
-              details.
-            </p>
-            <button
-              className="mt-4 w-full bg-[#EBD04D] font-medium py-2 rounded text-white"
-              onClick={handleApply}
-              disabled={isLoading}
-            >
-              {isLoading ? "Loading..." : "Apply Now"}
+            <div className="space-y-2">
+            <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-sm text-white font-bold p-3 rounded">
+               Add Credit Add-ons Plan in $2
             </button>
+            <button className="w-full border border-[#0F431F]  hover:border-[#14532d] hover:text-[#14532d]  ring-offset-background transition-colors text-sm  text-[#0F431F] font-bold p-[11px] rounded">
+              Skip for Now
+            </button>
+            </div>
           </motion.div>
         </div>
       )}

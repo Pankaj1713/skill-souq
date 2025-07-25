@@ -94,7 +94,7 @@
 }
 
 .custom_Container {
-  @apply lg:px-16 md:px-24 sm:px-16 px-4;
+  @apply container mx-auto px-4 md:px-6 xl:px-0;
 }
 
 .form-input_phoneNumber {
@@ -243,6 +243,28 @@
   color:#5E5E5E;
   font-size: 16px;
   font-weight: 400;
+}
+
+.custom-tab{
+  display: flex;
+  justify-content: center;
+}
+
+.custom-tab .custom-btn{
+min-width:300px;
+min-height:45px;
+}
+
+ 
+
+@media (max-width:767px){
+  .custom-tab .custom-btn{
+    min-width:unset;
+  }
+}
+
+.custom-shadow{
+  box-shadow: 8px 8px 56px rgba(0, 0, 0, 0.05);
 }
 
 @media screen and (max-width: 575px) {
