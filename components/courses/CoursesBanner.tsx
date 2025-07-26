@@ -3,11 +3,12 @@ import React from "react";
 
 const CoursesBanner = () => {
   return (
-    <section className="bg-[#FAF9F7] dark:bg-gray-900 py-16 px-6 md:pl-12 md:pr-24 md:pt-20 md:pb-0">
+    <section className="bg-[#FAF9F7] dark:bg-gray-900 py-16 md:pt-20 md:pb-0">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
       <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10">
         {/* Left Text */}
         <div className="max-w-xl text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-medium mb-4">
+          <h2 className="text-3xl md:text-4xl font-medium mb-2">
             Choose From Courses
           </h2>
           <p className="text-lg">
@@ -46,6 +47,7 @@ const CoursesBanner = () => {
             className="absolute top-10 right-0 md:top-28 md:right-0"
           />
         </div>
+      </div>
       </div>
     </section>
   );

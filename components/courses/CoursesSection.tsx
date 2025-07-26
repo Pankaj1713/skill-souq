@@ -11,11 +11,11 @@ export default function CourseSection() {
   const [selectedPricing, setSelectedPricing] = useState("All");
 
   return (
-    <div className="p-6 md:p-12 dark:bg-gray-900">
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-        <aside className="lg:col-span-1 space-y-6">
+    <div className="pt-6 md:py-12 dark:bg-gray-900">
+      <div className="grid grid-cols-1 md:grid-cols-[25%_75%] lg:grid-cols-[20%_80%] xl:grid-cols-[15%_85%]">
+        <aside className="sm:mt-16 space-y-6">
           <div>
-            <h3 className="text-lg font-semibold mb-2 text-textGray dark:text-white">
+            <h3 className="text-sm font-semibold text-[#696E6A] mb-3">
               Courses Category
             </h3>
             <ul className="space-y-1 text-sm text-textGray dark:text-gray-300 border-l border-borderLeftcolor dark:border-gray-700 px-2">
@@ -24,7 +24,7 @@ export default function CourseSection() {
                   key={category}
                   className={`cursor-pointer hover:underline ${
                     selectedCategory === category
-                      ? "text-primary font-medium"
+                      ? "text-[#0F431F] font-bold"
                       : ""
                   }`}
                   onClick={() => setSelectedCategory(category)}
@@ -36,7 +36,7 @@ export default function CourseSection() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-2 text-textGray dark:text-white">
+            <h3 className="text-sm font-semibold text-[#696E6A] mb-3">
               Ratings
             </h3>
             <ul className="space-y-1 text-sm text-textGray dark:text-gray-300 border-l border-borderLeftcolor dark:border-gray-700 px-2">
@@ -46,7 +46,7 @@ export default function CourseSection() {
                     key={rating}
                     className={`cursor-pointer hover:underline ${
                       selectedRating === rating
-                        ? "text-primary font-medium"
+                        ? "text-[#0F431F] font-bold"
                         : ""
                     }`}
                     onClick={() => setSelectedRating(rating)}
@@ -59,7 +59,7 @@ export default function CourseSection() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-2 text-textGray dark:text-white">
+            <h3 className="text-sm font-semibold text-[#696E6A] mb-3">
               Pricing
             </h3>
             <ul className="space-y-1 text-sm text-textGray dark:text-gray-300 border-l border-borderLeftcolor dark:border-gray-700 px-2">
@@ -67,7 +67,7 @@ export default function CourseSection() {
                 <li
                   key={price}
                   className={`cursor-pointer hover:underline ${
-                    selectedPricing === price ? "text-primary font-medium" : ""
+                    selectedPricing === price ? "text-[#0F431F] font-bold" : ""
                   }`}
                   onClick={() => setSelectedPricing(price)}
                 >
@@ -78,7 +78,7 @@ export default function CourseSection() {
           </div>
         </aside>
 
-        <div className="lg:col-span-4 space-y-16">
+        <div className="mt-12 md:mt-0 space-y-16">
           {/* Top Rated Courses */}
           <div>
             <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
@@ -92,7 +92,7 @@ export default function CourseSection() {
                 See all
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {COURSES?.map((course: any) => (
                 <CourseCard key={course.id} course={course} />
               ))}
@@ -111,7 +111,7 @@ export default function CourseSection() {
                 See all
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {COURSES?.map((course: any) => (
                 <CourseCard key={course.id} course={course} />
               ))}

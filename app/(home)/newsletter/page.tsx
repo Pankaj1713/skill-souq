@@ -7,7 +7,7 @@ function MyComponent() {
 
 const page = () => {
   return (
-    <div className="px-12 my-24 w-full container mx-auto">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
 
       <div>
         <Image className="w-full h-auto" src={newsletterImg} alt="Newsletter Icon" />

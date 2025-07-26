@@ -49,12 +49,13 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-4 transition-all duration-300 text-gray-800 dark:text-white ${
+      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
           ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link
@@ -179,6 +180,7 @@ const Header = () => {
           </nav>
         </div>
       )}
+      </div>
     </header>
   );
 };
