@@ -10,7 +10,7 @@ const page = () => {
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
 
       <div>
-        <Image className="w-full h-auto" src={newsletterImg} alt="Newsletter Icon" />
+        <Image className="w-full h-auto rounded-[24px]" src={newsletterImg} alt="Newsletter Icon" />
       </div>
       <div>
         <h4 className="text-[24px] font-medium mt-8">Taught by Real Experts</h4>

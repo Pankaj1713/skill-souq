@@ -1,23 +1,21 @@
-import React from 'react'
-
+"use client";
+import React from "react";
 import CoursesBanner from "../../../components/courses/CoursesBanner";
-import CourseSection from "../../../components/courses/CoursesSection";
-import CourseRangeSection from "../../../components/courses/CoursesRange";
+import ExploreAllPodcastsSection from "../../../components/courses/ExploreAllPodcastsSection";
 import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
 
-const page = () => {
+const Page = () => {
   return (
     <div>
-      <div>
-        <CoursesBanner />
+      <CoursesBanner />
+      <div className="container mx-auto px-4 md:px-6 xl:px-0"> 
+          <ExploreAllPodcastsSection />
       </div>
-      <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        <CourseSection />
-      </div>
-      <CourseRangeSection />
+
+      {/* Call to Action */}
       <JoinForFreeToday />
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default Page;
