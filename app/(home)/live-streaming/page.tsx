@@ -165,8 +165,8 @@ const page = () => {
                     </div>
                   </div>
                   <div className="flex space-x-2 px-4 pb-2">
-                    <input className="flex-1 border border-[#D6DCD8] rounded-[5px] p-4 h-[50px]" type="text" placeholder="Write a comment..." />
-                    <button className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center">
+                    <input className="flex-1 border border-[#D6DCD8] rounded-[5px] p-4 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A]" type="text" placeholder="Write a comment..." />
+                    <button className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300">
                       <Image
                         src={enterChatIcon}
                         alt="Enter Chat Icon"
