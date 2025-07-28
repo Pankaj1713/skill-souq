@@ -57,10 +57,10 @@ const ApplyJob = ({ isOpen, onClose}: IProps) => {
             </p>
 
             <div className="space-y-2">
-            <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-sm text-white font-bold p-3 rounded">
+            <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
                Add Credit Add-ons Plan in $2
             </button>
-            <button className="w-full border border-[#0F431F]  hover:border-[#14532d] hover:text-[#14532d]  ring-offset-background transition-colors text-sm  text-[#0F431F] font-bold p-[11px] rounded">
+            <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
               Skip for Now
             </button>
             </div>

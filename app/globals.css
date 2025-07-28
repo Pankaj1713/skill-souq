@@ -255,7 +255,37 @@ min-width:300px;
 min-height:45px;
 }
 
+.custom-bg {
+  background:linear-gradient(360deg, #00000000 0%, #000000 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+/* styles.css */
+.tabs-trigger-custom {
+  transition: all 0.3s ease;
+  color: #696E6A;
+  background: transparent; 
+  padding:15px;
+  justify-content: start;
+  width:100%;
+  font-size:14px;
+}
+
  
+.custom-vertical-tabs.gap-2{
+  gap:0 !important
+}
+/* Active state with custom background + border */
+[data-state="active"].tabs-trigger-custom {
+  background: linear-gradient(280deg, #e1e9e3 0%, #ffffff 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-right: solid 1px #0F431F;
+  color:#0F431F !important;
+  font-weight:600;
+}
 
 @media (max-width:767px){
   .custom-tab .custom-btn{
