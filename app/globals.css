@@ -276,6 +276,28 @@ min-height:45px;
 .custom-vertical-tabs.gap-2{
   gap:0 !important
 }
+
+.primary-button{
+background-color:#0F431F;
+border-radius:5px;
+font-size:14px;
+font-weight:bold;
+color:#ffffff;
+min-height:45px;
+padding:12px 32px;
+display:inline-flex;
+align-items: center;
+justify-content: center;
+transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+transition-duration: 150ms;
+}
+
+.primary-button:hover{
+  background-color:#275535;
+}
+
+
 /* Active state with custom background + border */
 [data-state="active"].tabs-trigger-custom {
   background: linear-gradient(280deg, #e1e9e3 0%, #ffffff 100%);
