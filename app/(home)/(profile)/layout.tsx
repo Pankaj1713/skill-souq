@@ -1,0 +1,54 @@
+import React from 'react'
+
+import Image from 'next/image';
+ 
+import educatorThumbImg from "../../../public/educator-thumb-img.png";
+import Link from 'next/link';
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <>
+    
+      <div defaultValue="Overview" className="border-t border-[#D6DCD8] grid grid-cols-1 lg:grid-cols-[18%_82%] mt-[72px]" >
+        {/* Left Side links */}
+        <div className="custom-vertical-tabs flex flex-col border-r border-[#D6DCD8] rounded-none">
+          <div className="text-center border-b border-[#E5E5E5] p-4">
+            <div>
+              <div>
+                <Image className="w-[80px] h-[80px] mx-auto object-cover rounded-full" src={educatorThumbImg} alt="Thumb Img" />
+              </div>
+              <h4 className="text-18px text-[#111111] font-medium mt-2">John Doe</h4>
+              <p className="text-[13px] text-[#111111] mt-1">johndoe123@gmail.com</p>
+            </div>
+            <div className="mt-4">
+              <button className="border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block w-full  hover:border-black hover:text-black transition-colors duration-300">Edit Profile</button>
+            </div>
+          </div>
+          <Link href='/overview' 
+            className="links-trigger-custom" data-state="active">
+            Overview
+          </Link>
+
+          <Link href='/my-courses' 
+            className="links-trigger-custom">
+            My Courses
+          </Link>
+          <div className="w-full">
+            <button className="bg-[#0F431F] text-sm text-white p-[15px] w-full">Logout</button>
+          </div>
+        </div>
+
+        {/* Right Side Content */}
+        <div className="flex-1 py-6 px-4 lg:px-6">
+             {children} 
+        </div>
+      </div>
+ 
+    </>
+  );
+}

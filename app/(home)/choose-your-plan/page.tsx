@@ -7,13 +7,13 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import checkIcon from "../../../public/check-icon.svg"
 import checkIcon2 from "../../../public/check-icon-2.svg"
 import crossIcon from "../../../public/cross-icon.svg"
-import ApplyJob from '@/components/modal/Credit-addones';
+import CreditAddons from '@/components/modal/CreditAddones';
 
 function MyComponent() {
   <><Image src={checkIcon} alt="Check Icon" /><Image src={checkIcon2} alt="Check Icon" /><Image src={crossIcon} alt="Cross Icon" /></>
 }
-const page = () => {
-  const [jobApply, setJobApply] = useState(false);
+const chooseplan = () => {
+  const [AddonsCredit, setAddonsCredit] = useState(false);
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20 mt-[130px]">
       <h2 className="text-[#1E242C] text-[40px] text-center font-medium mb-4 font-pepi">Choose your plan</h2>
@@ -64,7 +64,7 @@ const page = () => {
               ))}
             </ul>
 
-            <button onClick={() => setJobApply(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
+            <button onClick={() => setAddonsCredit(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
               Get Started
             </button>
           </div>
@@ -146,10 +146,10 @@ const page = () => {
       {/* tabs end */}
 
 
-      {jobApply && (
-        <ApplyJob
-          isOpen={jobApply}
-          onClose={() => setJobApply(false)}
+      {AddonsCredit && (
+        <CreditAddons
+          isOpen={AddonsCredit}
+          onClose={() => setAddonsCredit(false)}
         />
       )}
     </div>
@@ -157,4 +157,4 @@ const page = () => {
   )
 }
 
-export default page
+export default chooseplan

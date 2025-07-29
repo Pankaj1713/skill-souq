@@ -12,7 +12,7 @@ interface IProps {
   onClose: () => void;
 }
 
-const ApplyJob = ({ isOpen, onClose}: IProps) => {
+const CreditAddons = ({ isOpen, onClose}: IProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -71,4 +71,4 @@ const ApplyJob = ({ isOpen, onClose}: IProps) => {
   );
 };
 
-export default ApplyJob;
+export default CreditAddons;

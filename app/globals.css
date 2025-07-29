@@ -261,22 +261,9 @@ min-height:45px;
   background-size: cover;
   background-position: center;
 }
-/* styles.css */
-.tabs-trigger-custom {
-  transition: all 0.3s ease;
-  color: #696E6A;
-  background: transparent; 
-  padding:15px;
-  justify-content: start;
-  width:100%;
-  font-size:14px;
-}
+ 
 
  
-.custom-vertical-tabs.gap-2{
-  gap:0 !important
-}
-
 .primary-button{
 background-color:#0F431F;
 border-radius:5px;
@@ -297,9 +284,16 @@ transition-duration: 150ms;
   background-color:#275535;
 }
 
-
-/* Active state with custom background + border */
-[data-state="active"].tabs-trigger-custom {
+.links-trigger-custom {
+  transition: all 0.3s ease;
+  color: #696E6A;
+  background: transparent; 
+  padding:15px;
+  justify-content: start;
+  width:100%;
+  font-size:14px;
+} 
+[data-state="active"].links-trigger-custom {
   background: linear-gradient(280deg, #e1e9e3 0%, #ffffff 100%);
   background-repeat: no-repeat;
   background-size: cover;

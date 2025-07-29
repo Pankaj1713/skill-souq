@@ -4,14 +4,14 @@ import React from 'react'
 import Image from 'next/image';
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import enterChatIcon from "../../../public/enter-chat-icon.svg"
-import ViewEyeIcon from "../../../public/view-eye-icon.svg"
-import ChatFillIcon from "../../../public/chat-fill-icon.svg"
-import ChatFillIcon2 from "../../../public/chat-fill-icon-2.svg"
-import HelpFillIcon from "../../../public/help-fill-icon.svg"
-import HelpFillIcon2 from "../../../public/help-fill-icon-2.svg"
-import StatFillIcon from "../../../public/stat-fill-icon.svg"
-import StatFillIcon2 from "../../../public/stat-fill-icon-2.svg"
+import enterChatIcon from "../../public/enter-chat-icon.svg"
+import ViewEyeIcon from "../../public/view-eye-icon.svg"
+import ChatFillIcon from "../../public/chat-fill-icon.svg"
+import ChatFillIcon2 from "../../public/chat-fill-icon-2.svg"
+import HelpFillIcon from "../../public/help-fill-icon.svg"
+import HelpFillIcon2 from "../../public/help-fill-icon-2.svg"
+import StatFillIcon from "../../public/stat-fill-icon.svg"
+import StatFillIcon2 from "../../public/stat-fill-icon-2.svg"
 
 function MyComponent() {
   <>
