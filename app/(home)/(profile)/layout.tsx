@@ -26,7 +26,7 @@ export default function RootLayout({
               <p className="text-[13px] text-[#111111] mt-1">johndoe123@gmail.com</p>
             </div>
             <div className="mt-4">
-              <button className="border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block w-full  hover:border-black hover:text-black transition-colors duration-300">Edit Profile</button>
+              <a href='/profile' className="border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block w-full  hover:border-black hover:text-black transition-colors duration-300">Edit Profile</a>
             </div>
           </div>
           <Link href='/overview' 
@@ -44,7 +44,7 @@ export default function RootLayout({
         </div>
 
         {/* Right Side Content */}
-        <div className="flex-1 py-6 px-4 lg:px-6">
+        <div className="flex-1 py-6 px-4 lg:px-6 mb-20">
              {children} 
         </div>
       </div>

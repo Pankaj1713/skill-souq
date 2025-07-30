@@ -19,9 +19,9 @@ const overview = () => {
    const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <h2 className="text-2xl text-[#111111]	font-medium font-pepi">Overview</h2>
+      <h2 className="text-2xl text-[#111111]	font-medium font-pepi mb-3">Overview</h2>
       {/* Choose From A Variety Of Courses section start */}
-      <div className="bg-[#F7F6F4] mt-3 rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
+      <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
         <div className="p-8 flex-1">
           <h5 className="text-lg text-[#111111] font-medium">Choose From A Variety Of Courses</h5>
           <p className="text-sm text-[#696E6A] mt-2">Start learning new subjects and land your dream job in a very short amount of time</p>

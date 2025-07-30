@@ -7,7 +7,9 @@ import educatorThumbImg from "../../../../public/educator-thumb-img.png";
 
 const page = () => {
   return (
-   <div>My Course</div>
+   <div>
+    <h2 className="text-2xl text-[#111111]	font-medium font-pep mb-3">My Courses</h2>
+    </div>
   )
 }
 
