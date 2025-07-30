@@ -3,8 +3,8 @@ import React from "react";
 
 const WhyToLearn = () => {
   return (
-    <div className="px-12 mb-20">
-      <h3 className="font-pepi text-2xl font-medium mb-10 text-center md:text-start mt-24">
+    <div>
+      <h3 className="font-pepi text-2xl font-medium mb-5 text-center md:text-start">
       Why To Learn Via Skillsouq
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

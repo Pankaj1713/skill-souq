@@ -313,6 +313,31 @@ transition-duration: 150ms;
   box-shadow: 8px 8px 56px rgba(0, 0, 0, 0.05);
 }
 
+
+.hero-img-container{
+  position:absolute;
+  right:0;
+  top:0;
+  background:url(../app/assets/images/course-detail.svg);
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+  width:50%;
+}
+
+@media (max-width:1024px){
+  .hero-img-container{
+      width:55%;
+  }
+}
+@media (max-width:1023px){
+   .hero-img-container{
+     position: relative;
+     width:100%;
+     margin-top:72px;
+  }
+}
+
 @media screen and (max-width: 575px) {
   .discover-card-loader-1 {
     height: 545px;

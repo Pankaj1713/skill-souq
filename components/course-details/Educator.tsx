@@ -5,17 +5,16 @@ import EducatorImage from "../../app/assets/images/Educator.svg";
 
 const Educator = () => {
   return (
-    <div>
-      <section className="py-12">
+    <section>
         <h2 className="text-2xl font-semibold text-secondary mb-3">Educator</h2>
-        <div className="flex flex-col md:flex-row items-start gap-6">
+        <div className="flex flex-col md:flex-row gap-8 items-center">
+         
           <Image
             src={EducatorImage}
-            alt="Light"
-            width={200}
-            height={200}
-            className="object-contain"
+            alt="Light" 
+            className="w-full h-auto sm:w-[250px] sm:h-[250px] object-cover rounded-[10px]"
           />
+         
           <div className="flex-1">
             <p className="text-sm font-semibold text-secondary">
               Daniel Bourke,{" "}
@@ -57,8 +56,7 @@ const Educator = () => {
             </div>
           </div>
         </div>
-      </section>
-    </div>
+    </section>
   );
 };
 

@@ -5,12 +5,12 @@ import ReviewImage from "../../app/assets/images/login-image.svg";
 
 const Review = () => {
   return (
-    <div className="py-12">
+ 
       <section>
         <h2 className="text-2xl font-semibold text-secondary mb-3">Review</h2>
         <p className="text-sm text-paragraph mb-6">4.5K Ratings in Total</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
@@ -42,7 +42,7 @@ const Review = () => {
                     "SkillSouq completely changed the way I approach learning. The courses are super engaging, easy to follow, and actually fun! Highly recommend."}
                 </p>
               </div>
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-2 items-center mt-8">
                 <Image
                   src={ReviewImage}
                   alt="Smile Decoration"
@@ -55,11 +55,9 @@ const Review = () => {
             </div>
           ))}
         </div>
-        <button className="text-green-700 font-semibold mt-6 text-sm">
-          Show More
-        </button>
+      
       </section>
-    </div>
+   
   );
 };
 

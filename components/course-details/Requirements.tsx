@@ -6,7 +6,7 @@ import Light from "../../app/assets/images/light.svg";
 
 const Requirements = () => {
   return (
-    <section className="flex flex-col md:flex-row gap-8 py-12 bg-white">
+    <section className="flex flex-col md:flex-row gap-8 bg-white">
       {/* Left Content */}
       <div className="md:w-3/4">
         <h2 className="text-2xl font-semibold text-secondary mb-3">
@@ -34,7 +34,7 @@ const Requirements = () => {
             To fully participate in the course, it is recommended that you have
             access to the following generative AI tools:
           </p>
-          <ul className="text-sm text-[#1D1E1C] space-y-2 pl-4">
+          <ul className="text-sm text-[#1D1E1C] space-y-2">
             <li>
               <span className="text-secondary underline">DALL·E</span>: a free
               AI system that can create realistic images and art from a

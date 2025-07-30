@@ -30,9 +30,8 @@ const page = () => {
   return (
     <div>
     <div>
-      <div className="grid grid-cols-1 xl:grid-cols-[70%_30%]">
-        <div className="left-section">
-          <div className="aspect-video relative">
+      <div className="grid grid-cols-1 lg:grid-cols-[70%_30%]">
+        <div className="left-section relative"> 
             <div className="grid grid-cols-2 gap-4 absolute top-0 right-0 left-0">
               <div className="p-4">
                 <button className="text-[30px] text-white">&times;</button>
@@ -45,13 +44,13 @@ const page = () => {
               </div>
             </div>
             <iframe
-              className="w-full h-full"
+              className="w-full h-screen"
               src="https://www.youtube.com/embed/dQw4w9WgXcQ"
               title="Dummy Video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             >
             </iframe>
-          </div>
+           
         </div>
         <div className="right-section">
           <div className="p-4">
@@ -131,7 +130,7 @@ const page = () => {
 
                     <div className="chating-area">
                       <div className="p-4">
-                        <div className="h-[25vh] overflow-y-scroll">
+                        <div className="h-[38.5vh] overflow-y-scroll">
                           <div className="flex space-x-3 mb-3">
                             <img src="https://ui-avatars.com/api/?name=John+Doe&size=32" className="w-8 h-8 rounded-full" />
                             <div className="flex flex-col">
