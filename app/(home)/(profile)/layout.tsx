@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Image from 'next/image';
- 
+
 import educatorThumbImg from "../../../public/educator-thumb-img.png";
 import Link from 'next/link';
 
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-    
+
       <div defaultValue="Overview" className="border-t border-[#D6DCD8] grid grid-cols-1 lg:grid-cols-[18%_82%] mt-[72px]" >
         {/* Left Side links */}
         <div className="custom-vertical-tabs flex flex-col border-r border-[#D6DCD8] rounded-none">
@@ -28,27 +28,45 @@ export default function RootLayout({
             <div className="mt-4">
               <a href='/profile' className="border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block w-full  hover:border-black hover:text-black transition-colors duration-300">Edit Profile</a>
             </div>
+             <div className="w-full block lg:hidden mt-4">
+            <button className="bg-[#0F431F] text-sm text-white p-[15px] w-full">Logout</button>
           </div>
-          <Link href='/overview' 
+          </div>
+          <div className="overflow-x-auto mt-4">
+          <div className="flex flex-row lg:flex-col">
+          <Link href='/overview'
             className="links-trigger-custom" data-state="active">
             Overview
           </Link>
 
-          <Link href='/my-courses' 
+          <Link href='/my-courses'
             className="links-trigger-custom">
             My Courses
           </Link>
-          <div className="w-full">
+
+          <Link href='/watched-history'
+            className="links-trigger-custom">
+            Watched History
+          </Link>
+
+          <Link href='/buy-gift-card'
+            className="links-trigger-custom">
+            Buy a Gift Card
+          </Link>
+      </div>
+    </div>
+
+          <div className="w-full hidden lg:block">
             <button className="bg-[#0F431F] text-sm text-white p-[15px] w-full">Logout</button>
           </div>
         </div>
 
         {/* Right Side Content */}
         <div className="flex-1 py-6 px-4 lg:px-6 mb-20">
-             {children} 
+          {children}
         </div>
       </div>
- 
+
     </>
   );
 }

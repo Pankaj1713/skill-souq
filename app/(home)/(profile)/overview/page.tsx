@@ -22,7 +22,7 @@ const overview = () => {
       <h2 className="text-2xl text-[#111111]	font-medium font-pepi mb-3">Overview</h2>
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
-        <div className="p-8 flex-1">
+          <div className="p-5 sm:p-8 flex-1">
           <h5 className="text-lg text-[#111111] font-medium">Choose From A Variety Of Courses</h5>
           <p className="text-sm text-[#696E6A] mt-2">Start learning new subjects and land your dream job in a very short amount of time</p>
           <div className="mt-4">
@@ -38,7 +38,7 @@ const overview = () => {
       {/* Track And Grow Your Achievements section start */}
 
       <div className="flex flex-col sm:flex-row gap-3 mt-5">
-        <div className="flex-1  border border-[#D6DCD8] rounded-[10px] p-4">
+        <div className="flex-1  border border-[#D6DCD8] rounded-[10px] p-5">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-center gap-8 pl-0 lg:pl-6">
               <div> <Image className="" src={bell} alt="Bell Img" /></div>
@@ -70,7 +70,7 @@ const overview = () => {
       <div className="mt-7">
         <h4 className="text-[18px] text-[#111111] font-medium">Learning Statistics</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-          <div className="border border-[#D6DCD8] rounded-[10px] px-6 py-8">
+          <div className="border border-[#D6DCD8] rounded-[10px] px-5 sm:px-6  py-8">
             <h4 className="text-[18px] text-[#111111] font-medium ">Courses Progress</h4>
             <div className="space-y-5 mt-6">
               <div className="w-full bg-[#F3F6F4] rounded-[8px] h-[70px] mb-2">
@@ -86,7 +86,7 @@ const overview = () => {
               </div>
             </div>
           </div>
-          <div className="border border-[#D6DCD8] rounded-[10px] px-6 py-8">
+          <div className="border border-[#D6DCD8] rounded-[10px] px-5 sm:px-6 py-8">
             <h4 className="text-[18px] text-[#111111] font-medium ">Courses Progress</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-6">
               <div className="pr-0 xl:pr-8">
