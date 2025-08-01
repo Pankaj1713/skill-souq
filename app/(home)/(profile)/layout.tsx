@@ -43,6 +43,10 @@ export default function RootLayout({
             className="links-trigger-custom">
             My Courses
           </Link>
+           <Link href='/orders'
+            className="links-trigger-custom">
+            Orders
+          </Link>
 
           <Link href='/watched-history'
             className="links-trigger-custom">
@@ -52,6 +56,26 @@ export default function RootLayout({
           <Link href='/buy-gift-card'
             className="links-trigger-custom">
             Buy a Gift Card
+          </Link>
+          <Link href='/wallet'
+            className="links-trigger-custom">
+            Wallet
+          </Link>
+           <Link href='/referral'
+            className="links-trigger-custom">
+            Referral
+          </Link>
+           <Link href='/rewards'
+            className="links-trigger-custom">
+            Rewards
+          </Link>
+          <Link href='/downloaded-courses'
+            className="links-trigger-custom">
+            Downloaded Courses
+          </Link>
+          <Link href='/help-support'
+            className="links-trigger-custom">
+            Help & Support
           </Link>
       </div>
     </div>
