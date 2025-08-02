@@ -273,7 +273,6 @@
   font-size: 14px;
   font-weight: bold;
   color: #ffffff;
-   min-width:160px;
   min-height: 45px;
   padding: 12px 32px;
   display: inline-flex;
@@ -294,7 +293,6 @@
   font-size: 14px;
   font-weight: bold;
   color: #ffffff;
-   min-width:160px;
   min-height: 45px;
   padding: 12px 32px;
   display: inline-flex;
@@ -307,6 +305,29 @@
 
 .secondary-button:hover {
   background-color: #FF2424;
+}
+
+
+.outline-secondary-button {
+  background-color: #ffffff;
+  border: 1px solid #0F431F;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #0F431F;
+  min-height: 45px;
+  padding: 12px 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.outline-secondary-button:hover{
+  border-color:#000000;
+  color:#000000;;
 }
 
 .search-icon{
@@ -481,6 +502,8 @@
 }
 
 
+
+
 /* custom check box css end */
 
 @media screen and (max-width: 575px) {
@@ -497,6 +520,4 @@
   }
 }
 
-@media screen and (max-width: 400px) {}
-
-@media screen and (max-width: 375px) {}
+ 
