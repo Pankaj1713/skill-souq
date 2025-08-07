@@ -1,0 +1,49 @@
+import React from 'react'
+import Image from 'next/image';
+import dollerIcon from "../../../public/dollar-icon.svg"
+import greenLeafIcon from "../../../public/green-leaf.svg"
+function MyComponent() {
+  <>
+    <Image src={dollerIcon} alt="Business Essentials" />
+    <Image src={greenLeafIcon} alt="Green Leaf" />
+
+  </>
+}
+
+const page = () => {
+  return (
+    <>
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <section className="zig-zag-bg">
+          <h3 className="text-4xl font-pepi font-medium text-[#111111] max-w-[450px] text-center">
+            How Our Creators Are Earning Money In <span className="skew-bg">Lakhs</span></h3>
+        </section>
+      </div>
+      <section className="bg-[#0F431F] pt-16 pb-20">
+        <div className="container mx-auto px-4 md:px-6 xl:px-0">
+          <div className="text-center">
+            <Image className="w-[120px] mx-auto" src={dollerIcon} alt="Dollar Icon" />
+          </div>
+          <h3 className="text-4xl font-pepi font-medium text-white text-center mt-5 max-w-[920px] mx-auto leading-[1.5]">
+            <span className="block mb-[-33px] ml-[-15px]">
+              <Image className=" " src={greenLeafIcon} alt="Green Leaf" />
+            </span>
+            Earn Consistently by Creating and Selling Your Own Online Courses on SkillSouq’s
+            Creator-First Marketplace. Turn Your Knowledge Into <span className="text-[#5AC485]">Income</span> with SkillSouq’s Simple and
+            Transparent Creator <span className="text-[#5AC485]">Earning</span> Model</h3>
+        </div>
+      </section>
+
+      <section>
+        <div className="container mx-auto px-4 md:px-6 xl:px-0">
+          <h4 className="text-2xl font-medium font-pepi text-[#111111]">Leadership Manage Courses Inspiration</h4>
+
+        </div>
+      </section>
+
+
+    </>
+  )
+}
+
+export default page

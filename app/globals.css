@@ -325,13 +325,14 @@
   transition-duration: 150ms;
 }
 
-.outline-secondary-button:hover{
-  border-color:#000000;
-  color:#000000;;
+.outline-secondary-button:hover {
+  border-color: #000000;
+  color: #000000;
+  ;
 }
 
-.search-icon{
-  background:url(../public/search-icon.svg) no-repeat 12px center;
+.search-icon {
+  background: url(../public/search-icon.svg) no-repeat 12px center;
 }
 
 .links-trigger-custom {
@@ -357,8 +358,8 @@
   font-weight: 600;
 }
 
-.custom-shadow-2{
- 
+.custom-shadow-2 {
+
   box-shadow: 0px 4px 24px 0px rgba(0, 0, 0, 0.12);
 
 }
@@ -456,7 +457,7 @@
 .custom-check {
   display: block;
   position: relative;
-  cursor: pointer; 
+  cursor: pointer;
 }
 
 .custom-check input {
@@ -473,7 +474,7 @@
   height: 18px;
   width: 18px;
   border: solid 2px #D6DCD8;
-  background:#ffffff;
+  background: #ffffff;
 }
 
 
@@ -520,4 +521,48 @@
   }
 }
 
+.bg-img-1, .bg-img-2{
+ background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width:250px;
+  height:120px;
+  border-radius:5px;
+}
+
+@media (max-width:575px){
+  .bg-img-1, .bg-img-2{
+    width:100%;
+  }
+}
+
+.bg-img-1 {
+  background-image: url(../app/assets/images/academics-bg.png);
  
+}
+
+.bg-img-2 {
+  background-image: url(../app/assets/images/finance-bg.png);
+ 
+}
+
+.zig-zag-bg{
+   background-image: url(../app/assets/images/creater-bg.png);
+   height:690px;
+   width:100%;
+   background-repeat:no-repeat;
+   background-position:center;
+   background-size: cover;
+   display: flex;
+   justify-content: center; 
+   padding-top:21%;
+}
+
+.skew-bg{
+  background-image: url(../app/assets/images/skew-img.svg);
+   background-repeat:no-repeat;
+   background-position:center;
+   background-size: cover;
+   color:#0F431F;
+    padding: 6px 3px 0 12px;
+}
