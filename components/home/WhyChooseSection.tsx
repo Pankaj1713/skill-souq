@@ -19,7 +19,7 @@ const WhyChooseSection = () => {
       </div>
 
       <div>
-        <h3 className="font-pepi text-2xl font-medium mb-10 text-center md:text-end">
+        <h3 className="font-pepi text-2xl font-medium mb-10">
           Why Choose SkillSouq
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8">

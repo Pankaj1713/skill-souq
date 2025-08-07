@@ -105,7 +105,7 @@ export default function SignupPage() {
   return (
     <div className="flex flex-col md:flex-row h-auto min-h-screen">
       {/* Left Section */}
-      <div className="w-full md:w-1/2 relative">
+      <div className="w-full md:w-1/2 relative h-64 lg:h-[100vh]">
         <div className="absolute top-8 lg:top-32 left-1/2 transform -translate-x-1/2 z-10">
           <div className="md:flex items-center gap-2 hidden">
             <Image src="/logo.svg" alt="Logo" width={50} height={50} />
@@ -157,7 +157,7 @@ export default function SignupPage() {
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                     message: "Email is invalid",
-                  }
+                  },
                 })}
               />
               {errors.email && (

@@ -10,7 +10,6 @@ import Image from "next/image";
 import Cookies from "js-cookie";
 
 import { Button } from "../ui/button";
-import ReviewImage from "../../app/assets/images/login-image.svg";
 import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 
@@ -78,7 +77,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-4 transition-all duration-300 text-gray-800 dark:text-white ${
+      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
           ? token && pathname === "/"
             ? "bg-primary dark:bg-gray-900/80 backdrop-blur-md"
@@ -87,98 +86,99 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       }`}
     >
       {!token || pathname !== "/" ? (
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="flex items-center gap-1 text-xl font-medium font-circular"
-            >
-              {" "}
-              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
-              <span className="font-circular font-bold">SkillSouq</span>
-            </Link>
-
-            <div className="relative hidden md:block">
-              <input
-                type="text"
-                placeholder="What do you want to learn?"
-                className="pl-10 pr-4 py-2 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
-              />
-              <FiSearch className="absolute left-3 top-2.5 text-gray-500 dark:text-gray-400" />
-            </div>
-          </div>
-
-          <div className="md:hidden flex items-center gap-4">
-            <button onClick={toggleDarkMode}>
-              {isDark ? (
-                <MdOutlineLightMode size={22} title="Light mode" />
-              ) : (
-                <MdOutlineDarkMode size={22} title="Dark mode" />
-              )}
-            </button>
-            <button onClick={() => setMenuOpen(!menuOpen)}>
-              {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-            </button>
-          </div>
-
-          <div className="hidden md:flex items-center gap-6">
-            <nav className="flex items-center gap-6 font-medium">
+        <div className="container mx-auto xl:px-0">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
               <Link
-                href="/podcast"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                href="/"
+                className="flex items-center gap-1 text-xl font-medium font-circular"
+              >
+                {" "}
+                <Image src="/logo.svg" alt="Logo" width={20} height={20} />
+                <span className="font-circular font-bold">SkillSouq</span>
+              </Link>
+
+              <div className="relative hidden md:block">
+                <input
+                  type="text"
+                  placeholder="What do you want to learn?"
+                  className="pl-10 pr-4 py-2 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
+                />
+                <FiSearch className="absolute left-3 top-2.5 text-gray-500 dark:text-gray-400" />
+              </div>
+            </div>
+
+            <div className="md:hidden flex items-center gap-4">
+              <button onClick={toggleDarkMode}>
+                {isDark ? (
+                  <MdOutlineLightMode size={22} title="Light mode" />
+                ) : (
+                  <MdOutlineDarkMode size={22} title="Dark mode" />
+                )}
+              </button>
+              <button onClick={() => setMenuOpen(!menuOpen)}>
+                {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+              </button>
+            </div>
+
+            <div className="hidden md:flex items-center gap-6">
+              <nav className="flex items-center gap-6 font-medium">
+                <Link
+                  href="/podcast"
+                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
     ${pathname === "/podcast" ? "text-primary bg-primary/10" : "text-gray-700"}
     hover:text-white hover:bg-primary hover:rounded-md`}
-              >
-                Podcast
-              </Link>
+                >
+                  Podcast
+                </Link>
 
-              <Link
-                href="/courses"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                <Link
+                  href="/courses"
+                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
     ${pathname === "/courses" ? "text-primary bg-primary/10" : "text-gray-700"}
     hover:text-white hover:bg-primary hover:rounded-md`}
-              >
-                Courses
-              </Link>
+                >
+                  Courses
+                </Link>
 
-              <Link
-                href="/pricing"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                <Link
+                  href="/pricing"
+                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
     ${pathname === "/pricing" ? "text-primary bg-primary/10" : "text-gray-700"}
     hover:text-white hover:bg-primary hover:rounded-md`}
-              >
-                Pricing
-              </Link>
-            </nav>
+                >
+                  Pricing
+                </Link>
+              </nav>
 
-            <div className="flex items-center gap-4">
-              {/* <button onClick={toggleDarkMode}>
+              <div className="flex items-center gap-4">
+                {/* <button onClick={toggleDarkMode}>
                 {isDark ? (
                   <MdOutlineLightMode size={22} title="Light mode" />
                 ) : (
                   <MdOutlineDarkMode size={22} title="Dark mode" />
                 )}
               </button> */}
-              {
-                <Link href={token ? "/cart" : "/login"}>
-                  <FiShoppingCart size={22} className="cursor-pointer" />
-                </Link>
-              }
-              <div className="relative">
-                {/* <FiGlobe
+                {
+                  <Link href={token ? "/cart" : "/login"}>
+                    <FiShoppingCart size={22} className="cursor-pointer" />
+                  </Link>
+                }
+                <div className="relative">
+                  {/* <FiGlobe
                   size={22}
                   className="cursor-pointer"
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                 /> */}
-                {/* {langMenuOpen && (
+                  {/* {langMenuOpen && (
                   <LanguageSelector
                     isOpen={langMenuOpen}
                     onClose={() => setLangMenuOpen(false)}
                   />
                 )} */}
-              </div>
+                </div>
 
-              {/* {token && (
+                {/* {token && (
                 <Image
                   src={ReviewImage}
                   alt="Smile Decoration"
@@ -186,29 +186,31 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 />
               )} */}
 
-              {!token ? (
-                <Button
-                  variant="primary"
-                  className="px-8 py-4"
-                  onClick={() => {
-                    router.push("/login");
-                  }}
-                >
-                  Get Started
-                </Button>
-              ) : (
-                <Button
-                  variant="primary"
-                  className="px-8 py-4"
-                  onClick={logoutUser}
-                >
-                  Log out
-                </Button>
-              )}
+                {!token ? (
+                  <Button
+                    variant="primary"
+                    className="px-8 py-4"
+                    onClick={() => {
+                      router.push("/login");
+                    }}
+                  >
+                    Get Started
+                  </Button>
+                ) : (
+                  <Button
+                    variant="primary"
+                    className="px-8 py-4"
+                    onClick={logoutUser}
+                  >
+                    Log out
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
         </div>
       ) : (
+        <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-8">
             <Link
@@ -299,37 +301,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             </div> */}
           </div>
         </div>
-      )}
-
-      {/* {menuOpen && (
-        <div className="md:hidden mt-4 bg-white dark:bg-gray-900 p-4 rounded shadow-sm">
-          <nav className="flex flex-col gap-4 text-sm font-medium">
-            <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
-            >
-              Podcast
-            </Link>
-            <Link
-              href="/courses"
-              className="flex items-center gap-2 hover:text-primary"
-            >
-              Courses
-            </Link>
-            <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
-            >
-              Pricing
-            </Link>
-            <div className="flex items-center gap-4 mt-4">
-              <FiShoppingCart size={22} className="cursor-pointer" />
-              <FiGlobe size={22} className="cursor-pointer" />
-              <Button variant="primary">Get Started</Button>
-            </div>
-          </nav>
         </div>
-      )} */}
+      )}
     </header>
   );
 };

@@ -189,16 +189,16 @@ export default function LoginPage() {
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
                     required: "Password is required",
-                    minLength: {
-                      value: 8,
-                      message: "Password must be at least 8 characters",
-                    },
-                    pattern: {
-                      value:
-                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
-                      message:
-                        "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
-                    },
+                    // minLength: {
+                    //   value: 8,
+                    //   message: "Password must be at least 8 characters",
+                    // },
+                    // pattern: {
+                    //   value:
+                    //     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
+                    //   message:
+                    //     "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                    // },
                   })}
                 />
                 <button

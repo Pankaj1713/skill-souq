@@ -8,8 +8,12 @@ import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
 const Courses = () => {
   return (
     <div>
-      <CoursesBanner />
-      <CourseSection />
+      <div>
+        <CoursesBanner />
+      </div>
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <CourseSection />
+      </div>
       <CourseRangeSection />
       <JoinForFreeToday />
     </div>

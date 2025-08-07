@@ -61,7 +61,7 @@ export default function CourseOutline() {
   };
 
   return (
-    <div className="py-12">
+    <div>
       <h2 className="text-2xl font-semibold text-secondary mb-3">
         Course Outline
       </h2>

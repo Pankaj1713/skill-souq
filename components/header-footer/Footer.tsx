@@ -4,7 +4,8 @@ import { Button } from "../ui/button";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white lg:px-12 px-4 pt-12 pb-3">
+    <footer className="bg-black text-white pt-12 pb-3">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
       <div className="mx-auto flex flex-col md:flex-row justify-between gap-12">
         <div className="w-full md:w-1/2">
           <h2 className="text-sm md:text-xl font-semibold mb-4 font-pepi">
@@ -57,6 +58,7 @@ const Footer = () => {
 
       <div className="mt-12 text-center text-textGray text-sm">
         © 2025 by SkillSouq
+      </div>
       </div>
     </footer>
   );

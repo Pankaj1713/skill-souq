@@ -9,7 +9,8 @@ const CourseDetails = () => {
     <div>
       <HeroSection />
       <CourseTabs />
-      <div className="bg-primary text-white flex flex-col items-center justify-between gap-6 py-6 md:py-16 px-4 md:flex-row md:gap-12 md:px-28">
+      <div className="bg-primary">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 text-white flex flex-col items-center justify-between gap-6 py-6 md:py-16  md:flex-row md:gap-12">
         <div className="w-32 h-32 relative md:w-56 md:h-56">
           <Image
             src="/calendar.png"
@@ -18,7 +19,6 @@ const CourseDetails = () => {
             className="object-contain"
           />
         </div>
-
         <div className="text-center flex flex-col items-center md:text-left md:items-end">
           <h2 className="font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
             Learn Skills. Level Up
@@ -35,6 +35,7 @@ const CourseDetails = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };
