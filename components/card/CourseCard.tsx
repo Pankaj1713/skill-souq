@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaStar } from "react-icons/fa";
 import { FaEye } from "react-icons/fa6";
 
@@ -12,7 +13,7 @@ interface CourseCardProps {
 
 const CourseCard = ({ course }: CourseCardProps) => {
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900">
+    <Link href="/course/slug" className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900">
       <img
         src={course.image}
         alt={course.title}
@@ -35,7 +36,7 @@ const CourseCard = ({ course }: CourseCardProps) => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

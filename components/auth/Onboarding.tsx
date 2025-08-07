@@ -18,6 +18,13 @@ import { useRouter } from "next/navigation";
 import { useLocalRemoveItem, useLocalSetItem } from "@/lib/localStorage";
 import { useAppDispatch } from "@/store/store";
 import { setLoginModal } from "@/store/slice/authSlice";
+import {
+  INDUSTRY_OPTIONS,
+  PROFESSIONAL_GOALS_OPTIONS,
+  SKILLS_IMPROVEMENT_OPTIONS,
+  WORK_EXPERIENCE_OPTIONS,
+} from "@/lib/constant";
+import { Button } from "../ui/button";
 
 export default function OnboardingStep1() {
   const [step, setStep] = useState(1);
@@ -28,6 +35,12 @@ export default function OnboardingStep1() {
   const [gender, setGender] = useState("Male");
   const [loading, setLoading] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<any>([]);
+
+  const selectedOptions = SKILLS_IMPROVEMENT_OPTIONS.filter((option) =>
+    selectedSkills.includes(option.value)
+  );
+
+  console.log("selectedSkills", selectedOptions);
 
   const methods = useForm({
     shouldUnregister: false,
@@ -110,6 +123,9 @@ export default function OnboardingStep1() {
     };
     setLoading(true);
     const token: any = localStorage.getItem("token-form");
+    const userData: any = JSON.parse(
+      localStorage.getItem("userDetails") || "{}"
+    );
     try {
       await axios.put(`${process.env.NEXT_PUBLIC_API_URL}user/edit`, payload, {
         headers: {
@@ -127,6 +143,9 @@ export default function OnboardingStep1() {
       setItem("auth-token", token);
       setItem("loggedIn", true);
       dispatch(setLoginModal(true));
+      userData.name = data.fullName;
+      userData.profileComplete = true;
+      setItem("userDetails", userData);
       toast.success("Onboarding completed successfully");
       router.push("/");
     } catch (err: any) {
@@ -140,7 +159,7 @@ export default function OnboardingStep1() {
     <div className="flex">
       <div className="w-full flex flex-col justify-center bg-white relative">
         <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <Image
               src="/logo.svg"
               alt="SkillSouq Logo"
@@ -204,7 +223,7 @@ export default function OnboardingStep1() {
                       required: "Full name is required",
                     })}
                     placeholder="Full Name"
-                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1"
+                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {errors.fullName && (
                     <p className="text-red-500 text-xs">
@@ -220,9 +239,13 @@ export default function OnboardingStep1() {
                   <input
                     {...register("email", {
                       required: "Email is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                        message: "Email is invalid",
+                      },
                     })}
                     placeholder="Email Address"
-                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1"
+                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     readOnly
                   />
                   {errors.email && (
@@ -299,7 +322,7 @@ export default function OnboardingStep1() {
                   <div className="relative">
                     <select
                       {...register("language")}
-                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none"
+                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option>English</option>
                       <option>Arabic</option>
@@ -314,7 +337,7 @@ export default function OnboardingStep1() {
                 <div className="flex justify-center mt-6 gap-4 mb-8">
                   <button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold"
                   >
                     Next
                   </button>
@@ -342,7 +365,7 @@ export default function OnboardingStep1() {
                       required: "Job title is required",
                     })}
                     placeholder="Current Job Title / Role"
-                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1"
+                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {errors.jobTitle && (
                     <p className="text-red-500 text-xs">
@@ -360,12 +383,14 @@ export default function OnboardingStep1() {
                       {...register("industry", {
                         required: "Industry is required",
                       })}
-                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
+                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">Select Industry</option>
-                      <option>Education</option>
-                      <option>IT</option>
-                      <option>Healthcare</option>
+                      {INDUSTRY_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -388,12 +413,14 @@ export default function OnboardingStep1() {
                       {...register("experience", {
                         required: "Experience is required",
                       })}
-                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
+                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">Select Experience</option>
-                      <option>0-1 Years</option>
-                      <option>2-5 Years</option>
-                      <option>5+ Years</option>
+                      {WORK_EXPERIENCE_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -420,22 +447,14 @@ export default function OnboardingStep1() {
                         }
                         e.target.selectedIndex = 0;
                       }}
-                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
+                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">Select Skills</option>
-                      <option value="Public Speaking & Presentation">
-                        Public Speaking & Presentation
-                      </option>
-                      <option value="Academic Networking">
-                        Academic Networking
-                      </option>
-                      <option value="Grant Writing">Grant Writing</option>
-                      <option value="Interdisciplinary Collaboration">
-                        Interdisciplinary Collaboration
-                      </option>
-                      <option value="Critical Thinking">
-                        Critical Thinking
-                      </option>
+                      {SKILLS_IMPROVEMENT_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -460,17 +479,17 @@ export default function OnboardingStep1() {
 
                   {selectedSkills.length > 0 && (
                     <div className="flex flex-wrap mt-3 gap-2">
-                      {selectedSkills.map((skill: any, index: any) => (
+                      {selectedOptions.map((skill: any, index: any) => (
                         <div
                           key={index}
                           className="flex items-center bg-primary text-white px-3 py-1 rounded-full text-sm"
                         >
-                          <span>{skill}</span>
+                          <span>{skill.label}</span>
                           <button
                             type="button"
                             onClick={() =>
                               setSelectedSkills((prev: any) =>
-                                prev.filter((item: any) => item !== skill)
+                                prev.filter((item: any) => item !== skill.value)
                               )
                             }
                             className="ml-2 text-white hover:text-red-600"
@@ -490,12 +509,14 @@ export default function OnboardingStep1() {
                   <div className="relative">
                     <select
                       {...register("goal", { required: "Goal is required" })}
-                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none"
+                      className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">Select Goal</option>
-                      <option>Promotion</option>
-                      <option>Career Switch</option>
-                      <option>Skill Building</option>
+                      {PROFESSIONAL_GOALS_OPTIONS.map((option: any) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -510,20 +531,20 @@ export default function OnboardingStep1() {
                 </div>
 
                 <div className="flex justify-center mt-6 gap-4 mb-8">
-                  <button
+                  <Button
                     type="button"
-                    className="px-8 py-3 border border-primary rounded text-primary"
+                    className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white"
                     onClick={() => setStep(1)}
                   >
                     Back
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold"
                     disabled={loading}
                   >
                     {loading ? "Submitting..." : "Finish"}
-                  </button>
+                  </Button>
                 </div>
               </>
             )}

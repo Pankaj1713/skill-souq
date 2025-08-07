@@ -75,42 +75,42 @@ const CourseTabs = () => {
   }, []);
 
   return (
-    <div className="pt-12">
+    <div className="pt-10">
       <Tabs value={activeTab} className="w-full">
-        <div className="sticky top-[70px] z-40 bg-white">
-          <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white px-12">
+        <div className="sticky top-[70px] z-40  ">
+          <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white/80 px-12">
             <TabsTrigger
               value="course-detail"
               onClick={() => scrollToRef(detailRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
             >
               Course Details
             </TabsTrigger>
             <TabsTrigger
               value="outline"
               onClick={() => scrollToRef(outlineRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
             >
               Course Outline
             </TabsTrigger>
             <TabsTrigger
               value="requirements"
               onClick={() => scrollToRef(requirementsRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
             >
               Requirements
             </TabsTrigger>
             <TabsTrigger
               value="educator"
               onClick={() => scrollToRef(educatorRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
             >
               Educator
             </TabsTrigger>
             <TabsTrigger
               value="review"
               onClick={() => scrollToRef(reviewRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
             >
               Review
             </TabsTrigger>
