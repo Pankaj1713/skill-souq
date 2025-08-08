@@ -73,12 +73,12 @@ const page = () => {
               </div>
             </div>
           </div>
-          <div>
-            <div className="flex justify-center mt-6 gap-4 mb-8">
-              <button type="submit" className="outline-secondary-button">Back</button>
-              <button type="submit" className="primary-button">Next</button>
+           <div>
+              <div className="flex justify-center mt-8 gap-3 mb-8">
+                <button type="submit" className="outline-secondary-button">Back</button>
+                <button type="submit" className="primary-button">Next</button>
+              </div>
             </div>
-          </div>
         </div>
       </div>
     </>

@@ -558,6 +558,24 @@
    padding-top:21%;
 }
 
+@media (max-width:1024px){
+  .zig-zag-bg{
+        padding-top:27%;
+  }
+}
+
+@media (max-width:768px){
+  .zig-zag-bg{
+        padding-top: 37%;
+  }
+}
+
+@media (max-width:575px){
+ .zig-zag-bg{
+        padding-top:66%;
+  }
+}
+
 .skew-bg{
   background-image: url(../app/assets/images/skew-img.svg);
    background-repeat:no-repeat;

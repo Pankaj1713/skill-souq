@@ -2,10 +2,12 @@ import React from 'react'
 import Image from 'next/image';
 import dollerIcon from "../../../public/dollar-icon.svg"
 import greenLeafIcon from "../../../public/green-leaf.svg"
+import leadershipImg from "../../../public/lm.png"
 function MyComponent() {
   <>
     <Image src={dollerIcon} alt="Business Essentials" />
     <Image src={greenLeafIcon} alt="Green Leaf" />
+    <Image src={leadershipImg} alt="Leadership Manage" />
 
   </>
 }
@@ -34,10 +36,82 @@ const page = () => {
         </div>
       </section>
 
-      <section>
+      <section className="pt-16 pb-20">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
-          <h4 className="text-2xl font-medium font-pepi text-[#111111]">Leadership Manage Courses Inspiration</h4>
+          <h4 className="text-2xl font-medium font-pepi text-[#111111] mb-4">Leadership Manage Courses Inspiration</h4>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <div className="border bordere-[#D6DCD8] rounded-[10px] overflow-hidden">
+              <div>
+                <Image className="w-full h-[200px] object-cover" src={leadershipImg} alt="Leadership Img" />
+              </div>
+              <div className="p-4">
+                <div>
+                  <h6 className="text-lg font-semibold text-[#111111] leading-6">Strategic Leadership Mastery From Scratch</h6>
+                  <p className="text-sm text-[#696E6A] mt-2">Johnason Doe</p>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-lg font-semibold text-[#0F431F]">Rs 1,45,658 Total Earnings</p>
+                  <p className="text-sm text-[#696E6A] mt-1">Rs 2,685 price  l  16,456 Total students </p>
+                </div>
+              </div>
+            </div>
+            <div className="border bordere-[#D6DCD8] rounded-[10px] overflow-hidden">
+              <div>
+                <Image className="w-full h-[200px] object-cover" src={leadershipImg} alt="Leadership Img" />
+              </div>
+              <div className="p-4">
+                <div>
+                  <h6 className="text-lg font-semibold text-[#111111] leading-6">Strategic Leadership Mastery From Scratch</h6>
+                  <p className="text-sm text-[#696E6A] mt-2">Johnason Doe</p>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-lg font-semibold text-[#0F431F]">Rs 1,45,658 Total Earnings</p>
+                  <p className="text-sm text-[#696E6A] mt-1">Rs 2,685 price  l  16,456 Total students </p>
+                </div>
+              </div>
+            </div>
+            <div className="border bordere-[#D6DCD8] rounded-[10px] overflow-hidden">
+              <div>
+                <Image className="w-full h-[200px] object-cover" src={leadershipImg} alt="Leadership Img" />
+              </div>
+              <div className="p-4">
+                <div>
+                  <h6 className="text-lg font-semibold text-[#111111] leading-6">Strategic Leadership Mastery From Scratch</h6>
+                  <p className="text-sm text-[#696E6A] mt-2">Johnason Doe</p>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-lg font-semibold text-[#0F431F]">Rs 1,45,658 Total Earnings</p>
+                  <p className="text-sm text-[#696E6A] mt-1">Rs 2,685 price  l  16,456 Total students </p>
+                </div>
+              </div>
+            </div>
+            <div className="border bordere-[#D6DCD8] rounded-[10px] overflow-hidden">
+              <div>
+                <Image className="w-full h-[200px] object-cover" src={leadershipImg} alt="Leadership Img" />
+              </div>
+              <div className="p-4">
+                <div>
+                  <h6 className="text-lg font-semibold text-[#111111] leading-6">Strategic Leadership Mastery From Scratch</h6>
+                  <p className="text-sm text-[#696E6A] mt-2">Johnason Doe</p>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-lg font-semibold text-[#0F431F]">Rs 1,45,658 Total Earnings</p>
+                  <p className="text-sm text-[#696E6A] mt-1">Rs 2,685 price  l  16,456 Total students </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        <div>
+              <div className="flex justify-center mt-8 gap-3 mb-8">
+                <button type="submit" className="outline-secondary-button">Back</button>
+                <button type="submit" className="primary-button">Next</button>
+              </div>
+            </div>
         </div>
       </section>
 
