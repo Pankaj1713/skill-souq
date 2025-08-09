@@ -288,14 +288,14 @@
 
 }
 
-.primary-button.custom-btn-bg{
-background-color: #D3F98B;
-color: #0F431F;
+.primary-button.custom-btn-bg {
+  background-color: #D3F98B;
+  color: #0F431F;
 }
 
-.primary-button.custom-btn-bg:hover{
-  color:white;
-    background-color: #275535;
+.primary-button.custom-btn-bg:hover {
+  color: white;
+  background-color: #275535;
 }
 
 
@@ -336,17 +336,27 @@ color: #0F431F;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
-
 .outline-secondary-button:hover {
   border-color: #000000;
   color: #000000;
-  ;
 }
+
+.outline-secondary-button.alert-btn {
+  border: 1px solid #FF4242;
+  color: #FF4242;
+}
+
+.outline-secondary-button.alert-btn:hover {
+  border: 1px solid #e91212;
+  color: #e91212;
+}
+
+
 
 .search-icon {
   background-image: url(../public/search-icon.svg);
-  background-repeat:no-repeat;
-  background-position:12px center;
+  background-repeat: no-repeat;
+  background-position: 12px center;
 }
 
 .links-trigger-custom {
@@ -535,66 +545,69 @@ color: #0F431F;
   }
 }
 
-.bg-img-1, .bg-img-2{
- background-repeat: no-repeat;
+.bg-img-1,
+.bg-img-2 {
+  background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  width:250px;
-  height:120px;
-  border-radius:5px;
+  width: 250px;
+  height: 120px;
+  border-radius: 5px;
 }
 
-@media (max-width:575px){
-  .bg-img-1, .bg-img-2{
-    width:100%;
+@media (max-width:575px) {
+
+  .bg-img-1,
+  .bg-img-2 {
+    width: 100%;
   }
 }
 
 .bg-img-1 {
   background-image: url(../app/assets/images/academics-bg.png);
- 
+
 }
 
 .bg-img-2 {
   background-image: url(../app/assets/images/finance-bg.png);
- 
+
 }
 
-.zig-zag-bg{
-   background-image: url(../app/assets/images/creater-bg.png);
-   height:690px;
-   width:100%;
-   background-repeat:no-repeat;
-   background-position:center;
-   background-size: cover;
-   display: flex;
-   justify-content: center; 
-   padding-top:21%;
+.zig-zag-bg {
+  background-image: url(../app/assets/images/creater-bg.png);
+  height: 690px;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  padding-top: 21%;
 }
 
-@media (max-width:1024px){
-  .zig-zag-bg{
-        padding-top:27%;
+@media (max-width:1024px) {
+  .zig-zag-bg {
+    padding-top: 27%;
   }
 }
 
-@media (max-width:768px){
-  .zig-zag-bg{
-        padding-top: 37%;
+@media (max-width:768px) {
+  .zig-zag-bg {
+    padding-top: 37%;
   }
 }
 
-@media (max-width:575px){
- .zig-zag-bg{
-        padding-top:66%;
+@media (max-width:575px) {
+  .zig-zag-bg {
+    padding-top: 66%;
   }
 }
 
-.skew-bg{
+.skew-bg {
   background-image: url(../app/assets/images/skew-img.svg);
-   background-repeat:no-repeat;
-   background-position:center;
-   background-size: cover;
-   color:#0F431F;
-    padding: 6px 3px 0 12px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #0F431F;
+  padding: 6px 3px 0 12px;
 }
