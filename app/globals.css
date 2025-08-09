@@ -344,7 +344,9 @@ color: #0F431F;
 }
 
 .search-icon {
-  background: url(../public/search-icon.svg) no-repeat 12px center;
+  background-image: url(../public/search-icon.svg);
+  background-repeat:no-repeat;
+  background-position:12px center;
 }
 
 .links-trigger-custom {
