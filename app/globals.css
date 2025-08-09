@@ -285,7 +285,19 @@
 
 .primary-button:hover {
   background-color: #275535;
+
 }
+
+.primary-button.custom-btn-bg{
+background-color: #D3F98B;
+color: #0F431F;
+}
+
+.primary-button.custom-btn-bg:hover{
+  color:white;
+    background-color: #275535;
+}
+
 
 .secondary-button {
   background-color: #FF4242;
