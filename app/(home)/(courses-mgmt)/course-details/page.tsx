@@ -11,7 +11,7 @@ const page = () => {
         <div>
           <div className="flex justify-between">
             <div>
-              <h5 className="text-lg text-[#5e3f3f] font-semibold">Course Title</h5>
+              <h5 className="text-lg text-[#111111] font-semibold">Course Title</h5>
             </div>
             <div>
               <button className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline" onClick={() => setIsVisible(!isVisible)}>{isVisible ? "Cancel" : "Edit"}</button>

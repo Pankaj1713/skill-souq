@@ -48,11 +48,11 @@ const page = () => {
                 </TabsList>
               </div>
               <div>
-                <a className="primary-button" href="javascript://">Add New Course</a>
+                <a className="primary-button w-full lg:w-auto" href="javascript://">Add New Course</a>
               </div>
             </div>
 
-            <div className="mb-7 mt-4 flex  flex-col sm:flex-row  gap-3">
+            <div className="mb-7 mt-4 flex  gap-3">
               <div className="flex-1">
                 <input
                   type="text"
@@ -61,8 +61,8 @@ const page = () => {
                 />
               </div>
               <div>
-                <a className="text-sm text-[#0F431F] font-bold rounded-[5px] gap-2 border border-[#0F431F] py-[14px] px-[20px] min-w-[120px] inline-flex items-center duration-300 transition-colors hover:border-[#000000] hover:text-[#000000]" href="javascript://">
-                <i><Image src={filterIcon} alt="Filter Icon" /></i><span>Filter</span>
+                <a className="text-sm text-[#0F431F] font-bold rounded-[5px] gap-2 border border-[#0F431F] py-[14px] px-[20px] min-w-fit md:min-w-[120px] inline-flex items-center duration-300 transition-colors hover:border-[#000000] hover:text-[#000000]" href="javascript://">
+                  <i><Image src={filterIcon} alt="Filter Icon" /></i><span className="hidden sm:block">Filter</span>
                 </a>
               </div>
             </div>
