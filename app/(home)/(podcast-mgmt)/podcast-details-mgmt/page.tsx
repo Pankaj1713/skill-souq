@@ -5,28 +5,28 @@ const page = () => {
   const [isVisible, setIsVisible] = useState(false);
   return (
     <div>
-      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Course Details</h4>
+      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Podcast Details</h4>
 
       <div className="border border-[#0F431F] rounded-[12px] p-5">
         <div>
           <div className="flex justify-between">
             <div>
-              <h5 className="text-lg text-[#111111] font-semibold">Course Title</h5>
+              <h5 className="text-lg text-[#111111] font-semibold">Podcast Title</h5>
             </div>
             <div>
               <button className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline" onClick={() => setIsVisible(!isVisible)}>{isVisible ? "Cancel" : "Edit"}</button>
             </div>
           </div>
-          <p className="text-[#696E6A] text-base mt-2">Artificial Intelligence In Project Management</p>
+          <p className="text-[#696E6A] text-base mt-2">Podcast Name</p>
         </div>
 
         {isVisible && (
           <div className="mt-3">
-            <label className="text-sm text-[#111111]">Course Title</label>
+            <label className="text-sm text-[#111111]">Podcast Title</label>
             <div>
               <input
                 type="text"
-                placeholder="Course Title"
+                placeholder="Podcast Title"
                 className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]"
               />
             </div>
@@ -40,7 +40,7 @@ const page = () => {
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
           <div>
-            <h5 className="text-lg text-[#111111] font-semibold">Course Description</h5>
+            <h5 className="text-lg text-[#111111] font-semibold">Podcast Description</h5>
           </div>
           <div>
             <a className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline" href="javascript://">Edit</a>

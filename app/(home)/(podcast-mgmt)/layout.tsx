@@ -40,15 +40,15 @@ export default function RootLayout({
                 <div className="flex flex-row lg:flex-col">
                   <Link href='/podcast-details-mgmt'
                     className="links-trigger-custom" data-state="active">
-                    Course Details
+                    Podcast Details
                   </Link>
                   <Link href='/podcast-outline-mgmt'
                     className="links-trigger-custom">
-                    Course Outline
+                    Podcast Outline
                   </Link>
                   <Link href='/comments'
                     className="links-trigger-custom">
-                    comments
+                    Comments
                   </Link>
                 </div>
               </div>
