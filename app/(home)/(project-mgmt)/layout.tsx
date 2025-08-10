@@ -31,30 +31,54 @@ export default function RootLayout({
             </div>
           </div>
         </div>
+        <div className="container mx-auto">
+          <div defaultValue="Overview" className="grid grid-cols-1 lg:grid-cols-[18%_82%]" >
+            {/* Left Side links */}
+            <div className="custom-vertical-tabs flex flex-col rounded-none border-r border-r-[#D6DCD8] mb-4 lg:mb-0">
 
-        <div defaultValue="Overview" className="grid grid-cols-1 lg:grid-cols-[18%_82%]" >
-          {/* Left Side links */}
-          <div className="custom-vertical-tabs flex flex-col rounded-none border-r border-r-[#D6DCD8]">
+              <div className="overflow-x-auto">
+                <div className="flex flex-row lg:flex-col">
+                  <Link href='/course-details'
+                    className="links-trigger-custom" data-state="active">
+                    Course Details
+                  </Link>
 
-            <div className="overflow-x-auto">
-              <div className="flex flex-row lg:flex-col">
-                <Link href='/course-details'
-                  className="links-trigger-custom" data-state="active">
-                  Course Details
-                </Link>
+                  <Link href='/course-outline'
+                    className="links-trigger-custom">
+                    Course Outline
+                  </Link>
 
-                <Link href='/course-outline'
-                  className="links-trigger-custom">
-                  Course Outline
-                </Link>
+                  <Link href='/requirements'
+                    className="links-trigger-custom">
+                    Requirements
+                  </Link>
 
+
+                  <Link href='/price'
+                    className="links-trigger-custom">
+                    Price
+                  </Link>
+
+                  <Link href='/reviews'
+                    className="links-trigger-custom">
+                    Reviews
+                  </Link>
+
+                  <Link href='/earning'
+                    className="links-trigger-custom">
+                    Earning
+                  </Link>
+
+
+
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Side Content */}
-          <div className="flex-1 px-4 lg:px-6 mb-20">
-            {children}
+            {/* Right Side Content */}
+            <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+              {children}
+            </div>
           </div>
         </div>
       </div>

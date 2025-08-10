@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-
+        <div className="container mx-auto">
       <div defaultValue="Overview" className="border-t border-[#D6DCD8] grid grid-cols-1 lg:grid-cols-[18%_82%] mt-[72px]" >
         {/* Left Side links */}
         <div className="custom-vertical-tabs flex flex-col border-r border-[#D6DCD8] rounded-none">
@@ -84,13 +84,12 @@ export default function RootLayout({
             <button className="bg-[#0F431F] text-sm text-white p-[15px] w-full">Logout</button>
           </div>
         </div>
-
         {/* Right Side Content */}
-        <div className="flex-1 py-6 px-4 lg:px-6 mb-20">
+        <div className="flex-1 py-6 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
           {children}
         </div>
       </div>
-
+      </div>
     </>
   );
 }

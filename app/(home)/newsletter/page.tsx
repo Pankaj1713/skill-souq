@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image';
 import newsletterImg from "../../../public/nl_img.png"
+
 function MyComponent() {
   <><Image src={newsletterImg} alt="Check Icon" /></>
 }
