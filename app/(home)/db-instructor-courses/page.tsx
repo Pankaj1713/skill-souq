@@ -1,10 +1,18 @@
-import React from 'react'
+"use client";
+
+import React, { useState } from 'react'
+
 import COURSES from "@/components/common/common";
 import CourseCard from "@/components/card/CourseCard";
+import GoLive from '@/components/modal/GoLive';
+import ScheduleLive from '@/components/modal/ScheduleLive';
+
 import Image from 'next/image';
 import liveIcon from "../../../public/live-icon.svg"
 import pieImg from "../../../public/pie-img.svg"
 import ovHero from "../../../public/ov-hero-img.png";
+
+
 function MyComponent() {
   <>
     <Image src={liveIcon} alt="Live Icon" />
@@ -14,6 +22,8 @@ function MyComponent() {
 }
 
 const page = () => {
+  const [ModGoLive, setModGoLive] = useState(false);
+  const [AddonsCredit, setAddonsCredit] = useState(false);
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
       <div className="bg-[#111111] p-6 rounded-[24px]">
@@ -50,8 +60,8 @@ const page = () => {
             <h4 className="text-2xl text-[#111111] font-medium font-pepi">Go Live/Schedule Live</h4>
           </div>
           <div className="gap-2 flex flex-col sm:flex-row">
-            <a className="primary-button" href='javascript://'>View Scheduled Live</a>
-            <a className="secondary-button" href='javascript://'>Go Live</a>
+            <a className="primary-button" href='javascript://' onClick={() => setAddonsCredit(true)}>View Scheduled Live</a>
+            <a className="secondary-button" href='javascript://' onClick={() => setModGoLive(true)}>Go Live</a>
           </div>
         </div>
       </div>
@@ -164,6 +174,19 @@ const page = () => {
       </div>
       {/* You might also like section end */}
 
+      {AddonsCredit && (
+        <ScheduleLive
+          isOpen={AddonsCredit}
+          onClose={() => setAddonsCredit(false)}
+        />
+      )}
+
+      {ModGoLive && (
+        <GoLive
+          isOpen={ModGoLive}
+          onClose={() => setModGoLive(false)}
+        />
+      )}
     </div>
   )
 }

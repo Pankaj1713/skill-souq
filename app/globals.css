@@ -299,6 +299,17 @@
 }
 
 
+.primary-button.alert-btn {
+  background:#FF4242;
+  color:white;
+}
+
+.primary-button.alert-btn:hover {
+  background:#e91212; 
+}
+
+
+
 .secondary-button {
   background-color: #FF4242;
   border-radius: 5px;
