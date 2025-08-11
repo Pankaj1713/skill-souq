@@ -490,6 +490,66 @@
 /* custom radio button css end */
 
 
+/* custom radio 2 button css start */
+.custom-radio-2 {
+  display: block;
+  position: relative;
+  padding-left:30px;
+  margin-bottom:15px;
+  cursor: pointer;
+  font-size:14px;
+  color:#696E6A;
+  line-height:16px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.custom-radio-2 input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-radio-2 .checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height:16px;
+  width:16px;
+  border:solid 1px #696E6A;
+  border-radius: 50%;
+}
+ 
+.custom-radio-2 input:checked ~ .checkmark {
+  background-color: #ffffff;
+   border-color:#0F431F;
+}
+
+.custom-radio-2 .checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+ 
+.custom-radio-2 input:checked ~ .checkmark:after {
+  display: block;
+}
+
+ 
+.custom-radio-2 .checkmark:after {
+ 	top:3px;
+	left:3px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background:#0F431F;
+}
+/* custom radio 2 button css end */
+
+
 
 /* custom check box css start */
 .custom-check {
