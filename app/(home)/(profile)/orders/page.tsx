@@ -34,7 +34,7 @@ const overview = () => {
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">No. of courses</th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Total amount</th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Coins used</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Action</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pr-4 text-left whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody>

@@ -10,7 +10,7 @@ const page = () => {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Earning</h4>
-      {/* table start */}
+          {/* table start */}
       <div>
         <div className="bg-white rounded-3xl overflow-x-auto border border-[#D6DCD8]">
           <table className="w-full border-collapse text-sm">
@@ -28,7 +28,7 @@ const page = () => {
                 <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM, 10:30PM</td>
@@ -40,7 +40,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM, 10:30PM</td>
@@ -53,7 +53,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM, 10:30PM</td>
@@ -66,7 +66,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
@@ -79,7 +79,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
@@ -92,7 +92,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
@@ -105,7 +105,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
@@ -116,7 +116,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
@@ -127,7 +127,7 @@ const page = () => {
                  <td>
                   <div className="flex gap-2 items-center px-4">
                     <span className="w-[24px] h-[24px] rounded-full bg-[#D9D9D9]"></span>
-                    <p className="text-[#111111] text-[16px] font-semibold">John Doe</p>
+                    <p className="text-[#111111] text-[16px] font-semibold whitespace-nowrap">John Doe</p>
                   </div>
                 </td>
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">29/Apr/2025, 10:30PM</td>
