@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Niconne&display=swap');
+ 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -621,4 +624,16 @@
   background-size: cover;
   color: #0F431F;
   padding: 6px 3px 0 12px;
+}
+
+.sorts-mill-goudy-regular {
+  font-family: "Sorts Mill Goudy", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.niconne-regular {
+  font-family: "Niconne", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
