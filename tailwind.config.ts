@@ -12,8 +12,8 @@ export default {
     extend: {
       fontFamily: {
         montserrat: ["var(--font-montserrat)", ...fontFamily.sans],
-        adieu: ['"GTF Adieu TRIAL"', "sans-serif"],
-        pepi: ['"Pepi"', "sans-serif"],
+        adieu: ["Adieu", "sans-serif"],
+        pepi: ["Pepi", "sans-serif"],
       },
       colors: {
         background: "hsl(var(--background))",

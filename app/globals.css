@@ -75,6 +75,20 @@
   }
 }
 
+@font-face {
+  font-family: 'Adieu';
+  src: url('/fonts/GTF Adieu TRIAL Regular.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pepi';
+  src: url('/fonts/PepiTRIAL-Regular.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 .special_shadow {
   background: rgb(2, 0, 36);
   background: linear-gradient(180deg,

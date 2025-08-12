@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Manrope, Montserrat } from "next/font/google";
+import { Manrope } from "next/font/google";
 import ClientProviders from "./ClientProviders";
 
 const manrope = Manrope({

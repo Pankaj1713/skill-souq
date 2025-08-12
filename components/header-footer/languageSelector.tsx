@@ -11,6 +11,10 @@ import {
 const languages = [
   { lang: "English", country: "United Kingdom" },
   { lang: "Arabic", country: "United Arab Emirates" },
+  { lang: "Arabic", country: "United Arab Emirates" },
+  { lang: "Arabic", country: "United Arab Emirates" },
+  { lang: "Arabic", country: "United Arab Emirates" },
+  { lang: "Arabic", country: "United Arab Emirates" },
 ];
 
 type Language = "English" | "Arabic";
@@ -48,9 +52,9 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Language & Currency Settings</DialogTitle>
+          <DialogTitle></DialogTitle>
           <DialogClose className="absolute top-4 right-4 text-gray-500 hover:text-black"></DialogClose>
         </DialogHeader>
 
@@ -77,9 +81,9 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
           </button>
         </div>
 
-        <div className="min-h-[200px]">
+        <div className="">
           {activeTab === "language" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               {languages.map((item, index) => {
                 const isSelected = item.lang === selectedLang;
                 return (
@@ -90,8 +94,8 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
                       isSelected ? "bg-black text-white" : "hover:bg-gray-100"
                     }`}
                   >
-                    <p className="font-semibold">{item.lang}</p>
-                    <p className="text-sm text-gray-500">{item.country}</p>
+                    <p className="font-semibold pb-2">{item.lang}</p>
+                    <p className="text-sm">{item.country}</p>
                   </div>
                 );
               })}
@@ -109,8 +113,8 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
                     className={`border rounded-lg p-4 font-medium cursor-pointer transition 
                   ${isSelected ? "bg-black text-white" : "hover:bg-gray-100"}`}
                   >
-                    <p className="text-sm text-gray-500">{currency.country}</p>
-                    <p className="text-lg font-semibold mt-1">
+                    <p className="font-semibold pb-2">{currency.country}</p>
+                    <p className="text-sm">
                       {currency.code}{" "}
                       <span className="ml-1">{currency.symbol}</span>
                     </p>

@@ -1,19 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import COURSES from "@/components/common/common";
 import CourseCard from "../card/CourseCard";
-
-const categories = [
-  "Featured",
-  "Information Technology",
-  "Office Productivity",
-  "Health and Fitness",
-];
+import { getCategory, getCategoryById } from "@/api/user/ApiService";
+import CardLoader from "../loader/CardLoader";
 
 export default function CourseSection() {
-  const [activeCategory, setActiveCategory] = useState("Featured");
+  const [categoryLoading, setCategoryLoading] = useState(true);
+  const [categoryDataLoading, setCategoryDataLoading] = useState(true);
+  const [categories, setCategories] = useState([]);
+  const [categoryData, setCategoryData] = useState([]);
+  const [categoryId, setCategoryId] = useState("");
+  const [activeCategory, setActiveCategory] = useState("");
+
+  const categoryHandler = async () => {
+    setCategoryLoading(true);
+    setCategoryDataLoading(true);
+    try {
+      const response = await getCategory();
+      console.log(response.data.data);
+      setCategories(response.data.data);
+      handleCategoryClick(response.data.data[0]._id);
+      setActiveCategory(response.data.data[0].name);
+      setCategoryLoading(false);
+    } catch (error) {
+      console.log(error);
+      setCategoryLoading(false);
+    }
+  };
+
+  const handleCategoryClick = async (id: string) => {
+    setCategoryDataLoading(true);
+    try {
+      const response = await getCategoryById(id);
+      console.log(response.data.data);
+      setCategoryData(response.data.data);
+      setCategoryDataLoading(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    categoryHandler();
+  }, []);
 
   return (
     <div className="p-4 md:p-12 bg-backgroundColor dark:bg-gray-900">
@@ -26,17 +58,20 @@ export default function CourseSection() {
       {/* Tabs */}
       <div className="overflow-x-auto">
         <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 w-max md:w-full">
-          {categories.map((cat) => (
+          {categories.map((cat: any) => (
             <button
-              key={cat}
+              key={cat._id}
               className={`text-sm font-bold whitespace-nowrap px-4 py-2 rounded-full border shrink-0 ${
-                activeCategory === cat
+                activeCategory === cat.name
                   ? "bg-green-900 text-white"
                   : "bg-white text-gray-800 dark:bg-gray-900 dark:text-white"
               }`}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat.name);
+                handleCategoryClick(cat._id);
+              }}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -44,9 +79,11 @@ export default function CourseSection() {
 
       {/* Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-        {COURSES.map((course) => (
-         <CourseCard course={course} key={course.id} />
-        ))}
+        {categoryDataLoading
+          ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
+          : COURSES.map((course) => (
+              <CourseCard course={course} key={course.id} />
+            ))}
       </div>
     </div>
   );
