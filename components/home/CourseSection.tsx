@@ -17,6 +17,7 @@ export default function CourseSection() {
 
   return (
     <div className="p-4 md:p-12 bg-backgroundColor dark:bg-gray-900">
+           <div className="container mx-auto px-4 md:px-6 xl:px-0">
       {/* Heading */}
       <h2 className="font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
         Choose From A Range Of Courses <br className="hidden md:block" />
@@ -47,6 +48,7 @@ export default function CourseSection() {
         {COURSES.map((course) => (
          <CourseCard course={course} key={course.id} />
         ))}
+      </div>
       </div>
     </div>
   );

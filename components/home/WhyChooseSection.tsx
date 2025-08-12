@@ -3,6 +3,7 @@ import Image from "next/image";
 const WhyChooseSection = () => {
   return (
     <section className="bg-white py:10 md:py-20 px-6 md:px-12 dark:bg-gray-900">
+      <div className=" container mx-auto px-4 md:px-6 xl:px-0">
       <div className="relative text-center mb-16 py-12 md:py-0">
         <img
           src="/heroSection/starburst.svg"
@@ -78,6 +79,7 @@ const WhyChooseSection = () => {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
