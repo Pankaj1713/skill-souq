@@ -37,6 +37,7 @@ const podcasts = [
 const PodcastSection = () => {
   return (
     <section className="px-4 lg:py-16 md:px-16 lg:px-12 py-10 bg-backgroundColor dark:bg-gray-900 transition-colors duration-300">
+     <div className=" container mx-auto px-4 md:px-6 xl:px-0">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
         <h2 className="font-pepi text-2xl md:text-4xl font-medium text-gray-800 dark:text-white">
@@ -55,6 +56,7 @@ const PodcastSection = () => {
         {podcasts.map((podcast) => (
           <PodcastCard key={podcast.id} podcast={podcast} />
         ))}
+      </div>
       </div>
     </section>
   );

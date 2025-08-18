@@ -75,7 +75,7 @@ export default function Accordion() {
           <input
             type="text"
             placeholder="Search for solution..."
-            className="search-icon w-full h-[50px] px-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]"
+            className="search-icon w-full h-[50px] px-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
           />
         </div>
       </div>

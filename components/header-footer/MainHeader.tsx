@@ -91,7 +91,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       }`}
     >
       {!token || pathname !== "/" ? (
-        <div className="container mx-auto xl:px-0">
+        <div className="container mx-auto px-4 md:px-6 xl:px-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link

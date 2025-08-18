@@ -32,7 +32,7 @@ const page = () => {
               <input
                 type="text"
                 placeholder="Full Name"
-                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]"
+                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
               />
             </div>
             <div>
@@ -42,7 +42,7 @@ const page = () => {
               <input
                 type="text"
                 placeholder="Email  Address"
-                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]"
+                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
               />
             </div>
             <div>
@@ -52,7 +52,7 @@ const page = () => {
               <input
                 type="text"
                 placeholder="Phone Number"
-                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]"
+                className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
               />
             </div>
             <div>
@@ -77,7 +77,7 @@ const page = () => {
               </label>
              
               <div className="relative">
-                <select className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-[#0F431F] text-[#111111]">
+                <select className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]">
                   <option>English</option>
                   <option>French</option> 
                 </select>

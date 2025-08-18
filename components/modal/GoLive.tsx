@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
+
+import { modalVariants } from "@/lib/utils";
+
+
+interface IProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const CreditAddons = ({ isOpen, onClose }: IProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleApply = async () => {
+    if (message.trim() === "") {
+      toast.error("Please enter a message", {
+        description: "Please enter a message to apply for the job",
+      });
+      return;
+    }
+    setIsLoading(true);
+    try {
+      toast.success("Job applied successfully!");
+      onClose();
+      setIsLoading(false);
+    } catch (error: any) {
+      console.log(error);
+      toast.error(error.response.data.message);
+      setIsLoading(false);
+    }
+  };
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
+          onClick={onClose}
+        >
+          <motion.div
+            className="bg-white rounded-2xl shadow-lg w-[90%] max-w-[595px] p-8 space-y-6"
+            variants={modalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-[32px] font-medium text-[#1E242C] text-center font-pepi">
+              Go Live
+            </h2>
+            <p className="text-base font-medium text-[#696E6A] text-center">
+              Add credit add-on plan in just <strong>$2</strong> and get <strong>20 credits / month</strong>
+            </p>
+
+            <div className="space-y-2">
+              <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
+                Start an Instant
+              </button>
+              <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
+                Schedule for Later
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default CreditAddons;

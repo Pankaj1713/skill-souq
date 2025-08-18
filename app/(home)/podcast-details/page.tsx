@@ -11,8 +11,11 @@ import enterChatIcon from "../../../public/enter-chat-icon.svg"
 import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
 
 function MyComponent() {
-  <><Image src={podcastImg} alt="Podcast Img" /><Image src={educatorImg} alt="Educator Img" /><Image src={educatorThumbImg} alt="Educator Thumb Img" />
-    <Image src={chatIcon} alt="Chat Icon" />  <Image src={shareIcon} alt="Share Icon" /> <Image src={likeIcon} alt="like Icon" />
+  <><Image src={podcastImg} alt="Podcast Img" /><Image src={educatorImg} alt="Educator Img" />
+   <Image src={educatorThumbImg} alt="Educator Thumb Img" />
+    <Image src={chatIcon} alt="Chat Icon" />  
+    <Image src={shareIcon} alt="Share Icon" /> 
+    <Image src={likeIcon} alt="like Icon" />
     <Image src={enterChatIcon} alt="Enter Chat Icon" />
   </>
 }
