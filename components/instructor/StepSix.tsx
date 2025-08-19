@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
 import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
+import { createCourses } from "@/api/instructor/ApiService";
+import { toast } from "sonner";
 
 const STORAGE_KEY = "instructor-step-six";
 
@@ -11,8 +13,13 @@ const StepSix = ({ setStep }: any) => {
     questions: [
       {
         question: "",
-        options: ["", "", "", ""],
-        correctAnswer: "",
+        options: [
+          { text: "", isCorrect: false },
+          { text: "", isCorrect: false },
+          { text: "", isCorrect: false },
+          { text: "", isCorrect: false },
+        ],
+        marks: 1,
       },
     ],
   });
@@ -49,7 +56,7 @@ const StepSix = ({ setStep }: any) => {
 
   const handleBack = () => updateStep(5);
 
-  // Field handlers
+  // Handlers
   const handleDurationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, assessmentDuration: e.target.value });
   };
@@ -66,13 +73,20 @@ const StepSix = ({ setStep }: any) => {
     value: string
   ) => {
     const newQuestions = [...formData.questions];
-    newQuestions[qIndex].options[optIndex] = value;
+    newQuestions[qIndex].options[optIndex].text = value;
     setFormData({ ...formData, questions: newQuestions });
   };
 
-  const handleCorrectAnswerChange = (index: number, value: string) => {
+  const toggleCorrectAnswer = (qIndex: number, optIndex: number) => {
     const newQuestions = [...formData.questions];
-    newQuestions[index].correctAnswer = value;
+    newQuestions[qIndex].options[optIndex].isCorrect =
+      !newQuestions[qIndex].options[optIndex].isCorrect;
+    setFormData({ ...formData, questions: newQuestions });
+  };
+
+  const handleMarksChange = (qIndex: number, value: number) => {
+    const newQuestions = [...formData.questions];
+    newQuestions[qIndex].marks = value;
     setFormData({ ...formData, questions: newQuestions });
   };
 
@@ -81,7 +95,16 @@ const StepSix = ({ setStep }: any) => {
       ...formData,
       questions: [
         ...formData.questions,
-        { question: "", options: ["", "", "", ""], correctAnswer: "" },
+        {
+          question: "",
+          options: [
+            { text: "", isCorrect: false },
+            { text: "", isCorrect: false },
+            { text: "", isCorrect: false },
+            { text: "", isCorrect: false },
+          ],
+          marks: 1,
+        },
       ],
     });
   };
@@ -93,10 +116,90 @@ const StepSix = ({ setStep }: any) => {
     }));
   };
 
+  function convertSections(sections: any) {
+    return sections.map((sec: any, index: any) => ({
+      title: sec.sectionTitle || `Week ${index + 1}`,
+      syllabus: sec.parts.map((part: any) => {
+        return {
+          thumbnail: part.thumbnail,
+          title: part.title,
+          description: part.description,
+          videoUrl: part.videoUrl,
+          videoId: part.videoId,
+        };
+      }),
+    }));
+  }
+
+  const handleSubmit = async () => {
+    // Step 1
+    const stepOneRaw = localStorage.getItem("instructor-step-one");
+    const stepOne = stepOneRaw ? JSON.parse(stepOneRaw) : {};
+
+    // Step 3
+    const stepThreeRaw = localStorage.getItem("instructor-step-three");
+    const stepThree = stepThreeRaw ? JSON.parse(stepThreeRaw).stepThree : {};
+
+    // Step 4
+    const stepFourRaw = localStorage.getItem("instructor-step-four");
+    const stepFour = stepFourRaw ? JSON.parse(stepFourRaw).stepFourData : {};
+
+    // Step 5
+    const stepFiveRaw = localStorage.getItem("instructor-step-five");
+    const stepFive = stepFiveRaw ? JSON.parse(stepFiveRaw).stepFiveData : {};
+
+    // Step 6
+    const stepSixRaw = localStorage.getItem("instructor-step-six");
+    const stepSix = stepSixRaw ? JSON.parse(stepSixRaw).stepSixData : {};
+
+    console.log("stepSix?.questions", stepFour);
+
+    const payload = {
+      title: stepFive?.courseTitle || "",
+      description: stepFive?.courseDescription || "",
+      objective1: stepThree?.learningObjective1 || "",
+      objective2: stepThree?.learningObjective2 || "",
+      requiredSkills: stepThree?.requirement || "",
+      promotionalVideo: stepFive?.promoVideo || "",
+      courseImages: stepFive?.courseImage ? [stepFive.courseImage] : [],
+      category: stepOne?.category || "",
+      subCategory: stepOne?.subCategory || "",
+      currency: stepFive?.currency || "",
+      price: stepFive?.price ? Number(stepFive.price) : 0,
+      section: convertSections(stepFour?.sections),
+      language: stepFive?.language || "",
+      level: stepFive?.level || "",
+      welcomeMessage: stepFive?.welcomeMessage || "",
+      congratsMessage: stepFive?.congratulationsMessage || "",
+      coupons: stepFive?.coupons.map((q: any) => q._id) || [], // if added later
+      assementDuration: stepSix?.assessmentDuration || 0,
+      assessment: (stepSix?.questions || [])
+        .filter((q: any) => q.question) // remove empty questions
+        .map((q: any) => ({
+          question: q.question,
+          options: q.options || [],
+          marks: q.marks || 1,
+        })),
+    };
+
+    try {
+      const response = await createCourses(payload);
+      toast.success("Course created successfully!");
+    } catch (error: any) {
+      console.log(error);
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    }
+
+    console.log("Final Payload: ", payload);
+
+    // Example: send to API
+    // await axios.post("/api/courses", payload);
+  };
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0">
       <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
-        {/* left side bar start */}
+        {/* left side bar */}
         <div className="hidden md:block">
           <h4 className="text-sm text-[#696E6A] font-semibold">
             Publish Course
@@ -124,10 +227,10 @@ const StepSix = ({ setStep }: any) => {
             </button>
           </div>
         </div>
-        {/* left side bar end */}
 
-        {/* right section start */}
+        {/* right section */}
         <div>
+          {/* Assessment Duration */}
           <section id="assessment-duration">
             <div>
               <div className="flex gap-3 items-center mb-3">
@@ -142,11 +245,11 @@ const StepSix = ({ setStep }: any) => {
                 You have to upload at least 10 MCQs for your students.
               </p>
               <div className="mt-2">
-                <label className="text-sm text-[#111111]">
+                <label className="block text-sm text-secondary mb-1">
                   Assessment Duration
                 </label>
                 <input
-                  type="text"
+                  type="number"
                   placeholder="Enter duration"
                   value={formData.assessmentDuration}
                   onChange={handleDurationChange}
@@ -157,6 +260,8 @@ const StepSix = ({ setStep }: any) => {
           </section>
 
           <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
+
+          {/* Add MCQs */}
           <section id="add-mcqs">
             <div className="flex gap-3 items-center mb-3">
               <i>
@@ -195,30 +300,60 @@ const StepSix = ({ setStep }: any) => {
                 </h6>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                   {q.options.map((opt, optIndex) => (
-                    <input
+                    <div
                       key={optIndex}
-                      type="text"
-                      placeholder={`Option ${optIndex + 1}`}
-                      value={opt}
-                      onChange={(e) =>
-                        handleOptionChange(qIndex, optIndex, e.target.value)
-                      }
-                      className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] focus:outline-none focus:border focus:border-primary text-[#111111]"
-                    />
+                      className="flex items-center space-x-2 p-2 rounded"
+                    >
+                      <input
+                        type="text"
+                        placeholder={`Option ${optIndex + 1}`}
+                        value={opt.text ?? ""}
+                        onChange={(e) =>
+                          handleOptionChange(qIndex, optIndex, e.target.value)
+                        }
+                        className="flex-1 h-[50px] px-3 text-sm border border-[#D6DCD8] rounded focus:outline-none focus:border focus:border-primary text-[#111111]"
+                      />
+                      <label className="flex items-center text-sm cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={!!opt.isCorrect}
+                          onChange={() => toggleCorrectAnswer(qIndex, optIndex)}
+                          className="hidden peer"
+                        />
+                        <span
+                          className="w-6 h-6 mr-2 flex items-center justify-center border-2 border-gray-400 rounded 
+               peer-checked:bg-primary peer-checked:border-primary"
+                        >
+                          {/* Checkmark */}
+                          <svg
+                            className="w-4 h-4 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M5 13l4 4L19 7"
+                            />
+                          </svg>
+                        </span>
+                        Correct
+                      </label>
+                    </div>
                   ))}
                 </div>
 
-                <h6 className="mt-4 text-[#111111] text-sm font-bold">
-                  Correct Answer
-                </h6>
+                <h6 className="mt-4 text-[#111111] text-sm font-bold">Marks</h6>
                 <input
-                  type="text"
-                  placeholder="Correct Answer"
-                  value={q.correctAnswer}
+                  type="number"
+                  min={1}
+                  value={q.marks}
                   onChange={(e) =>
-                    handleCorrectAnswerChange(qIndex, e.target.value)
+                    handleMarksChange(qIndex, Number(e.target.value))
                   }
-                  className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] focus:outline-none focus:border focus:border-primary text-[#111111]"
+                  className="w-24 h-[40px] px-3 text-sm border border-[#D6DCD8] rounded focus:outline-none focus:border focus:border-primary text-[#111111]"
                 />
               </div>
             ))}
@@ -242,12 +377,15 @@ const StepSix = ({ setStep }: any) => {
             >
               Back
             </button>
-            <button type="submit" className="primary-button">
+            <button
+              type="submit"
+              className="primary-button"
+              onClick={handleSubmit}
+            >
               Done
             </button>
           </div>
         </div>
-        {/* right section end */}
       </div>
     </div>
   );

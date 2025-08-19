@@ -22,7 +22,7 @@ const page = () => {
 
         {isVisible && (
           <div className="mt-3">
-            <label className="text-sm text-[#111111]">Course Title</label>
+            <label className="block text-sm text-secondary mb-1">Course Title</label>
             <div>
               <input
                 type="text"

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import axiosInstance from "../Instance";
-import { GET_CATEGORY } from "./ApiEndPoint";
+import { ADD_COUPON, CREATE_COURSE, DELETE_COUPON, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_DASHBOARD, GET_SUB_CATEGORY_API } from "./ApiEndPoint";
 
 export function getCategory() {
   return axiosInstance.get(GET_CATEGORY);
@@ -38,4 +38,33 @@ export async function uploadWithProgress(
       }
     },
   });
+}
+
+
+export async function addCoupon(data: any) {
+  return axiosInstance.post(ADD_COUPON,data);
+}
+
+export async function getCoupon() {
+  return axiosInstance.get(GET_COUPON);
+}
+
+export async function deleteCoupon(id: string) {
+  return axiosInstance.delete(`${DELETE_COUPON}?_id=${id}`);
+}
+
+export async function getCategoryApi() {
+  return axiosInstance.get(GET_CATEGORY_API);
+}
+
+export async function getSubCategoryApi(id: string) {
+  return axiosInstance.get(`${GET_SUB_CATEGORY_API}?_id=${id}`);
+}
+
+export async function createCourses(data: any) {
+  return axiosInstance.post(CREATE_COURSE, data);
+}
+
+export async function getDashboard() {
+  return axiosInstance.get(GET_DASHBOARD);
 }

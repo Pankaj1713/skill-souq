@@ -4,22 +4,23 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 
-import leadershipImg from "../../public/lm.png";
-import businessImg from "../../public/be.png";
-import Academics from "../../public/Academics.svg";
-import Finance from "../../public/Finance.svg";
 import StepTwo from "./StepTwo";
 import StepThree from "./StepThree";
 import StepFour from "./StepFour";
 import StepFive from "./StepFive";
 import StepSix from "./StepSix";
+import { getCategoryApi, getSubCategoryApi } from "@/api/instructor/ApiService";
 
 const STORAGE_KEY = "instructor-step-one";
 
 const Instructor = () => {
   const [step, setStep] = useState<number>(1);
+  const [categories, setCategories] = useState<any>([]);
+  const [subCategories, setSubCategories] = useState<any>([]);
+  const [loadingCategories, setLoadingCategories] = useState<boolean>(true);
+  const [loadingSubCategories, setLoadingSubCategories] = useState<boolean>(false);
   const [showSubCategory, showsubCategory] = useState(false);
-  const [category, setCategory] = useState<string | null>(null);
+  const [category, setCategory] = useState<string>("");
   const [subCategory, setSubCategory] = useState<string | null>(null);
 
   // Load saved step & selections on mount
@@ -57,7 +58,7 @@ const Instructor = () => {
       ? "51%"
       : step === 4
       ? "68%"
-      : step === 5 
+      : step === 5
       ? "85%"
       : "100%";
 
@@ -72,6 +73,36 @@ const Instructor = () => {
   const handleBack = () => {
     if (step > 1) setStep((prev) => prev - 1);
   };
+
+  const getCategory = async () => {
+    try {
+      setLoadingCategories(true);
+      const response = await getCategoryApi();
+      setCategories(response.data.data);
+    } finally {
+      setLoadingCategories(false);
+    }
+  };
+
+  const getSubCategory = async () => {
+    try {
+      setLoadingSubCategories(true);
+      const response = await getSubCategoryApi(category);
+      setSubCategories(response.data.data);
+    } finally {
+      setLoadingSubCategories(false);
+    }
+  };
+
+  useEffect(() => {
+    if (category) {
+      getSubCategory();
+    }
+  }, [category]);
+
+  useEffect(() => {
+    getCategory();
+  }, []);
 
   return (
     <div>
@@ -117,35 +148,31 @@ const Instructor = () => {
           {/* Category Selection */}
           <div className="mt-9">
             <p className="text-sm text-[#696E6A] mb-2">Choose A Category</p>
-            <div className="flex gap-[10px] flex-col sm:flex-row justify-center">
-              <div
-                onClick={() => setCategory("Academics")}
-                className={`cursor-pointer border-2 rounded-md p-2 ${
-                  category === "Academics"
-                    ? "border-primary"
-                    : "border-transparent"
-                }`}
-              >
-                <Image
-                  className="w-full h-full object-cover"
-                  src={Academics}
-                  alt="Academics"
-                />
-              </div>
-              <div
-                onClick={() => setCategory("Finance")}
-                className={`cursor-pointer border-2 rounded-md p-2 ${
-                  category === "Finance"
-                    ? "border-primary"
-                    : "border-transparent"
-                }`}
-              >
-                <Image
-                  className="w-full h-full object-cover"
-                  src={Finance}
-                  alt="Finance"
-                />
-              </div>
+            <div className="flex gap-[10px] flex-col sm:flex-row justify-center border-primary">
+              {loadingCategories
+                ? Array.from({ length: 2 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="w-full sm:w-[250px] h-[120px] bg-gray-200 animate-pulse rounded-md"
+                  />
+                ))
+                : categories.map((item: any) => (
+                    <div
+                      key={item._id}
+                      onClick={() => setCategory(item._id)}
+                      className={`cursor-pointer border-2 rounded-md p-2 ${
+                        category === item._id
+                          ? "border-primary"
+                          : "border-transparent"
+                      }`}
+                    >
+                      <img
+                        className="w-full h-full object-cover"
+                        src={item.logo}
+                        alt="Category Img"
+                      />
+                    </div>
+                  ))}
             </div>
           </div>
 
@@ -155,91 +182,31 @@ const Instructor = () => {
               <p className="text-sm text-[#696E6A] mb-2">
                 Choose A Sub-Category
               </p>
-              <div className="flex flex-col sm:flex-row gap-[10px]">
-                {/* Column 1 */}
-                <div className="space-y-[10px]">
-                  <div
-                    onClick={() => setSubCategory("Leadership Manage")}
-                    className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
-                      subCategory === "Leadership Manage"
-                        ? "border-primary"
-                        : "border-[#D6DCD8]"
-                    }`}
-                  >
-                    <div className="flex justify-center items-center px-5 flex-1">
-                      <p className="font-sm font-bold text-[#000000]">
-                        Leadership Manage
-                      </p>
-                    </div>
-                    <Image
-                      className="w-[125px] h-[120px] object-cover"
-                      src={leadershipImg}
-                      alt="Leadership Img"
-                    />
-                  </div>
-
-                  <div
-                    onClick={() => setSubCategory("Business Leadership")}
-                    className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
-                      subCategory === "Business Leadership"
-                        ? "border-primary"
-                        : "border-[#D6DCD8]"
-                    }`}
-                  >
-                    <div className="flex justify-center items-center px-5 flex-1">
-                      <p className="font-sm text-[#000000]">
-                        Business Leadership
-                      </p>
-                    </div>
-                    <Image
-                      className="w-[125px] h-[120px] object-cover"
-                      src={businessImg}
-                      alt="Business Img"
-                    />
-                  </div>
-                </div>
-
-                {/* Column 2 */}
-                <div className="space-y-[10px]">
-                  <div
-                    onClick={() => setSubCategory("Business Essentials")}
-                    className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
-                      subCategory === "Business Essentials"
-                        ? "border-primary"
-                        : "border-[#D6DCD8]"
-                    }`}
-                  >
-                    <div className="flex flex-1 justify-center items-center px-5">
-                      <p className="font-sm text-[#000000]">
-                        Business Essentials
-                      </p>
-                    </div>
-                    <Image
-                      className="w-[125px] h-[120px] object-cover"
-                      src={leadershipImg}
-                      alt="Leadership Img"
-                    />
-                  </div>
-                  <div
-                    onClick={() => setSubCategory("Advanced Business")}
-                    className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
-                      subCategory === "Advanced Business"
-                        ? "border-primary"
-                        : "border-[#D6DCD8]"
-                    }`}
-                  >
-                    <div className="flex flex-1 justify-center items-center px-5">
-                      <p className="font-sm text-[#000000]">
-                        Advanced Business
-                      </p>
-                    </div>
-                    <Image
-                      className="w-[125px] h-[120px] object-cover"
-                      src={businessImg}
-                      alt="Business Img"
-                    />
-                  </div>
-                </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-[10px]">
+                {loadingSubCategories
+                  ? Array.from({ length: 2 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="w-full sm:w-[250px] h-[120px] bg-gray-200 animate-pulse rounded-md"
+                      />
+                    ))
+                  : subCategories.map((item: any) => (
+                      <div
+                        key={item._id}
+                        onClick={() => setSubCategory(item._id)}
+                        className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
+                          subCategory === item._id
+                            ? "border-primary"
+                            : "border-[#D6DCD8]"
+                        }`}
+                      >
+                        <div className="flex justify-center items-center px-5 flex-1">
+                          <p className="font-sm font-bold text-[#000000]">
+                            {item.name}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
               </div>
             </div>
           )}
@@ -267,7 +234,7 @@ const Instructor = () => {
       {step === 3 && <StepThree setStep={setStep} />}
       {step === 4 && <StepFour setStep={setStep} />}
       {step === 5 && <StepFive setStep={setStep} />}
-      {step === 6 && <StepSix setStep={setStep}/>}
+      {step === 6 && <StepSix setStep={setStep} />}
     </div>
   );
 };

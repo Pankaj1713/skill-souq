@@ -30,7 +30,7 @@ const page = () => {
         {isVisible && (
           <div className="mt-3">
             <div>
-              <label className="text-sm text-[#111111]">Course Title</label>
+              <label className="block text-sm text-secondary mb-1">Course Title</label>
               <div>
                 <input
                   type="text"
@@ -40,7 +40,7 @@ const page = () => {
               </div>
             </div>
             <div className="mt-2">
-              <label className="text-sm text-[#111111]">Caption</label>
+              <label className="block text-sm text-secondary mb-1">Caption</label>
               <div>
                 <textarea className="w-full min-h-[190px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#696E6A]"></textarea>
               </div>

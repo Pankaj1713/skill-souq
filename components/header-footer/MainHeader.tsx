@@ -154,6 +154,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 >
                   Pricing
                 </Link>
+
                 <button onClick={toggleDarkMode}>
                   {isDark ? (
                     <MdOutlineLightMode size={22} title="Light mode" />
@@ -261,6 +262,16 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 >
                   Pricing
                 </Link>
+
+
+                <Link
+                  href="/dashboard"
+                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                  hover:text-white hover:bg-primary hover:rounded-md`}
+                >
+                  Switch to Instructor
+                </Link>
+
               </nav>
 
               <Link href="/cart">

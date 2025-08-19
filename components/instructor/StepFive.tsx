@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import moment from "moment";
+const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
+import "quill/dist/quill.snow.css";
+import dynamic from "next/dynamic";
 
 import filledCircleIcon06 from "../../public/filled-circle-icon-06.svg";
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
@@ -12,16 +16,30 @@ import filledCircleIcon10 from "../../public/filled-circle-icon-10.svg";
 import imgIcon from "../../public/img-icon.svg";
 import videoBtn from "../../public/video-btn-2.svg";
 import { addFileToS3Bucket } from "@/lib/Aws";
+import AddNewCouponInstructor from "../modal/addNewCouponInstructor";
+import {
+  createVideo,
+  deleteCoupon,
+  getCoupon,
+  uploadWithProgress,
+} from "@/api/instructor/ApiService";
 
-const STORAGE_KEY = "instructor-step-three";
+const STORAGE_KEY = "instructor-step-five";
 const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 const StepFive = ({ setStep }: any) => {
+  const [formReady, setFormReady] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
+  const [Coupon, setCoupon] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(false);
+  const [couponList, setCouponList] = useState([]);
+  const [couponId, setCouponId] = useState("");
+  const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState({
     courseImage: null,
     promoVideo: null,
+    promoVideoThumbnail: null,
     courseTitle: "",
     courseDescription: "",
     language: "English (U.S.)",
@@ -32,6 +50,7 @@ const StepFive = ({ setStep }: any) => {
     price: "",
     welcomeMessage: "",
     congratulationsMessage: "",
+    coupons: [],
   });
 
   // Load saved data on mount
@@ -54,7 +73,7 @@ const StepFive = ({ setStep }: any) => {
     const parsed = saved ? JSON.parse(saved) : {};
     const updated = {
       ...parsed,
-      stepFiveData: formData, // store only this step’s data here
+      stepFiveData: formData,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   }, [formData]);
@@ -64,39 +83,76 @@ const StepFive = ({ setStep }: any) => {
     setFormData((prev) => ({ ...prev, [field]: e.target.value }));
   };
 
-  const handleFileUpload = (field: any) => (e: any) => {
-    const file = e.target.files[0] || null;
-    setFormData((prev) => ({ ...prev, [field]: file }));
-  };
-
   const handleSaveAndGo = (direction: "back" | "next") => {
+    if (direction === "next") {
+
+      const {
+        courseImage,
+        promoVideo,
+        promoVideoThumbnail,
+        courseTitle,
+        courseDescription,
+        language,
+        level,
+        category,
+        subCategory,
+        currency,
+        price,
+        welcomeMessage,
+        congratulationsMessage,
+      } = formData;
+
+      const cleanRequirement = courseDescription.replace(/<(.|\n)*?>/g, "").trim();
+
+      if (
+        !courseImage ||
+        !promoVideo ||
+        !promoVideoThumbnail ||
+        !courseTitle.trim() ||
+        !cleanRequirement ||
+        !language.trim() ||
+        !level.trim() ||
+        !category.trim() ||
+        !subCategory.trim() ||
+        !currency.trim() ||
+        !price.trim() ||
+        !welcomeMessage.trim() ||
+        !congratulationsMessage.trim()
+      ) {
+        toast.error("Please fill all required fields before proceeding.");
+        return; // Stop navigation
+      }
+    }
+
+    // If validation passes or direction === "back"
     setStep((prev: number) => (direction === "back" ? prev - 1 : prev + 1));
   };
 
-  const handleFileUploadd = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFiles = e.target.files;
-    if (!selectedFiles) return;
+  const handleFileUpload = async (e: any) => {
+    const file = e.target.files?.[0]; // single file
+    if (!file) return;
 
-    for (const file of Array.from(selectedFiles)) {
-      if (!VALID_FILE_TYPES.includes(file.type)) {
-        toast.error("Invalid file type", {
-          description: "Only PNG, JPG, and JPEG are allowed.",
-        });
-        continue;
-      }
+    // ✅ validate type
+    if (!VALID_FILE_TYPES.includes(file.type)) {
+      toast.error("Invalid file type", {
+        description: "Only PNG, JPG, and JPEG are allowed.",
+      });
+      e.target.value = ""; // reset input
+      return;
+    }
 
-      if (file.size > MAX_FILE_SIZE) {
-        toast.error("File too large", {
-          description: "File size must not exceed 10MB.",
-        });
-        continue;
-      }
+    // ✅ validate size
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error("File too large", {
+        description: "File size must not exceed 10MB.",
+      });
+      e.target.value = ""; // reset input
+      return;
     }
 
     try {
       setImageLoading(true);
-      const response :any = await addFileToS3Bucket(selectedFiles[0], "skillsouq");
-
+      const response: any = await addFileToS3Bucket(file, "skillsouq");
       setFormData((prev) => ({ ...prev, courseImage: response.imageUrl }));
     } catch (err) {
       toast.error("Upload failed", { description: "Could not upload file." });
@@ -107,6 +163,89 @@ const StepFive = ({ setStep }: any) => {
 
     e.target.value = "";
   };
+
+  const waitForThumbnail = async (url: string, retries = 10, delay = 2000) => {
+    for (let i = 0; i < retries; i++) {
+      try {
+        const res = await fetch(url, { method: "HEAD" });
+        if (res.ok) return url; // thumbnail exists
+      } catch (err) {
+        console.log("Thumbnail not ready yet, retrying...");
+      }
+      await new Promise((r) => setTimeout(r, delay));
+    }
+    throw new Error("Thumbnail not generated in time");
+  };
+
+  const handleFileUploadVideo = async (e: any) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setVideoProgress(true);
+    try {
+      // Step 1: Create video in Bunny
+      const videoId = await createVideo(file.name);
+
+      // Step 2: Generate upload URL
+      const uploadUrl = `https://video.bunnycdn.com/library/${process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID}/videos/${videoId}`;
+
+      // Step 3: Upload with progress tracking
+      await uploadWithProgress(file, uploadUrl, (percent: any) => {
+        setVideoProgress(true);
+      });
+
+      // Step 4: Generate HLS URL
+      const hlsUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
+      const thumbnailUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg?thumb=0`;
+
+      const readyThumbnail = await waitForThumbnail(thumbnailUrl);
+
+      // Step 5: Save video URL in form state
+      setFormData((prev: any) => ({
+        ...prev,
+        promoVideo: hlsUrl,
+        promoVideoThumbnail: readyThumbnail,
+      }));
+
+      setVideoProgress(false);
+    } catch (error) {
+      console.error("Upload failed:", error);
+      setVideoProgress(false);
+    } finally {
+      e.target.value = ""; // reset input
+      setVideoProgress(false);
+    }
+  };
+
+  const CouponHandler = async () => {
+    try {
+      const response = await getCoupon();
+      setCouponList(response.data.data);
+      setFormData((prev) => ({
+        ...prev,
+        coupons: response.data.data,
+      }));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const onDelete = async (id: string) => {
+    try {
+      const response = await deleteCoupon(id);
+      CouponHandler();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    CouponHandler();
+  }, [formData.promoVideo]);
+
+  useEffect(() => {
+    setFormReady(true);
+}, []);
 
   const handleBack = () => handleSaveAndGo("back");
   const handleNext = () => handleSaveAndGo("next");
@@ -184,8 +323,19 @@ const StepFive = ({ setStep }: any) => {
                   Course Image
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
-                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center">
-                    <Image src={imgIcon} alt="Img Icon" />
+                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
+                    {formData.courseImage ? (
+                      <>
+                        <img
+                          key={formData.courseImage}
+                          src={formData.courseImage}
+                          alt="Img Icon"
+                          className="w-full h-full object-cover rounded-[10px]"
+                        />
+                      </>
+                    ) : (
+                      <Image src={imgIcon} alt="Img Icon" />
+                    )}
                   </div>
                   <div className="flex-1">
                     <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
@@ -194,13 +344,26 @@ const StepFive = ({ setStep }: any) => {
                       guidelines: 750x422 pixels; .jpg, .jpeg,. gif, or .png. no
                       text on the image.
                     </p>
-                    <span className="outline-secondary-button bg-white">
-                      Upload
+                    <span className="outline-secondary-button bg-white cursor-pointer">
+                      {imageLoading ? "Uploading..." : "Upload"}
                     </span>
+                    {formData.courseImage && (
+                      <span
+                        className="text-red-500 bg-white ml-4 cursor-pointer"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            courseImage: null,
+                          }))
+                        }
+                      >
+                        Remove
+                      </span>
+                    )}
                   </div>
                   <input
                     type="file"
-                    onChange={handleFileUpload("courseImage")}
+                    onChange={handleFileUpload}
                     className="hidden"
                   />
                 </label>
@@ -210,9 +373,29 @@ const StepFive = ({ setStep }: any) => {
                   Promotional Video
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
-                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center">
-                    <Image src={videoBtn} alt="Video Icon" />
+                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
+                    {formData?.promoVideoThumbnail && formData?.promoVideo ? (
+                      <>
+                        <img
+                          key={formData?.promoVideoThumbnail}
+                          src={formData?.promoVideoThumbnail}
+                          alt="Img Icon"
+                          className="w-full h-full object-cover rounded-[10px]"
+                        />
+                        {/* Overlay Icon */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Image
+                            src={videoBtn}
+                            alt="Play Icon"
+                            className="w-12 h-12 opacity-80"
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      <Image src={videoBtn} alt="Img Icon" />
+                    )}
                   </div>
+
                   <div className="flex-1">
                     <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
                       Your promo video is a quick and compelling way for
@@ -221,12 +404,26 @@ const StepFive = ({ setStep }: any) => {
                       if your promo video is well-made
                     </p>
                     <span className="outline-secondary-button bg-white">
-                      Upload
+                      {!videoProgress ? "Upload" : "Uploading..."}
                     </span>
+                    {formData.promoVideoThumbnail && (
+                      <span
+                        className="text-red-500 bg-white ml-4 cursor-pointer"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            promoVideoThumbnail: null,
+                            promoVideo: null,
+                          }))
+                        }
+                      >
+                        Remove
+                      </span>
+                    )}
                   </div>
                   <input
                     type="file"
-                    onChange={handleFileUpload("promoVideo")}
+                    onChange={handleFileUploadVideo}
                     className="hidden"
                   />
                 </label>
@@ -270,16 +467,19 @@ const StepFive = ({ setStep }: any) => {
                     Course Description
                   </label>
                   <div className="relative">
-                    <textarea
+                  {formReady && (
+                    <ReactQuill
+                      theme="snow"
                       value={formData.courseDescription}
-                      onChange={handleChange("courseDescription")}
-                      placeholder="Insert your course description"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                    ></textarea>
-
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
-                      100
-                    </span>
+                      onChange={(value) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          courseDescription: value,
+                        }))
+                      }
+                      style={{ height: "160px", marginBottom: "60px" }}
+                    />
+                  )}
                   </div>
                 </div>
                 <div className="mt-4">
@@ -470,51 +670,115 @@ const StepFive = ({ setStep }: any) => {
               </div>
               <div>
                 <div className="border border-[#D6DCD8] rounded-[21px] overflow-hidden">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="bg-[#F4F4F4] text-sm font-medium">
-                        <th className="text-sm text-[#696E6A] font-medium text-left pl-5 py-3">
-                          Sr. no.
-                        </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
-                          Coupon Code
-                        </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
-                          Created On
-                        </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
-                          Discount
-                        </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
-                          Status
-                        </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-center">
-                          Action
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td className="pl-5 text-[#111111] text-base">-</td>
-                        <td className="py-3 text-[#111111] text-base">-</td>
-                        <td className="py-3 text-[#111111] text-base">-</td>
-                        <td className="py-3 text-[#111111] text-base">-</td>
-                        <td className="py-3 text-[#111111] text-base">-</td>
-                        <td className="text-center">
-                          <span className="w-[23px] h-[23px] rounded-full inline-flex justify-center items-center bg-[#0F431F] cursor-pointer transition-colors duration-300 hover:bg-[#275535]">
-                            <span>
-                              <span className="w-[3px] h-[3px] rounded-full bg-[#ffffff] block"></span>
-                              <span className="w-[3px] h-[3px] rounded-full bg-[#ffffff] block my-[1px]"></span>
-                              <span className="w-[3px] h-[3px] rounded-full bg-[#ffffff] block"></span>
-                            </span>
-                          </span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                  {/* Scroll wrapper */}
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-max">
+                      <thead>
+                        <tr className="bg-[#F4F4F4] text-sm font-medium">
+                          <th className="text-sm text-[#696E6A] font-medium text-left pl-5 py-3">
+                            Sr. no.
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-left">
+                            Coupon Code
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-left">
+                            Description
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-left">
+                            Type
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-left">
+                            Value
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-left">
+                            Expiry
+                          </th>
+                          <th className="text-sm text-[#696E6A] font-medium text-center">
+                            Action
+                          </th>
+                        </tr>
+                      </thead>
+
+                      {couponList.length === 0 && (
+                        <tbody>
+                          <tr>
+                            <td className="pl-5 text-[#111111] text-base">-</td>
+                            <td className="py-3 text-[#111111] text-base">-</td>
+                            <td className="py-3 text-[#111111] text-base">-</td>
+                            <td className="py-3 text-[#111111] text-base">-</td>
+                            <td className="py-3 text-[#111111] text-base">-</td>
+                            <td className="py-3 text-[#111111] text-base">-</td>
+                            <td className="text-center">-</td>
+                          </tr>
+                        </tbody>
+                      )}
+
+                      <tbody>
+                        {couponList.length > 0 &&
+                          couponList.map((coupon: any, index) => (
+                            <tr key={coupon._id}>
+                              <td className="py-3 text-[#111111] text-center">
+                                {index + 1}
+                              </td>
+                              <td className="py-3 text-[#111111] text-base">
+                                {coupon.code}
+                              </td>
+                              <td className="py-3 text-[#111111] text-base">
+                                {coupon.description}
+                              </td>
+                              <td className="py-3 text-[#111111] text-base">
+                                {coupon.type}
+                              </td>
+                              <td className="py-3 text-[#111111] text-base">
+                                {coupon.value}
+                              </td>
+                              <td className="py-3 text-[#111111] text-base">
+                                {moment(coupon.expiry).format("DD/MM/YYYY")}
+                              </td>
+                              <td className="text-center relative">
+                                {/* 3 Dots Button */}
+                                <span
+                                  onClick={() => {
+                                    setOpen(!open);
+                                    setCouponId(coupon._id);
+                                  }}
+                                  className="w-[23px] h-[23px] rounded-full inline-flex justify-center items-center bg-[#0F431F] cursor-pointer transition-colors duration-300 hover:bg-[#275535]"
+                                >
+                                  <span>
+                                    <span className="w-[3px] h-[3px] rounded-full bg-white block"></span>
+                                    <span className="w-[3px] h-[3px] rounded-full bg-white block my-[1px]"></span>
+                                    <span className="w-[3px] h-[3px] rounded-full bg-white block"></span>
+                                  </span>
+                                </span>
+
+                                {/* Tooltip Dropdown */}
+                                {open && couponId === coupon._id && (
+                                  <div className="absolute right-20 mt-[-28px] w-20 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                                    <button
+                                      onClick={() => {
+                                        // setOpen(false);
+                                        onDelete(coupon._id);
+                                      }}
+                                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                                    >
+                                      Delete
+                                    </button>
+                                  </div>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
+
                 <div className="text-center mt-5">
-                  <button type="submit" className="outline-secondary-button">
+                  <button
+                    type="submit"
+                    className="outline-secondary-button"
+                    onClick={() => setCoupon(true)}
+                  >
                     Add New Coupon
                   </button>
                 </div>
@@ -598,6 +862,13 @@ const StepFive = ({ setStep }: any) => {
           {/* right section end */}
         </div>
       </div>
+      {Coupon && (
+        <AddNewCouponInstructor
+          isOpen={Coupon}
+          onClose={() => setCoupon(false)}
+          CouponHandler={CouponHandler}
+        />
+      )}
     </>
   );
 };

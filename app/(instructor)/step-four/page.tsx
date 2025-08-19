@@ -265,7 +265,7 @@ const page = () => {
               </p>
 
               <div className="mt-4">
-                <label className="text-sm text-[#111111]">Welcome Message</label>
+                <label className="block text-sm text-secondary mb-1">Welcome Message</label>
                 <div className="relative">
                   <textarea placeholder="Insert your catchy welcome message" className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"></textarea>
 
@@ -275,7 +275,7 @@ const page = () => {
                 </div>
               </div>
               <div className="mt-3">
-                <label className="text-sm text-[#111111]">Congratulations Message</label>
+                <label className="block text-sm text-secondary mb-1">Congratulations Message</label>
                 <div className="relative">
                   <textarea placeholder="Insert your catchy congratulations message" className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"></textarea>
 

@@ -1,6 +1,11 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
+import "quill/dist/quill.snow.css";
+import dynamic from "next/dynamic";
 
 import videoImg from "../../public/video-img-2.png";
 import videoBtn from "../../public/video-btn.svg";
@@ -11,68 +16,58 @@ import filledCircleIcon03 from "../../public/filled-circle-icon-03.svg";
 const STORAGE_KEY = "instructor-step-three";
 
 const StepThree = ({ setStep }: any) => {
-  const handleSaveAndGo = (direction: "back" | "next") => {
-    const learningObjective1 =
-      document
-        .querySelector<HTMLInputElement>("#learningObjective1")
-        ?.value.trim() || "";
-    const learningObjective2 =
-      document
-        .querySelector<HTMLInputElement>("#learningObjective2")
-        ?.value.trim() || "";
-    const requirement1 =
-      document.querySelector<HTMLInputElement>("#requirement1")?.value.trim() ||
-      "";
+  const [formReady, setFormReady] = useState(false);
 
-    // Validate only when going "next"
-    if (direction === "next") {
-      if (!learningObjective1 || !learningObjective2 || !requirement1) {
-        toast("Please fill all required fields before proceeding.");
-        return; // Stop here
-      }
-    }
+  // ✅ all fields in state
+  const [learningObjective1, setLearningObjective1] = useState("");
+  const [learningObjective2, setLearningObjective2] = useState("");
+  const [requirement, setRequirement] = useState(""); // rich text
 
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : {};
-
-    const updatedData = {
-      ...parsed,
-      stepThree: {
-        learningObjective1:
-          document.querySelector<HTMLInputElement>("#learningObjective1")
-            ?.value || "",
-        learningObjective2:
-          document.querySelector<HTMLInputElement>("#learningObjective2")
-            ?.value || "",
-        requirement1:
-          document.querySelector<HTMLInputElement>("#requirement1")?.value ||
-          "",
-      },
-    };
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
-
-    setStep((prev: number) => (direction === "back" ? prev - 1 : prev + 1));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleBack = () => handleSaveAndGo("back");
-  const handleNext = () => handleSaveAndGo("next");
-
-  React.useEffect(() => {
+  // ✅ load saved data on mount
+  useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const data = JSON.parse(saved);
       if (data.stepThree) {
-        document.querySelector<HTMLInputElement>("#learningObjective1")!.value =
-          data.stepThree.learningObjective1 || "";
-        document.querySelector<HTMLInputElement>("#learningObjective2")!.value =
-          data.stepThree.learningObjective2 || "";
-        document.querySelector<HTMLInputElement>("#requirement1")!.value =
-          data.stepThree.requirement1 || "";
+        setLearningObjective1(data.stepThree.learningObjective1 || "");
+        setLearningObjective2(data.stepThree.learningObjective2 || "");
+        setRequirement(data.stepThree.requirement || "");
       }
     }
+    setFormReady(true);
   }, []);
+
+  // ✅ auto-save to localStorage whenever state changes
+  useEffect(() => {
+    if (!formReady) return; // avoid saving before initial load
+    const updatedData = {
+      stepThree: {
+        learningObjective1,
+        learningObjective2,
+        requirement,
+      },
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
+  }, [learningObjective1, learningObjective2, requirement, formReady]);
+
+  // ✅ navigation with validation
+  const handleSaveAndGo = (direction: "back" | "next") => {
+    const cleanRequirement = requirement.replace(/<(.|\n)*?>/g, "").trim();
+
+    if (direction === "next") {
+      if (
+        !learningObjective1.trim() ||
+        !learningObjective2.trim() ||
+        !cleanRequirement
+      ) {
+        toast("Please fill all required fields before proceeding.");
+        return;
+      }
+    }
+
+    setStep((prev: number) => (direction === "back" ? prev - 1 : prev + 1));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <>
@@ -155,10 +150,11 @@ const StepThree = ({ setStep }: any) => {
                 <div className="mt-4 space-y-2">
                   <div className="relative">
                     <input
-                      id="learningObjective1"
+                      value={learningObjective1}
+                      onChange={(e) => setLearningObjective1(e.target.value)}
                       type="text"
-                      placeholder="eg. Define the roles..."
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px]"
+                      placeholder="eg. Define the roles and responsibilities of the python developer"
+                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
@@ -166,10 +162,11 @@ const StepThree = ({ setStep }: any) => {
                   </div>
                   <div className="relative">
                     <input
-                      id="learningObjective2"
+                      value={learningObjective2}
+                      onChange={(e) => setLearningObjective2(e.target.value)}
                       type="text"
-                      placeholder="eg. Define the roles..."
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px]"
+                      placeholder="eg. Identify and manage python developer"
+                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
@@ -189,17 +186,14 @@ const StepThree = ({ setStep }: any) => {
                   barrier for beginners.
                 </p>
                 <div className="mt-4 space-y-2">
-                  <div className="relative">
-                    <input
-                      id="requirement1"
-                      type="text"
-                      placeholder="eg. Basic programming knowledge"
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px]"
+                  {formReady && (
+                    <ReactQuill
+                      theme="snow"
+                      value={requirement}
+                      onChange={setRequirement}
+                      style={{ height: "160px", marginBottom: "60px" }}
                     />
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
-                      100
-                    </span>
-                  </div>
+                  )}
                 </div>
               </div>
             </section>
@@ -452,14 +446,14 @@ const StepThree = ({ setStep }: any) => {
                 <button
                   type="submit"
                   className="outline-secondary-button"
-                  onClick={handleBack}
+                  onClick={() => handleSaveAndGo("back")}
                 >
                   Back
                 </button>
                 <button
                   type="submit"
                   className="primary-button"
-                  onClick={handleNext}
+                  onClick={() => handleSaveAndGo("next")}
                 >
                   Next
                 </button>

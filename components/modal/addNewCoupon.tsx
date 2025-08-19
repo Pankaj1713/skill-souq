@@ -55,7 +55,7 @@ const AddNewCoupon = ({ isOpen, onClose }: IProps) => {
 
             <div className="mt-4">
               <div>
-                <label className="text-sm text-[#111111]">Coupon Code</label>
+                <label className="block text-sm text-secondary mb-1">Coupon Code</label>
                 <div>
                   <input
                     type="text"
@@ -66,7 +66,7 @@ const AddNewCoupon = ({ isOpen, onClose }: IProps) => {
                 </div>
               </div>
                <div className="mt-2">
-                <label className="text-sm text-[#111111]">Discount</label>
+                <label className="block text-sm text-secondary mb-1">Discount</label>
                 <div className="relative">
                   <input
                     type="text"

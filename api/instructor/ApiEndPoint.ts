@@ -1,1 +1,15 @@
 export const GET_CATEGORY = "user/category";
+
+export const ADD_COUPON = "instructor/createCoupon";
+
+export const GET_COUPON = "instructor/couponsList";
+
+export const DELETE_COUPON = "instructor/deleteCoupon";
+
+export const GET_CATEGORY_API = "instructor/catgories";
+
+export const GET_SUB_CATEGORY_API = "instructor/subCatgories";
+
+export const CREATE_COURSE = "instructor/createCourse";
+
+export const GET_DASHBOARD = "instructor/dashboard";

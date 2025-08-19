@@ -4,11 +4,11 @@ import { createPortal } from "react-dom";
 import AddNewCoupon from "@/components/modal/addNewCoupon";
 
 // Dropdown Menu Component (renders outside the table)
-function DropdownMenu({ children, anchorRef, onClose }) {
-  const menuRef = useRef(null);
+function DropdownMenu({ children, anchorRef, onClose }:any) {
+  const menuRef :any = useRef(null);
 
   useEffect(() => {
-    function handleClickOutside(e) {
+    function handleClickOutside(e:any) {
       if (
         menuRef.current &&
         !menuRef.current.contains(e.target) &&
@@ -70,7 +70,7 @@ const Page = () => {
 
         {isVisible && (
           <div className="mt-3">
-            <label className="text-sm text-[#111111]">Course Price</label>
+            <label className="block text-sm text-secondary mb-1">Course Price</label>
             <input
               type="text"
               placeholder="Course Price"
