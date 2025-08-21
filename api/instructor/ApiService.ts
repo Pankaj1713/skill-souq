@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import axiosInstance from "../Instance";
-import { ADD_COUPON, CREATE_COURSE, DELETE_COUPON, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_DASHBOARD, GET_SUB_CATEGORY_API } from "./ApiEndPoint";
+import { ADD_COUPON, CREATE_COURSE, DELETE_COUPON, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_COURSES, GET_DASHBOARD, GET_SUB_CATEGORY_API } from "./ApiEndPoint";
 
 export function getCategory() {
   return axiosInstance.get(GET_CATEGORY);
@@ -67,4 +67,8 @@ export async function createCourses(data: any) {
 
 export async function getDashboard() {
   return axiosInstance.get(GET_DASHBOARD);
+}
+
+export async function getCourses(activeTab:string) {
+  return axiosInstance.get(`${GET_COURSES}?status=${activeTab}`);
 }

@@ -265,7 +265,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
 
                 <Link
-                  href="/dashboard"
+                  href="/instructor/dashboard"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                   hover:text-white hover:bg-primary hover:rounded-md`}
                 >

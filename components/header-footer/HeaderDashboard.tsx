@@ -102,15 +102,6 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 <Image src="/logo.svg" alt="Logo" width={20} height={20} />
                 <span className="font-circular font-bold">SkillSouq</span>
               </Link>
-
-              <div className="relative hidden md:block">
-                <input
-                  type="text"
-                  placeholder="What do you want to learn?"
-                  className="pl-10 pr-4 py-2 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
-                />
-                <FiSearch className="absolute left-3 top-2.5 text-gray-500 dark:text-gray-400" />
-              </div>
             </div>
 
             <div className="md:hidden flex items-center gap-4">
@@ -128,30 +119,40 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
 
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium">
-       
-
                 <Link
-                  href="/courses"
+                  href="/instructor/courses"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/courses" ? "text-primary bg-primary/10" : "text-gray-700"}
+    ${
+      pathname === "/instructor/courses"
+        ? "text-primary bg-primary/10"
+        : "text-gray-700"
+    }
     hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Courses
                 </Link>
 
                 <Link
-                  href="/podcast"
+                  href="/instructor/podcasts"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/podcast" ? "text-primary bg-primary/10" : "text-gray-700"}
+    ${
+      pathname === "/instructor/podcasts"
+        ? "text-primary bg-primary/10"
+        : "text-gray-700"
+    }
     hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Podcast
                 </Link>
 
                 <Link
-                  href="/earnings"
+                  href="/instructor/earnings"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/pricing" ? "text-primary bg-primary/10" : "text-gray-700"}
+    ${
+      pathname === "/instructor/earnings"
+        ? "text-primary bg-primary/10"
+        : "text-gray-700"
+    }
     hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Earnings

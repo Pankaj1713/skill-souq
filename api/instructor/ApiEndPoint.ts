@@ -13,3 +13,5 @@ export const GET_SUB_CATEGORY_API = "instructor/subCatgories";
 export const CREATE_COURSE = "instructor/createCourse";
 
 export const GET_DASHBOARD = "instructor/dashboard";
+
+export const GET_COURSES = "instructor/courseList";
