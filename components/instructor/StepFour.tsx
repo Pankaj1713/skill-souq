@@ -28,6 +28,7 @@ interface Part {
 
 interface Section {
   sectionTitle: string;
+  description: string;
   parts: Part[];
 }
 
@@ -36,6 +37,7 @@ const StepFour = ({ setStep }: any) => {
   const [sections, setSections] = useState<Section[]>([
     {
       sectionTitle: "",
+      description: "",
       parts: [
         {
           title: "",
@@ -70,6 +72,7 @@ const StepFour = ({ setStep }: any) => {
       stepFourData: {
         sections: sections.map((s) => ({
           sectionTitle: s.sectionTitle,
+          description: s.description,
           parts: s.parts.map((p) => ({
             title: p.title,
             description: p.description,
@@ -128,6 +131,7 @@ const StepFour = ({ setStep }: any) => {
       ...sections,
       {
         sectionTitle: "",
+        description: "",
         parts: [
           {
             title: "",
@@ -183,13 +187,6 @@ const StepFour = ({ setStep }: any) => {
     setSections(updated);
   };
 
-  const getPlainText = (html: string) => {
-    if (typeof window === "undefined") return "";
-    const div = document.createElement("div");
-    div.innerHTML = html;
-    return div.textContent || div.innerText || "";
-  };
-
   const handleDescriptionChange = (
     sectionIndex: number,
     partIndex: number,
@@ -199,11 +196,20 @@ const StepFour = ({ setStep }: any) => {
       const updated = [...prev];
       const part = { ...updated[sectionIndex].parts[partIndex] };
 
-      part.description = value; // or getPlainText(value) if you want plain text
+      part.description = value;
 
       updated[sectionIndex].parts[partIndex] = part;
       return updated;
     });
+  };
+
+  const handleDescriptionChangeSection = (
+    sectionIndex: number,
+    value: string
+  ) => {
+    const updated = [...sections];
+    updated[sectionIndex].description = value;
+    setSections(updated);
   };
 
   // --- Validations ---
@@ -319,7 +325,7 @@ const StepFour = ({ setStep }: any) => {
   };
 
   useEffect(() => {
-      setFormReady(true);
+    setFormReady(true);
   }, []);
 
   // --- JSX ---
@@ -389,15 +395,37 @@ const StepFour = ({ setStep }: any) => {
                 </button>
 
                 {/* Section title */}
-                <div className="flex justify-between items-center gap-2">
-                  <h3 className="w-[30%] md:w-[10%] font-bold">Section {si + 1} :</h3>
-                  <input
-                    type="text"
-                    placeholder="Section Title"
-                    className="w-[70%] md:w-[90%] border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
-                    value={section.sectionTitle}
-                    onChange={(e) => handleSectionChange(si, e.target.value)}
-                  />
+                <div className="mb-4">
+                  <div className="flex justify-between items-start gap-2">
+                    <h3 className="w-[30%] md:w-[10%] font-bold">
+                      Section {si + 1} :
+                    </h3>
+                    <div className="w-[70%] md:w-[90%] mb-12">
+                      <input
+                        type="text"
+                        placeholder="Section Title"
+                        className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                        value={section.sectionTitle}
+                        onChange={(e) =>
+                          handleSectionChange(si, e.target.value)
+                        }
+                      />
+                      {formReady && (
+                        <div className="rounded">
+                          <div className="bg-white rounded">
+                            <ReactQuill
+                              value={section.description}
+                              onChange={(value) =>
+                                handleDescriptionChangeSection(si, value)
+                              }
+                              theme="snow"
+                              style={{ height: "160px" }}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Parts */}
@@ -407,11 +435,11 @@ const StepFour = ({ setStep }: any) => {
                     className="border rounded-md p-4 bg-gray-50 relative flex flex-col gap-2"
                   >
                     <button
-                    onClick={() => removePart(si, pi)}
-                  className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
-                >
-                  ✖
-                </button>
+                      onClick={() => removePart(si, pi)}
+                      className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
+                    >
+                      ✖
+                    </button>
 
                     <input
                       type="text"

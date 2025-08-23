@@ -15,3 +15,7 @@ export const CREATE_COURSE = "instructor/createCourse";
 export const GET_DASHBOARD = "instructor/dashboard";
 
 export const GET_COURSES = "instructor/courseList";
+
+export const CREATE_PODCAST = "instructor/createPodcast";
+
+export const GET_COURSE_DETAIL = "home/detail";

@@ -11,7 +11,7 @@ import { getCourses } from "@/api/instructor/ApiService";
 const page = () => {
   const [loading, setLoading] = React.useState(true);
   const [courses, setCourses] = React.useState([]);
-  const [activeTab, setActiveTab] = React.useState("draft");
+  const [activeTab, setActiveTab] = React.useState("active");
 
   const coursesHandler = async () => {
     setLoading(true);

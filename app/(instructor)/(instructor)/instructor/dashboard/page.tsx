@@ -325,7 +325,7 @@ const page = () => {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           {COURSES.map((course) => (
-            <CourseCard course={course} key={course.id} />
+            <CourseCard course={course} key={course.id} link="/instructor/course/1" />
           ))}
         </div>
       </div>

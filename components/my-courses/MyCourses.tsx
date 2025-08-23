@@ -13,7 +13,11 @@ const MyCourses = ({ data, loading }: any) => {
         {loading
           ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
           : data?.map((course: any) => (
-              <CourseCard course={course} key={course._id} />
+              <CourseCard
+                course={course}
+                key={course._id}
+                link={`/instructor/course/${course._id}`}
+              />
             ))}
       </div>
       {!loading && data?.length === 0 && (

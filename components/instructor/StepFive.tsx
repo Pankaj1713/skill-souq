@@ -51,6 +51,8 @@ const StepFive = ({ setStep }: any) => {
     welcomeMessage: "",
     congratulationsMessage: "",
     coupons: [],
+    weeklyStudy: "",
+    courseDuration: "",
   });
 
   // Load saved data on mount
@@ -85,7 +87,6 @@ const StepFive = ({ setStep }: any) => {
 
   const handleSaveAndGo = (direction: "back" | "next") => {
     if (direction === "next") {
-
       const {
         courseImage,
         promoVideo,
@@ -100,9 +101,13 @@ const StepFive = ({ setStep }: any) => {
         price,
         welcomeMessage,
         congratulationsMessage,
+        weeklyStudy,
+        courseDuration,
       } = formData;
 
-      const cleanRequirement = courseDescription.replace(/<(.|\n)*?>/g, "").trim();
+      const cleanRequirement = courseDescription
+        .replace(/<(.|\n)*?>/g, "")
+        .trim();
 
       if (
         !courseImage ||
@@ -117,7 +122,9 @@ const StepFive = ({ setStep }: any) => {
         !currency.trim() ||
         !price.trim() ||
         !welcomeMessage.trim() ||
-        !congratulationsMessage.trim()
+        !congratulationsMessage.trim() ||
+        !weeklyStudy ||
+        !courseDuration
       ) {
         toast.error("Please fill all required fields before proceeding.");
         return; // Stop navigation
@@ -245,7 +252,7 @@ const StepFive = ({ setStep }: any) => {
 
   useEffect(() => {
     setFormReady(true);
-}, []);
+  }, []);
 
   const handleBack = () => handleSaveAndGo("back");
   const handleNext = () => handleSaveAndGo("next");
@@ -467,19 +474,19 @@ const StepFive = ({ setStep }: any) => {
                     Course Description
                   </label>
                   <div className="relative">
-                  {formReady && (
-                    <ReactQuill
-                      theme="snow"
-                      value={formData.courseDescription}
-                      onChange={(value) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          courseDescription: value,
-                        }))
-                      }
-                      style={{ height: "160px", marginBottom: "60px" }}
-                    />
-                  )}
+                    {formReady && (
+                      <ReactQuill
+                        theme="snow"
+                        value={formData.courseDescription}
+                        onChange={(value) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            courseDescription: value,
+                          }))
+                        }
+                        style={{ height: "160px", marginBottom: "60px" }}
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="mt-4">
@@ -591,6 +598,34 @@ const StepFive = ({ setStep }: any) => {
                             d="M19 9l-7 7-7-7"
                           />
                         </svg>
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                      <input
+                        type="number"
+                        placeholder="Weekly Study"
+                        value={formData.weeklyStudy}
+                        onChange={handleChange("weeklyStudy")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      />
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        Hour
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                      <input
+                        type="number"
+                        placeholder="Course Duration"
+                        value={formData.courseDuration}
+                        onChange={handleChange("courseDuration")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      />
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        Week
                       </div>
                     </div>
                   </div>

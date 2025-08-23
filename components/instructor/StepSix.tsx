@@ -119,6 +119,7 @@ const StepSix = ({ setStep }: any) => {
   function convertSections(sections: any) {
     return sections.map((sec: any, index: any) => ({
       title: sec.sectionTitle || `Week ${index + 1}`,
+      description: sec.description,
       syllabus: sec.parts.map((part: any) => {
         return {
           thumbnail: part.thumbnail,
@@ -171,6 +172,8 @@ const StepSix = ({ setStep }: any) => {
       level: stepFive?.level || "",
       welcomeMessage: stepFive?.welcomeMessage || "",
       congratsMessage: stepFive?.congratulationsMessage || "",
+      weeklyStudy: stepFive?.weeklyStudy || "",
+      courseDuration: stepFive?.courseDuration || "",
       coupons: stepFive?.coupons.map((q: any) => q._id) || [], // if added later
       assementDuration: stepSix?.assessmentDuration || 0,
       assessment: (stepSix?.questions || [])
@@ -185,12 +188,16 @@ const StepSix = ({ setStep }: any) => {
     try {
       const response = await createCourses(payload);
       toast.success("Course created successfully!");
+      localStorage.removeItem("instructor-step-six");
+      localStorage.removeItem("instructor-step-five");
+      localStorage.removeItem("instructor-step-four");
+      localStorage.removeItem("instructor-step-three");
+      localStorage.removeItem("instructor-step-one");
+      setStep(1);
     } catch (error: any) {
       console.log(error);
       toast.error(error?.response?.data?.message || "Something went wrong");
     }
-
-    console.log("Final Payload: ", payload);
 
     // Example: send to API
     // await axios.post("/api/courses", payload);
@@ -248,13 +255,18 @@ const StepSix = ({ setStep }: any) => {
                 <label className="block text-sm text-secondary mb-1">
                   Assessment Duration
                 </label>
-                <input
-                  type="number"
-                  placeholder="Enter duration"
-                  value={formData.assessmentDuration}
-                  onChange={handleDurationChange}
-                  className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] focus:outline-none focus:border focus:border-primary text-[#111111]"
-                />
+                <div className="relative">
+                  <input
+                    type="number"
+                    placeholder="Enter duration"
+                    value={formData.assessmentDuration}
+                    onChange={handleDurationChange}
+                    className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] focus:outline-none focus:border focus:border-primary text-[#111111]"
+                  />
+                  <div className="pointer-events-none absolute inset-y-0 right-8 flex items-center px-4 text-gray-700">
+                    Minutes
+                  </div>
+                </div>
               </div>
             </div>
           </section>
