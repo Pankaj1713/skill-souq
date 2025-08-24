@@ -1,23 +1,48 @@
 import React from "react";
+import { cookies } from "next/headers";
 
-import CoursesBanner from "../../../components/courses/CoursesBanner";
-import CourseSection from "../../../components/courses/CoursesSection";
-import CourseRangeSection from "../../../components/courses/CoursesRange";
-import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
+import Courses from "@/components/courses/Courses";
 
-const Courses = () => {
+const page = async ({ searchParams }: any) => {
+  const cookieStore: any = cookies();
+  const token = cookieStore.get("token")?.value;
+
+  const headers = {
+    token: token ? `${token}` : "",
+    "Content-Type": "application/json",
+  };
+  const { page = "1" } = searchParams;
+  const pageNumber = typeof page === "string" ? parseInt(page) : 1;
+
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}home/list?limit=1&page=${pageNumber-1}`,
+    {
+      cache: "no-store",
+      headers,
+    }
+  );
+  const data = await response.json();
+
+  const category = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}home/catgories`,
+    {
+      cache: "no-store",
+      headers,
+    }
+  );
+  const categoryData = await category.json();
+
   return (
     <div>
-      <div>
-        <CoursesBanner />
-      </div>
-      <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        <CourseSection />
-      </div>
-      <CourseRangeSection />
-      <JoinForFreeToday />
+      <Courses
+        data={data.data}
+        totalCount={data?.totalRecords}
+        pageNumber={page}
+        category={categoryData.data}
+        callApi={false}
+      />
     </div>
   );
 };
 
-export default Courses;
+export default page;

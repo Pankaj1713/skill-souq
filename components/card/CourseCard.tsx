@@ -13,6 +13,7 @@ interface CourseCardProps {
 }
 
 const CourseCard = ({ course,link }: CourseCardProps) => {
+  console.log("course", course);
   return (
     <Link href={link} className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900">
       <img

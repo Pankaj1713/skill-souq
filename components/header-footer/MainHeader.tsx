@@ -11,19 +11,25 @@ import Cookies from "js-cookie";
 
 import { Language } from "../../app/assets/svg";
 import { Cart } from "../../app/assets/svg";
+import { CartWhite } from "../../app/assets/svg";
 import { Dark } from "../../app/assets/svg";
 import { Button } from "../ui/button";
 import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
+import { useLocalGetItem } from "@/lib/localStorage";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
-  const [token, setToken] = useState(tokenValue);
+  const pathname = usePathname();
   const router = useRouter();
+  const getItem = useLocalGetItem();
+  const [token, setToken] = useState(tokenValue);
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const pathname = usePathname();
+  const [fullName, setFullName] = useState("");
+  const [image, setImage] = useState("");
+
   const { isLoggedInValue } = useAppSelector((state) => state.auth);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
@@ -65,6 +71,20 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     }
   };
 
+  useEffect(() => {
+    const loggedIn: any = getItem("loggedIn") || false;
+    if (loggedIn || isLoggedInValue) {
+      const userDetails = (getItem("userDetails") as {
+        name: string;
+        email: string;
+        image: string;
+      }) || { name: "", email: "", image: "" };
+
+      setImage(userDetails?.image);
+      setFullName(userDetails.name);
+    }
+  }, [isLoggedInValue]);
+
   const logoutUser = async () => {
     localStorage.clear();
     Object.keys(Cookies.get()).forEach((cookieName) => {
@@ -79,6 +99,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       console.error("Logout error:", error);
     }
   };
+
+  const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
 
   return (
     <header
@@ -113,7 +135,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               </div>
             </div>
 
-            <div className="md:hidden flex items-center gap-4">
+            {/* <div className="md:hidden flex items-center gap-4">
               <button onClick={toggleDarkMode}>
                 {isDark ? (
                   <MdOutlineLightMode size={22} title="Light mode" />
@@ -124,15 +146,19 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               <button onClick={() => setMenuOpen(!menuOpen)}>
                 {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
               </button>
-            </div>
+            </div> */}
 
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium">
                 <Link
                   href="/podcast"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/podcast" ? "text-primary bg-primary/10" : "text-gray-700"}
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                   ${
+                     pathname === "/podcast"
+                       ? "text-primary bg-primary/10"
+                       : "text-gray-700"
+                   }
+                   hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Podcast
                 </Link>
@@ -140,8 +166,12 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/courses"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/courses" ? "text-primary bg-primary/10" : "text-gray-700"}
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                    ${
+                      pathname === "/courses"
+                        ? "text-primary bg-primary/10"
+                        : "text-gray-700"
+                    }
+                   hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Courses
                 </Link>
@@ -149,29 +179,33 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/pricing"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/pricing" ? "text-primary bg-primary/10" : "text-gray-700"}
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                    ${
+                      pathname === "/pricing"
+                        ? "text-primary bg-primary/10"
+                        : "text-gray-700"
+                    }
+                   hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Pricing
                 </Link>
 
-                <button onClick={toggleDarkMode}>
+                {/* <button onClick={toggleDarkMode}>
                   {isDark ? (
                     <MdOutlineLightMode size={22} title="Light mode" />
                   ) : (
                     <MdOutlineDarkMode size={22} title="Dark mode" />
                   )}
-                </button>
+                </button> */}
 
                 {<Link href={token ? "/cart" : "/login"}>{Cart}</Link>}
-                <div
+                {/* <div
                   className="relative cursor-pointer"
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                 >
                   {Language}
-                </div>
+                </div> */}
 
-                {!token ? (
+                {!token && (
                   <Button
                     variant="primary"
                     className="px-8 py-4"
@@ -181,14 +215,27 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   >
                     Get Started
                   </Button>
-                ) : (
-                  <Button
-                    variant="primary"
-                    className="px-8 py-4"
-                    onClick={logoutUser}
-                  >
-                    Log out
-                  </Button>
+                )}
+                {token && (
+                  <div className="hidden md:flex items-center gap-2 cursor-pointer">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt="User Profile"
+                        className="w-8 h-8 rounded-full"
+                      />
+                    ) : (
+                      <div
+                        className={`w-8 h-8 mx-auto rounded-full ${
+                          isScrolled
+                            ? "bg-primary text-white"
+                            : "bg-primary text-white"
+                        } flex items-center justify-center text-xl font-semibold`}
+                      >
+                        {getInitial(fullName)}
+                      </div>
+                    )}
+                  </div>
                 )}
               </nav>
             </div>
@@ -263,7 +310,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   Pricing
                 </Link>
 
-
                 <Link
                   href="/instructor/dashboard"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
@@ -271,26 +317,29 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 >
                   Switch to Instructor
                 </Link>
-
               </nav>
 
-              <Link href="/cart">
-                <FiShoppingCart
-                  size={22}
-                  className="cursor-pointer"
-                  color="white"
-                />
-              </Link>
+              <Link href="/cart">{CartWhite}</Link>
 
-              <Button
-                variant="primary"
-                className={`px-8 py-4 ${
-                  isScrolled ? "bg-[#13311d]" : "bg-primary"
-                }`}
-                onClick={logoutUser}
-              >
-                Log out
-              </Button>
+              <div className="hidden md:flex items-center gap-2 cursor-pointer">
+                {image ? (
+                  <img
+                    src={image}
+                    alt="User Profile"
+                    className="w-8 h-8 rounded-full"
+                  />
+                ) : (
+                  <div
+                    className={`w-8 h-8 mx-auto rounded-full ${
+                      isScrolled
+                        ? "bg-white text-primary"
+                        : "bg-primary text-white"
+                    } flex items-center justify-center text-xl font-semibold`}
+                  >
+                    {getInitial(fullName)}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

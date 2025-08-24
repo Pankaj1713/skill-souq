@@ -8,10 +8,10 @@ import Requirements from "./Requirements";
 import Educator from "./Educator";
 import Review from "./Review";
 import WhyToLearn from "./WhyToLearn";
-import CourseRangeSection from "../courses/CoursesRange";
 import CourseOutline from "./CourseOutline";
+import CourseSection from "../home/CourseSection";
 
-const CourseTabs = () => {
+const CourseTabs = ({data}:any) => {
   const [activeTab, setActiveTab] = useState("course-detail");
 
   const detailRef = useRef<HTMLDivElement>(null);
@@ -122,15 +122,15 @@ const CourseTabs = () => {
           <>
             <div>
               <div ref={detailRef}>
-                <CourseDetail />
+                <CourseDetail data={data}/>
               </div>
 
               <div ref={outlineRef} className="pt-14">
-                <CourseOutline />
+                <CourseOutline data={data}/>
               </div>
 
               <div ref={requirementsRef} className="pt-14">
-                <Requirements />
+                <Requirements data={data}/>
               </div>
 
               <div ref={educatorRef} className="pt-14">
@@ -142,13 +142,13 @@ const CourseTabs = () => {
               </div>
             </div>
             <div className="pt-14">
-            <WhyToLearn />
+              <WhyToLearn />
             </div>
           </>
         </Tabs>
       </div>
       <div className="pt-14">
-      <CourseRangeSection />
+        <CourseSection />
       </div>
     </div>
   );

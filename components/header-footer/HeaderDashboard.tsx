@@ -10,22 +10,25 @@ import Image from "next/image";
 import Cookies from "js-cookie";
 
 import { Language } from "../../app/assets/svg";
-import { Cart } from "../../app/assets/svg";
 import { Dark } from "../../app/assets/svg";
 import { Button } from "../ui/button";
 import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
+import { useLocalGetItem } from "@/lib/localStorage";
 
 const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
-  const [token, setToken] = useState(tokenValue);
+  const getItem = useLocalGetItem();
   const router = useRouter();
+  const pathname = usePathname();
+  const [token, setToken] = useState(tokenValue);
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const pathname = usePathname();
   const { isLoggedInValue } = useAppSelector((state) => state.auth);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [image, setImage] = useState("");
 
   useEffect(() => {
     if (tokenValue) {
@@ -80,6 +83,22 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
     }
   };
 
+  useEffect(() => {
+    const loggedIn: any = getItem("loggedIn") || false;
+    if (loggedIn || isLoggedInValue) {
+      const userDetails = (getItem("userDetails") as {
+        name: string;
+        email: string;
+        image: string;
+      }) || { name: "", email: "", image: "" };
+
+      setImage(userDetails?.image);
+      setFullName(userDetails.name);
+    }
+  }, [isLoggedInValue]);
+
+  const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
+
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white px-4 ${
@@ -122,12 +141,12 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/instructor/courses"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${
-      pathname === "/instructor/courses"
-        ? "text-primary bg-primary/10"
-        : "text-gray-700"
-    }
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                      ${
+                        pathname === "/instructor/courses"
+                          ? "text-primary bg-primary/10"
+                          : "text-gray-700"
+                      }
+                      hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Courses
                 </Link>
@@ -135,12 +154,12 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/instructor/podcasts"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${
-      pathname === "/instructor/podcasts"
-        ? "text-primary bg-primary/10"
-        : "text-gray-700"
-    }
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                        ${
+                          pathname === "/instructor/podcasts"
+                            ? "text-primary bg-primary/10"
+                            : "text-gray-700"
+                        }
+                        hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Podcast
                 </Link>
@@ -148,12 +167,12 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/instructor/earnings"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${
-      pathname === "/instructor/earnings"
-        ? "text-primary bg-primary/10"
-        : "text-gray-700"
-    }
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                        ${
+                          pathname === "/instructor/earnings"
+                            ? "text-primary bg-primary/10"
+                            : "text-gray-700"
+                        }
+                        hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Earnings
                 </Link>
@@ -161,29 +180,32 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 <Link
                   href="/"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-    ${pathname === "/" ? "text-primary bg-primary/10" : "text-gray-700"}
-    hover:text-white hover:bg-primary hover:rounded-md`}
+                        ${
+                          pathname === "/"
+                            ? "text-primary bg-primary/10"
+                            : "text-gray-700"
+                        }
+                        hover:text-white hover:bg-primary hover:rounded-md`}
                 >
                   Switch to Learner
                 </Link>
 
-                <button onClick={toggleDarkMode}>
+                {/* <button onClick={toggleDarkMode}>
                   {isDark ? (
                     <MdOutlineLightMode size={22} title="Light mode" />
                   ) : (
                     <MdOutlineDarkMode size={22} title="Dark mode" />
                   )}
-                </button>
+                </button> */}
 
-                {<Link href={token ? "/cart" : "/login"}>{Cart}</Link>}
-                <div
+                {/* <div
                   className="relative cursor-pointer"
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                 >
                   {Language}
-                </div>
+                </div> */}
 
-                {!token ? (
+                {!token && (
                   <Button
                     variant="primary"
                     className="px-8 py-4"
@@ -193,14 +215,28 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                   >
                     Get Started
                   </Button>
-                ) : (
-                  <Button
-                    variant="primary"
-                    className="px-8 py-4"
-                    onClick={logoutUser}
-                  >
-                    Log out
-                  </Button>
+                )}
+
+                {token && (
+                  <div className="hidden md:flex items-center gap-2 cursor-pointer">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt="User Profile"
+                        className="w-8 h-8 rounded-full"
+                      />
+                    ) : (
+                      <div
+                        className={`w-8 h-8 mx-auto rounded-full ${
+                          isScrolled
+                            ? "bg-primary text-white"
+                            : "bg-primary text-white"
+                        } flex items-center justify-center text-xl font-semibold`}
+                      >
+                        {getInitial(fullName)}
+                      </div>
+                    )}
+                  </div>
                 )}
               </nav>
             </div>

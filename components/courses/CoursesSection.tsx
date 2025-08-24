@@ -1,14 +1,88 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import COURSES from "../common/common";
 import CourseCard from "../card/CourseCard";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import CardLoader from "../loader/CardLoader";
+import { getCourses } from "@/api/user/ApiService";
+import { useRouter } from "next/navigation";
 
-export default function   CourseSection() {
+export default function CourseSectionDetail({
+  data,
+  totalCount,
+  pageNumber,
+  category,
+  callApi,
+}: any) {
+  const router = useRouter();
+  const [call, setCall] = useState(callApi);
+  const [courseData, setCourseData] = useState(data);
+  const [loading, setLoading] = useState(false);
+  const [categoryId, setCategoryId] = useState("");
+  const [totalCountValue, setTotalCountValue] = useState(totalCount);
+  const [currentPage, setCurrentPage] = useState(pageNumber);
+  const [totalPages, setTotalPages] = useState(Math.ceil(totalCount / 1));
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedRating, setSelectedRating] = useState("4.5 and above");
+  const [selectedRating, setSelectedRating] = useState("All");
   const [selectedPricing, setSelectedPricing] = useState("All");
+
+  const handlePageChange = (page: number) => {
+    if (!call) {
+      router.push(`/courses?page=${page}`);
+    } else {
+      setCurrentPage(page);
+    }
+  };
+
+  const coursesHandler = async () => {
+    setLoading(true);
+    try {
+      const response = await getCourses({
+        page: currentPage,
+        category: categoryId,
+      });
+      console.log(response.data.data);
+      setCourseData(response.data.data);
+      setTotalCountValue(response.data.totalRecords);
+      setTotalPages(Math.ceil(response.data.totalRecords / 1));
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    setCurrentPage(pageNumber);
+  }, [pageNumber]);
+
+  useEffect(() => {
+    setCourseData(data);
+    setTotalCountValue(totalCount);
+    setTotalPages(Math.ceil(totalCount / 1));
+  }, [data]);
+
+  useEffect(() => {
+    if (
+      selectedCategory == "All" &&
+      selectedRating == "All" &&
+      selectedPricing == "All" &&
+      !call
+    ) {
+      return;
+    } else {
+      setCall(true);
+      coursesHandler();
+    }
+  }, [selectedCategory, selectedRating, selectedPricing, currentPage]);
 
   return (
     <div className="p-6 md:p-12 dark:bg-gray-900">
@@ -19,17 +93,33 @@ export default function   CourseSection() {
               Courses Category
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-l border-[#DCE3DD] dark:border-gray-700 px-2">
-              {["All", "Academics", "Finance"].map((category) => (
+              {[
+                {
+                  _id: "",
+                  name: "All",
+                  logo: "",
+                  isDeleted: false,
+                  order: 0,
+                  __v: 0,
+                  createdAt: "",
+                  updatedAt: "",
+                },
+                ...category,
+              ].map((category) => (
                 <li
-                  key={category}
+                  key={category.name}
                   className={`cursor-pointer hover:underline ${
-                    selectedCategory === category
+                    selectedCategory === category.name
                       ? "text-primary font-bold"
                       : ""
                   }`}
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => {
+                    setSelectedCategory(category.name);
+                    setCategoryId(category._id);
+                    setCurrentPage(1);
+                  }}
                 >
-                  {category}
+                  {category.name}
                 </li>
               ))}
             </ul>
@@ -40,14 +130,12 @@ export default function   CourseSection() {
               Ratings
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-l border-[#DCE3DD] dark:border-gray-700 px-2">
-              {["4.5 and above", "4.0 and above", "3.5 and above"].map(
+              {["All", "4.5 and above", "4.0 and above", "3.5 and above"].map(
                 (rating) => (
                   <li
                     key={rating}
                     className={`cursor-pointer hover:underline ${
-                      selectedRating === rating
-                        ? "text-primary font-bold"
-                        : ""
+                      selectedRating === rating ? "text-primary font-bold" : ""
                     }`}
                     onClick={() => setSelectedRating(rating)}
                   >
@@ -83,40 +171,68 @@ export default function   CourseSection() {
           <div>
             <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
               <h2 className="text-2xl md:text-4xl font-medium">
-                Top Rated Courses
+                {selectedCategory} Courses ({totalCountValue})
               </h2>
-              <Link
-                href="#"
-                className="text-green-700 dark:text-green-400 font-medium hover:underline text-sm sm:text-base"
-              >
-                See all
-              </Link>
+     
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {COURSES?.map((course: any) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
+              {loading
+                ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
+                    <CardLoader key={course} />
+                  ))
+                : courseData?.map((course: any) => (
+                    <CourseCard
+                      key={course._id}
+                      course={course}
+                      link={`/course/${course._id}`}
+                    />
+                  ))}
             </div>
           </div>
 
-          <div>
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-              <h2 className="text-2xl md:text-4xl font-medium">
-                Finance Courses
-              </h2>
-              <Link
-                href="#"
-                className="text-green-700 dark:text-green-400 font-medium hover:underline text-sm sm:text-base"
-              >
-                See all
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {COURSES?.map((course: any) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          </div>
+          <Pagination className="w-full">
+            <PaginationContent className="w-full flex justify-between items-center my-4">
+              <PaginationItem className="border border-[#E5E5E5] rounded-lg">
+                <button
+                  onClick={() => handlePageChange(+currentPage - 1)}
+                  disabled={currentPage <= 1}
+                >
+                  <PaginationPrevious className="px-3" />
+                </button>
+              </PaginationItem>
+
+              <div className="flex gap-2">
+                {[...Array(totalPages)]?.map((_, i) => {
+                  const pageNum = i + 1;
+                  return (
+                    <PaginationItem key={pageNum}>
+                      <button onClick={() => handlePageChange(pageNum - 0)}>
+                        <PaginationLink
+                          isActive={pageNum == currentPage}
+                          className={`border border-primary hover:bg-[#547f4d] hover:text-white rounded-lg text-primary ${
+                            pageNum == currentPage
+                              ? "bg-primary text-white"
+                              : ""
+                          }`}
+                        >
+                          {pageNum}
+                        </PaginationLink>
+                      </button>
+                    </PaginationItem>
+                  );
+                })}
+              </div>
+
+              <PaginationItem className="border border-[#E5E5E5] rounded-lg">
+                <button
+                  onClick={() => handlePageChange(+currentPage + 1)}
+                  disabled={currentPage >= totalPages}
+                >
+                  <PaginationNext className="px-3" />
+                </button>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </div>
       </div>
     </div>
