@@ -153,8 +153,6 @@ const StepSix = ({ setStep }: any) => {
     const stepSixRaw = localStorage.getItem("instructor-step-six");
     const stepSix = stepSixRaw ? JSON.parse(stepSixRaw).stepSixData : {};
 
-    console.log("stepSix?.questions", stepFour);
-
     const payload = {
       title: stepFive?.courseTitle || "",
       description: stepFive?.courseDescription || "",

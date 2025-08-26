@@ -12,19 +12,24 @@ interface CourseCardProps {
   link: string;
 }
 
-const CourseCard = ({ course,link }: CourseCardProps) => {
+const CourseCard = ({ course, link }: CourseCardProps) => {
   console.log("course", course);
   return (
-    <Link href={link} className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900">
+    <Link
+      href={link}
+      className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900 w-[260px] md:w-[375px] snap-start shrink-0"
+    >
       <img
         src={course?.courseImages?.[0]}
         alt={course?.title}
         className="w-full h-48 object-cover"
       />
-      <div className="p-4 space-y-1">
+      <div className="p-4">
         <h3 className="font-semibold text-lg ">{course?.title}</h3>
-        <p className="text-textGray text-sm">{course?.author}</p>
-        <p className="text-primary text-lg font-semibold">{course?.currency}{" "}{course?.price}</p>
+        <p className="text-textGray text-sm">{course?.instructor?.name}</p>
+        <p className="text-primary text-lg font-semibold !mt-2">
+          {course?.currency} {course?.price}
+        </p>
         <div className="flex justify-between">
           <div className="flex items-center text-sm text-gray-700 gap-1">
             <FaStar className="text-primary" />

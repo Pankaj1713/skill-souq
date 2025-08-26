@@ -1,8 +1,7 @@
 import React from 'react'
-
 import Image from 'next/image';
-import infoIcon from "../../../../public/info-icon.svg";
 
+import infoIcon from "../../../public/info-icon.svg";
 
 const page = () => {
   return (

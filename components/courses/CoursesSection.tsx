@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 import CourseCard from "../card/CourseCard";
 import {
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/pagination";
 import CardLoader from "../loader/CardLoader";
 import { getCourses } from "@/api/user/ApiService";
-import { useRouter } from "next/navigation";
+import emptyImage from "@/app/assets/images/empty.svg";
 
 export default function CourseSectionDetail({
   data,
@@ -29,7 +30,7 @@ export default function CourseSectionDetail({
   const [categoryId, setCategoryId] = useState("");
   const [totalCountValue, setTotalCountValue] = useState(totalCount);
   const [currentPage, setCurrentPage] = useState(pageNumber);
-  const [totalPages, setTotalPages] = useState(Math.ceil(totalCount / 1));
+  const [totalPages, setTotalPages] = useState(Math.ceil(totalCount / 12));
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedRating, setSelectedRating] = useState("All");
   const [selectedPricing, setSelectedPricing] = useState("All");
@@ -52,7 +53,7 @@ export default function CourseSectionDetail({
       console.log(response.data.data);
       setCourseData(response.data.data);
       setTotalCountValue(response.data.totalRecords);
-      setTotalPages(Math.ceil(response.data.totalRecords / 1));
+      setTotalPages(Math.ceil(response.data.totalRecords / 12));
       setLoading(false);
     } catch (error) {
       console.log(error);
@@ -67,7 +68,7 @@ export default function CourseSectionDetail({
   useEffect(() => {
     setCourseData(data);
     setTotalCountValue(totalCount);
-    setTotalPages(Math.ceil(totalCount / 1));
+    setTotalPages(Math.ceil(totalCount / 12));
   }, [data]);
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function CourseSectionDetail({
   }, [selectedCategory, selectedRating, selectedPricing, currentPage]);
 
   return (
-    <div className="p-6 md:p-12 dark:bg-gray-900">
+    <div className="p-6 md:py-12 px-8 dark:bg-gray-900">
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
         <aside className="lg:col-span-1 space-y-6">
           <div>
@@ -168,71 +169,83 @@ export default function CourseSectionDetail({
 
         <div className="lg:col-span-4 space-y-16">
           {/* Top Rated Courses */}
-          <div>
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-              <h2 className="text-2xl md:text-4xl font-medium">
-                {selectedCategory} Courses ({totalCountValue})
-              </h2>
-     
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {loading
-                ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
-                    <CardLoader key={course} />
-                  ))
-                : courseData?.map((course: any) => (
-                    <CourseCard
-                      key={course._id}
-                      course={course}
-                      link={`/course/${course._id}`}
-                    />
-                  ))}
-            </div>
-          </div>
-
-          <Pagination className="w-full">
-            <PaginationContent className="w-full flex justify-between items-center my-4">
-              <PaginationItem className="border border-[#E5E5E5] rounded-lg">
-                <button
-                  onClick={() => handlePageChange(+currentPage - 1)}
-                  disabled={currentPage <= 1}
-                >
-                  <PaginationPrevious className="px-3" />
-                </button>
-              </PaginationItem>
-
-              <div className="flex gap-2">
-                {[...Array(totalPages)]?.map((_, i) => {
-                  const pageNum = i + 1;
-                  return (
-                    <PaginationItem key={pageNum}>
-                      <button onClick={() => handlePageChange(pageNum - 0)}>
-                        <PaginationLink
-                          isActive={pageNum == currentPage}
-                          className={`border border-primary hover:bg-[#547f4d] hover:text-white rounded-lg text-primary ${
-                            pageNum == currentPage
-                              ? "bg-primary text-white"
-                              : ""
-                          }`}
-                        >
-                          {pageNum}
-                        </PaginationLink>
-                      </button>
-                    </PaginationItem>
-                  );
-                })}
+          {courseData?.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
+                <h2 className="text-2xl md:text-4xl font-medium">
+                  {selectedCategory} Courses ({totalCountValue})
+                </h2>
               </div>
+              <div className="flex gap-4 flex-wrap">
+                {loading
+                  ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
+                      <CardLoader key={course} />
+                    ))
+                  : courseData?.map((course: any) => (
+                      <CourseCard
+                        key={course._id}
+                        course={course}
+                        link={`/course/${course._id}`}
+                      />
+                    ))}
+              </div>
+            </div>
+          )}
 
-              <PaginationItem className="border border-[#E5E5E5] rounded-lg">
-                <button
-                  onClick={() => handlePageChange(+currentPage + 1)}
-                  disabled={currentPage >= totalPages}
-                >
-                  <PaginationNext className="px-3" />
-                </button>
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
+          {!loading && courseData?.length === 0 && (
+            <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">
+              <Image src={emptyImage} alt="empty" width={164} height={160} />
+              <h1 className="mx-auto text-3xl font-bold text-secondary">
+                No Data Found
+              </h1>
+            </div>
+          )}
+
+          {courseData?.length > 0 && (
+            <Pagination className="w-full">
+              <PaginationContent className="w-full flex justify-between items-center my-4">
+                <PaginationItem className="border border-[#E5E5E5] rounded-lg">
+                  <button
+                    onClick={() => handlePageChange(+currentPage - 1)}
+                    disabled={currentPage <= 1}
+                  >
+                    <PaginationPrevious className="px-3" />
+                  </button>
+                </PaginationItem>
+
+                <div className="flex gap-2">
+                  {[...Array(totalPages)]?.map((_, i) => {
+                    const pageNum = i + 1;
+                    return (
+                      <PaginationItem key={pageNum}>
+                        <button onClick={() => handlePageChange(pageNum - 0)}>
+                          <PaginationLink
+                            isActive={pageNum == currentPage}
+                            className={`border border-primary hover:bg-[#547f4d] hover:text-white rounded-lg text-primary ${
+                              pageNum == currentPage
+                                ? "bg-primary text-white"
+                                : ""
+                            }`}
+                          >
+                            {pageNum}
+                          </PaginationLink>
+                        </button>
+                      </PaginationItem>
+                    );
+                  })}
+                </div>
+
+                <PaginationItem className="border border-[#E5E5E5] rounded-lg">
+                  <button
+                    onClick={() => handlePageChange(+currentPage + 1)}
+                    disabled={currentPage >= totalPages}
+                  >
+                    <PaginationNext className="px-3" />
+                  </button>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
         </div>
       </div>
     </div>

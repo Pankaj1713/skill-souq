@@ -9,7 +9,7 @@ const MyCourses = ({ data, loading }: any) => {
   console.log("data", data);
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
         {loading
           ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
           : data?.map((course: any) => (
@@ -24,7 +24,7 @@ const MyCourses = ({ data, loading }: any) => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="mx-auto text-3xl font-bold text-secondary">
-            No result Found
+            No Data Found
           </h1>
         </div>
       )}

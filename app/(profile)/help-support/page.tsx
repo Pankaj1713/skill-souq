@@ -4,7 +4,7 @@ import { useState } from 'react';
 import React from 'react';
 
 // ✅ Renamed from 'page' to 'AccordionItem'
-const AccordionItem = ({ title, content, isOpen, onToggle }) => {
+const AccordionItem = ({ title, content, isOpen, onToggle }:any) => {
   return (
     <div className="bg-white border border-gray-200 rounded-lg">
       <button
@@ -34,10 +34,10 @@ const AccordionItem = ({ title, content, isOpen, onToggle }) => {
 };
 
 export default function Accordion() {
-  const [openItems, setOpenItems] = useState({ 0: true });
+  const [openItems, setOpenItems] = useState<any>({ 0: true });
 
-  const toggleItem = (index) => {
-    setOpenItems(prev => ({
+  const toggleItem = (index:any) => {
+    setOpenItems((prev:any) => ({
       ...prev,
       [index]: !prev[index]
     }));
@@ -84,7 +84,7 @@ export default function Accordion() {
         <h4 className="text-xl text=[#111111] font-pepi font-medium text-center mb-4">Frequently Asked Questions</h4>
       </div>
       <div className="space-y-2">
-        {accordionData.map((item, index) => (
+        {accordionData.map((item:any, index:any) => (
           <AccordionItem
             key={index}
             title={item.title}

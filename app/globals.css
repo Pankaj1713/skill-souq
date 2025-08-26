@@ -114,6 +114,13 @@
   @apply container mx-auto px-4 md:px-6 xl:px-0;
 }
 
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
 .form-input_phoneNumber {
   height: 45px !important;
   border-radius: 6px !important;

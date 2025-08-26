@@ -2,13 +2,16 @@
 
 import React, { useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MyCourses from "@/components/my-courses/MyCourses";
 import { getCourses } from "@/api/instructor/ApiService";
+import { Button } from "@/components/ui/button";
 
 const page = () => {
+  const router = useRouter();
   const [loading, setLoading] = React.useState(true);
   const [courses, setCourses] = React.useState([]);
   const [activeTab, setActiveTab] = React.useState("active");
@@ -29,7 +32,14 @@ const page = () => {
     coursesHandler();
   }, [activeTab]);
 
-  console.log("courses", courses);
+  const createHandler = () => {
+    localStorage.removeItem("instructor-step-six");
+    localStorage.removeItem("instructor-step-five");
+    localStorage.removeItem("instructor-step-four");
+    localStorage.removeItem("instructor-step-three");
+    localStorage.removeItem("instructor-step-one");
+    router.push("/create-course");
+  };
 
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
@@ -67,23 +77,24 @@ const page = () => {
                     >
                       In Review(1)
                     </TabsTrigger>
-                    <TabsTrigger
+                    {/* <TabsTrigger
                       value="draft"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("draft")}
                     >
                       Draft(1)
-                    </TabsTrigger>
+                    </TabsTrigger> */}
                   </div>
                 </TabsList>
               </div>
               <div>
-                <a
-                  className="primary-button w-full lg:w-auto"
-                  href="javascript://"
+                <Button
+                  variant="primary"
+                  className="w-full px-12 py-6"
+                  onClick={createHandler}
                 >
                   Add New Course
-                </a>
+                </Button>
               </div>
             </div>
 

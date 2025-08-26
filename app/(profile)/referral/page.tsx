@@ -3,18 +3,9 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image';
-import referral from "../../../../public/referral.svg";
-import userIcon from "../../../../public/user-icon.svg";
-import coinIcon from "../../../../public/coin-icon-2.svg";
-
-function MyComponent() {
-  <>
-    <Image src={referral} alt="Referral Img" />
-    <Image src={userIcon} alt="User Icon" />
-    <Image src={coinIcon} alt="coinIcon Icon" />
-  </>
-}
-
+import referral from "../../../public/referral.svg";
+import userIcon from "../../../public/user-icon.svg";
+import coinIcon from "../../../public/coin-icon-2.svg";
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);

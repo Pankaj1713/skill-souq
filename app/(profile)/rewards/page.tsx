@@ -3,14 +3,7 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image';
-import rewards from "../../../../public/rewards.svg";
-
-function MyComponent() {
-  <>
-    <Image src={rewards} alt="Gift Card Img" />
-  </>
-}
-
+import rewards from "../../../public/rewards.svg";
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import COURSES from "@/components/common/common";
 import CourseCard from "../card/CourseCard";
 import { getCategory, getCategoryById } from "@/api/user/ApiService";
 import CardLoader from "../loader/CardLoader";
@@ -12,7 +11,6 @@ export default function CourseSection() {
   const [categoryDataLoading, setCategoryDataLoading] = useState(true);
   const [categories, setCategories] = useState([]);
   const [categoryData, setCategoryData] = useState([]);
-  const [categoryId, setCategoryId] = useState("");
   const [activeCategory, setActiveCategory] = useState("");
 
   const categoryHandler = async () => {
@@ -20,7 +18,6 @@ export default function CourseSection() {
     setCategoryDataLoading(true);
     try {
       const response = await getCategory();
-      console.log(response.data.data);
       setCategories(response.data.data);
       handleCategoryClick(response.data.data[0]._id);
       setActiveCategory(response.data.data[0].name);
@@ -35,7 +32,6 @@ export default function CourseSection() {
     setCategoryDataLoading(true);
     try {
       const response = await getCategoryById(id);
-      console.log(response.data.data);
       setCategoryData(response.data.data);
       setCategoryDataLoading(false);
     } catch (error) {
@@ -79,9 +75,9 @@ export default function CourseSection() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
+        <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
           {categoryDataLoading
-            ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
+            ? [1, 2, 3, 4,5,6,7].map((course) => <CardLoader key={course} />)
             : categoryData.map((course: any) => (
                 <CourseCard
                   course={course}

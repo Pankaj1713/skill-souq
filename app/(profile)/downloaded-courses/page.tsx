@@ -1,16 +1,9 @@
 "use client";
 
 import React from 'react'
-
 import Image from 'next/image';
-import ovHero from "../../../../public/ov-hero-img.png";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-function MyComponent() {
-  <>
-    <Image src={ovHero} alt="OV Hero Img" />
-  </>
-}
+import ovHero from "../../../public/ov-hero-img.png";
 
 const page = () => {
   return (

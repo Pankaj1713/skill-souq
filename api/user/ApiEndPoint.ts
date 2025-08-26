@@ -9,3 +9,9 @@ export const ADD_TO_CART = "user/addToCart";
 export const REMOVE_FROM_CART = "user/removeFromCart";
 
 export const GET_CART = "user/listCart";
+
+export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
+
+export const GET_INSTRUCTOR_REVIEWS = "home/reviews";
+
+export const FOLLOW_USER = "user/followUnfollow";

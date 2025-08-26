@@ -114,7 +114,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link
-                href="/"
+                href="/instructor/dashboard"
                 className="flex items-center gap-1 text-xl font-medium font-circular"
               >
                 {" "}

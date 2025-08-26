@@ -225,7 +225,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                         className="w-8 h-8 rounded-full"
                       />
                     ) : (
-                      <div
+                      <Link
+                        href={"/profile"}
                         className={`w-8 h-8 mx-auto rounded-full ${
                           isScrolled
                             ? "bg-primary text-white"
@@ -233,7 +234,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                         } flex items-center justify-center text-xl font-semibold`}
                       >
                         {getInitial(fullName)}
-                      </div>
+                      </Link>
                     )}
                   </div>
                 )}
@@ -321,7 +322,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
               <Link href="/cart">{CartWhite}</Link>
 
-              <div className="hidden md:flex items-center gap-2 cursor-pointer">
+              <Link className="hidden md:flex items-center gap-2 cursor-pointer" href={"/profile"}>
                 {image ? (
                   <img
                     src={image}
@@ -339,7 +340,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     {getInitial(fullName)}
                   </div>
                 )}
-              </div>
+              </Link>
             </div>
           </div>
         </div>

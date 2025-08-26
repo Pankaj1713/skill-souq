@@ -19,3 +19,5 @@ export const GET_COURSES = "instructor/courseList";
 export const CREATE_PODCAST = "instructor/createPodcast";
 
 export const GET_COURSE_DETAIL = "home/detail";
+
+export const UPDATE_COURSE_DETAILS = "instructor/updateCourse";

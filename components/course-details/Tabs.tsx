@@ -9,10 +9,14 @@ import Educator from "./Educator";
 import Review from "./Review";
 import WhyToLearn from "./WhyToLearn";
 import CourseOutline from "./CourseOutline";
-import CourseSection from "../home/CourseSection";
+import CourseRangeSection from "../courses/CoursesRange";
+import { getCoursesInstructor } from "@/api/user/ApiService";
 
-const CourseTabs = ({data}:any) => {
+const CourseTabs = ({ data }: any) => {
   const [activeTab, setActiveTab] = useState("course-detail");
+  const [totalsReviews, setTotalsReviews] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [courseData, setCourseData] = useState([]);
 
   const detailRef = useRef<HTMLDivElement>(null);
   const outlineRef = useRef<HTMLDivElement>(null);
@@ -74,6 +78,25 @@ const CourseTabs = ({data}:any) => {
     };
   }, []);
 
+  const coursesHandler = async () => {
+    setLoading(true);
+    try {
+      const response = await getCoursesInstructor({
+        instructorId: data?.instructor?._id,
+      });
+      console.log(response.data.data);
+      setCourseData(response.data.data);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    coursesHandler();
+  }, []);
+
   return (
     <div>
       <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
@@ -122,23 +145,23 @@ const CourseTabs = ({data}:any) => {
           <>
             <div>
               <div ref={detailRef}>
-                <CourseDetail data={data}/>
+                <CourseDetail data={data} />
               </div>
 
               <div ref={outlineRef} className="pt-14">
-                <CourseOutline data={data}/>
+                <CourseOutline data={data} />
               </div>
 
               <div ref={requirementsRef} className="pt-14">
-                <Requirements data={data}/>
+                <Requirements data={data} />
               </div>
 
               <div ref={educatorRef} className="pt-14">
-                <Educator />
+                <Educator data={data} setTotalsReviews={setTotalsReviews} detail={false}/>
               </div>
 
               <div ref={reviewRef} className="pt-14">
-                <Review />
+                <Review data={data} totalsReviews={totalsReviews} />
               </div>
             </div>
             <div className="pt-14">
@@ -148,7 +171,11 @@ const CourseTabs = ({data}:any) => {
         </Tabs>
       </div>
       <div className="pt-14">
-        <CourseSection />
+        <CourseRangeSection
+          title="Other Courses You May Be Interested In"
+          data={courseData}
+          loading={loading}
+        />
       </div>
     </div>
   );

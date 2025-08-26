@@ -3,18 +3,9 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image';
-import giftCard from "../../../../public/gift-card-img.jpg";
-import rightArrowIcon from "../../../../public/right-arrow.svg";
-import coinIcon from "../../../../public/coin-icon.svg";
-
-function MyComponent() {
-  <>
-    <Image src={giftCard} alt="Gift Card Img" />
-    <Image src={rightArrowIcon} alt="Right Arrow Icon" />
-        <Image src={coinIcon} alt="Coin Icon" />
-  </>
-}
-
+import giftCard from "../../../public/gift-card-img.jpg";
+import rightArrowIcon from "../../../public/right-arrow.svg";
+import coinIcon from "../../../public/coin-icon.svg";
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);

@@ -4,7 +4,12 @@ import { ChevronDown, ChevronUp, Pencil } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
-import { createVideo, uploadWithProgress } from "@/api/instructor/ApiService";
+import {
+  createVideo,
+  updateCourseDetails,
+  uploadWithProgress,
+} from "@/api/instructor/ApiService";
+import { toast } from "sonner";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
@@ -23,13 +28,7 @@ interface Section {
   syllabus: Lecture[];
 }
 
-interface Props {
-  courseDetails: {
-    section: Section[];
-  };
-}
-
-export default function CourseOutline({ courseDetails }: Props) {
+export default function CourseOutline({ formData, setFormData }: any) {
   const [openSection, setOpenSection] = useState<number | null>(0);
   const [uploadProgress, setUploadProgress] = useState<{
     [key: string]: number;
@@ -41,17 +40,11 @@ export default function CourseOutline({ courseDetails }: Props) {
     sIndex: number;
     lIndex: number;
   } | null>(null);
-
-  // Local data copy
-  const [formData, setFormData] = useState(courseDetails);
+  const [saving, setSaving] = useState(false);
 
   const toggleSection = (index: number) => {
     setOpenSection(openSection === index ? null : index);
   };
-
-  useEffect(() => {
-    setFormData(courseDetails);
-  }, [courseDetails]);
 
   const waitForThumbnail = async (url: string, retries = 10, delay = 2000) => {
     for (let i = 0; i < retries; i++) {
@@ -111,13 +104,38 @@ export default function CourseOutline({ courseDetails }: Props) {
     }
   };
 
+  const updateCourseOutline = async () => {
+    try {
+      const response = await updateCourseDetails(formData);
+      return response.data.data;
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to save course details.");
+    }
+  };
+
+  const handleSave = async () => {
+    try {
+      setSaving(true);
+      await updateCourseOutline();
+      setEditingSection(null);
+      setEditingLecture(null);
+      toast.success("Course outline updated!");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to save outline. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
         Course Outline
       </h4>
 
-      {formData?.section?.map((section, sIndex) => (
+      {formData?.section?.map((section: any, sIndex: any) => (
         <div
           key={sIndex}
           className="border border-[#D6DCD8] rounded-[12px] mb-4 overflow-hidden"
@@ -137,7 +155,18 @@ export default function CourseOutline({ courseDetails }: Props) {
                   setEditingSection(editingSection === sIndex ? null : sIndex);
                 }}
               >
-                <Pencil size={16} className="text-[#0F431F]" />
+                <svg
+                  width="20"
+                  height="21"
+                  viewBox="0 0 20 21"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10.7496 6.21183L14.2851 9.74739L6.03553 17.997H2.5V14.4614L10.7496 6.21183ZM11.9281 5.03333L13.6958 3.26556C14.0213 2.94013 14.5489 2.94013 14.8743 3.26556L17.2314 5.62258C17.5568 5.94802 17.5568 6.47566 17.2314 6.80109L15.4636 8.56886L11.9281 5.03333Z"
+                    fill="#0F431F"
+                  />
+                </svg>
               </button>
             </div>
             <div className="flex items-center gap-2">
@@ -179,9 +208,10 @@ export default function CourseOutline({ courseDetails }: Props) {
                   <div className="flex gap-2 mt-3">
                     <button
                       className="primary-button flex-1"
-                      onClick={() => setEditingSection(null)}
+                      onClick={handleSave}
+                      disabled={saving}
                     >
-                      Save
+                      {saving ? "Saving..." : "Save"}
                     </button>
                     <button
                       className="border border-[#D6DCD8] rounded px-4 py-2 flex-1"
@@ -206,7 +236,7 @@ export default function CourseOutline({ courseDetails }: Props) {
                 </div>
               )}
 
-              {section.syllabus.map((lecture, lIndex) => (
+              {section.syllabus.map((lecture: any, lIndex: any) => (
                 <div
                   key={lIndex}
                   className="border border-[#0F431F] rounded-[12px] p-4 mb-5"
@@ -227,7 +257,18 @@ export default function CourseOutline({ courseDetails }: Props) {
                         );
                       }}
                     >
-                      <Pencil size={16} className="text-[#0F431F]" />
+                      <svg
+                        width="20"
+                        height="21"
+                        viewBox="0 0 20 21"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M10.7496 6.21183L14.2851 9.74739L6.03553 17.997H2.5V14.4614L10.7496 6.21183ZM11.9281 5.03333L13.6958 3.26556C14.0213 2.94013 14.5489 2.94013 14.8743 3.26556L17.2314 5.62258C17.5568 5.94802 17.5568 6.47566 17.2314 6.80109L15.4636 8.56886L11.9281 5.03333Z"
+                          fill="#0F431F"
+                        />
+                      </svg>
                     </button>
                   </div>
 
@@ -240,27 +281,29 @@ export default function CourseOutline({ courseDetails }: Props) {
                           src={lecture.thumbnail}
                           alt="video thumbnail"
                           width={600}
-                          height={300}
-                          className="rounded-[12px] w-full"
+                          height={200}
+                          className="rounded-[12px] w-full h-[300px] object-cover"
                         />
                         <div className="absolute inset-0 flex items-center justify-center gap-3">
                           {/* Play button */}
-                          <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
-                            ▶
-                          </button>
-
-                          {/* Change Video */}
-                          <label className="cursor-pointer bg-[#0F431F] text-white px-3 py-2 rounded text-sm">
-                            Change Video
-                            <input
-                              type="file"
-                              accept="video/*"
-                              className="hidden"
-                              onChange={(e) =>
-                                handleFileUpload(sIndex, lIndex, e)
-                              }
-                            />
-                          </label>
+                          {editingLecture?.sIndex === sIndex &&
+                          editingLecture?.lIndex === lIndex ? (
+                            <label className="cursor-pointer bg-[#0F431F] text-white px-3 py-2 rounded text-sm">
+                              Change Video
+                              <input
+                                type="file"
+                                accept="video/*"
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleFileUpload(sIndex, lIndex, e)
+                                }
+                              />
+                            </label>
+                          ) : (
+                            <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
+                              ▶
+                            </button>
+                          )}
                         </div>
 
                         {/* Progress bar if uploading */}
@@ -333,9 +376,10 @@ export default function CourseOutline({ courseDetails }: Props) {
                       <div className="flex gap-2 mt-3">
                         <button
                           className="primary-button flex-1"
-                          onClick={() => setEditingLecture(null)}
+                          onClick={handleSave}
+                          disabled={saving}
                         >
-                          Save
+                          {saving ? "Saving..." : "Save"}
                         </button>
                         <button
                           className="border border-[#D6DCD8] rounded px-4 py-2 flex-1"

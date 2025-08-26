@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from 'react'
-
 import Image from 'next/image';
-import giftCard from "../../../../public/gift-card-img.jpg";
-import rightArrowIcon from "../../../../public/right-arrow.svg";
-import coinIcon from "../../../../public/coin-icon.svg";
+
+import giftCard from "../../../public/gift-card-img.jpg";
+import rightArrowIcon from "../../../public/right-arrow.svg";
+import coinIcon from "../../../public/coin-icon.svg";
 
 function MyComponent() {
   <>

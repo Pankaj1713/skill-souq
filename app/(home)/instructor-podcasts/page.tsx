@@ -1,10 +1,8 @@
 import React from 'react'
 import Image from 'next/image';
+
 import filterIcon from "../../../public/fitler-icon.svg"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-function MyComponent() {
-  <><Image src={filterIcon} alt="Filter Icon" /></>
-}
 
 const page = () => {
   return (

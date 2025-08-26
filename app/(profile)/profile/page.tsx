@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from 'react'
-
 import Image from 'next/image';
-import ovHero from "../../../../public/ov-hero-img.png";
-import bell from "../../../../public/bell-img.svg";
+
+import ovHero from "../../../public/ov-hero-img.png";
+import bell from "../../../public/bell-img.svg";
 import TotalFollowing from '@/components/modal/TotalFollowing';
 
 function MyComponent() {

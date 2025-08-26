@@ -16,55 +16,6 @@ const sectionColors = [
   "#EDF7ED", // green
 ];
 
-const courseSections = [
-  {
-    title: "Generative AI: Introduction And Applications",
-    week: "1st Week",
-    lectures: 4,
-    duration: "51 minutes",
-    color: "bg-[#FAF8F0]",
-    icon: "🟩",
-    description:
-      "In this module,, you will discover techniques for skillfully crafting prompts tht effectively steer generative AI models. You will also learn about various prompt engineering approaches that can enhance the capabilities of generative AI models to produce precise and relevant responses.",
-    videos: [
-      { title: "Introduction to course 1", time: "5 mins", preview: true },
-      { title: "Lorem ipsum doler sit", time: "5 mins" },
-      { title: "Lorem ipsum doler sit", time: "5 mins" },
-      { title: "Lorem ipsum doler sit", time: "3 mins" },
-      { title: "Lorem ipsum doler sit", time: "2 mins" },
-    ],
-    includes: {
-      videos: 5,
-      lectures: 4,
-      assignments: 2,
-    },
-  },
-  {
-    title: "Generative AI: Prompt Engineering Basics",
-    week: "2nd Week",
-    lectures: 4,
-    duration: "51 minutes",
-    color: "bg-[#EEF6F8]",
-    icon: "🔷",
-  },
-  {
-    title: "Generative AI: Foundation Models And Platforms",
-    week: "3rd Week",
-    lectures: 4,
-    duration: "51 minutes",
-    color: "bg-[#F5F5F5]",
-    icon: "⚪",
-  },
-  {
-    title: "Considerations And Ethical Issues",
-    week: "4th Week",
-    lectures: 4,
-    duration: "51 minutes",
-    color: "bg-[#FAF6F1]",
-    icon: "🟫",
-  },
-];
-
 export default function CourseOutline({ data }: any) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
@@ -110,11 +61,11 @@ export default function CourseOutline({ data }: any) {
         Course Outline
       </h2>
       <p className="text-sm text-paragraph mb-6">
-        {data?.section.length} Sections | {totals.lectures} Lectures | 16 hours
+        {data?.section?.length} Sections | {totals?.lectures} Lectures | 16 hours
         of total time
       </p>
 
-      {data?.section.map((section: any, index: any) => {
+      {data?.section?.map((section: any, index: any) => {
         const isExpanded = expandedIndex === index;
 
         const icon = sectionIcons[index % sectionIcons.length];

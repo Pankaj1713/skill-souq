@@ -13,31 +13,83 @@ import CourseRequirements from "@/components/instructor/courses-details/CourseRe
 import CoursePrice from "@/components/instructor/courses-details/CoursePrice";
 import CourseEarning from "@/components/instructor/courses-details/CourseEarning";
 import CourseReview from "@/components/instructor/courses-details/CourseReview";
+import CourseDetailsSkeleton from "@/components/instructor/courses-details/CourseDetailsSkeleton";
 
 export default function Page() {
   const param: any = useParams();
   const [courseDetails, setCourseDetails] = useState<any>({});
+  const [loading, setLoading] = useState(true);
+  const [formData, setFormData] = useState<any>({
+    courseId: "",
+    title: "",
+    description: "",
+    objective1: "",
+    objective2: "",
+    requiredSkills: "",
+    promotionalVideo: "",
+    courseImages: [],
+    category: "",
+    subCategory: "",
+    currency: "",
+    price: 0,
+    weeklyStudy: 0,
+    courseDuration: 0,
+    section: [],
+    language: "",
+    level: "",
+    welcomeMessage: "",
+    congratsMessage: "",
+    coupons: [],
+    assementDuration: "",
+    assessment: [],
+  });
 
   const courseDetailsHandler = async () => {
+    setLoading(true);
     try {
       const response = await getCoursesDetail(param.slug);
       setCourseDetails(response.data.data);
+      setFormData({
+        courseId: response.data.data._id,
+        title: response.data.data.title,
+        description: response.data.data.description,
+        objective1: response.data.data.objective1,
+        objective2: response.data.data.objective2,
+        requiredSkills: response.data.data.requiredSkills,
+        promotionalVideo: response.data.data.promotionalVideo,
+        courseImages: response.data.data.courseImages,
+        category: response.data.data.category._id,
+        subCategory: response.data.data.subCategory._id,
+        currency: response.data.data.currency,
+        price: response.data.data.price,
+        weeklyStudy: response.data.data.weeklyStudy,
+        courseDuration: response.data.data.courseDuration,
+        section: response.data.data.section,
+        language: response.data.data.language,
+        level: response.data.data.level,
+        welcomeMessage: response.data.data.welcomeMessage,
+        congratsMessage: response.data.data.congratsMessage,
+        coupons: response.data.data.coupons,
+      });
+      setLoading(false);
     } catch (error) {
       console.log("error", error);
+      setLoading(false);
     }
   };
-
-  console.log("response", courseDetails);
 
   useEffect(() => {
     courseDetailsHandler();
   }, []);
-  return (
+
+  return loading ? (
+    <CourseDetailsSkeleton />
+  ) : (
     <div className="mt-[72px] border-t border-[#D6DCD8]">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <div className="flex flex-col xl:flex-row gap-5 items-center justify-between py-8">
           <h3 className="text-[36px] text-[#111111] font-medium max-w-full xl:max-w-[400px] font-pepi leading-tight">
-            Artificial Intelligence In Project Management
+            {courseDetails?.title}
           </h3>
           <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             <div className="flex items-center justify-between mr-4">
@@ -117,15 +169,23 @@ export default function Page() {
           {/* Right Content */}
           <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
             <TabsContent value="details">
-              <CourseDetails courseDetails={courseDetails} />
+              <CourseDetails formData={formData} setFormData={setFormData} />
             </TabsContent>
             <TabsContent value="outline">
-              <CourseOutline courseDetails={courseDetails} />
+              <CourseOutline formData={formData} setFormData={setFormData} />
             </TabsContent>
-            <TabsContent value="requirements"><CourseRequirements courseDetails={courseDetails} /></TabsContent>
-            <TabsContent value="price"><CoursePrice courseDetails={courseDetails} /></TabsContent>
-            <TabsContent value="reviews"><CourseReview courseDetails={courseDetails} /></TabsContent>
-            <TabsContent value="earning"><CourseEarning courseDetails={courseDetails} /></TabsContent>
+            <TabsContent value="requirements">
+              <CourseRequirements courseDetails={courseDetails} />
+            </TabsContent>
+            <TabsContent value="price">
+              <CoursePrice courseDetails={courseDetails} />
+            </TabsContent>
+            <TabsContent value="reviews">
+              <CourseReview courseDetails={courseDetails} />
+            </TabsContent>
+            <TabsContent value="earning">
+              <CourseEarning courseDetails={courseDetails} />
+            </TabsContent>
           </div>
         </Tabs>
       </div>

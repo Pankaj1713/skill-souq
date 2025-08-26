@@ -15,7 +15,7 @@ const page = async ({ searchParams }: any) => {
   const pageNumber = typeof page === "string" ? parseInt(page) : 1;
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}home/list?limit=1&page=${pageNumber-1}`,
+    `${process.env.NEXT_PUBLIC_API_URL}home/list?limit=12&page=${pageNumber-1}`,
     {
       cache: "no-store",
       headers,
