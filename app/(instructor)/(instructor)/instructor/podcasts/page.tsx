@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Link from "next/link";
 
 const page = () => {
   return (
@@ -48,12 +49,12 @@ const page = () => {
                 </TabsList>
               </div>
               <div>
-                <a
+                <Link
                   className="primary-button w-full lg:w-auto"
-                  href="javascript://"
+                  href="/create-podcast"
                 >
-                  Add New Course
-                </a>
+                  Add New Podcast
+                </Link>
               </div>
             </div>
 

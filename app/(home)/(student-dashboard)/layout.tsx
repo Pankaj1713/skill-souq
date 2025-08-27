@@ -1,12 +1,6 @@
 import React from 'react'
 
-import Image from 'next/image';
-import viewEyeIcon from "../../../public/view-eye-green-icon.svg";
 import Link from 'next/link';
-
-function MyComponent() {
-  <><Image src={viewEyeIcon} alt="View Eye Icon" /></>
-}
 
 export default function RootLayout({
   children,

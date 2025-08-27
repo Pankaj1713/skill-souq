@@ -10,6 +10,7 @@ import {
   GET_COURSES,
   GET_INSTRUCTOR_DETAILS,
   GET_INSTRUCTOR_REVIEWS,
+  GET_MY_COURSES,
   REMOVE_FROM_CART,
   REMOVE_FROM_WISHLIST,
 } from "./ApiEndPoint";
@@ -78,4 +79,8 @@ export function checkoutCartSingleCourse(payload: any) {
     ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
   };
   return axiosInstance.post(`${CHECKOUT_CART_SINGLE_COURSE}`, data);
+}
+
+export function getMyCourses(status: string) {
+  return axiosInstance.get(`${GET_MY_COURSES}?status=${status}`);
 }

@@ -8,19 +8,8 @@ import shareIcon from "../../../../public/share-icon.svg"
 import likeIcon from "../../../../public/like-icon.svg"
 import downloadIcon from "../../../../public/download-icon.svg"
 
-function MyComponent() {
-  <>
-    <Image src={chevronArrow} alt="Check Icon" />
-    <Image src={videoImg} alt="Video Img" />
-    <Image src={shareIcon} alt="Share Icon" />
-    <Image src={likeIcon} alt="like Icon" />
-    <Image src={downloadIcon} alt="download Icon" />
-  </>
-}
-
 
 const page = () => {
-  const [isVisible, setIsVisible] = useState(false);
   return (
     <div>
 

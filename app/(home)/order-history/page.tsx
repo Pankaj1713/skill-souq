@@ -4,14 +4,6 @@ import COURSES from "@/components/common/common";
 import CourseCard from "@/components/card/CourseCard"; 
 import coinIcon from "../../../public/coin-icon-3.svg"
 
-function MyComponent() {
-<>
- 
-     <Image src={coinIcon} alt="Coin Icon" />
-
-</>
-}
-
 const page = () => {
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20">
@@ -109,7 +101,7 @@ const page = () => {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           {COURSES.map((course) => (
-            <CourseCard course={course} key={course.id} />
+            <CourseCard course={course} key={course.id} link="/"/>
           ))}
         </div>
       </div>

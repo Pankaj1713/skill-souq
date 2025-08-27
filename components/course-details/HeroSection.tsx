@@ -5,21 +5,44 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { addToCart, addToWishlist, removeToWishlist } from "@/api/user/ApiService";
+import {
+  addToCart,
+  addToWishlist,
+  removeToWishlist,
+} from "@/api/user/ApiService";
 import { WishlistWithoutBg } from "@/app/assets/svg";
 import { WishlistWithBg } from "@/app/assets/svg";
 
 const HeroSection = ({ data, token }: any) => {
   const router = useRouter();
+  const [buyLoading, setBuyLoading] = useState(false);
+  const [addCartLoading, setAddCartLoading] = useState(false);
   const [isWishlist, setIsWishlist] = useState(data?.isWishlisted);
 
   const cartHandler = async () => {
     if (token) {
       try {
+        setAddCartLoading(true);
         const response = await addToCart(data?._id);
         toast.success("Course added to cart successfully!");
+        setAddCartLoading(false);
       } catch (error: any) {
         toast.error(error?.response?.data?.message || "Something went wrong");
+        setAddCartLoading(false);
+      }
+    } else {
+      toast.error("Please login to add course to cart");
+    }
+  };
+
+  const buyHandler = async () => {
+    if (token) {
+      try {
+        setBuyLoading(true);
+        const response = await addToCart(data?._id);
+        router.push(`/cart/${data?._id}`);
+      } catch (error: any) {
+        router.push(`/cart/${data?._id}`);
       }
     } else {
       toast.error("Please login to add course to cart");
@@ -29,7 +52,7 @@ const HeroSection = ({ data, token }: any) => {
   const wishlistHandler = async () => {
     if (token) {
       try {
-        let response
+        let response;
         if (isWishlist) {
           response = await removeToWishlist(data?._id);
           toast.success("Course removed from wishlist successfully!");
@@ -62,8 +85,15 @@ const HeroSection = ({ data, token }: any) => {
               />
 
               <div className="flex gap-4 justify-start items-center mt-6">
-                <Button className="bg-primary px-4 md:px-8" variant="primary" size="lg" onClick={() => router.push(`/cart/${data?._id}`)}>
-                  Buy at {data?.currency} {data?.price}
+                <Button
+                  className="bg-primary px-4 md:px-8"
+                  variant="primary"
+                  size="lg"
+                  onClick={() => buyHandler()}
+                >
+                  {buyLoading
+                    ? "Buying..."
+                    : `Buy at ${data?.currency} ${data?.price}`}
                 </Button>
                 <Button
                   className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8"
@@ -71,9 +101,9 @@ const HeroSection = ({ data, token }: any) => {
                   size="lg"
                   onClick={() => cartHandler()}
                 >
-                  Add to Cart
+                  {addCartLoading ? "Adding to Cart..." : "Add to Cart"}
                 </Button>
-                <span onClick={wishlistHandler}>
+                <span onClick={wishlistHandler} className="cursor-pointer">
                   {isWishlist ? WishlistWithBg : WishlistWithoutBg}
                 </span>
               </div>

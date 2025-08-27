@@ -3,13 +3,13 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import CountUp from "react-countup";
+import Image from "next/image";
 
 import COURSES from "@/components/common/common";
 import CourseCard from "@/components/card/CourseCard";
 import GoLive from "@/components/modal/GoLive";
 import ScheduleLive from "@/components/modal/ScheduleLive";
 
-import Image from "next/image";
 import liveIcon from "../../../../../public/live-icon.svg";
 import ovHero from "../../../../../public/ov-hero-img.png";
 import { getDashboard } from "@/api/instructor/ApiService";
@@ -116,7 +116,7 @@ const page = () => {
                 />
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Total Earning
+                Today's Earning
               </p>
             </div>
           </div>

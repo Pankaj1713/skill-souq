@@ -218,7 +218,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 )}
 
                 {token && (
-                  <div className="hidden md:flex items-center gap-2 cursor-pointer">
+                  <div className="hidden md:flex items-center gap-2 cursor-pointer" onClick={()=>router.push('/profile')}>
                     {image ? (
                       <img
                         src={image}
