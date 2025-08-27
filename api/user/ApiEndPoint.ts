@@ -20,6 +20,8 @@ export const ADD_TO_WISHLIST = "home/addToWishlist";
 
 export const REMOVE_FROM_WISHLIST = "home/removeFromWishlist";
 
+export const GET_CHECKOUT_API = "user/checkoutCart";
+
 export const CHECKOUT_CART_SINGLE_COURSE = "user/buy";
 
 export const GET_MY_COURSES = "user/myCourses";

@@ -11,7 +11,7 @@ interface Podcast {
 
 const PodcastCard = ({ podcast }: { podcast: Podcast }) => {
   return (
-    <div className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300">
+    <div className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300 w-[260px] md:w-[375px]">
       <div className="relative h-72 w-full">
         <Image
           src={podcast.image}

@@ -7,7 +7,9 @@ import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
 const Page = () => {
   return (
     <div>
+      <div>
       <CoursesBanner />
+      </div>
       <div className="container mx-auto px-4 md:px-6 xl:px-0"> 
           <ExploreAllPodcastsSection />
       </div>

@@ -1,35 +1,150 @@
 "use client";
-import React, { useEffect, useState, useRef } from "react";
+
+import React, { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
+import Plyr from "plyr";
+import "plyr/dist/plyr.css";
+import { useRouter, useSearchParams } from "next/navigation";
+import { motion } from "framer-motion";
+import { FaArrowLeft } from "react-icons/fa6";
 import Image from "next/image";
 
-import chevronArrow from "../../public/chevron-down-arrow.svg";
-import videoImg from "../../public/nl_img.png";
 import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import downloadIcon from "../../public/download-icon.svg";
-import { VideoSvg } from "@/app/assets/svg";
 
-const Video = ({ data }: any) => {
+const Video = ({ data, videoShowing, setVideoShowing }: any) => {
   const [videoData, setVideoData] = useState(data);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const playerRef = useRef<any>(null);
+  const hlsRef = useRef<Hls | null>(null);
+
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const movie = searchParams.get("movie")
+    ? JSON.parse(decodeURIComponent(searchParams.get("movie")!))
+    : null;
+
+  const poster = movie?.banner?.url;
+  const videoUrl = videoData?.videoUrl;
 
   useEffect(() => {
     setVideoData(data);
+    setVideoShowing(true);
   }, [data]);
 
   useEffect(() => {
-    if (isPlaying && videoRef.current && videoData?.videoUrl) {
-      if (Hls.isSupported()) {
-        const hls = new Hls();
-        hls.loadSource(videoData.videoUrl); // your Bunny.net m3u8 link
-        hls.attachMedia(videoRef.current);
-      } else if (videoRef.current.canPlayType("application/vnd.apple.mpegurl")) {
-        videoRef.current.src = videoData.videoUrl; // Safari native support
+    if (!videoUrl || typeof window === "undefined") return;
+    setVideoShowing(true);
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Destroy previous instances
+    playerRef.current?.destroy();
+    hlsRef.current?.destroy();
+    playerRef.current = null;
+    hlsRef.current = null;
+
+    const source = decodeURIComponent(videoUrl);
+
+    const defaultOptions: any = {
+      controls: [
+        "play-large",
+        "rewind",
+        "play",
+        "fast-forward",
+        "progress",
+        "current-time",
+        "duration",
+        "mute",
+        "volume",
+        "captions",
+        "settings",
+        "fullscreen",
+      ],
+      seekTime: 10,
+    };
+
+    const updateQuality = (newQuality: number) => {
+      if (hlsRef.current) {
+        if (newQuality === 0) hlsRef.current.currentLevel = -1;
+        else {
+          const levelIndex = hlsRef.current.levels.findIndex(
+            (level) => level.height === newQuality
+          );
+          if (levelIndex !== -1) hlsRef.current.currentLevel = levelIndex;
+        }
       }
+    };
+
+    if (Hls.isSupported()) {
+      hlsRef.current = new Hls();
+      hlsRef.current.loadSource(source);
+      hlsRef.current.attachMedia(video);
+    
+      hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
+        const availableQualities =
+          hlsRef.current?.levels.map((l) => l.height) || [];
+    
+        defaultOptions.quality = {
+          default: 720,
+          options: availableQualities,
+          forced: true,
+          onChange: updateQuality,
+        };
+        defaultOptions.i18n = { qualityLabel: { 0: "Auto" } };
+    
+        // Initialize Plyr
+        playerRef.current = new Plyr(video, defaultOptions);
+    
+        const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
+    
+        video.addEventListener("loadedmetadata", () => {
+          // Ensure playerRef.current exists
+          if (playerRef.current && startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
+            video.currentTime = startTimeInSeconds;
+          }
+    
+          // Safely attempt to play
+          playerRef.current?.play().catch(() => {
+            console.warn("Autoplay failed or player not ready yet.");
+          });
+        });
+      });
+    
+
+      hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
+        if (data.fatal) {
+          switch (data.type) {
+            case Hls.ErrorTypes.NETWORK_ERROR:
+              hlsRef.current?.destroy();
+              hlsRef.current = new Hls();
+              hlsRef.current.loadSource(source);
+              hlsRef.current.attachMedia(video);
+              break;
+            case Hls.ErrorTypes.MEDIA_ERROR:
+              hlsRef.current?.recoverMediaError();
+              break;
+            default:
+              hlsRef.current?.destroy();
+              break;
+          }
+        }
+      });
+    } else {
+      video.src = source;
+      playerRef.current = new Plyr(video, defaultOptions);
+      playerRef.current.play().catch(() => {});
     }
-  }, [isPlaying, videoData]);
+
+    return () => {
+      playerRef.current?.destroy();
+      playerRef.current = null;
+      hlsRef.current?.destroy();
+      hlsRef.current = null;
+    };
+  }, [videoUrl, movie, data,setVideoShowing]);
 
   return (
     <div>
@@ -50,31 +165,39 @@ const Video = ({ data }: any) => {
         </div>
       </div>
 
-      {/* Video Thumbnail / Player */}
-      <div className="relative w-full">
-        {!isPlaying ? (
-          <>
-            <img
-              className="w-full h-[400px] object-cover rounded-[24px]"
-              src={videoData.thumbnail}
-              alt="Video Thumbnail"
-            />
-            <div
-              className="absolute inset-0 flex items-center justify-center cursor-pointer"
-              onClick={() => setIsPlaying(true)}
+      {/* Video Player */}
+      {videoShowing && (
+        <div className="relative w-full !h-[400px]">
+          <motion.div
+            className="relative bg-black"
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 30, scale: 0.95 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+          >
+            <button
+              onClick={() => router.back()}
+              className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
             >
-              {VideoSvg}
+              <FaArrowLeft size={24} />
+            </button>
+
+            <div className="inset-0 bg-black w-full !h-[400px]">
+              <video
+                key={videoUrl} // 🔑 Remounts video element on URL change
+                ref={videoRef}
+                controls
+                crossOrigin="anonymous"
+                preload="metadata"
+                playsInline
+                className="w-full h-full object-cover"
+                autoPlay
+                poster={poster}
+              />
             </div>
-          </>
-        ) : (
-          <video
-            ref={videoRef}
-            className="w-full h-[400px] object-cover rounded-[24px]"
-            controls
-            autoPlay
-          />
-        )}
-      </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* Action Buttons */}
       <div className="flex justify-between mt-4">
@@ -107,7 +230,7 @@ const Video = ({ data }: any) => {
       <div className="mt-7">
         {videoData.description ? (
           <div
-            className="prose text-[#696E6A] text-base"
+            className="prose text-[#696E6A] text-sm"
             dangerouslySetInnerHTML={{ __html: videoData.description }}
           />
         ) : (

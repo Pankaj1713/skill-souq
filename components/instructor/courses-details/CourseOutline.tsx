@@ -225,7 +225,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                 <div className="mb-6">
                   {section.description ? (
                     <div
-                      className="prose text-[#696E6A] text-base"
+                      className="prose text-[#696E6A] text-sm"
                       dangerouslySetInnerHTML={{ __html: section.description }}
                     />
                   ) : (
@@ -391,7 +391,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                     </div>
                   ) : (
                     <div
-                      className="prose text-[#696E6A] text-base"
+                      className="prose text-[#696E6A] text-sm"
                       dangerouslySetInnerHTML={{ __html: lecture.description }}
                     />
                   )}

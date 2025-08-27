@@ -8,6 +8,7 @@ import Video from "@/components/my-courses/Video";
 const VideoSideBar = ({ data }: any) => {
   const [courseData, setCourseData] = useState(data);
   const [selectedVideo, setSelectedVideo] = useState<any>({});
+  const [videoShowing, setVideoShowing] = useState(false);
 
   const allVideosWithSection = courseData.section.flatMap(
     (sec: any, index: any) =>
@@ -20,6 +21,7 @@ const VideoSideBar = ({ data }: any) => {
 
   useEffect(() => {
     setSelectedVideo(allVideosWithSection[0]);
+    setVideoShowing(true);
   }, [data]);
 
   return (
@@ -40,7 +42,7 @@ const VideoSideBar = ({ data }: any) => {
                       data-state={
                         selectedVideo._id === video._id ? "active" : ""
                       }
-                      onClick={() => setSelectedVideo(video)}
+                      onClick={() => {setSelectedVideo(video);setVideoShowing(false)}}
                       key={video._id}
                     >
                       <p className="max-w-[190px] whitespace-nowrap lg:whitespace-normal">
@@ -68,7 +70,7 @@ const VideoSideBar = ({ data }: any) => {
 
             {/* Right Side Content */}
             <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
-              <Video data={selectedVideo} />
+              <Video data={selectedVideo} videoShowing={videoShowing} setVideoShowing={setVideoShowing}/>
             </div>
           </div>
         </div>

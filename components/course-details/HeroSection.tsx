@@ -85,7 +85,7 @@ const HeroSection = ({ data, token }: any) => {
               />
 
               <div className="flex gap-4 justify-start items-center mt-6">
-                <Button
+                {!data?.isTaken && <Button
                   className="bg-primary px-4 md:px-8"
                   variant="primary"
                   size="lg"
@@ -94,15 +94,23 @@ const HeroSection = ({ data, token }: any) => {
                   {buyLoading
                     ? "Buying..."
                     : `Buy at ${data?.currency} ${data?.price}`}
-                </Button>
-                <Button
+                </Button>}
+                {!data?.isTaken && <Button
                   className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8"
                   variant="primary"
                   size="lg"
                   onClick={() => cartHandler()}
                 >
                   {addCartLoading ? "Adding to Cart..." : "Add to Cart"}
-                </Button>
+                </Button>}
+                {data?.isTaken && <Button
+                  className="bg-primary px-4 md:px-8"
+                  variant="primary"
+                  size="lg"
+                  onClick={() => router.push(`/my-course/${data?._id}`)}
+                >
+                  View Course
+                </Button>}
                 <span onClick={wishlistHandler} className="cursor-pointer">
                   {isWishlist ? WishlistWithBg : WishlistWithoutBg}
                 </span>

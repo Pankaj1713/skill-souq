@@ -15,7 +15,7 @@ const Requirements = ({ data }: any) => {
 
         <div className="mb-6">
           <div
-            className="prose text-[#696E6A] text-base"
+            className="prose text-[#696E6A] text-sm"
             dangerouslySetInnerHTML={{
               __html: data?.requiredSkills || "",
             }}

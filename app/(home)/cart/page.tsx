@@ -13,7 +13,7 @@ const page = async () => {
   };
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/user/listCart`,
+    `${process.env.NEXT_PUBLIC_API_URL}/user/checkoutCart`,
     {
       cache: "no-store",
       headers,

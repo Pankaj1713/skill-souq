@@ -7,6 +7,7 @@ import {
   GET_CART,
   GET_CATEGORY,
   GET_CATEGORY_BY_ID,
+  GET_CHECKOUT_API,
   GET_COURSES,
   GET_INSTRUCTOR_DETAILS,
   GET_INSTRUCTOR_REVIEWS,
@@ -72,13 +73,25 @@ export function removeToWishlist(id: any) {
 }
 
 export function checkoutCartSingleCourse(payload: any) {
+  console.log("payload", payload);
   const data = {
     ...(payload.courseId ? { courseId: payload.courseId } : {}),
-    coins: payload.coins ?? 0,
+    ...(payload.coins ? { courseId: payload.coins } : {}),
     payable: payload.payable ?? 0,
     ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
   };
   return axiosInstance.post(`${CHECKOUT_CART_SINGLE_COURSE}`, data);
+}
+
+export function getCheckoutApi(payload: any) {
+  const params: any = {
+    ...(payload.coins ? { courseId: payload.coins } : {}),
+    ...(payload.courseId ? { courseId: payload.courseId } : {}),
+    ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
+    ...(payload.currency ? { currency: payload.currency } : {}),
+  };
+
+  return axiosInstance.get(GET_CHECKOUT_API, { params });
 }
 
 export function getMyCourses(status: string) {
