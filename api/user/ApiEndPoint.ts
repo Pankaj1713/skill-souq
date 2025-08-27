@@ -15,3 +15,9 @@ export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
 export const GET_INSTRUCTOR_REVIEWS = "home/reviews";
 
 export const FOLLOW_USER = "user/followUnfollow";
+
+export const ADD_TO_WISHLIST = "home/addToWishlist";
+
+export const REMOVE_FROM_WISHLIST = "home/removeFromWishlist";
+
+export const CHECKOUT_CART_SINGLE_COURSE = "user/buy";

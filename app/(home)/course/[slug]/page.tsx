@@ -24,7 +24,7 @@ const page = async ({ params }: any) => {
 
   return (
     <div>
-      <CourseDetails data={data?.data} />
+      <CourseDetails data={data?.data} token={token}/>
     </div>
   );
 };

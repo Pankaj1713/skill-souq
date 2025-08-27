@@ -1,6 +1,6 @@
 import axiosInstance from "../Instance";
 
-import { FORGOT_PASSWORD, LOGIN, ONBOARDING, RESEND_EMAIL, RESET_PASSWORD, SIGNUP, SOCIAL_LOGIN, VERIFY_EMAIL } from "./ApiEndPoint";
+import { FORGOT_PASSWORD, GET_PROFILE, LOGIN, LOGOUT, ONBOARDING, RESEND_EMAIL, RESET_PASSWORD, SIGNUP, SOCIAL_LOGIN, UPDATE_PROFILE, VERIFY_EMAIL } from "./ApiEndPoint";
 
 export function signUp(postData: any) {
   return axiosInstance.post(SIGNUP, postData);
@@ -32,4 +32,16 @@ export function resendEmail(postData: any) {
 
 export function socialLogin(postData: any) {
   return axiosInstance.post(SOCIAL_LOGIN, postData);
+}
+
+export function getProfile() {
+  return axiosInstance.get(GET_PROFILE);
+}
+
+export function updateProfile(postData: any) {
+  return axiosInstance.put(UPDATE_PROFILE, postData);
+}
+
+export function logoutApi() {
+  return axiosInstance.get(LOGOUT);
 }

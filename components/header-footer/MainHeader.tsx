@@ -30,7 +30,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
 
-  const { isLoggedInValue } = useAppSelector((state) => state.auth);
+  const { isLoggedInValue, profileUpdate } = useAppSelector(
+    (state) => state.auth
+  );
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -73,7 +75,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
   useEffect(() => {
     const loggedIn: any = getItem("loggedIn") || false;
-    if (loggedIn || isLoggedInValue) {
+    if (loggedIn || isLoggedInValue || profileUpdate) {
       const userDetails = (getItem("userDetails") as {
         name: string;
         email: string;
@@ -83,7 +85,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       setImage(userDetails?.image);
       setFullName(userDetails.name);
     }
-  }, [isLoggedInValue]);
+  }, [isLoggedInValue, profileUpdate]);
 
   const logoutUser = async () => {
     localStorage.clear();
@@ -322,7 +324,10 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
               <Link href="/cart">{CartWhite}</Link>
 
-              <Link className="hidden md:flex items-center gap-2 cursor-pointer" href={"/profile"}>
+              <Link
+                className="hidden md:flex items-center gap-2 cursor-pointer"
+                href={"/profile"}
+              >
                 {image ? (
                   <img
                     src={image}

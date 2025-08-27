@@ -13,10 +13,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
   const [isSaving, setIsSaving] = useState(false);
 
   // ✅ API call function
-  const saveCourseDetails = async (data: {
-    title: string;
-    description: string;
-  }) => {
+  const saveCourseDetails = async () => {
     try {
       const response = await updateCourseDetails(formData);
       return response.data.data;
@@ -35,7 +32,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
 
     setIsSaving(true);
     try {
-      await saveCourseDetails(dataToSave);
+      await saveCourseDetails();
       setIsTitleEditing(false);
       setIsDescriptionEditing(false);
 
@@ -72,9 +69,6 @@ const CourseDetails = ({ formData, setFormData }: any) => {
           </p>
         ) : (
           <div className="mt-3">
-            <label className="block text-sm text-secondary mb-1">
-              Course Title
-            </label>
             <input
               type="text"
               placeholder="Course Title"
@@ -118,9 +112,6 @@ const CourseDetails = ({ formData, setFormData }: any) => {
           />
         ) : (
           <div className="mt-3">
-            <label className="block text-sm text-secondary mb-1">
-              Course Description
-            </label>
             <ReactQuill
               theme="snow"
               value={formData.description}

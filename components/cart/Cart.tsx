@@ -1,19 +1,27 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { FaWallet } from "react-icons/fa";
 import { toast } from "sonner";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import CartLoader from "../loader/CartLoader";
-import { getCartData, removeFromCart } from "@/api/user/ApiService";
+import {
+  checkoutCartSingleCourse,
+  getCartData,
+  removeFromCart,
+} from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
 
 const ShoppingCart = ({ data }: any) => {
+  const router = useRouter();
   const [cartLoading, setCartLoading] = useState(false);
   const [cartData, setCartData] = useState(data || []);
   const [useCoins, setUseCoins] = useState(false);
   const [coinsToUse, setCoinsToUse] = useState(0);
+  const [couponCode, setCouponCode] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const availableCoins = 20;
 
@@ -76,6 +84,22 @@ const ShoppingCart = ({ data }: any) => {
     setCoinsToUse(value);
   };
 
+  const handleCheckout = async () => {
+    setLoading(true);
+    try {
+      const response = await checkoutCartSingleCourse({
+        coins: coinsToUse,
+        payable: totalAmount,
+        couponCode: couponCode,
+      });
+      toast.success("Checkout successful!");
+      router.push("/my-courses");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || "Something went wrong");
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="px-12 my-24 w-full">
       <h1 className="text-2xl font-semibold mb-6">Shopping Cart</h1>
@@ -85,9 +109,9 @@ const ShoppingCart = ({ data }: any) => {
           {/* Cart Items */}
           <div className="space-y-4">
             {cartLoading
-              ? Array.from({ length: cartData.length == 1 ? 1 : cartData.length - 1 }).map((_, i) => (
-                  <CartLoader key={i} />
-                ))
+              ? Array.from({
+                  length: cartData.length == 1 ? 1 : cartData.length - 1,
+                }).map((_, i) => <CartLoader key={i} />)
               : cartData.map((item: any) => (
                   <div
                     key={item._id}
@@ -176,8 +200,11 @@ const ShoppingCart = ({ data }: any) => {
             </p>
 
             {/* Checkout Button */}
-            <button className="w-full bg-white text-green-900 font-semibold py-3 rounded-lg hover:bg-gray-100 transition mb-6">
-              Proceed to Checkout →
+            <button
+              className="w-full bg-white text-green-900 font-semibold py-3 rounded-lg hover:bg-gray-100 transition mb-6"
+              onClick={handleCheckout}
+            >
+              {loading ? "Loading..." : "Proceed to Checkout →"}
             </button>
 
             <hr className="border-white/20 mb-6" />
@@ -190,7 +217,9 @@ const ShoppingCart = ({ data }: any) => {
               <input
                 type="text"
                 placeholder="Enter coupon"
+                value={couponCode}
                 className="flex-1 px-4 py-2 bg-transparent text-white placeholder:text-green-200 outline-none"
+                onChange={(e) => setCouponCode(e.target.value)}
               />
               <button className="px-4 py-2 text-white font-medium hover:underline">
                 Apply

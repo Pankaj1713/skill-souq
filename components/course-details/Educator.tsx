@@ -70,56 +70,60 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
         <div className="flex-1">
           <div className="flex justify-between items-center">
             <Link
-              className="text-sm font-semibold text-secondary"
+              className={`text-sm font-semibold text-secondary ${
+                detail ? "" : "underline"
+              }`}
               href={`/instructor/profile/${instuctorData?._id}`}
             >
               {instuctorData?.name}
               {/* <span className="font-normal">Founder of zerotomastery.io</span> */}
             </Link>
-            <div className="relative" ref={ref}>
-              {/* SVG button */}
-              <div
-                className="flex items-center gap-2 cursor-pointer"
-                onClick={() => setOpen((prev) => !prev)}
-              >
-                <svg
-                  width="25"
-                  height="25"
-                  viewBox="0 0 25 25"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
+            {detail && (
+              <div className="relative" ref={ref}>
+                {/* SVG button */}
+                <div
+                  className="flex items-center gap-2 cursor-pointer"
+                  onClick={() => setOpen((prev) => !prev)}
                 >
-                  <path
-                    d="M12.4998 3.125C11.354 3.125 10.4165 4.0625 10.4165 5.20833C10.4165 6.35417 11.354 7.29167 12.4998 7.29167C13.6457 7.29167 14.5832 6.35417 14.5832 5.20833C14.5832 4.0625 13.6457 3.125 12.4998 3.125ZM12.4998 17.7083C11.354 17.7083 10.4165 18.6458 10.4165 19.7917C10.4165 20.9375 11.354 21.875 12.4998 21.875C13.6457 21.875 14.5832 20.9375 14.5832 19.7917C14.5832 18.6458 13.6457 17.7083 12.4998 17.7083ZM12.4998 10.4167C11.354 10.4167 10.4165 11.3542 10.4165 12.5C10.4165 13.6458 11.354 14.5833 12.4998 14.5833C13.6457 14.5833 14.5832 13.6458 14.5832 12.5C14.5832 11.3542 13.6457 10.4167 12.4998 10.4167Z"
-                    fill="black"
-                  />
-                </svg>
-              </div>
-
-              {/* Dropdown */}
-              {open && (
-                <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded shadow-lg z-10">
-                  <button
-                    className="flex gap-2 items-center justify-start w-full text-left px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
-                    onClick={() => alert("Report this profile clicked")}
+                  <svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 25 25"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <svg
-                      width="19"
-                      height="19"
-                      viewBox="0 0 19 19"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M9.80242 2.375C10.1022 2.375 10.3764 2.54442 10.5105 2.81263L11.0833 3.95833H15.8333C16.2706 3.95833 16.625 4.31278 16.625 4.75V13.4583C16.625 13.8956 16.2706 14.25 15.8333 14.25H10.7809C10.4811 14.25 10.207 14.0806 10.0729 13.8124L9.5 12.6667H3.95833V17.4167H2.375V2.375H9.80242ZM9.31309 3.95833H3.95833V11.0833H10.4786L11.2702 12.6667H15.0417V5.54167H10.1048L9.31309 3.95833Z"
-                        fill="#111111"
-                      />
-                    </svg>
-                    <span> Report this profile</span>
-                  </button>
+                    <path
+                      d="M12.4998 3.125C11.354 3.125 10.4165 4.0625 10.4165 5.20833C10.4165 6.35417 11.354 7.29167 12.4998 7.29167C13.6457 7.29167 14.5832 6.35417 14.5832 5.20833C14.5832 4.0625 13.6457 3.125 12.4998 3.125ZM12.4998 17.7083C11.354 17.7083 10.4165 18.6458 10.4165 19.7917C10.4165 20.9375 11.354 21.875 12.4998 21.875C13.6457 21.875 14.5832 20.9375 14.5832 19.7917C14.5832 18.6458 13.6457 17.7083 12.4998 17.7083ZM12.4998 10.4167C11.354 10.4167 10.4165 11.3542 10.4165 12.5C10.4165 13.6458 11.354 14.5833 12.4998 14.5833C13.6457 14.5833 14.5832 13.6458 14.5832 12.5C14.5832 11.3542 13.6457 10.4167 12.4998 10.4167Z"
+                      fill="black"
+                    />
+                  </svg>
                 </div>
-              )}
-            </div>
+
+                {/* Dropdown */}
+                {open && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded shadow-lg z-10">
+                    <button
+                      className="flex gap-2 items-center justify-start w-full text-left px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
+                      onClick={() => alert("Report this profile clicked")}
+                    >
+                      <svg
+                        width="19"
+                        height="19"
+                        viewBox="0 0 19 19"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M9.80242 2.375C10.1022 2.375 10.3764 2.54442 10.5105 2.81263L11.0833 3.95833H15.8333C16.2706 3.95833 16.625 4.31278 16.625 4.75V13.4583C16.625 13.8956 16.2706 14.25 15.8333 14.25H10.7809C10.4811 14.25 10.207 14.0806 10.0729 13.8124L9.5 12.6667H3.95833V17.4167H2.375V2.375H9.80242ZM9.31309 3.95833H3.95833V11.0833H10.4786L11.2702 12.6667H15.0417V5.54167H10.1048L9.31309 3.95833Z"
+                          fill="#111111"
+                        />
+                      </svg>
+                      <span> Report this profile</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
           {instuctorData?.bio && (
             <p className="text-sm text-black mt-2">{instuctorData?.bio}</p>

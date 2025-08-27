@@ -2,20 +2,39 @@
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
+import { toast } from "sonner";
+import { updateCourseDetails } from "@/api/instructor/ApiService";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
-const CourseRequirements = ({ courseDetails }: any) => {
+const CourseRequirements = ({ formData, setFormData }: any) => {
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({
-    requiredSkills: "",
-  });
+  const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    setFormData({
-      requiredSkills: courseDetails?.requiredSkills || "",
-    });
-  }, [courseDetails]);
+  const saveCourseDetails = async () => {
+    try {
+      const response = await updateCourseDetails(formData);
+      return response.data.data;
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to save course details.");
+    }
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      await saveCourseDetails();
+      setIsEditing(false);
+
+      toast.success("Course details saved successfully!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save course details. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <div>
@@ -41,23 +60,21 @@ const CourseRequirements = ({ courseDetails }: any) => {
           />
         ) : (
           <div className="mt-3">
-            <label className="block text-sm text-secondary mb-1">
-              Requirements
-            </label>
             <ReactQuill
               theme="snow"
               value={formData.requiredSkills}
               onChange={(value) =>
-                setFormData((prev) => ({ ...prev, requiredSkills: value }))
+                setFormData((prev: any) => ({ ...prev, requiredSkills: value }))
               }
               style={{ height: "200px", marginBottom: "60px" }}
             />
             <div className="mt-3">
               <button
                 className="primary-button w-full"
-                onClick={() => setIsEditing(false)} // here you can call API to save
+                onClick={handleSave}
+                disabled={isSaving}
               >
-                Save
+                {isSaving ? "Saving..." : "Save"}
               </button>
             </div>
           </div>

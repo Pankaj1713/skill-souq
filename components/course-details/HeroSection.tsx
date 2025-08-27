@@ -1,19 +1,48 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useState } from "react";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { addToCart } from "@/api/user/ApiService";
+import { addToCart, addToWishlist, removeToWishlist } from "@/api/user/ApiService";
+import { WishlistWithoutBg } from "@/app/assets/svg";
+import { WishlistWithBg } from "@/app/assets/svg";
 
-const HeroSection = ({ data }: any) => {
-  const cartHandler = async (id: string) => {
-    try {
-      const response = await addToCart(id);
-      toast.success("Course added to cart successfully!");
-    } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+const HeroSection = ({ data, token }: any) => {
+  const router = useRouter();
+  const [isWishlist, setIsWishlist] = useState(data?.isWishlisted);
+
+  const cartHandler = async () => {
+    if (token) {
+      try {
+        const response = await addToCart(data?._id);
+        toast.success("Course added to cart successfully!");
+      } catch (error: any) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
+      }
+    } else {
+      toast.error("Please login to add course to cart");
+    }
+  };
+
+  const wishlistHandler = async () => {
+    if (token) {
+      try {
+        let response
+        if (isWishlist) {
+          response = await removeToWishlist(data?._id);
+          toast.success("Course removed from wishlist successfully!");
+        } else {
+          response = await addToWishlist(data?._id);
+          toast.success("Course added to wishlist successfully!");
+        }
+        setIsWishlist(!isWishlist);
+      } catch (error: any) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
+      }
+    } else {
+      toast.error("Please login to add course to wishlist");
     }
   };
 
@@ -32,19 +61,23 @@ const HeroSection = ({ data }: any) => {
                 dangerouslySetInnerHTML={{ __html: data?.description }}
               />
 
-              <div className="flex gap-4 justify-start items-start mt-6">
-                <Button className="bg-primary" variant="primary" size="lg">
+              <div className="flex gap-4 justify-start items-center mt-6">
+                <Button className="bg-primary px-4 md:px-8" variant="primary" size="lg" onClick={() => router.push(`/cart/${data?._id}`)}>
                   Buy at {data?.currency} {data?.price}
                 </Button>
                 <Button
-                  className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F]"
+                  className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8"
                   variant="primary"
                   size="lg"
-                  onClick={() => cartHandler(data?._id)}
+                  onClick={() => cartHandler()}
                 >
                   Add to Cart
                 </Button>
+                <span onClick={wishlistHandler}>
+                  {isWishlist ? WishlistWithBg : WishlistWithoutBg}
+                </span>
               </div>
+
               <div className="grid grid-cols-2 gap-8 mt-20">
                 <div className="flex flex-col items-start">
                   <span className="text-[#696E6A]">Course Price</span>

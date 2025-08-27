@@ -32,7 +32,7 @@ export default function OnboardingStep1() {
   const setItem = useLocalSetItem();
   const removeItem = useLocalRemoveItem();
   const dispatch = useAppDispatch();
-  const [gender, setGender] = useState("Male");
+  const [gender, setGender] = useState("male");
   const [loading, setLoading] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<any>([]);
 
@@ -40,15 +40,13 @@ export default function OnboardingStep1() {
     selectedSkills.includes(option.value)
   );
 
-  console.log("selectedSkills", selectedOptions);
-
   const methods = useForm({
     shouldUnregister: false,
     mode: "onBlur",
     defaultValues: {
       fullName: "",
       email: "",
-      gender: "Male",
+      gender: "male",
       language: "English",
       jobTitle: "",
       industry: "",
@@ -118,8 +116,9 @@ export default function OnboardingStep1() {
       skills: data.skills,
       goal: data.goal,
       profileComplete: true,
-      countryCode: data.countryCode,
-      number: data.number,
+      countryCode: `+${data.countryCode}`,
+      number: data.number.replace(`${data.countryCode}`, ""),
+      gender: data.gender,
     };
     setLoading(true);
     const token: any = localStorage.getItem("token-form");
@@ -134,13 +133,13 @@ export default function OnboardingStep1() {
       });
       removeItem("token-form");
       localStorage.removeItem("onboardingData");
-      Cookies.set("token", token, {
+      Cookies.set("token", token.replace(/"/g, ""), {
         expires: 360,
         path: "/",
         sameSite: "Lax",
         secure: true,
       });
-      setItem("auth-token", token);
+      setItem("auth-token", token.replace(/"/g, ""));
       setItem("loggedIn", true);
       dispatch(setLoginModal(true));
       userData.name = data.fullName;
@@ -287,21 +286,21 @@ export default function OnboardingStep1() {
                     Gender
                   </label>
                   <div className="flex gap-4">
-                    {["Male", "Female"].map((g) => (
+                    {[{ value: "male", label: "Male" }, { value: "female", label: "Female" }].map((g) => (
                       <button
-                        key={g}
+                        key={g.value}
                         type="button"
                         onClick={() => {
-                          setGender(g);
-                          setValue("gender", g);
+                          setGender(g.value);
+                          setValue("gender", g.value);
                         }}
                         className={`w-1/2 border rounded px-4 py-4 ${
-                          gender === g
+                          gender === g.value
                             ? "border-primary text-primary font-semibold"
                             : "border-gray-300 text-[#696E6A]"
                         }`}
                       >
-                        {g}
+                        {g.label}
                       </button>
                     ))}
                   </div>

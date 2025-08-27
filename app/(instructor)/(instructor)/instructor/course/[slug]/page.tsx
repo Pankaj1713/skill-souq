@@ -64,12 +64,20 @@ export default function Page() {
         price: response.data.data.price,
         weeklyStudy: response.data.data.weeklyStudy,
         courseDuration: response.data.data.courseDuration,
-        section: response.data.data.section,
+        section: response.data.data.section.map((section: any) => {
+          const { _id, ...sectionRest } = section;
+          return {
+            ...sectionRest,
+            syllabus: section.syllabus.map(
+              ({ duration, _id, ...rest }: any) => rest
+            ),
+          };
+        }),
         language: response.data.data.language,
         level: response.data.data.level,
         welcomeMessage: response.data.data.welcomeMessage,
         congratsMessage: response.data.data.congratsMessage,
-        coupons: response.data.data.coupons,
+        coupons: response.data.data.coupons.map((coupon: any) => coupon._id),
       });
       setLoading(false);
     } catch (error) {
@@ -175,10 +183,10 @@ export default function Page() {
               <CourseOutline formData={formData} setFormData={setFormData} />
             </TabsContent>
             <TabsContent value="requirements">
-              <CourseRequirements courseDetails={courseDetails} />
+              <CourseRequirements formData={formData} setFormData={setFormData} />
             </TabsContent>
             <TabsContent value="price">
-              <CoursePrice courseDetails={courseDetails} />
+              <CoursePrice formData={formData} setFormData={setFormData} />
             </TabsContent>
             <TabsContent value="reviews">
               <CourseReview courseDetails={courseDetails} />
