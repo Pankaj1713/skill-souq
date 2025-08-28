@@ -12,6 +12,7 @@ import {
   GET_INSTRUCTOR_DETAILS,
   GET_INSTRUCTOR_REVIEWS,
   GET_MY_COURSES,
+  MARK_LECTURE_COMPLETE,
   REMOVE_FROM_CART,
   REMOVE_FROM_WISHLIST,
 } from "./ApiEndPoint";
@@ -96,4 +97,8 @@ export function getCheckoutApi(payload: any) {
 
 export function getMyCourses(status: string) {
   return axiosInstance.get(`${GET_MY_COURSES}?status=${status}`);
+}
+
+export function markLectureComplete(payload: any) {
+  return axiosInstance.put(MARK_LECTURE_COMPLETE, payload);
 }

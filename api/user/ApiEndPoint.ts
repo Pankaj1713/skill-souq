@@ -25,3 +25,5 @@ export const GET_CHECKOUT_API = "user/checkoutCart";
 export const CHECKOUT_CART_SINGLE_COURSE = "user/buy";
 
 export const GET_MY_COURSES = "user/myCourses";
+
+export const MARK_LECTURE_COMPLETE = "home/markLectureComplete";

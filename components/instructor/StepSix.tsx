@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
 import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
 import { createCourses } from "@/api/instructor/ApiService";
@@ -8,6 +10,8 @@ import { toast } from "sonner";
 const STORAGE_KEY = "instructor-step-six";
 
 const StepSix = ({ setStep }: any) => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     assessmentDuration: "",
     questions: [
@@ -77,13 +81,6 @@ const StepSix = ({ setStep }: any) => {
     setFormData({ ...formData, questions: newQuestions });
   };
 
-  const toggleCorrectAnswer = (qIndex: number, optIndex: number) => {
-    const newQuestions = [...formData.questions];
-    newQuestions[qIndex].options[optIndex].isCorrect =
-      !newQuestions[qIndex].options[optIndex].isCorrect;
-    setFormData({ ...formData, questions: newQuestions });
-  };
-
   const handleMarksChange = (qIndex: number, value: number) => {
     const newQuestions = [...formData.questions];
     newQuestions[qIndex].marks = value;
@@ -91,6 +88,53 @@ const StepSix = ({ setStep }: any) => {
   };
 
   const addNewQuestion = () => {
+    // If no questions exist yet, just add the first one
+    if (formData.questions.length === 0) {
+      setFormData({
+        ...formData,
+        questions: [
+          {
+            question: "",
+            options: [
+              { text: "", isCorrect: false },
+              { text: "", isCorrect: false },
+              { text: "", isCorrect: false },
+              { text: "", isCorrect: false },
+            ],
+            marks: 1,
+          },
+        ],
+      });
+      return;
+    }
+
+    // Validate last question before adding new
+    const lastQuestion = formData.questions[formData.questions.length - 1];
+
+    const allOptionsFilled = lastQuestion.options.every(
+      (opt) => opt.text.trim() !== ""
+    );
+
+    const correctAnswersCount = lastQuestion.options.filter(
+      (opt) => opt.isCorrect
+    ).length;
+
+    if (!lastQuestion.question.trim()) {
+      toast.error("Question text cannot be empty.");
+      return;
+    }
+
+    if (!allOptionsFilled) {
+      toast.error("All options must be filled.");
+      return;
+    }
+
+    if (correctAnswersCount !== 1) {
+      toast.error("Please mark exactly one correct answer.");
+      return;
+    }
+
+    // If validation passes, add new question
     setFormData({
       ...formData,
       questions: [
@@ -153,6 +197,37 @@ const StepSix = ({ setStep }: any) => {
     const stepSixRaw = localStorage.getItem("instructor-step-six");
     const stepSix = stepSixRaw ? JSON.parse(stepSixRaw).stepSixData : {};
 
+    if (!stepSix.assessmentDuration) {
+      toast.error("Assessment duration cannot be empty.");
+      return;
+    }
+
+    const lastQuestion = formData.questions[formData.questions.length - 1];
+
+    const allOptionsFilled = lastQuestion.options.every(
+      (opt) => opt.text.trim() !== ""
+    );
+
+    const correctAnswersCount = lastQuestion.options.filter(
+      (opt) => opt.isCorrect
+    ).length;
+
+    if (!lastQuestion.question.trim()) {
+      toast.error("Question text cannot be empty.");
+      return;
+    }
+
+    if (!allOptionsFilled) {
+      toast.error("All options must be filled.");
+      return;
+    }
+
+    if (correctAnswersCount !== 1) {
+      toast.error("Please mark exactly one correct answer.");
+      return;
+    }
+
+    setLoading(true)
     const payload = {
       title: stepFive?.courseTitle || "",
       description: stepFive?.courseDescription || "",
@@ -191,14 +266,12 @@ const StepSix = ({ setStep }: any) => {
       localStorage.removeItem("instructor-step-four");
       localStorage.removeItem("instructor-step-three");
       localStorage.removeItem("instructor-step-one");
-      setStep(1);
+      router.push("/instructor/courses");
     } catch (error: any) {
       console.log(error);
       toast.error(error?.response?.data?.message || "Something went wrong");
+      setLoading(false);
     }
-
-    // Example: send to API
-    // await axios.post("/api/courses", payload);
   };
 
   return (
@@ -323,16 +396,30 @@ const StepSix = ({ setStep }: any) => {
                         }
                         className="flex-1 h-[50px] px-3 text-sm border border-[#D6DCD8] rounded focus:outline-none focus:border focus:border-primary text-[#111111]"
                       />
+
                       <label className="flex items-center text-sm cursor-pointer select-none">
                         <input
-                          type="checkbox"
-                          checked={!!opt.isCorrect}
-                          onChange={() => toggleCorrectAnswer(qIndex, optIndex)}
+                          type="radio"
+                          name={`correct-option-${qIndex}`} // unique per question
+                          checked={opt.isCorrect}
+                          onChange={() => {
+                            const newQuestions = [...formData.questions];
+                            newQuestions[qIndex].options = newQuestions[
+                              qIndex
+                            ].options.map((o, i) => ({
+                              ...o,
+                              isCorrect: i === optIndex, // only this option is correct
+                            }));
+                            setFormData({
+                              ...formData,
+                              questions: newQuestions,
+                            });
+                          }}
                           className="hidden peer"
                         />
                         <span
                           className="w-6 h-6 mr-2 flex items-center justify-center border-2 border-gray-400 rounded 
-               peer-checked:bg-primary peer-checked:border-primary"
+          peer-checked:bg-primary peer-checked:border-primary"
                         >
                           {/* Checkmark */}
                           <svg
@@ -392,7 +479,7 @@ const StepSix = ({ setStep }: any) => {
               className="primary-button"
               onClick={handleSubmit}
             >
-              Done
+              {loading ? "Loading..." : "Done"}
             </button>
           </div>
         </div>

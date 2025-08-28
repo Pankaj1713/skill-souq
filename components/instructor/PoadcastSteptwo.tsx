@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
@@ -14,14 +15,12 @@ import {
   createVideo,
   uploadWithProgress,
 } from "@/api/instructor/ApiService";
-import { addFileToS3Bucket } from "@/lib/Aws";
 
 const STORAGE_KEY = "podcast-step-two";
 
-const VALID_VIDEO_TYPES = ["video/*"];
-const VALID_AUDIO_TYPES = ["audio/*"];
-
 const PoadcastSteptwo = ({ setStep }: any) => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [formReady, setFormReady] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [formData, setFormData] = useState({
@@ -92,14 +91,16 @@ const PoadcastSteptwo = ({ setStep }: any) => {
     };
 
     try {
+      setLoading(true);
       const response = await createPodcast(payload);
       toast.success("Podcast created successfully!");
       localStorage.removeItem("podcast-step-two");
       localStorage.removeItem("podcast-step-one");
-      setStep(1);
+      router.push("/instructor/podcasts");
     } catch (error: any) {
       console.log(error);
       toast.error(error?.response?.data?.message || "Something went wrong");
+      setLoading(false);
     }
   };
 
@@ -119,28 +120,28 @@ const PoadcastSteptwo = ({ setStep }: any) => {
   const handleFileUpload = async (e: any) => {
     const file = e.target.files?.[0];
     if (!file) return;
-  
+
     setUploading(true);
-  
+
     try {
       // Create asset in Bunny (works for both video & audio)
       const videoId = await createVideo(file.name);
       const uploadUrl = `https://video.bunnycdn.com/library/${process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID}/videos/${videoId}`;
-  
+
       await uploadWithProgress(file, uploadUrl, (percent: any) => {
         console.log("Upload progress:", percent);
       });
-  
+
       const hlsUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
       const thumbnailUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg?thumb=0`;
-  
+
       let readyThumbnail = "";
-  
+
       if (file.type.startsWith("video/")) {
         // Wait for thumbnail only for video
         readyThumbnail = await waitForThumbnail(thumbnailUrl);
       }
-  
+
       setFormData((prev) => ({
         ...prev,
         file: {
@@ -150,7 +151,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
         videoId,
         thumbnail: readyThumbnail,
       }));
-  
+
       toast.success("File uploaded successfully!");
     } catch (error) {
       console.error("Upload failed:", error);
@@ -160,7 +161,6 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       setUploading(false);
     }
   };
-  
 
   useEffect(() => {
     setFormReady(true);
@@ -313,7 +313,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               className="primary-button"
               onClick={handleSaveAndGo}
             >
-              Done
+              {loading ? "Loading..." : "Done"}
             </button>
           </div>
         </div>

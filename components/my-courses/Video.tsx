@@ -13,7 +13,14 @@ import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import downloadIcon from "../../public/download-icon.svg";
 
-const Video = ({ data, videoShowing, setVideoShowing }: any) => {
+const Video = ({
+  data,
+  videoShowing,
+  setVideoShowing,
+  courseId,
+  currentTime,
+  setCurrentTime,
+}: any) => {
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<any>(null);
@@ -30,9 +37,90 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
   const videoUrl = videoData?.videoUrl;
 
   useEffect(() => {
+    console.log(data, "data");
     setVideoData(data);
     setVideoShowing(true);
   }, [data]);
+
+  const callApi = (time: number) => {
+    const isComplete = videoData.duration - time <= 5 ? true : false;
+    const token: any = localStorage.getItem("auth-token");
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/home/markLectureComplete`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        token: `${token.replace(/"/g, "")}`,
+      },
+      body: JSON.stringify({
+        watchedDuration: time,
+        courseId: courseId,
+        sectionIndex: videoData?.sectionIndex,
+        syllabusIndex: videoData?.videoIndex,
+        isComplete: isComplete,
+      }),
+      keepalive: true,
+    });
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let lastSavedTime = 0;
+    const interval = videoData?.duration < 60 ? 5 : 20;
+
+    // Track video time
+    const updateTime = () => {
+      const current = Math.floor(video.currentTime);
+      setCurrentTime(current);
+
+      // Periodic API call
+      if (
+        current > 0 &&
+        current % interval === 0 &&
+        lastSavedTime !== current
+      ) {
+        callApi(current);
+        lastSavedTime = current;
+      }
+    };
+
+    // Final save on tab/window close
+    const handleBeforeUnload = () => {
+      if (currentTime > 0) {
+        callApi(currentTime);
+      }
+    };
+
+    video.addEventListener("timeupdate", updateTime);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      video.removeEventListener("timeupdate", updateTime);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [videoUrl, videoData?.duration, currentTime]);
+
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      if (currentTime > 0) {
+        const token: any = localStorage.getItem("auth-token");
+        // Send final save using fetch + keepalive or sendBeacon
+        fetch("/api/save-progress", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            token: `${token.replace(/"/g, "")}`,
+          },
+          body: JSON.stringify({ videoId: videoUrl, time: currentTime }),
+          keepalive: true, // ensures it fires on close
+        });
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [currentTime, videoUrl]);
 
   useEffect(() => {
     if (!videoUrl || typeof window === "undefined") return;
@@ -82,37 +170,33 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
       hlsRef.current = new Hls();
       hlsRef.current.loadSource(source);
       hlsRef.current.attachMedia(video);
-    
+
       hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
         const availableQualities =
           hlsRef.current?.levels.map((l) => l.height) || [];
-    
+
         defaultOptions.quality = {
           default: 720,
           options: availableQualities,
           forced: true,
           onChange: updateQuality,
         };
+
         defaultOptions.i18n = { qualityLabel: { 0: "Auto" } };
-    
-        // Initialize Plyr
+
         playerRef.current = new Plyr(video, defaultOptions);
-    
+
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
-    
         video.addEventListener("loadedmetadata", () => {
-          // Ensure playerRef.current exists
-          if (playerRef.current && startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
-            video.currentTime = startTimeInSeconds;
+          const startTime = videoData?.coveredDuration || 0;
+          if (startTime > 0 && startTime < video.duration) {
+            video.currentTime = startTime;
           }
-    
-          // Safely attempt to play
-          playerRef.current?.play().catch(() => {
-            console.warn("Autoplay failed or player not ready yet.");
+          playerRef.current.play().catch((err: any) => {
+            console.warn("Autoplay failed:", err);
           });
         });
       });
-    
 
       hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
@@ -135,7 +219,13 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
     } else {
       video.src = source;
       playerRef.current = new Plyr(video, defaultOptions);
-      playerRef.current.play().catch(() => {});
+      const startTime = videoData?.coveredDuration || 0;
+      if (startTime > 0 && startTime < video.duration) {
+        video.currentTime = startTime;
+      }
+      playerRef.current.play().catch((err: any) => {
+        console.warn("Autoplay failed:", err);
+      });
     }
 
     return () => {
@@ -144,7 +234,7 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
       hlsRef.current?.destroy();
       hlsRef.current = null;
     };
-  }, [videoUrl, movie, data,setVideoShowing]);
+  }, [videoUrl, movie, data, setVideoShowing]);
 
   return (
     <div>
@@ -157,12 +247,38 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
             </div>{" "}
             &gt;{" "}
             <div className="text-[#0F431F] underline">
-              Module {videoData?.module}
+              Module {videoData?.sectionIndex}
             </div>{" "}
             &gt;
             {videoData.title}
           </div>
         </div>
+        {/* <div className="flex items-center justify-center sm:justify-end gap-5">
+          <div>
+            <div className="text-sm text-[#111111] flex items-center gap-3">
+              <i>
+                <Image
+                  className="w-[10px] rotate-90"
+                  src={chevronArrow}
+                  alt="Check Icon"
+                />
+              </i>
+              <span className="underline">Previous</span>
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-3 text-sm text-[#111111]">
+              <span className="underline">Next</span>{" "}
+              <i>
+                <Image
+                  className="w-[10px] rotate-[270deg]"
+                  src={chevronArrow}
+                  alt="Check Icon"
+                />
+              </i>
+            </div>
+          </div>
+        </div> */}
       </div>
 
       {/* Video Player */}
@@ -228,6 +344,9 @@ const Video = ({ data, videoShowing, setVideoShowing }: any) => {
 
       {/* Description */}
       <div className="mt-7">
+        <h5 className="text-lg text-[#111111] font-semibold mb-3">
+          Description
+        </h5>
         {videoData.description ? (
           <div
             className="prose text-[#696E6A] text-sm"

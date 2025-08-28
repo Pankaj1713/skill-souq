@@ -42,11 +42,11 @@ const StepFive = ({ setStep }: any) => {
     promoVideoThumbnail: null,
     courseTitle: "",
     courseDescription: "",
-    language: "English (U.S.)",
+    language: "",
     level: "",
     category: "",
     subCategory: "",
-    currency: "USD",
+    currency: "",
     price: "",
     welcomeMessage: "",
     congratulationsMessage: "",
@@ -500,8 +500,9 @@ const StepFive = ({ setStep }: any) => {
                         value={formData.language}
                         onChange={handleChange("language")}
                       >
-                        <option>English (U.S.)</option>
-                        <option>French</option>
+                        <option value="">Select Language</option>
+                        <option value="English (U.S.)">English (U.S.)</option>
+                        <option value="french">French</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -526,10 +527,10 @@ const StepFive = ({ setStep }: any) => {
                         value={formData.level}
                         onChange={handleChange("level")}
                       >
-                        <option>Select Level</option>
-                        <option>Beginner</option>
-                        <option>Intermediate</option>
-                        <option>Advanced</option>
+                        <option value="">Select Level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -554,8 +555,8 @@ const StepFive = ({ setStep }: any) => {
                         value={formData.category}
                         onChange={handleChange("category")}
                       >
-                        <option>IT and Software</option>
-                        <option>French</option>
+                        <option value="">Select Category</option>
+                        <option value="IT and Software">IT and Software</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -580,8 +581,16 @@ const StepFive = ({ setStep }: any) => {
                         value={formData.subCategory}
                         onChange={handleChange("subCategory")}
                       >
-                        <option>Select Subcategory</option>
-                        <option>Web Development</option>
+                        <option value="">Select Subcategory</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile Development">Mobile Development</option>
+                        <option value="Frontend Development">Frontend Development</option>
+                        <option value="Backend Development">Backend Development</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Blockchain">Blockchain</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -662,8 +671,9 @@ const StepFive = ({ setStep }: any) => {
                   value={formData.currency}
                   onChange={handleChange("currency")}
                 >
-                  <option>USD</option>
-                  <option>INR</option>
+                  <option value="">Select Currency</option>
+                  <option value="USD">USD</option>
+                  <option value="INR">INR</option>
                 </select>
 
                 <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -728,9 +738,9 @@ const StepFive = ({ setStep }: any) => {
                           <th className="text-sm text-[#696E6A] font-medium text-left">
                             Expiry
                           </th>
-                          <th className="text-sm text-[#696E6A] font-medium text-center">
+                          {/* <th className="text-sm text-[#696E6A] font-medium text-center">
                             Action
-                          </th>
+                          </th> */}
                         </tr>
                       </thead>
 
@@ -743,7 +753,7 @@ const StepFive = ({ setStep }: any) => {
                             <td className="py-3 text-[#111111] text-base">-</td>
                             <td className="py-3 text-[#111111] text-base">-</td>
                             <td className="py-3 text-[#111111] text-base">-</td>
-                            <td className="text-center">-</td>
+                            {/* <td className="text-center">-</td> */}
                           </tr>
                         </tbody>
                       )}
@@ -770,8 +780,7 @@ const StepFive = ({ setStep }: any) => {
                               <td className="py-3 text-[#111111] text-base">
                                 {moment(coupon.expiry).format("DD/MM/YYYY")}
                               </td>
-                              <td className="text-center relative">
-                                {/* 3 Dots Button */}
+                              {/* <td className="text-center relative">
                                 <span
                                   onClick={() => {
                                     setOpen(!open);
@@ -786,7 +795,6 @@ const StepFive = ({ setStep }: any) => {
                                   </span>
                                 </span>
 
-                                {/* Tooltip Dropdown */}
                                 {open && couponId === coupon._id && (
                                   <div className="absolute right-20 mt-[-28px] w-20 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
                                     <button
@@ -800,7 +808,7 @@ const StepFive = ({ setStep }: any) => {
                                     </button>
                                   </div>
                                 )}
-                              </td>
+                              </td> */}
                             </tr>
                           ))}
                       </tbody>
