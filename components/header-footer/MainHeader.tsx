@@ -87,21 +87,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     }
   }, [isLoggedInValue, profileUpdate]);
 
-  const logoutUser = async () => {
-    localStorage.clear();
-    Object.keys(Cookies.get()).forEach((cookieName) => {
-      Cookies.remove(cookieName);
-    });
-    try {
-      await signOut(auth);
-      router.push("/");
-      window.location.reload();
-      console.log("User logged out successfully.");
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-  };
-
   const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
 
   return (

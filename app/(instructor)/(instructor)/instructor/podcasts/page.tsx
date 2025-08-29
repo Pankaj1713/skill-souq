@@ -57,21 +57,21 @@ const page = () => {
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("active")}
                     >
-                      Active (10)
+                      Active
                     </TabsTrigger>
                     <TabsTrigger
                       value="inactive"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("inactive")}
                     >
-                      Inactive(3)
+                      Inactive
                     </TabsTrigger>
                     <TabsTrigger
                       value="inreview"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("inreview")}
                     >
-                      In Review(1)
+                      In Review
                     </TabsTrigger>
                     {/* <TabsTrigger
                       value="draft"

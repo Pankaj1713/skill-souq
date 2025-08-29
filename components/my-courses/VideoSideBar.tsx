@@ -39,7 +39,6 @@ const VideoSideBar = ({ data, courseId }: any) => {
       setSelectedVideo(allVideosWithSection[0]);
       setVideoShowing(true);
     }
-    console.log(data);
   }, [data]);
 
   const changeVideoHandler = async (video: any) => {
@@ -107,6 +106,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
       syllabusIndex: selectedVideo?.videoIndex,
       isComplete: isComplete,
     };
+    
     try {
       const res = markLectureComplete(payload);
       setCourseData((prev: any) => {

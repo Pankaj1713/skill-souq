@@ -6,7 +6,6 @@ import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 
 const MyCourses = ({ data, loading }: any) => {
-  console.log("data", data);
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">

@@ -84,7 +84,6 @@ const CourseTabs = ({ data }: any) => {
       const response = await getCoursesInstructor({
         instructorId: data?.instructor?._id,
       });
-      console.log(response.data.data);
       setCourseData(response.data.data);
       setLoading(false);
     } catch (error) {

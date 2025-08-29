@@ -156,9 +156,9 @@ const StepThree = ({ setStep }: any) => {
                       placeholder="eg. Define the roles and responsibilities of the python developer"
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
-                    </span>
+                    </span> */}
                   </div>
                   <div className="relative">
                     <input
@@ -168,9 +168,9 @@ const StepThree = ({ setStep }: any) => {
                       placeholder="eg. Identify and manage python developer"
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
-                    </span>
+                    </span> */}
                   </div>
                 </div>
               </div>

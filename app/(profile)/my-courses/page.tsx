@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
-import Image from "next/image";
+import React from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Progress from "@/components/my-courses/Progress";

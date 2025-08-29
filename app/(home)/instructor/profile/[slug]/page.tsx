@@ -21,7 +21,6 @@ const CourseTabs = () => {
       const response = await getCoursesInstructor({
         instructorId: params.slug,
       });
-      console.log(response.data.data);
       setCourseData(response.data.data);
       setLoading(false);
     } catch (error) {

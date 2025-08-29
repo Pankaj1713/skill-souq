@@ -37,7 +37,6 @@ const Video = ({
   const videoUrl = videoData?.videoUrl;
 
   useEffect(() => {
-    console.log(data, "data");
     setVideoData(data);
     setVideoShowing(true);
   }, [data]);

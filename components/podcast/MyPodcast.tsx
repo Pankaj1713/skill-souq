@@ -6,7 +6,6 @@ import emptyImage from "@/app/assets/images/empty.svg";
 import PodcastCard from "../card/PodcastCard";
 
 const MyPodcast = ({ data, loading }: any) => {
-  console.log("data", data);
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">

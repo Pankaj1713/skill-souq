@@ -17,7 +17,6 @@ const Video = ({ data }: any) => {
   const [videoData, setVideoData] = useState(data);
 
   useEffect(() => {
-    console.log("data", data);
     setVideoData(data);
   }, [data]);
 
@@ -31,8 +30,6 @@ const Video = ({ data }: any) => {
   const router = useRouter();
 
   const videoId = videoData?.videoUrl;
-  // const videoId = params?.videoId as string;
-  console.log({ videoId });
 
   // 🔹 movie data can come from query (or fetch from API by videoId)
   const movie = searchParams.get("movie")

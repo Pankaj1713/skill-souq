@@ -90,7 +90,6 @@ export function removeToWishlist(id: any) {
 }
 
 export function checkoutCartSingleCourse(payload: any) {
-  console.log("payload", payload);
   const data = {
     ...(payload.courseId ? { courseId: payload.courseId } : {}),
     ...(payload.coins ? { courseId: payload.coins } : {}),

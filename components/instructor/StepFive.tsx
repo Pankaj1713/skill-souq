@@ -464,9 +464,9 @@ const StepFive = ({ setStep }: any) => {
                       onChange={handleChange("courseTitle")}
                       className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                     />
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
-                    </span>
+                    </span> */}
                   </div>
                 </div>
                 <div className="mt-4">
@@ -684,6 +684,7 @@ const StepFive = ({ setStep }: any) => {
                   <option value="">Select Currency</option>
                   <option value="USD">USD</option>
                   <option value="INR">INR</option>
+                  <option value="SAR">SAR</option>
                 </select>
 
                 <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
@@ -868,9 +869,9 @@ const StepFive = ({ setStep }: any) => {
                       className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                     ></textarea>
 
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
-                    </span>
+                    </span> */}
                   </div>
                 </div>
                 <div className="mt-3">
@@ -885,9 +886,9 @@ const StepFive = ({ setStep }: any) => {
                       className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                     ></textarea>
 
-                    <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
-                    </span>
+                    </span> */}
                   </div>
                 </div>
               </div>

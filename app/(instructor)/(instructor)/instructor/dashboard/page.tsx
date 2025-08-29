@@ -23,6 +23,7 @@ const page = () => {
   const [loading, setLoading] = useState(true);
   const [ModGoLive, setModGoLive] = useState(false);
   const [AddonsCredit, setAddonsCredit] = useState(false);
+  const [name, setName] = useState("");
   const [dashboardData, setDashboardData] = useState<any>({});
   const [academicsWidth, setAcademicsWidth] = useState("0%");
   const [financeWidth, setFinanceWidth] = useState("0%");
@@ -71,7 +72,6 @@ const page = () => {
       const response = await getCoursesInstructor({
         instructorId: id,
       });
-      console.log(response.data.data);
       setCourseData(response.data.data);
       setLoading(false);
     } catch (error) {
@@ -83,19 +83,24 @@ const page = () => {
   useEffect(() => {
     const userDetails = (getItem("userDetails") as {
       id: string;
-    }) || { id: "" };
+      name: string;
+    }) || { id: "", name: "" };
     coursesHandler(userDetails?.id);
+    setName(userDetails?.name);
   }, []);
 
   useEffect(() => {
     dashboardHandler();
   }, []);
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
       <div className="bg-[#111111] p-6 rounded-[24px]">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-center">
           <div>
-            <h3 className="text-2xl text-white font-pepi">Hi, John Doe!</h3>
+            <h3 className="text-2xl text-white font-pepi">
+              Hi, {name ? name : "User"}!
+            </h3>
             <p className="text-base text-white">
               Track your earning and courses
             </p>

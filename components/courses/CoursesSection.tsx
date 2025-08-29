@@ -50,7 +50,6 @@ export default function CourseSectionDetail({
         page: currentPage,
         category: categoryId,
       });
-      console.log(response.data.data);
       setCourseData(response.data.data);
       setTotalCountValue(response.data.totalRecords);
       setTotalPages(Math.ceil(response.data.totalRecords / 12));
