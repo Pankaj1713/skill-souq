@@ -82,7 +82,10 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       title: stepTwo?.title || "",
       description: stepTwo?.description || "",
       category: stepOne?.category || "",
-      thumbnail: stepTwo?.file.type === "video" ? stepTwo?.thumbnail : "audio",
+      thumbnail:
+        stepTwo?.file.type === "video"
+          ? stepTwo?.thumbnail
+          : "https://skillsouqb.s3.me-central-1.amazonaws.com/skillsouq/5974743-james-mckinven-kDKXL4fnvI4-unsplash.jpg",
       videoId: stepTwo?.videoId,
       file: {
         url: stepTwo?.file.url,
