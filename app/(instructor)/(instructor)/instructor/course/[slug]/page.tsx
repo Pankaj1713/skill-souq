@@ -69,7 +69,7 @@ export default function Page() {
           return {
             ...sectionRest,
             syllabus: section.syllabus.map(
-              ({ duration, _id, ...rest }: any) => rest
+              ({ duration, _id,likes, ...rest }: any) => rest
             ),
           };
         }),
