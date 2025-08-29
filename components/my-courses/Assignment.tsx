@@ -37,7 +37,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
               {data?.attempts}
             </p>
           </div>
-          <div className="mt-6">
+          <div className="mt-12">
             <div
               className="primary-button w-full cursor-pointer"
               onClick={() => {
@@ -50,7 +50,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
                 }
               }}
             >
-              Get Started
+              {data?.attempts === 0 ? "Get Started" : "Retry"}
             </div>
           </div>
         </div>

@@ -139,7 +139,7 @@ const AssignmentQuestion = ({
     const payload = { courseId, answers };
 
     try {
-      await submitAssessment(payload);
+      const res = await submitAssessment(payload);
 
       // Clear persistence after successful submit
       try {
@@ -152,7 +152,11 @@ const AssignmentQuestion = ({
       } else {
         toast.success("Assessment submitted successfully!");
       }
-      router.push(`/my-course/${courseId}`);
+      if (res?.data?.data?.isCompleted) {
+        router.push(`/congratulations`);
+      } else {
+        router.push(`/my-course/${courseId}`);
+      }
     } catch (error: any) {
       // If auto-submit failed, keep data so the user can retry
       if (auto) {
@@ -161,7 +165,6 @@ const AssignmentQuestion = ({
       } else {
         toast.error(error?.message || "Failed to submit assessment");
       }
-    } finally {
       setSubmitting(false);
     }
   };
