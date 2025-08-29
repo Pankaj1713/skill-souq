@@ -30,4 +30,6 @@ export const GET_MY_COURSES = "user/myCourses";
 
 export const MARK_LECTURE_COMPLETE = "home/markLectureComplete";
 
+export const SUBMIT_ASSESSMENT = "home/submitAssessment";
+
 export const GET_WISHLIST = "home/wishlist";

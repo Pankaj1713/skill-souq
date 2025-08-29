@@ -9,15 +9,18 @@ import { getMyCourses } from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
 import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
 
-const Progress = () => {
+const Progress = ({ value }: any) => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState([]);
 
   const courseHandler = async () => {
+    console.log("value", value);
     try {
       setLoading(true);
-      const response = await getMyCourses("in_progress");
+      const response = await getMyCourses(
+        value === "Progress" ? " in_progress" : "completed"
+      );
       setCourses(response.data.meta);
       setLoading(false);
     } catch (error: any) {
@@ -69,10 +72,14 @@ const Progress = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
                   <div className="text-center sm:text-left">
                     <h5 className="text-[18px] text-[#111111] font-medium">
-                      Introduction to TCP/IP
+                      {value === "Progress"
+                        ? "Introduction to TCP/IP "
+                        : "Course completed successfully"}
                     </h5>
                     <p className="text-sm text-[#696E6A] mt-1">
-                      Video (7 minutes)
+                      {value === "Progress"
+                        ? "Video (7 minutes)"
+                        : "12/Apr/2025"}
                     </p>
                   </div>
                   <button

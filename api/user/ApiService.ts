@@ -17,6 +17,7 @@ import {
   MARK_LECTURE_COMPLETE,
   REMOVE_FROM_CART,
   REMOVE_FROM_WISHLIST,
+  SUBMIT_ASSESSMENT,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -120,4 +121,8 @@ export function markLectureComplete(payload: any) {
 
 export function getWishList() {
   return axiosInstance.get(GET_WISHLIST);
+}
+
+export function submitAssessment(payload: any) {
+  return axiosInstance.put(SUBMIT_ASSESSMENT, payload);
 }

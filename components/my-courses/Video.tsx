@@ -249,8 +249,7 @@ const Video = ({
             <div className="text-[#0F431F] underline">
               Module {videoData?.sectionIndex}
             </div>{" "}
-            &gt;
-            {videoData.title}
+            &gt; {videoData.title}
           </div>
         </div>
         {/* <div className="flex items-center justify-center sm:justify-end gap-5">
