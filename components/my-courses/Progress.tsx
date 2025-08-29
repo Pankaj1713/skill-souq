@@ -19,7 +19,7 @@ const Progress = ({ value }: any) => {
     try {
       setLoading(true);
       const response = await getMyCourses(
-        value === "Progress" ? " in_progress" : "completed"
+        value === "Progress" ? "in_progress" : "completed"
       );
       setCourses(response.data.meta);
       setLoading(false);
