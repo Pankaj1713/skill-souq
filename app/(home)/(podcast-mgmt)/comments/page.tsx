@@ -1,13 +1,7 @@
 import React from 'react'
 import Image from 'next/image';
+
 import educatorThumb from "../../../../public/educator-thumb-img.png"
-
-function MyComponent() {
-  <>
-    <Image src={educatorThumb} alt="Educator Thumb" />
-  </>
-}
-
 
 const page = () => {
   return (

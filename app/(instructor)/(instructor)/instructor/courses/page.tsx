@@ -17,8 +17,8 @@ const page = () => {
   const [activeTab, setActiveTab] = React.useState("active");
 
   const coursesHandler = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await getCourses(activeTab);
       setCourses(response.data.data);
       setLoading(false);
@@ -121,19 +121,19 @@ const page = () => {
 
             <>
               <TabsContent value="active">
-                <MyCourses data={courses} loading={loading}/>
+                <MyCourses data={courses} loading={loading} />
               </TabsContent>
 
               <TabsContent value="inactive">
-                <MyCourses data={courses} loading={loading}/>
+                <MyCourses data={courses} loading={loading} />
               </TabsContent>
 
               <TabsContent value="pending">
-                <MyCourses data={courses} loading={loading}/>
+                <MyCourses data={courses} loading={loading} />
               </TabsContent>
 
               <TabsContent value="draft">
-                <MyCourses data={courses} loading={loading}/>
+                <MyCourses data={courses} loading={loading} />
               </TabsContent>
             </>
           </Tabs>

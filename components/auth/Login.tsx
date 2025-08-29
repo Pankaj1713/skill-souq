@@ -37,8 +37,8 @@ export default function LoginPage() {
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const response = await login({
         email: data.email,
         password: data.password,
@@ -165,7 +165,7 @@ export default function LoginPage() {
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                     message: "Email is invalid",
-                  }
+                  },
                 })}
               />
               {errors.email && (

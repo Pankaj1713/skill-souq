@@ -29,8 +29,8 @@ const ShoppingCart = ({ data }: any) => {
   const payable = data.payable;
 
   const removeHandler = async (id: string) => {
-    setCartLoading(true);
     try {
+      setCartLoading(true);
       const response = await removeFromCart(id);
       toast.success("Course removed from cart successfully!");
       cartHandler();
@@ -41,8 +41,8 @@ const ShoppingCart = ({ data }: any) => {
   };
 
   const cartHandler = async () => {
-    setCartLoading(true);
     try {
+      setCartLoading(true);
       const response = await getCheckoutApi({
         coins: coinsToUse,
         couponCode: couponCode,
@@ -73,9 +73,8 @@ const ShoppingCart = ({ data }: any) => {
   };
 
   const handleCheckout = async () => {
-    setLoading(true);
-    console.log("couponCode", payable);
     try {
+      setLoading(true);
       const response = await checkoutCartSingleCourse({
         coins: coinsToUse,
         payable: payable,
@@ -152,7 +151,10 @@ const ShoppingCart = ({ data }: any) => {
                         >
                           Remove
                         </button>
-                        <button className="text-primary underline" onClick={() => wishlistHandler(item.course._id)}>
+                        <button
+                          className="text-primary underline"
+                          onClick={() => wishlistHandler(item.course._id)}
+                        >
                           Add to wishlist
                         </button>
                       </div>

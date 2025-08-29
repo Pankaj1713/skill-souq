@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 import { getCategoryApi } from "@/api/instructor/ApiService";
 import PoadcastSteptwo from "./PoadcastSteptwo";
@@ -10,6 +11,7 @@ import PoadcastSteptwo from "./PoadcastSteptwo";
 const STORAGE_KEY = "podcast-step-one";
 
 const Poadcast = () => {
+  const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const [categories, setCategories] = useState<any>([]);
   const [loadingCategories, setLoadingCategories] = useState<boolean>(true);
@@ -68,7 +70,7 @@ const Poadcast = () => {
     <>
       <div className="sticky top-0 z-50 bg-white shadow-sm mb-8">
         <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={()=>router.push('/instructor/dashboard')}>
             <Image
               src="/logo.svg"
               alt="SkillSouq Logo"

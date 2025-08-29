@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 import StepTwo from "./StepTwo";
 import StepThree from "./StepThree";
@@ -14,6 +15,7 @@ import { getCategoryApi, getSubCategoryApi } from "@/api/instructor/ApiService";
 const STORAGE_KEY = "instructor-step-one";
 
 const Instructor = () => {
+  const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const [categories, setCategories] = useState<any>([]);
   const [subCategories, setSubCategories] = useState<any>([]);
@@ -109,7 +111,7 @@ const Instructor = () => {
       {/* Header */}
       <div className="sticky top-0 z-50 bg-white shadow-sm mb-8">
         <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={()=>router.push('/instructor/dashboard')}>
             <Image
               src="/logo.svg"
               alt="SkillSouq Logo"

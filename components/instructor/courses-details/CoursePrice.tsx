@@ -66,8 +66,8 @@ const CoursePrice = ({ formData, setFormData }: any) => {
   };
 
   const handleSave = async () => {
-    setIsSaving(true);
     try {
+      setIsSaving(true);
       await saveCourseDetails();
       setIsVisible(false);
 

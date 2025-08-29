@@ -79,8 +79,8 @@ const CourseTabs = ({ data }: any) => {
   }, []);
 
   const coursesHandler = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await getCoursesInstructor({
         instructorId: data?.instructor?._id,
       });
@@ -157,7 +157,11 @@ const CourseTabs = ({ data }: any) => {
               </div>
 
               <div ref={educatorRef} className="pt-14">
-                <Educator data={data} setTotalsReviews={setTotalsReviews} detail={false}/>
+                <Educator
+                  data={data}
+                  setTotalsReviews={setTotalsReviews}
+                  detail={false}
+                />
               </div>
 
               <div ref={reviewRef} className="pt-14">

@@ -29,8 +29,8 @@ const SingleCart = ({ data, courseId }: any) => {
   const payable = data.payable;
 
   const removeHandler = async (id: string) => {
-    setCartLoading(true);
     try {
+      setCartLoading(true);
       const response = await removeFromCart(id);
       toast.success("Course removed from cart successfully!");
       cartHandler();
@@ -41,8 +41,8 @@ const SingleCart = ({ data, courseId }: any) => {
   };
 
   const cartHandler = async () => {
-    setCartLoading(true);
     try {
+      setCartLoading(true);
       const response = await getCheckoutApi({
         coins: coinsToUse,
         couponCode: couponCode,
@@ -73,8 +73,8 @@ const SingleCart = ({ data, courseId }: any) => {
   };
 
   const handleCheckout = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await checkoutCartSingleCourse({
         courseId: courseId,
         coins: coinsToUse,
@@ -103,8 +103,8 @@ const SingleCart = ({ data, courseId }: any) => {
   };
 
   const wishlistHandler = async (id: string) => {
-    setCartLoading(true);
     try {
+      setCartLoading(true);
       let response;
       response = await addToWishlist(id);
       toast.success("Course added to wishlist successfully!");

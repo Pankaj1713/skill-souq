@@ -44,8 +44,8 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
       return;
     }
 
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const response = await addCoupon(formData);
       toast.success("Coupon added successfully!");
       CouponHandler();

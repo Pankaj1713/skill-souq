@@ -22,8 +22,8 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
   };
 
   const handleSave = async () => {
-    setIsSaving(true);
     try {
+      setIsSaving(true);
       await saveCourseDetails();
       setIsEditing(false);
 

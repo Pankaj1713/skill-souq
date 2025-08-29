@@ -4,24 +4,29 @@ import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import CountUp from "react-countup";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
-import COURSES from "@/components/common/common";
-import CourseCard from "@/components/card/CourseCard";
 import GoLive from "@/components/modal/GoLive";
 import ScheduleLive from "@/components/modal/ScheduleLive";
-
 import liveIcon from "../../../../../public/live-icon.svg";
 import ovHero from "../../../../../public/ov-hero-img.png";
 import { getDashboard } from "@/api/instructor/ApiService";
+import { useLocalGetItem } from "@/lib/localStorage";
+import { getCoursesInstructor } from "@/api/user/ApiService";
+import MyCourseInstructor from "@/components/instructor/MyCourse";
 
 const COLORS = ["#0F431F", "#D3F98B"];
 
 const page = () => {
+  const router = useRouter();
+  const getItem = useLocalGetItem();
+  const [loading, setLoading] = useState(true);
   const [ModGoLive, setModGoLive] = useState(false);
   const [AddonsCredit, setAddonsCredit] = useState(false);
   const [dashboardData, setDashboardData] = useState<any>({});
   const [academicsWidth, setAcademicsWidth] = useState("0%");
   const [financeWidth, setFinanceWidth] = useState("0%");
+  const [courseData, setCourseData] = useState<any>([]);
 
   const dashboardHandler = async () => {
     try {
@@ -59,6 +64,28 @@ const page = () => {
       value: dashboardData?.finance ? dashboardData?.finance : 1,
     },
   ];
+
+  const coursesHandler = async (id: any) => {
+    try {
+      setLoading(true);
+      const response = await getCoursesInstructor({
+        instructorId: id,
+      });
+      console.log(response.data.data);
+      setCourseData(response.data.data);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const userDetails = (getItem("userDetails") as {
+      id: string;
+    }) || { id: "" };
+    coursesHandler(userDetails?.id);
+  }, []);
 
   useEffect(() => {
     dashboardHandler();
@@ -282,12 +309,14 @@ const page = () => {
           </h4>
           <div className="space-y-5 mt-16">
             {/* Academics */}
+            {/* Academics */}
+            {/* Academics */}
             <div className="w-full bg-[#F3F6F4] rounded-[8px] h-[70px] mb-2 overflow-hidden">
               <div
                 className="bg-[#0F431F] h-[70px] rounded-[8px] flex items-center transition-all duration-1000 ease-out"
-                style={{ width: academicsWidth }}
+                style={{ width: academicsWidth, minWidth: "60px" }}
               >
-                <p className="text-sm text-white font-bold pl-8">
+                <p className="text-sm text-white font-bold pl-8 whitespace-nowrap">
                   Academics ({parseInt(academicsWidth)}%) :-{" "}
                   {dashboardData?.studentsEnrollmentAcademics}
                 </p>
@@ -298,9 +327,9 @@ const page = () => {
             <div className="w-full bg-[#F3F6F4] rounded-[8px] h-[70px] mb-2 overflow-hidden">
               <div
                 className="bg-[#D3F98B] h-[70px] rounded-[8px] flex items-center transition-all duration-1000 ease-out"
-                style={{ width: financeWidth }}
+                style={{ width: financeWidth, minWidth: "60px" }}
               >
-                <p className="text-sm text-[#0F431F] font-bold pl-8">
+                <p className="text-sm text-[#0F431F] font-bold pl-8 whitespace-nowrap">
                   Finance ({parseInt(financeWidth)}%) :-{" "}
                   {dashboardData?.studentsEnrollmentFinance}
                 </p>
@@ -318,15 +347,16 @@ const page = () => {
             </h4>
           </div>
           <div>
-            <button className="text-base font-bold text-[#0F431F]">
+            <button
+              className="text-base font-bold text-[#0F431F]"
+              onClick={() => router.push("/instructor/courses")}
+            >
               See all
             </button>
           </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
-          {COURSES.map((course) => (
-            <CourseCard course={course} key={course.id} link="/instructor/course/1" />
-          ))}
+        <div className="pt-14">
+          <MyCourseInstructor data={courseData} loading={loading} />
         </div>
       </div>
       {/* You might also like section end */}

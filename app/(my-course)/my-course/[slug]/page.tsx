@@ -24,7 +24,7 @@ const page = async ({ params }: any) => {
 
   return (
     <div>
-      <VideoSideBar data={data?.data} courseId={courseId}/>
+      <VideoSideBar data={data?.data} courseId={courseId} />
     </div>
   );
 };

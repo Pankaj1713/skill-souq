@@ -38,8 +38,8 @@ export default function SignupPage() {
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const response = await signUp({
         email: data.email,
         password: data.password,
@@ -61,8 +61,8 @@ export default function SignupPage() {
   };
 
   const handleGoogleLogin = async () => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const user = await signInWithGoogle();
       console.log("User Info:", user);
       const payload = {

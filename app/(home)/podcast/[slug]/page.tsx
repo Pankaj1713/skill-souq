@@ -1,24 +1,14 @@
 import React from 'react'
 
 import Image from 'next/image';
-import podcastImg from "../../../public/podcast-img.png"
-import educatorImg from "../../../public/educator-img.png"
-import educatorThumbImg from "../../../public/educator-thumb-img.png"
-import chatIcon from "../../../public/chat-icon.svg"
-import shareIcon from "../../../public/share-icon.svg"
-import likeIcon from "../../../public/like-icon.svg"
-import enterChatIcon from "../../../public/enter-chat-icon.svg"
+import podcastImg from "../../../../public/podcast-img.png"
+import educatorImg from "../../../../public/educator-img.png"
+import educatorThumbImg from "../../../../public/educator-thumb-img.png"
+import chatIcon from "../../../../public/chat-icon.svg"
+import shareIcon from "../../../../public/share-icon.svg"
+import likeIcon from "../../../../public/like-icon.svg"
+import enterChatIcon from "../../../../public/enter-chat-icon.svg"
 import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
-
-function MyComponent() {
-  <><Image src={podcastImg} alt="Podcast Img" /><Image src={educatorImg} alt="Educator Img" />
-   <Image src={educatorThumbImg} alt="Educator Thumb Img" />
-    <Image src={chatIcon} alt="Chat Icon" />  
-    <Image src={shareIcon} alt="Share Icon" /> 
-    <Image src={likeIcon} alt="like Icon" />
-    <Image src={enterChatIcon} alt="Enter Chat Icon" />
-  </>
-}
 
 const page = () => {
   return (

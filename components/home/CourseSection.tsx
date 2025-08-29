@@ -14,9 +14,9 @@ export default function CourseSection() {
   const [activeCategory, setActiveCategory] = useState("");
 
   const categoryHandler = async () => {
-    setCategoryLoading(true);
-    setCategoryDataLoading(true);
     try {
+      setCategoryLoading(true);
+      setCategoryDataLoading(true);
       const response = await getCategory();
       setCategories(response.data.data);
       handleCategoryClick(response.data.data[0]._id);
@@ -29,8 +29,8 @@ export default function CourseSection() {
   };
 
   const handleCategoryClick = async (id: string) => {
-    setCategoryDataLoading(true);
     try {
+      setCategoryDataLoading(true);
       const response = await getCategoryById(id);
       setCategoryData(response.data.data);
       setCategoryDataLoading(false);
@@ -46,7 +46,6 @@ export default function CourseSection() {
   return (
     <div className="p-4 md:p-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        {/* Heading */}
         <h2 className="font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
           Choose From A Range Of Courses <br className="hidden md:block" />
           Available To Inspire You
@@ -77,7 +76,7 @@ export default function CourseSection() {
         {/* Cards */}
         <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
           {categoryDataLoading
-            ? [1, 2, 3, 4,5,6,7].map((course) => <CardLoader key={course} />)
+            ? [1, 2, 3, 4, 5, 6, 7].map((course) => <CardLoader key={course} />)
             : categoryData.map((course: any) => (
                 <CourseCard
                   course={course}
@@ -86,6 +85,15 @@ export default function CourseSection() {
                 />
               ))}
         </div>
+        {!categoryDataLoading && categoryData.length === 0 && (
+          <div className="flex justify-center items-center h-[20vh]">
+            <div className="flex flex-col items-center justify-center">
+              <h1 className="text-3xl font-bold text-center">
+                No Courses Found
+              </h1>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

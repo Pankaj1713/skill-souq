@@ -188,8 +188,8 @@ const StepFive = ({ setStep }: any) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setVideoProgress(true);
     try {
+      setVideoProgress(true);
       // Step 1: Create video in Bunny
       const videoId = await createVideo(file.name);
 
@@ -583,12 +583,22 @@ const StepFive = ({ setStep }: any) => {
                       >
                         <option value="">Select Subcategory</option>
                         <option value="Web Development">Web Development</option>
-                        <option value="Mobile Development">Mobile Development</option>
-                        <option value="Frontend Development">Frontend Development</option>
-                        <option value="Backend Development">Backend Development</option>
+                        <option value="Mobile Development">
+                          Mobile Development
+                        </option>
+                        <option value="Frontend Development">
+                          Frontend Development
+                        </option>
+                        <option value="Backend Development">
+                          Backend Development
+                        </option>
                         <option value="Data Science">Data Science</option>
-                        <option value="Machine Learning">Machine Learning</option>
-                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Machine Learning">
+                          Machine Learning
+                        </option>
+                        <option value="Artificial Intelligence">
+                          Artificial Intelligence
+                        </option>
                         <option value="Blockchain">Blockchain</option>
                         <option value="Cybersecurity">Cybersecurity</option>
                       </select>

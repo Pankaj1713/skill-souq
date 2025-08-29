@@ -2,6 +2,8 @@ export const GET_CATEGORY = "home/catgories";
 
 export const GET_CATEGORY_BY_ID  = "home/list";
 
+export const GET_PODCAST_BY_ID  = "home/podcasts";
+
 export const GET_COURSES = "home/list";
 
 export const ADD_TO_CART = "user/addToCart";
@@ -27,3 +29,5 @@ export const CHECKOUT_CART_SINGLE_COURSE = "user/buy";
 export const GET_MY_COURSES = "user/myCourses";
 
 export const MARK_LECTURE_COMPLETE = "home/markLectureComplete";
+
+export const GET_WISHLIST = "home/wishlist";

@@ -23,8 +23,8 @@ const TotalFollowing = ({ isOpen, onClose }: IProps) => {
       });
       return;
     }
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       toast.success("Job applied successfully!");
       onClose();
       setIsLoading(false);

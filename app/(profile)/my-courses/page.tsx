@@ -6,9 +6,9 @@ import Image from "next/image";
 import ovHero from "../../../public/ov-hero-img.png";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Progress from "@/components/my-courses/Progress";
+import Wishlist from "@/components/my-courses/Wishlist";
 
 const page = () => {
-
   return (
     <div>
       <h2 className="text-2xl text-[#111111]	font-medium font-pep mb-3">
@@ -41,7 +41,7 @@ const page = () => {
         </TabsList>
         <>
           <TabsContent value="In Progress">
-             <Progress />
+            <Progress />
           </TabsContent>
 
           <TabsContent value="Completed">
@@ -96,38 +96,7 @@ const page = () => {
           </TabsContent>
 
           <TabsContent value="Watchlist">
-            {/* horizontal card start */}
-            <div className="list-card rounded-xl border grid grid-cols-1 xl:grid-cols-[40%_60%] mb-5">
-              <img
-                src="/heroSection/heroImage.png"
-                alt="Artificial Intelligence in Project Management"
-                className="w-full h-[200px] object-cover border-r rounded-md"
-              />
-              <div className="p-4 h-[200px] flex flex-col justify-between">
-                <div>
-                  <h3 className="font-semibold text-lg">
-                    Artificial Intelligence in Project Management
-                  </h3>
-                  <p className="text-textGray text-sm mt-2">Daniel Bourke</p>
-                  <p className="text-primary text-lg font-semibold mt-2">
-                    Rs 2,685
-                  </p>
-                </div>
-                <div className="flex space-x-6">
-                  <div>
-                    <button className="font-bold text-[#0F431F] underline">
-                      Remove
-                    </button>
-                  </div>
-                  <div>
-                    <button className="font-bold text-[#0F431F] underline">
-                      Add to wishlist
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {/* horizontal card end */}
+            <Wishlist />
           </TabsContent>
         </>
       </Tabs>

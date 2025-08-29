@@ -153,10 +153,10 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium">
                 <Link
-                  href="/podcast"
+                  href="/podcasts"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                    ${
-                     pathname === "/podcast"
+                     pathname === "/podcasts"
                        ? "text-primary bg-primary/10"
                        : "text-gray-700"
                    }
@@ -290,7 +290,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium text-white">
                 <Link
-                  href="/podcast"
+                  href="/podcasts"
                   className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                 hover:text-white hover:bg-primary hover:rounded-md`}
                 >

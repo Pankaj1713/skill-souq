@@ -30,8 +30,8 @@ const CourseDetails = ({ formData, setFormData }: any) => {
       description: formData.description,
     };
 
-    setIsSaving(true);
     try {
+      setIsSaving(true);
       await saveCourseDetails();
       setIsTitleEditing(false);
       setIsDescriptionEditing(false);

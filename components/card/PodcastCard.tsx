@@ -1,23 +1,24 @@
 import React from "react";
-import Image from "next/image";
+import Link from "next/link";
+
 import { FaPlay, FaThumbsUp, FaClock } from "react-icons/fa";
 
 interface Podcast {
-  name: string;
+  title: string;
   image: string;
   likes: number;
   duration: string;
+  thumbnail: string;
 }
 
-const PodcastCard = ({ podcast }: { podcast: Podcast }) => {
+const PodcastCard = ({ podcast, link }: { podcast: Podcast; link: string }) => {
   return (
-    <div className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300 w-[260px] md:w-[375px]">
+    <Link className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300 w-[260px] md:w-[375px]" href={link}>
       <div className="relative h-72 w-full">
-        <Image
-          src={podcast.image}
-          alt={podcast.name}
-          fill
-          className="object-cover rounded-2xl"
+        <img
+          src={podcast?.thumbnail}
+          alt={podcast.title}
+          className="object-cover rounded-2xl w-full h-full"
         />
         <div className="absolute bottom-2 right-2 bg-primary text-white text-sm px-2 py-1 rounded flex items-center gap-1">
           <FaThumbsUp className="text-xs" />
@@ -28,11 +29,11 @@ const PodcastCard = ({ podcast }: { podcast: Podcast }) => {
       <div className="flex justify-between items-center pt-2">
         <div>
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-            {podcast.name}
+            {podcast.title}
           </h3>
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
             <FaClock className="text-xs" />
-            <span>{podcast.duration}</span>
+            <span>44 min 15 sec</span>
           </div>
         </div>
 
@@ -40,7 +41,7 @@ const PodcastCard = ({ podcast }: { podcast: Podcast }) => {
           <FaPlay />
         </button>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -44,8 +44,8 @@ export default function CourseSectionDetail({
   };
 
   const coursesHandler = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await getCourses({
         page: currentPage,
         category: categoryId,

@@ -2,20 +2,21 @@
 
 import { toast } from "sonner";
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 import { getMyCourses } from "@/api/user/ApiService";
+import emptyImage from "@/app/assets/images/empty.svg";
 import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
-import { useRouter } from "next/navigation";
 
 const Progress = () => {
   const router = useRouter();
-  const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState([]);
 
   const courseHandler = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await getMyCourses("in_progress");
       setCourses(response.data.meta);
       setLoading(false);
@@ -74,11 +75,26 @@ const Progress = () => {
                       Video (7 minutes)
                     </p>
                   </div>
-                  <button className="primary-button" onClick={()=>router.push(`/my-course/${course.course._id}`)}>Get Started</button>
+                  <button
+                    className="primary-button"
+                    onClick={() =>
+                      router.push(`/my-course/${course.course._id}`)
+                    }
+                  >
+                    Get Started
+                  </button>
                 </div>
               </div>
             </div>
           ))}
+      {!loading && courses?.length === 0 && (
+        <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
+          <Image src={emptyImage} alt="empty" width={164} height={160} />
+          <h1 className="mx-auto text-3xl font-bold text-secondary">
+            No Data Found
+          </h1>
+        </div>
+      )}
     </div>
   );
 };

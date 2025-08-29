@@ -121,9 +121,9 @@ const PoadcastSteptwo = ({ setStep }: any) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setUploading(true);
-
     try {
+      setUploading(true);
+
       // Create asset in Bunny (works for both video & audio)
       const videoId = await createVideo(file.name);
       const uploadUrl = `https://video.bunnycdn.com/library/${process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID}/videos/${videoId}`;

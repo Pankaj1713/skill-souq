@@ -130,8 +130,8 @@ const page = () => {
     if (image) {
       payload["image"] = image;
     }
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await updateProfile(payload);
       setItem("userDetails", {
         id: response.data.data._id,

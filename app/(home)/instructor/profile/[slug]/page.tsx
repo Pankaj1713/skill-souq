@@ -16,8 +16,8 @@ const CourseTabs = () => {
   const [courseData, setCourseData] = useState([]);
 
   const coursesHandler = async () => {
-    setLoading(true);
     try {
+      setLoading(true);
       const response = await getCoursesInstructor({
         instructorId: params.slug,
       });
@@ -40,7 +40,11 @@ const CourseTabs = () => {
         <>
           <div>
             <div className="pt-14">
-              <Educator data={data} setTotalsReviews={setTotalsReviews}  detail={true}/>
+              <Educator
+                data={data}
+                setTotalsReviews={setTotalsReviews}
+                detail={true}
+              />
             </div>
 
             <div className="pt-14">

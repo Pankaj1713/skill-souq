@@ -12,6 +12,8 @@ import {
   GET_INSTRUCTOR_DETAILS,
   GET_INSTRUCTOR_REVIEWS,
   GET_MY_COURSES,
+  GET_PODCAST_BY_ID,
+  GET_WISHLIST,
   MARK_LECTURE_COMPLETE,
   REMOVE_FROM_CART,
   REMOVE_FROM_WISHLIST,
@@ -25,10 +27,23 @@ export function getCategoryById(id: string) {
   return axiosInstance.get(`${GET_CATEGORY_BY_ID}?category=${id}`);
 }
 
+export function getPodcastById(id: string) {
+  return axiosInstance.get(`${GET_PODCAST_BY_ID}?category=${id}`);
+}
+
 export function getCourses(payload: any) {
   const { page, category, instructorId } = payload;
   return axiosInstance.get(
-    `${GET_COURSES}?page=${page - 1}&category=${category}&limit=12&${
+    `${GET_CATEGORY_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
+      instructorId ? `instructorId=${instructorId}` : ""
+    }`
+  );
+}
+
+export function getPodcasts(payload: any) {
+  const { page, category, instructorId } = payload;
+  return axiosInstance.get(
+    `${GET_PODCAST_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
       instructorId ? `instructorId=${instructorId}` : ""
     }`
   );
@@ -101,4 +116,8 @@ export function getMyCourses(status: string) {
 
 export function markLectureComplete(payload: any) {
   return axiosInstance.put(MARK_LECTURE_COMPLETE, payload);
+}
+
+export function getWishList() {
+  return axiosInstance.get(GET_WISHLIST);
 }
