@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp, Pencil } from "lucide-react";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
 import {
@@ -277,7 +276,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                   <div className="mb-3">
                     {lecture.thumbnail ? (
                       <div className="relative">
-                        <Image
+                        <img
                           src={lecture.thumbnail}
                           alt="video thumbnail"
                           width={600}
