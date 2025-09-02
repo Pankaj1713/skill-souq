@@ -14,7 +14,7 @@ interface Podcast {
 const PodcastCard = ({ podcast, link }: { podcast: Podcast; link: string }) => {
   return (
     <Link className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300 w-[260px] md:w-[375px]" href={link}>
-      <div className="relative h-72 w-full">
+      <div className="relative h-40 md:h-72 w-full">
         <img
           src={podcast?.thumbnail}
           alt={podcast.title}

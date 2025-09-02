@@ -44,14 +44,14 @@ const PodcastSection = () => {
   }, []);
 
   return (
-    <div className="p-4 md:p-12 bg-backgroundColor dark:bg-gray-900">
+    <div className="py-4 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <h2 className="font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
           Voices that inspire, podcast that matter.
         </h2>
 
         <div className="overflow-x-auto">
-          <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 px-2 w-max md:w-full">
+          <div className="flex md:flex-wrap flex-nowrap gap-3 mb-8 w-max md:w-full">
             {categories.map((cat: any) => (
               <button
                 key={cat._id}

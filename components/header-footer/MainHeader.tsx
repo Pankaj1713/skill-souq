@@ -91,7 +91,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white px-4 ${
+      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
           ? token && pathname === "/"
             ? "bg-primary dark:bg-gray-900/80 backdrop-blur-md"

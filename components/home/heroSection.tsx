@@ -37,23 +37,21 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
     <>
       {!token ? (
         <section className="bg-backgroundColor">
-          <div className="  dark:bg-gray-900 pt-10 px-4 sm:px-6 md:px-0 lg:px-0 flex flex-col md:flex-row items-center justify-center md:justify-between lg:min-h-screen md:min-h-full h-[100vh] container mx-auto">
+          <div className="dark:bg-gray-900 pt-10 flex flex-col lg:flex-row items-center justify-center md:justify-between container mx-auto px-4 md:px-6 xl:px-0">
             {/* Left Content */}
-            <div className="w-full lg:w-1/2 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
+            <div className="flex-1 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
               <div className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl dark:text-white mb-6 leading-tight">
-                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-4xl sm:text-3xl md:text-4xl lg:text-5xl font-adieu text-[#111111]">
+                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-2xl sm:text-3xl xl:text-5xl font-adieu text-[#111111]">
                   Master New Skills
                   <span className="hidden md:block">
                     <Image
-                      src={GroupImage}
-                      width={160}
-                      height={160}
-                      className="rounded-full"
+                      src={GroupImage}  
+                      className="rounded-full w-[140px]"
                       alt="user"
                     />
                   </span>
                 </div>
-                <div className="font-adieu mt-2 text-4xl sm:text-3xl md:text-4xl lg:text-5xl">
+                <div className="font-adieu mt-2 text-2xl sm:text-3xl xl:text-5xl">
                   Advance Your
                 </div>
                 <div className="relative inline-block mt-2">
@@ -80,7 +78,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
             </div>
 
             {/* Right Image */}
-            <div className="w-full lg:w-1/2 relative flex items-center justify-center mb-6 sm:mb-8 lg:mb-0">
+            <div className="relative flex flex-1 items-center justify-center">
               <Image
                 src={HeroImage}
                 alt="student girl"
