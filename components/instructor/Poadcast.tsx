@@ -138,14 +138,14 @@ const Poadcast = () => {
           <div className="flex justify-center mt-8 gap-3 mb-8">
             <button
               type="button"
-              className="outline-secondary-button"
+              className="outline-secondary-button flex-1 md:flex-none"
               onClick={handleBack}
             >
               Back
             </button>
             <button
               type="button"
-              className="primary-button"
+              className="primary-button flex-1 md:flex-none"
               onClick={handleNext}
             >
               Next

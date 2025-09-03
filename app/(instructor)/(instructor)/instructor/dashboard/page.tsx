@@ -105,7 +105,7 @@ const page = () => {
               Track your earning and courses
             </p>
           </div>
-          <div className="bg-[#BFA8FF] h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#BFA8FF] h-auto xl:h-[196px] p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 <CountUp
@@ -120,7 +120,7 @@ const page = () => {
               </p>
             </div>
           </div>
-          <div className="bg-[#FEE6C2]  h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#FEE6C2] h-auto xl:h-[196px]  p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 Rs.{" "}
@@ -136,7 +136,7 @@ const page = () => {
               </p>
             </div>
           </div>
-          <div className="bg-[#F0F752]  h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#F0F752] h-auto xl:h-[196px]  p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 Rs.{" "}
@@ -156,7 +156,7 @@ const page = () => {
       </div>
 
       <div className="border border-[#D6DCD8] rounded-[10px] p-5 mt-7">
-        <div className="flex items-center justify-between flex-col sm:flex-row gap-4">
+        <div className="flex items-center justify-between flex-col md:flex-row gap-4">
           <div className="flex items-center gap-2 ">
             <i>
               {" "}
@@ -166,9 +166,9 @@ const page = () => {
               Go Live/Schedule Live
             </h4>
           </div>
-          <div className="gap-2 flex flex-col sm:flex-row">
+          <div className="gap-4 md:gap-2 flex flex-col md:flex-row w-full md:w-auto">
             <a
-              className="primary-button"
+              className="primary-button w-full md:w-auto"
               href="javascript://"
               onClick={() => setAddonsCredit(true)}
             >
@@ -220,11 +220,10 @@ const page = () => {
                   Aenean nisl sapien, tristique vitae enim quis.
                 </p>
               </div>
-              <div className="flex gap-2 flex-col sm:flex-row">
+              <div className="flex gap-2 flex-col sm:flex-row w-full md:w-auto">
                 <a
                   href="javascript://"
-                  className="primary-button whitespace-nowrap"
-                >
+                  className="primary-button whitespace-nowrap w-full md:w-auto">
                   View Course
                 </a>
               </div>
@@ -241,12 +240,12 @@ const page = () => {
             </h4>
             <a
               href="javascript://"
-              className="primary-button whitespace-nowrap custom-btn-bg"
+              className="primary-button whitespace-nowrap custom-btn-bg w-full md:w-auto"
             >
               Upload Course
             </a>
           </div>
-          <div className="flex items-center justify-between gap-16">
+          <div className="flex  flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
             <div>
               {/* <Image src={pieImg} alt="Pie Img" />
                */}
@@ -268,7 +267,7 @@ const page = () => {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 w-full md:w-auto">
               <table className="w-full">
                 <thead>
                   <tr>

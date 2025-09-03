@@ -445,14 +445,14 @@ const StepThree = ({ setStep }: any) => {
               <div className="flex justify-center mt-8 gap-3 mb-8">
                 <button
                   type="submit"
-                  className="outline-secondary-button"
+                  className="outline-secondary-button flex-1 md:flex-none"
                   onClick={() => handleSaveAndGo("back")}
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="primary-button"
+                  className="primary-button flex-1 md:flex-none"
                   onClick={() => handleSaveAndGo("next")}
                 >
                   Next

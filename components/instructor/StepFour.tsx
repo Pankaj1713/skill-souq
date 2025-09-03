@@ -396,11 +396,11 @@ const StepFour = ({ setStep }: any) => {
 
                 {/* Section title */}
                 <div className="mb-4">
-                  <div className="flex justify-between items-start gap-2">
-                    <h3 className="w-[30%] md:w-[10%] font-bold">
+                  <div className="flex flex-col xl:flex-row justify-between items-start gap-2">
+                    <h3 className="w-full xl:w-[10%] font-bold">
                       Section {si + 1} :
                     </h3>
-                    <div className="w-[70%] md:w-[90%] mb-12">
+                    <div className="w-full xl:w-[90%] mb-12">
                       <input
                         type="text"
                         placeholder="Section Title"
@@ -508,7 +508,7 @@ const StepFour = ({ setStep }: any) => {
 
                 {/* Add part */}
                 <button
-                  className="outline-secondary-button bg-white mt-3"
+                  className="outline-secondary-button w-full md:w-auto bg-white mt-3"
                   onClick={() => addPart(si)}
                 >
                   <i>
@@ -522,7 +522,7 @@ const StepFour = ({ setStep }: any) => {
             {/* Add Section */}
             <div className="mt-6">
               <button
-                className="outline-secondary-button bg-white"
+                className="outline-secondary-button bg-white w-full md:w-auto"
                 onClick={addSection}
               >
                 <i>
@@ -647,14 +647,14 @@ const StepFour = ({ setStep }: any) => {
             <div className="flex justify-center mt-8 gap-3 mb-8">
               <button
                 type="button"
-                className="outline-secondary-button"
+                className="outline-secondary-button flex-1 md:flex-none"
                 onClick={handleBack}
               >
                 Back
               </button>
               <button
                 type="button"
-                className="primary-button"
+                className="primary-button flex-1 md:flex-none"
                 onClick={handleNext}
               >
                 Next

@@ -53,26 +53,26 @@ const page = () => {
         <div>
           <Tabs defaultValue={activeTab} className="w-full">
             <div className="flex justify-between flex-col lg:flex-row gap-3">
-              <div>
-                <TabsList className="justify-start overflow-x-auto">
-                  <div className="w-[510px] sm:w-full space-x-2 flex">
+                  <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent">
+                <TabsList className="w-full justify-center md:justify-start overflow-x-auto">
+                  <div className="w-full space-x-2 flex">
                     <TabsTrigger
                       value="active"
-                      className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("active")}
                     >
                       Active
                     </TabsTrigger>
                     <TabsTrigger
                       value="inactive"
-                      className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("inactive")}
                     >
                       Inactive
                     </TabsTrigger>
                     <TabsTrigger
                       value="pending"
-                      className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("pending")}
                     >
                       In Review

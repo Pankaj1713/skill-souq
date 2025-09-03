@@ -108,8 +108,8 @@ const page = () => {
           </div>
         <div>
               <div className="flex justify-center mt-8 gap-3 mb-8">
-                <button type="submit" className="outline-secondary-button">Back</button>
-                <button type="submit" className="primary-button">Next</button>
+                <button type="submit" className="outline-secondary-button flex-1 md:flex-none">Back</button>
+                <button type="submit" className="primary-button flex-1 md:flex-none">Next</button>
               </div>
             </div>
         </div>

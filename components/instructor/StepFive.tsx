@@ -351,7 +351,7 @@ const StepFive = ({ setStep }: any) => {
                       guidelines: 750x422 pixels; .jpg, .jpeg,. gif, or .png. no
                       text on the image.
                     </p>
-                    <span className="outline-secondary-button bg-white cursor-pointer">
+                    <span className="outline-secondary-button w-full md:w-auto bg-white cursor-pointer">
                       {imageLoading ? "Uploading..." : "Upload"}
                     </span>
                     {formData.courseImage && (
@@ -410,7 +410,7 @@ const StepFive = ({ setStep }: any) => {
                       Students considering your course are more likely to enroll
                       if your promo video is well-made
                     </p>
-                    <span className="outline-secondary-button bg-white">
+                    <span className="outline-secondary-button bg-white w-full md:w-auto">
                       {!videoProgress ? "Upload" : "Uploading..."}
                     </span>
                     {formData.promoVideoThumbnail && (
@@ -830,7 +830,7 @@ const StepFive = ({ setStep }: any) => {
                 <div className="text-center mt-5">
                   <button
                     type="submit"
-                    className="outline-secondary-button"
+                    className="outline-secondary-button w-full md:w-auto"
                     onClick={() => setCoupon(true)}
                   >
                     Add New Coupon
@@ -898,14 +898,14 @@ const StepFive = ({ setStep }: any) => {
               <div className="flex justify-center mt-8 gap-3 mb-8">
                 <button
                   type="submit"
-                  className="outline-secondary-button"
+                  className="outline-secondary-button flex-1 md:flex-none"
                   onClick={handleBack}
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="primary-button"
+                  className="primary-button flex-1 md:flex-none"
                   onClick={handleNext}
                 >
                   Next
