@@ -2,9 +2,17 @@
 
 import { useState } from 'react';
 import React from 'react';
+import Image from 'next/image';
+import backArrow from "../../../public/back-arrow-dark-icon.svg";
+
+function MyComponent() {
+  <> 
+    <Image src={backArrow} alt="Back Arrow" />
+  </>
+}
 
 // ✅ Renamed from 'page' to 'AccordionItem'
-const AccordionItem = ({ title, content, isOpen, onToggle }:any) => {
+const AccordionItem = ({ title, content, isOpen, onToggle }: any) => {
   return (
     <div className="bg-white border border-gray-200 rounded-lg">
       <button
@@ -36,8 +44,8 @@ const AccordionItem = ({ title, content, isOpen, onToggle }:any) => {
 export default function Accordion() {
   const [openItems, setOpenItems] = useState<any>({ 0: true });
 
-  const toggleItem = (index:any) => {
-    setOpenItems((prev:any) => ({
+  const toggleItem = (index: any) => {
+    setOpenItems((prev: any) => ({
       ...prev,
       [index]: !prev[index]
     }));
@@ -69,8 +77,11 @@ export default function Accordion() {
   return (
     <div >
 
-      <div className="mb-10">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pep mb-3">How may we help you?</h2>
+      <div className="mb-10"> 
+        <div className="mb-3">
+          <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>How may we help you?</h2>
+        </div>
+
         <div>
           <input
             type="text"
@@ -84,7 +95,7 @@ export default function Accordion() {
         <h4 className="text-xl text=[#111111] font-pepi font-medium text-center mb-4">Frequently Asked Questions</h4>
       </div>
       <div className="space-y-2">
-        {accordionData.map((item:any, index:any) => (
+        {accordionData.map((item: any, index: any) => (
           <AccordionItem
             key={index}
             title={item.title}

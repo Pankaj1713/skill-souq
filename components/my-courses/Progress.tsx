@@ -126,7 +126,7 @@ const Progress = ({ value }: any) => {
                       </p>
                     </div>
                     <button
-                      className="primary-button"
+                      className="primary-button  w-full md:w-auto"
                       onClick={() => {
                         if (value === "Progress") {
                           router.push(`/my-course/${course.course._id}`);

@@ -328,7 +328,7 @@ export default function OnboardingStep1() {
                 <div className="flex justify-center mt-6 gap-4 mb-8">
                   <button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded font-bold"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                   >
                     Next
                   </button>
@@ -524,14 +524,14 @@ export default function OnboardingStep1() {
                 <div className="flex justify-center mt-6 gap-4 mb-8">
                   <Button
                     type="button"
-                    className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white"
+                    className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white w-full md:w-auto"
                     onClick={() => setStep(1)}
                   >
                     Back
                   </Button>
                   <Button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded font-bold"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                     disabled={loading}
                   >
                     {loading ? "Submitting..." : "Finish"}
@@ -550,14 +550,14 @@ export default function OnboardingStep1() {
               alt="Smile"
               width={80}
               height={80}
-              className="absolute top-50 right-20 hidden md:block"
+              className="absolute top-50 right-20 hidden lg:block"
             />
             <Image
               src={Helix}
               alt="Helix"
               width={80}
               height={80}
-              className="absolute bottom-10 left-20 hidden md:block"
+              className="absolute bottom-10 left-20 hidden lg:block"
             />
           </>
         )}
@@ -568,14 +568,14 @@ export default function OnboardingStep1() {
               alt="Lines"
               width={80}
               height={80}
-              className="absolute bottom-52 right-20 hidden md:block"
+              className="absolute bottom-52 right-20 hidden lg:block"
             />
             <Image
               src={Star}
               alt="Star"
               width={40}
               height={40}
-              className="absolute top-50 left-32 hidden md:block"
+              className="absolute top-50 left-32 hidden lg:block"
             />
           </>
         )}

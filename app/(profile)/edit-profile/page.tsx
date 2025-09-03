@@ -194,7 +194,7 @@ const page = () => {
 
       <div className="flex flex-col sm:flex-row gap-6">
         <div>
-          <div className="text-center p-4">
+          <div className="text-center p-0 sm:p-4">
             <div className="mb-4 flex justify-center items-center">
               {image ? (
                 <img
@@ -209,7 +209,7 @@ const page = () => {
               )}
             </div>
             <label className="mt-6 cursor-pointer">
-              <div className="w-48 border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block hover:border-black hover:text-black transition-colors duration-300">
+              <div className="w-full sm:w-48 border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block hover:border-black hover:text-black transition-colors duration-300">
                 {imageLoading ? "Uploading..." : "Update Profile Picture"}
               </div>
               <input

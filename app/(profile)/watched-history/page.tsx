@@ -4,15 +4,23 @@ import React from 'react'
 
 import Image from 'next/image';
 import ovHero from "../../../public/ov-hero-img.png";
+import backArrow from "../../../public/back-arrow-dark-icon.svg";
+function MyComponent() {
+  <> 
+    <Image src={backArrow} alt="Back Arrow" />
+  </>
+}
 
 const page = () => {
   return (
     <div>
-      <div className="flex justify-between mb-3">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pep flex-1">Watched History</h2>
+      <div className="flex flex-col md:flex-row  justify-between gap-3 mb-5">
+        <h2 className="text-2xl text-[#111111]	font-medium font-pep flex-1 flex items-center"><a className="mr-3 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Watched History</h2>
+        
+
         <div className="flex gap-2">
-          <a className="border border-[#D6DCD8] text-[12px] text-[#696E6A] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300" href="javascript://">Select</a>
-          <a className="border border-[#FF4242] bg-[#FF4242] text-[12px] text-[#ffffff] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#FF2424] hover:bg-[#FF2424] transition-colors duration-300" href="javascript://">Delete</a>
+          <a className="border flex-1 md:flex-none border-[#D6DCD8] text-[12px] text-[#696E6A] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300" href="javascript://">Select</a>
+          <a className="border flex-1 md:flex-none border-[#FF4242] bg-[#FF4242] text-[12px] text-[#ffffff] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#FF2424] hover:bg-[#FF2424] transition-colors duration-300" href="javascript://">Delete</a>
 
         </div>
       </div>
@@ -37,7 +45,7 @@ const page = () => {
                 <h5 className="text-[18px] text-[#111111] font-medium">Introduction to TCP/IP</h5>
                 <p className="text-sm text-[#696E6A] mt-1">Video (7 minutes)</p>
               </div>
-              <button className="primary-button">Continue Video</button>
+              <button className="primary-button w-full md:w-auto">Continue Video</button>
             </div>
           </div>
         </div>
@@ -60,7 +68,7 @@ const page = () => {
                 <h5 className="text-[18px] text-[#111111] font-medium">Introduction to TCP/IP</h5>
                 <p className="text-sm text-[#696E6A] mt-1">Video (7 minutes)</p>
               </div>
-              <button className="primary-button">Continue Video</button>
+             <button className="primary-button w-full md:w-auto">Continue Video</button>
             </div>
           </div>
         </div>

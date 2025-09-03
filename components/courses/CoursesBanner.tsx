@@ -3,12 +3,12 @@ import React from "react";
 
 const CoursesBanner = () => {
   return (
-    <section className="bg-[#FAF9F7] dark:bg-gray-900 py-16 md:pt-20 md:pb-0">
+    <section className="bg-[#FAF9F7] dark:bg-gray-900 pt-16 md:pt-20 md:pb-0">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
-      <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10">
+      <div className="flex flex-col-reverse flex-end md:flex-row items-center justify-between gap-10">
         {/* Left Text */}
-        <div className="max-w-xl text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-medium mb-2">
+        <div className="max-w-xl text-center md:text-left order-2 md:order-1">
+          <h2 className="text-3xl md:text-3xl lg:text-4xl font-medium mb-2">
             Choose From Courses
           </h2>
           <p className="text-lg">
@@ -18,14 +18,14 @@ const CoursesBanner = () => {
         </div>
 
         {/* Right Image with Icons */}
-        <div className="relative w-full md:w-1/2">
+        <div className="relative w-full md:w-1/2 md:mt-10 order-1 md:order-1">
           {/* Top-left icon */}
           <Image
             src="/coursesImages/leftIcon.svg"
             alt="Top Left Icon"
             width={40}
             height={40}
-            className="absolute top-0 left-24 md:top-14 md:left-60"
+            className="absolute hidden lg:block xl:top-14 lg:left-36 xl:left-60"
           />
 
           {/* Main image */}
@@ -44,7 +44,7 @@ const CoursesBanner = () => {
             alt="Bottom Right Icon"
             width={40}
             height={40}
-            className="absolute top-10 right-0 md:top-28 md:right-0"
+            className="absolute hidden lg:block md:top-0 xl:top-28 md:right-0 xl:right-0"
           />
         </div>
       </div>

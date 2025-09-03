@@ -6,12 +6,14 @@ import Image from 'next/image';
 import giftCard from "../../../public/gift-card-img.jpg";
 import rightArrowIcon from "../../../public/right-arrow.svg";
 import coinIcon from "../../../public/coin-icon.svg";
+import backArrow from "../../../public/back-arrow-dark-icon.svg";
 
 function MyComponent() {
   <>
     <Image src={giftCard} alt="Gift Card Img" />
     <Image src={rightArrowIcon} alt="Right Arrow Icon" />
     <Image src={coinIcon} alt="Coin Icon" />
+    <Image src={backArrow} alt="Back Arrow" />
   </>
 }
 
@@ -19,8 +21,11 @@ function MyComponent() {
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
-    <div>
-      <h2 className="text-2xl text-[#111111]	font-medium font-pepi mb-3">Orders</h2>
+    <div> 
+      <div className="mb-3">
+        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Orders</h2>
+      </div>
+
       
       {/* table start */}
       <div> 

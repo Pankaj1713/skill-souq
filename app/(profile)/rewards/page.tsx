@@ -3,13 +3,22 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image';
+import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import rewards from "../../../public/rewards.svg";
+function MyComponent() {
+  <> 
+    <Image src={backArrow} alt="Back Arrow" />
+  </>
+}
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <h2 className="text-2xl text-[#111111]	font-medium font-pepi mb-3">Rewards</h2>
+      <div className="mb-3">
+        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Rewards</h2>
+      </div>
+ 
 
 
       <div className="max-w-6xl mx-auto">
