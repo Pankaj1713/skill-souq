@@ -3,24 +3,16 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image';
-import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import referral from "../../../public/referral.svg";
 import userIcon from "../../../public/user-icon.svg";
 import coinIcon from "../../../public/coin-icon-2.svg";
-function MyComponent() {
-  <> 
-    <Image src={backArrow} alt="Back Arrow" />
-  </>
-}
+import BackButtton from '@/components/auth/BackButtton';
 
 const overview = () => {
-  const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
       <div className="max-w-[100%] xl:max-w-[515px]">
-        <div className="mb-3">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Referral</h2>
-      </div>
+        <BackButtton />
  
         <div>
           <Image className="w-full" src={referral} alt="Referral Img" />

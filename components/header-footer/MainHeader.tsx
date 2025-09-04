@@ -29,11 +29,12 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   const { isLoggedInValue, profileUpdate } = useAppSelector(
     (state) => state.auth
   );
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   useEffect(() => {
     if (tokenValue) {
@@ -43,6 +44,17 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       setToken(token);
     }
   }, [isLoggedInValue]);
+
+  useEffect(() => {
+    if (isSidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isSidebarOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -88,6 +100,16 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   }, [isLoggedInValue, profileUpdate]);
 
   const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
+
+  const handleLinkClick = () => {
+    if (isSidebarOpen) {
+      toggleSidebar();
+    }
+  };
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!isSidebarOpen);
+  };
 
   return (
     <header
@@ -176,6 +198,16 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   Pricing
                 </Link>
 
+                {token && (
+                  <Link
+                    href="/instructor/dashboard"
+                    className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                  hover:text-white hover:bg-primary hover:rounded-md`}
+                  >
+                    Switch to Instructor
+                  </Link>
+                )}
+
                 {/* <button onClick={toggleDarkMode}>
                   {isDark ? (
                     <MdOutlineLightMode size={22} title="Light mode" />
@@ -227,6 +259,29 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )}
               </nav>
             </div>
+
+            <div className="md:hidden flex gap-4">
+              <Link href={token ? "/cart" : "/login"}>{Cart}</Link>
+              <button
+                className="text-black font-bold focus:outline-none"
+                onClick={toggleSidebar}
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16m-7 6h7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       ) : (
@@ -258,7 +313,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <FiSearch className="absolute left-3 top-5 text-white dark:text-gray-400" />
               </div>
             </div>
-
+            {/* 
             <div className="md:hidden flex items-center gap-4">
               <button onClick={toggleDarkMode}>
                 {isDark ? (
@@ -267,10 +322,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   <MdOutlineDarkMode size={22} title="Dark mode" />
                 )}
               </button>
-              <button onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-              </button>
-            </div>
+            </div> */}
 
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium text-white">
@@ -332,38 +384,129 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )}
               </Link>
             </div>
+            <div className="md:hidden flex gap-4">
+              <Link href={token ? "/cart" : "/login"}>{CartWhite}</Link>
+              <button
+                className="text-white focus:outline-none"
+                onClick={toggleSidebar}
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16m-7 6h7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       )}
-      {menuOpen && (
-        <div className="md:hidden mt-4 bg-white dark:bg-gray-900 p-4 rounded shadow-sm">
-          <nav className="flex flex-col gap-4 text-sm font-medium">
+      <div
+        className={`fixed top-0 left-0 w-3/4 h-full bg-white shadow-lg z-40 transform ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } transition-transform duration-300 ease-in-out`}
+      >
+        <div className="p-4 flex flex-col h-full">
+          <div className="flex items-center justify-between mb-8">
             <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
+              href="/"
+              className="flex items-center gap-1 text-xl font-medium font-circular"
             >
-              Podcast
+              {" "}
+              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
+              <span className="font-circular font-bold text-black">
+                SkillSouq
+              </span>
+            </Link>
+            <button
+              onClick={toggleSidebar}
+              className="text-2xl font-bold text-secondary"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div className="flex-1">
+            <Link
+              href={"/podcasts"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+            >
+              <span>Podcast</span>
+            </Link>
+
+            <Link
+              href={"/courses"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+            >
+              <span>Courses</span>
             </Link>
             <Link
-              href="/courses"
-              className="flex items-center gap-2 hover:text-primary"
+              href={"/pricing"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              Courses
+              <span>Pricing</span>
             </Link>
-            <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
+            {token && (
+              <Link
+                href={"/profile"}
+                onClick={handleLinkClick}
+                className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+              >
+                <span>Profile</span>
+              </Link>
+            )}
+            {token && (
+              <Link
+                href={"/instructor/dashboard"}
+                onClick={handleLinkClick}
+                className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+              >
+                <span>Switch to Instructor</span>
+              </Link>
+            )}
+          </div>
+
+          {token ? (
+            <>
+              <div className="flex items-center gap-2 cursor-pointer justify-between w-full">
+                <div className="flex items-center gap-2 cursor-pointer">
+                  {image ? (
+                    <img
+                      src={image}
+                      alt="User Profile"
+                      className="w-8 h-8 rounded-full"
+                    />
+                  ) : (
+                    <div className="w-8 h-8 mx-auto rounded-full bg-primary text-yellow-700 flex items-center justify-center text-xl font-semibold">
+                      {getInitial(fullName)}
+                    </div>
+                  )}
+
+                  <p className="text-md font-bold text-[#1D1E1C]">{fullName}</p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <Button
+              className="md:hidden font-bold cursor-pointer text-white"
+              onClick={() => router.push("/login")}
             >
-              Pricing
-            </Link>
-            <div className="flex items-center gap-4 mt-4">
-              <FiShoppingCart size={22} className="cursor-pointer" />
-              <FiGlobe size={22} className="cursor-pointer" />
-              <Button variant="primary">Get Started</Button>
-            </div>
-          </nav>
+              Register/Login
+            </Button>
+          )}
         </div>
-      )}
+      </div>
       {langMenuOpen && (
         <LanguageSelectorModal
           isOpen={langMenuOpen}

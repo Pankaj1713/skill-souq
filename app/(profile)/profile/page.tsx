@@ -5,27 +5,15 @@ import Image from 'next/image';
 
 import ovHero from "../../../public/ov-hero-img.png";
 import bell from "../../../public/bell-img.svg";
-import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import TotalFollowing from '@/components/modal/TotalFollowing';
-
-
-
-function MyComponent() {
-  <>
-    <Image src={ovHero} alt="OV Hero Img" />
-    <Image src={bell} alt="Bell Img" />
-    <Image src={backArrow} alt="Back Arrow" />
-  </>
-}
+import BackButtton from '@/components/auth/BackButtton';
 
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <div className="mb-3">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Overview</h2>
-      </div>
+      <BackButtton />
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
         <div className="p-5 sm:p-8 flex-1">

@@ -29,6 +29,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (tokenValue) {
@@ -68,20 +69,16 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
     }
   };
 
-  const logoutUser = async () => {
-    localStorage.clear();
-    Object.keys(Cookies.get()).forEach((cookieName) => {
-      Cookies.remove(cookieName);
-    });
-    try {
-      await signOut(auth);
-      router.push("/");
-      window.location.reload();
-      console.log("User logged out successfully.");
-    } catch (error) {
-      console.error("Logout error:", error);
+  useEffect(() => {
+    if (isSidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
     }
-  };
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isSidebarOpen]);
 
   useEffect(() => {
     const loggedIn: any = getItem("loggedIn") || false;
@@ -99,6 +96,16 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
 
   const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
 
+  const handleLinkClick = () => {
+    if (isSidebarOpen) {
+      toggleSidebar();
+    }
+  };
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!isSidebarOpen);
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white px-4 ${
@@ -109,88 +116,87 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
           : "bg-transparent"
       }`}
     >
-      {!token || pathname !== "/" ? (
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/instructor/dashboard"
+              className="flex items-center gap-1 text-xl font-medium font-circular"
+            >
+              {" "}
+              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
+              <span className="font-circular font-bold">SkillSouq</span>
+            </Link>
+          </div>
+
+          {/* <div className="md:hidden flex items-center gap-4">
+            <button onClick={toggleDarkMode}>
+              {isDark ? (
+                <MdOutlineLightMode size={22} title="Light mode" />
+              ) : (
+                <MdOutlineDarkMode size={22} title="Dark mode" />
+              )}
+            </button>
+            <button onClick={() => setMenuOpen(!menuOpen)}>
+              {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            </button>
+          </div> */}
+
+          <div className="hidden md:flex items-center gap-6">
+            <nav className="flex items-center gap-6 font-medium">
               <Link
-                href="/instructor/dashboard"
-                className="flex items-center gap-1 text-xl font-medium font-circular"
-              >
-                {" "}
-                <Image src="/logo.svg" alt="Logo" width={20} height={20} />
-                <span className="font-circular font-bold">SkillSouq</span>
-              </Link>
-            </div>
-
-            <div className="md:hidden flex items-center gap-4">
-              <button onClick={toggleDarkMode}>
-                {isDark ? (
-                  <MdOutlineLightMode size={22} title="Light mode" />
-                ) : (
-                  <MdOutlineDarkMode size={22} title="Dark mode" />
-                )}
-              </button>
-              <button onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-              </button>
-            </div>
-
-            <div className="hidden md:flex items-center gap-6">
-              <nav className="flex items-center gap-6 font-medium">
-                <Link
-                  href="/instructor/courses"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+                href="/instructor/courses"
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                       ${
                         pathname === "/instructor/courses"
                           ? "text-primary bg-primary/10"
                           : "text-gray-700"
                       }
                       hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Courses
-                </Link>
+              >
+                Courses
+              </Link>
 
-                <Link
-                  href="/instructor/podcasts"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+              <Link
+                href="/instructor/podcasts"
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                         ${
                           pathname === "/instructor/podcasts"
                             ? "text-primary bg-primary/10"
                             : "text-gray-700"
                         }
                         hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Podcast
-                </Link>
+              >
+                Podcast
+              </Link>
 
-                <Link
-                  href="/instructor/earnings"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+              <Link
+                href="/instructor/earnings"
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                         ${
                           pathname === "/instructor/earnings"
                             ? "text-primary bg-primary/10"
                             : "text-gray-700"
                         }
                         hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Earnings
-                </Link>
+              >
+                Earnings
+              </Link>
 
-                <Link
-                  href="/"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
+              <Link
+                href="/"
+                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
                         ${
                           pathname === "/"
                             ? "text-primary bg-primary/10"
                             : "text-gray-700"
                         }
                         hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Switch to Learner
-                </Link>
+              >
+                Switch to Learner
+              </Link>
 
-                {/* <button onClick={toggleDarkMode}>
+              {/* <button onClick={toggleDarkMode}>
                   {isDark ? (
                     <MdOutlineLightMode size={22} title="Light mode" />
                   ) : (
@@ -198,170 +204,158 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                   )}
                 </button> */}
 
-                {/* <div
+              {/* <div
                   className="relative cursor-pointer"
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                 >
                   {Language}
                 </div> */}
 
-                {!token && (
-                  <Button
-                    variant="primary"
-                    className="px-8 py-4"
-                    onClick={() => {
-                      router.push("/login");
-                    }}
+              <div
+                className="hidden md:flex items-center gap-2 cursor-pointer"
+                onClick={() => router.push("/profile")}
+              >
+                {image ? (
+                  <img
+                    src={image}
+                    alt="User Profile"
+                    className="w-8 h-8 rounded-full"
+                  />
+                ) : (
+                  <div
+                    className={`w-8 h-8 mx-auto rounded-full ${
+                      isScrolled
+                        ? "bg-primary text-white"
+                        : "bg-primary text-white"
+                    } flex items-center justify-center text-xl font-semibold`}
                   >
-                    Get Started
-                  </Button>
-                )}
-
-                {token && (
-                  <div className="hidden md:flex items-center gap-2 cursor-pointer" onClick={()=>router.push('/profile')}>
-                    {image ? (
-                      <img
-                        src={image}
-                        alt="User Profile"
-                        className="w-8 h-8 rounded-full"
-                      />
-                    ) : (
-                      <div
-                        className={`w-8 h-8 mx-auto rounded-full ${
-                          isScrolled
-                            ? "bg-primary text-white"
-                            : "bg-primary text-white"
-                        } flex items-center justify-center text-xl font-semibold`}
-                      >
-                        {getInitial(fullName)}
-                      </div>
-                    )}
+                    {getInitial(fullName)}
                   </div>
                 )}
-              </nav>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <Link
-                href="/"
-                className="flex items-center gap-1 text-xl font-medium font-circular"
-              >
-                {" "}
-                <Image
-                  src="/logo-white.svg"
-                  alt="Logo"
-                  width={20}
-                  height={20}
-                />
-                <span className="font-circular font-bold text-white">
-                  SkillSouq
-                </span>
-              </Link>
-
-              <div className="relative hidden md:block bg-[#0C3B1B] rounded-sm">
-                <input
-                  type="text"
-                  placeholder="What do you want to learn?"
-                  className="pl-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-white dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
-                />
-                <FiSearch className="absolute left-3 top-5 text-white dark:text-gray-400" />
               </div>
-            </div>
-
-            <div className="md:hidden flex items-center gap-4">
-              <button onClick={toggleDarkMode}>
-                {isDark ? (
-                  Dark
-                ) : (
-                  <MdOutlineDarkMode size={22} title="Dark mode" />
-                )}
-              </button>
-              <button onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-              </button>
-            </div>
-
-            <div className="hidden md:flex items-center gap-6">
-              <nav className="flex items-center gap-6 font-medium text-white">
-                <Link
-                  href="/podcasts"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Podcast
-                </Link>
-
-                <Link
-                  href="/courses"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Courses
-                </Link>
-
-                <Link
-                  href="/pricing"
-                  className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                hover:text-white hover:bg-primary hover:rounded-md`}
-                >
-                  Pricing
-                </Link>
-              </nav>
-
-              <Link href="/cart">
-                <FiShoppingCart
-                  size={22}
-                  className="cursor-pointer"
-                  color="white"
-                />
-              </Link>
-
-              <Button
-                variant="primary"
-                className={`px-8 py-4 ${
-                  isScrolled ? "bg-[#13311d]" : "bg-primary"
-                }`}
-                onClick={logoutUser}
+            </nav>
+          </div>
+          <div className="md:hidden">
+            <button
+              className="text-primary focus:outline-none"
+              onClick={toggleSidebar}
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                Log out
-              </Button>
-            </div>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h16m-7 6h7"
+                ></path>
+              </svg>
+            </button>
           </div>
         </div>
-      )}
-      {menuOpen && (
-        <div className="md:hidden mt-4 bg-white dark:bg-gray-900 p-4 rounded shadow-sm">
-          <nav className="flex flex-col gap-4 text-sm font-medium">
+      </div>
+      <div
+        className={`fixed top-0 left-0 w-3/4 h-full bg-white shadow-lg z-40 transform ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } transition-transform duration-300 ease-in-out`}
+      >
+        <div className="p-4 flex flex-col h-full">
+          <div className="flex items-center justify-between mb-8">
             <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
+              href="/"
+              className="flex items-center gap-1 text-xl font-medium font-circular"
             >
-              Podcast
+              {" "}
+              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
+              <span className="font-circular font-bold text-black">
+                SkillSouq
+              </span>
+            </Link>
+            <button
+              onClick={toggleSidebar}
+              className="text-2xl font-bold text-secondary"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div className="flex-1">
+            <Link
+              href={"/instructor/podcasts"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+            >
+              <span>Podcast</span>
+            </Link>
+
+            <Link
+              href={"/instructor/courses"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+            >
+              <span>Courses</span>
             </Link>
             <Link
-              href="/courses"
-              className="flex items-center gap-2 hover:text-primary"
+              href={"/instructor/earnings"}
+              onClick={handleLinkClick}
+              className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              Courses
+              <span>Earnings</span>
             </Link>
-            <Link
-              href="#"
-              className="flex items-center gap-2 hover:text-primary"
+            {token && (
+              <Link
+                href={"/profile"}
+                onClick={handleLinkClick}
+                className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+              >
+                <span>Profile</span>
+              </Link>
+            )}
+            {token && (
+              <Link
+                href={"/"}
+                onClick={handleLinkClick}
+                className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
+              >
+                <span>Switch to Learner</span>
+              </Link>
+            )}
+          </div>
+
+          {token ? (
+            <>
+              <div className="flex items-center gap-2 cursor-pointer justify-between w-full">
+                <div className="flex items-center gap-2 cursor-pointer">
+                  {image ? (
+                    <img
+                      src={image}
+                      alt="User Profile"
+                      className="w-8 h-8 rounded-full"
+                    />
+                  ) : (
+                    <div className="w-8 h-8 mx-auto rounded-full bg-primary text-yellow-700 flex items-center justify-center text-xl font-semibold">
+                      {getInitial(fullName)}
+                    </div>
+                  )}
+
+                  <p className="text-md font-bold text-[#1D1E1C]">{fullName}</p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <Button
+              className="md:hidden font-bold cursor-pointer text-white"
+              onClick={() => router.push("/login")}
             >
-              Pricing
-            </Link>
-            <div className="flex items-center gap-4 mt-4">
-              <FiShoppingCart size={22} className="cursor-pointer" />
-              <FiGlobe size={22} className="cursor-pointer" />
-              <Button variant="primary">Get Started</Button>
-            </div>
-          </nav>
+              Register/Login
+            </Button>
+          )}
         </div>
-      )}
+      </div>
       {langMenuOpen && (
         <LanguageSelectorModal
           isOpen={langMenuOpen}

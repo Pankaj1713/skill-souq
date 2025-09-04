@@ -1,24 +1,16 @@
 "use client";
 
 import React from "react";
-import Image from 'next/image';
-import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Progress from "@/components/my-courses/Progress";
 import Wishlist from "@/components/my-courses/Wishlist";
-
-function MyComponent() {
-  <> 
-    <Image src={backArrow} alt="Back Arrow" />
-  </>
-}
+import BackButtton from "@/components/auth/BackButtton";
 
 const page = () => {
+
   return (
     <div>
-     <div className="mb-3">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>My Courses</h2>
-      </div>
+      <BackButtton />
 
       {/* tabs section start */}
       <Tabs defaultValue="In Progress" className="w-full">

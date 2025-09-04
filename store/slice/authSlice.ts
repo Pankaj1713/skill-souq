@@ -8,6 +8,7 @@ interface Auth {
   isLoggedInValue: boolean;
   profileUpdate: boolean;
   editProfileModal: boolean;
+  isSidebarOpen: boolean;
 }
 
 const initialState: Auth = {
@@ -16,6 +17,7 @@ const initialState: Auth = {
   isLoggedInValue: false,
   profileUpdate: false,
   editProfileModal: false,
+  isSidebarOpen: false,
 };
 
 const authSlice = createSlice({
@@ -38,6 +40,9 @@ const authSlice = createSlice({
     setEditProfileUpdate: (state, action) => {
       state.editProfileModal = action.payload;
     },
+    setSidebarOpen: (state, action) => {
+      state.isSidebarOpen = action.payload;
+    },
   },
 });
 
@@ -46,5 +51,6 @@ export const {
   setSignUpModal,
   setProfileUpdate,
   setEditProfileUpdate,
+  setSidebarOpen
 } = authSlice.actions;
 export default authSlice.reducer;
