@@ -112,13 +112,13 @@ const ShoppingCart = ({ data }: any) => {
   };
 
   return (
-    <div className="px-12 my-24 w-full">
+    <div className="my-24  container mx-auto px-4 md:px-6 xl:px-0">
       <h1 className="text-2xl font-semibold mb-6">Shopping Cart</h1>
 
       {cartData.items?.length > 0 && (
-        <div className="grid grid-cols-[3fr_1fr] gap-8">
+        <div className="flex flex-col lg:flex-row gap-8">
           {/* Cart Items */}
-          <div className="space-y-4">
+          <div className="flex-1 space-y-4">
             {cartLoading
               ? Array.from({
                   length:
@@ -127,14 +127,14 @@ const ShoppingCart = ({ data }: any) => {
               : cartData.items.map((item: any) => (
                   <div
                     key={item._id}
-                    className="flex gap-4 border rounded-lg items-start"
+                    className="flex flex-col sm:flex-row gap-4 border rounded-lg items-start relative"
                   >
                     <img
                       src={item.course.courseImages[0]}
                       alt={item.course.title}
-                      className="w-52 h-40 object-cover rounded-md"
+                      className="w-full sm:w-52 h-40 object-cover rounded-md"
                     />
-                    <div className="mt-4">
+                    <div className="mt-0 sm:mt-4 px-6 sm:px-0 pb-6">
                       <h2 className="text-lg font-medium text-gray-900">
                         {item.course.title}
                       </h2>
@@ -144,7 +144,7 @@ const ShoppingCart = ({ data }: any) => {
                       <p className="text-primary font-semibold mb-2">
                         Rs {item.course.price.toLocaleString()}
                       </p>
-                      <div className="flex gap-4 text-sm font-medium mt-8">
+                      <div className="flex gap-4 text-sm font-medium mt-8 static sm:absolute right-6 bottom-4">
                         <button
                           className="text-primary underline"
                           onClick={() => removeHandler(item.course._id)}

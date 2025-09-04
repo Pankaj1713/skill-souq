@@ -125,7 +125,7 @@ const page = () => {
 
       {/* Comment section start */}
       <div className="mt-10">
-        <h2 className="text-2xl text-[#111111] font-medium font-pepi mb-3">Comment (3)</h2>
+        <h2 className="text-2xl text-[#111111] font-medium font-pepi mb-3">Comments (3)</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* chat card start */}

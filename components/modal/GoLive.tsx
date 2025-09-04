@@ -58,7 +58,7 @@ const CreditAddons = ({ isOpen, onClose }: IProps) => {
 
             <div className="space-y-2">
               <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
-                Start an Instant
+                Start Now
               </button>
               <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
                 Schedule for Later

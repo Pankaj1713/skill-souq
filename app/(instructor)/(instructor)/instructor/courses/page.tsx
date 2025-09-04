@@ -53,7 +53,7 @@ const page = () => {
         <div>
           <Tabs defaultValue={activeTab} className="w-full">
             <div className="flex justify-between flex-col lg:flex-row gap-3">
-                  <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent">
+                  <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent rounded-md">
                 <TabsList className="w-full justify-center md:justify-start overflow-x-auto">
                   <div className="w-full space-x-2 flex">
                     <TabsTrigger

@@ -21,7 +21,7 @@ const page = () => {
       </div>
       <div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
-          <div className="bg-[#BFA8FF] h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#BFA8FF] h-auto xl:h-[196px] p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 30
@@ -31,7 +31,7 @@ const page = () => {
               </p>
             </div>
           </div>
-          <div className="bg-[#FEE6C2]  h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#FEE6C2] h-auto xl:h-[196px] p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 Rs. 20,000
@@ -41,7 +41,7 @@ const page = () => {
               </p>
             </div>
           </div>
-          <div className="bg-[#F0F752]  h-[196px] p-4 rounded-[20px] flex items-center px-7">
+          <div className="bg-[#F0F752] h-auto xl:h-[196px] p-4 rounded-[20px] flex items-center px-7">
             <div>
               <h3 className="text-[40px] text-[#111111] font-semibold font-pepi pt-3">
                 Rs. 10,000
