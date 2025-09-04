@@ -36,7 +36,7 @@ export default function RootLayout({
             {/* Left Side links */}
             <div className="custom-vertical-tabs flex flex-col rounded-none border-r border-r-[#D6DCD8] mb-4 lg:mb-0">
 
-              <div className="overflow-x-auto">
+               
                 <div className="flex flex-row lg:flex-col">
                   <Link href='/course-details'
                     className="links-trigger-custom" data-state="active">
@@ -72,7 +72,7 @@ export default function RootLayout({
 
 
                 </div>
-              </div>
+              
             </div>
 
             {/* Right Side Content */}

@@ -64,7 +64,7 @@ const ProfileCard = () => {
         </Link>
       </div>
       <div className="w-full block lg:hidden mt-4">
-        <button className="bg-[#0F431F] text-sm text-white p-[15px] w-full">
+        <button className="bg-[#0F431F] hidden lg:block text-sm text-white p-[15px] w-full">
           Logout
         </button>
       </div>

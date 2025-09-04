@@ -22,7 +22,7 @@ export default function RootLayout({
       <div className="mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[18%_82%] mt-[72px] border-t border-[#D6DCD8]">
           {/* Sidebar fixed/sticky */}
-          <div className="custom-vertical-tabs hidden lg:flex flex-col border-r border-[#D6DCD8] pl-8 sticky top-[72px] h-[calc(100vh-72px)]">
+          <div className="sidebar-mob-design custom-vertical-tabs hidden lg:flex flex-col border-r border-[#D6DCD8] pl-0 md:pl-8 sticky top-[72px] h-[calc(100vh-72px)]">
             <ProfileCard />
 
             <ProfileSidebar />

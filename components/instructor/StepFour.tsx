@@ -334,7 +334,7 @@ const StepFour = ({ setStep }: any) => {
       <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
         {/* Sidebar */}
         <div>
-          <div className="hidden md:block">
+          <div className="hidden md:block sticky top-36">
             <h4 className="text-sm text-[#696E6A] font-semibold">
               Course Planning
             </h4>

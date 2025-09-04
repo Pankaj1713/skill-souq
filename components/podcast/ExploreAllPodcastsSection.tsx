@@ -85,7 +85,7 @@ export default function ExploreAllPodcastsSection({
   }, [selectedCategory, selectedRating, selectedPricing, currentPage]);
 
   return (
-    <div className="p-6 md:py-12 px-8 dark:bg-gray-900">
+   <div className="py-6 md:py-12 dark:bg-gray-900">
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
         <aside className="lg:col-span-1 space-y-6">
           <div>
@@ -173,7 +173,7 @@ export default function ExploreAllPodcastsSection({
                   {selectedCategory} Courses ({totalCountValue})
                 </h2>
               </div>
-              <div className="flex gap-4 flex-wrap">
+              <div className="flex gap-0 xl:gap-4 flex-wrap">
                 {loading
                   ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
                       <CardLoader key={course} />

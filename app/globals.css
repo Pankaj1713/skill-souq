@@ -751,3 +751,22 @@
 .plyr--full-ui.plyr--video .plyr__control--overlaid {
   background-color: transparent !important;
 }
+
+@media (max-width:767px){
+.sidebar-mob-design .links-trigger-custom{
+  border-bottom:solid 1px #D6DCD8;
+}
+
+.tabs-wrap-mob{
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  padding:0 !important;
+}
+.tabs-wrap-mob .links-trigger-custom{
+  display:inline-block !important;
+  width:auto !important;
+  background:transparent !important;
+  border:none !important;
+  padding:0 8px !important;
+}
+}

@@ -130,7 +130,7 @@ export default function Page() {
           className="grid grid-cols-1 lg:grid-cols-[18%_82%]"
         >
           {/* Left Tabs (styled same as your links) */}
-          <TabsList className="custom-vertical-tabs flex lg:flex-col rounded-none border-r border-r-[#D6DCD8] mb-4 lg:mb-0 p-0 bg-transparent min-h-full lg:min-h-[80vh] justify-start pl-4 md:pl-6 xl:pl-0 overflow-auto">
+          <TabsList className="custom-vertical-tabs tabs-wrap-mob flex lg:flex-col rounded-none border-r border-r-[#D6DCD8] mb-4 lg:mb-0 p-0 bg-transparent min-h-full lg:min-h-[80vh] justify-start pl-4 md:pl-6 xl:pl-0 ">
             <TabsTrigger
               value="details"
               className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"

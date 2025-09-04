@@ -85,7 +85,7 @@ export default function CourseSectionDetail({
   }, [selectedCategory, selectedRating, selectedPricing, currentPage]);
 
   return (
-    <div className="p-6 md:py-12 px-8 dark:bg-gray-900">
+    <div className="py-6 md:py-12 dark:bg-gray-900">
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
         <aside className="lg:col-span-1 space-y-6">
           <div>

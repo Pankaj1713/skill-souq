@@ -101,8 +101,7 @@ const CourseTabs = ({ data }: any) => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
         <Tabs value={activeTab} className="w-full">
           <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
-            <div className="overflow-x-auto">
-              <TabsList className="w-[650px] flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
+              <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
                 <TabsTrigger
                   value="course-detail"
                   onClick={() => scrollToRef(detailRef)}
@@ -139,7 +138,7 @@ const CourseTabs = ({ data }: any) => {
                   Review
                 </TabsTrigger>
               </TabsList>
-            </div>
+        
           </div>
           <>
             <div>
