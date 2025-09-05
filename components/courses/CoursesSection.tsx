@@ -15,6 +15,7 @@ import {
 import CardLoader from "../loader/CardLoader";
 import { getCourses } from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
+import CourseCardPage from "../card/CourseCardPage";
 
 export default function CourseSectionDetail({
   data,
@@ -181,7 +182,7 @@ export default function CourseSectionDetail({
                       <CardLoader key={course} />
                     ))
                   : courseData?.map((course: any) => (
-                      <CourseCard
+                      <CourseCardPage
                         key={course._id}
                         course={course}
                         link={`/course/${course._id}`}

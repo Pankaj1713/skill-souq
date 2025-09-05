@@ -102,10 +102,10 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
           </div>
         </section>
       ) : (
-        <section className="flex flex-col lg:flex-row bg-primary h-[80vh] md:h-[70vh] lg:min-h-screen items-center md:items-center lg:items-stretch justify-center">
+        <section className="flex flex-col lg:flex-row bg-primary  items-center md:items-center lg:items-stretch justify-center">
           {/* Left Content */}
           <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-left">
-            <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white mb-6 leading-tight">
+            <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white my-6 leading-tight">
               <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
                 Welcome Back,
                 <span className="flex -space-x-3 text-[#5AC485] text-2xl sm:text-3xl md:text-4xl lg:text-6xl">

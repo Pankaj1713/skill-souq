@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/pagination";
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
+import PodcastCardPage from "../card/PodcastCardPage";
 
 export default function ExploreAllPodcastsSection({
   data,
@@ -179,7 +180,7 @@ export default function ExploreAllPodcastsSection({
                       <CardLoader key={course} />
                     ))
                   : courseData?.map((podcast: any) => (
-                      <PodcastCard key={podcast._id} podcast={podcast} link={`/podcast/${podcast._id}`} />
+                      <PodcastCardPage key={podcast._id} podcast={podcast} link={`/podcast/${podcast._id}`} />
                     ))}
               </div>
             </div>
