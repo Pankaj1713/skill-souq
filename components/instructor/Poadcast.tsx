@@ -77,7 +77,7 @@ const Poadcast = () => {
               width={30}
               height={30}
             />
-            <h1 className="font-semibold text-xl">SkillSouq</h1>
+            <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
           </div>
           <div className="text-sm text-gray-500 flex items-center gap-2">
             Step {step} of 2

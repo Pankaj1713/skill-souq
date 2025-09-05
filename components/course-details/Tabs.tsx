@@ -142,7 +142,7 @@ const CourseTabs = ({ data }: any) => {
           </div>
           <>
             <div>
-              <div ref={detailRef}>
+              <div ref={detailRef} className="border-b border-gray-200 pb-10">
                 <CourseDetail data={data} />
               </div>
 
@@ -150,11 +150,11 @@ const CourseTabs = ({ data }: any) => {
                 <CourseOutline data={data} />
               </div>
 
-              <div ref={requirementsRef} className="pt-14">
+              <div ref={requirementsRef} className="pt-14 border-b border-gray-200 pb-10">
                 <Requirements data={data} />
               </div>
 
-              <div ref={educatorRef} className="pt-14">
+              <div ref={educatorRef} className="pt-14 border-b border-gray-200 pb-10">
                 <Educator
                   data={data}
                   setTotalsReviews={setTotalsReviews}
@@ -162,7 +162,7 @@ const CourseTabs = ({ data }: any) => {
                 />
               </div>
 
-              <div ref={reviewRef} className="pt-14">
+              <div ref={reviewRef} className="pt-14 border-b border-gray-200 pb-10">
                 <Review data={data} totalsReviews={totalsReviews} />
               </div>
             </div>
@@ -174,7 +174,7 @@ const CourseTabs = ({ data }: any) => {
       </div>
       <div className="pt-14">
         <CourseRangeSection
-          title="Other Courses You May Be Interested In"
+          title="Courses You May Be Interested In"
           data={courseData}
           loading={loading}
         />

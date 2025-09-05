@@ -13,7 +13,7 @@ export default function ClientProviders({
 }) {
   return (
     <>
-      <Toaster />
+      <Toaster position="top-center"/>
       <Provider store={store}>
         <Wrapper>{children}</Wrapper>
       </Provider>

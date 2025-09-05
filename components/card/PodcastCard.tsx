@@ -28,7 +28,7 @@ const PodcastCard = ({ podcast, link }: { podcast: Podcast; link: string }) => {
 
       <div className="flex justify-between items-center pt-2">
         <div>
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-white capitalize">
             {podcast.title}
           </h3>
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">

@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const HappyCreatorsSection = () => {
   return (
     <section className="bg-white dark:bg-gray-900 py-12">
-
       <div className="bg-primary text-white">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
           <div className="flex flex-col items-center justify-between gap-6 py-6 md:py-16 px-4 mb-12 md:flex-row md:gap-12 md:px-28">
@@ -18,18 +18,21 @@ const HappyCreatorsSection = () => {
               />
             </div>
             <div className="text-center flex flex-col items-center md:text-left md:items-end">
-              <h2 className="font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
+              <h2 className="capitalize font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
                 Learn Skills. Level Up
               </h2>
               <p className="text-md mt-2 max-w-sm md:max-w-md text-end">
                 Bite-sized online courses taught by real experts. Flexible. Fun.
-                Future-ready. From design to digital marketing, explore hand-picked
-                courses made for modern learners.
+                Future-ready. From design to digital marketing, explore
+                hand-picked courses made for modern learners.
               </p>
               <div className="w-full flex justify-center mt-4 md:justify-end md:mt-4">
-                <button className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90">
+                <Link
+                  className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90"
+                  href={"/courses?paid=free"}
+                >
                   Try a Free Lesson
-                </button>
+                </Link>
               </div>
             </div>
           </div>

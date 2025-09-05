@@ -25,10 +25,10 @@ const CourseCard = ({ course, link }: CourseCardProps) => {
         className="w-full h-32 md:h-48 object-cover"
       />
       <div className="p-4">
-        <h3 className="font-semibold text-lg ">{course?.title}</h3>
-        <p className="text-textGray text-sm">{course?.instructor?.name}</p>
+        <h3 className="font-semibold text-lg capitalize">{course?.title}</h3>
+        <p className="text-textGray text-sm capitalize">{course?.instructor?.name}</p>
         <p className="text-primary text-lg font-semibold !mt-2">
-          {course?.currency} {course?.price}
+          {course?.price > 0 ? course?.currency + " " + course?.price : "Free"}
         </p>
         <div className="flex justify-between">
           <div className="flex items-center text-sm text-gray-700 gap-1">

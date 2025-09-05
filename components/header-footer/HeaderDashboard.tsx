@@ -167,7 +167,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                         }
                         hover:text-white hover:bg-primary hover:rounded-md`}
               >
-                Podcast
+                Podcasts
               </Link>
 
               <Link

@@ -166,7 +166,7 @@ export default function OnboardingStep1() {
                 width={30}
                 height={30}
               />
-              <h1 className="font-semibold text-xl">SkillSouq</h1>
+              <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
             </div>
             <div className="text-sm text-gray-500 flex items-center gap-2">
               Step {step} of 2
@@ -196,7 +196,7 @@ export default function OnboardingStep1() {
             {/* Step 1 */}
             {step === 1 && (
               <>
-                <h2 className="text-3xl mb-2 mt-2 lg:mt-8 font-medium text-secondary text-center">
+                <h2 className="capitalize text-3xl mb-2 mt-2 lg:mt-8 font-medium text-secondary text-center">
                   Hey, Like To Know Little Bit About You
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">
@@ -339,7 +339,7 @@ export default function OnboardingStep1() {
             {/* Step 2 */}
             {step === 2 && (
               <>
-                <h2 className="text-3xl mb-2 mt-8 font-medium text-secondary text-center">
+                <h2 className="capitalize text-3xl mb-2 mt-8 font-medium text-secondary text-center">
                   Thanks, Now We Need To Know Your Profession
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">

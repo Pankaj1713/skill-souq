@@ -24,7 +24,7 @@ const Review = ({ data, totalsReviews }: any) => {
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold text-secondary mb-3">Review</h2>
+      <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">Review</h2>
       <p className="text-sm text-paragraph mb-6">
         {totalsReviews} Ratings in Total
       </p>

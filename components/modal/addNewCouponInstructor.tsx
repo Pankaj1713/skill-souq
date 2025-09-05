@@ -73,7 +73,7 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
             exit="exit"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-[20px] font-bold text-[#111111] font-pepi">
+            <h2 className="capitalize text-[20px] font-bold text-[#111111] font-pepi">
               Add New Coupon
             </h2>
 

@@ -22,13 +22,13 @@ const CourseCardPage = ({ course, link }: CourseCardProps) => {
       <img
         src={course?.courseImages?.[0]}
         alt={course?.title}
-        className="w-full h-32 md:h-48 object-cover"
+        className="w-full h-48 md:h-60 object-cover"
       />
       <div className="p-4">
         <h3 className="font-semibold text-lg ">{course?.title}</h3>
         <p className="text-textGray text-sm">{course?.instructor?.name}</p>
         <p className="text-primary text-lg font-semibold !mt-2">
-          {course?.currency} {course?.price}
+          {course?.price > 0 ? course?.currency + " " + course?.price : "Free"}
         </p>
         <div className="flex justify-between">
           <div className="flex items-center text-sm text-gray-700 gap-1">

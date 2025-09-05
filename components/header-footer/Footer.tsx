@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <div className="mx-auto flex flex-col md:flex-row justify-between gap-12">
           <div className="w-full md:w-1/2">
-            <h2 className="text-sm md:text-xl font-semibold mb-4 font-pepi">
+            <h2 className="capitalize text-sm md:text-xl font-semibold mb-4 font-pepi">
               Building New Skills.The Future of Learning Is
               <br />
               <div className="flex items-center">

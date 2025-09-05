@@ -18,7 +18,7 @@ const page = () => {
       {/* top section start */}
       <div className="flex flex-col sm:flex-row mb-6 sm:items-center gap-4">
         <div className="flex-1 space-y-2">
-          <h2 className="text-4xl text-[#111111] font-medium font-pepi">Podcast name</h2>
+          <h2 className="capitalize text-4xl text-[#111111] font-medium font-pepi">Podcast name</h2>
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M10.0007 19.1667C4.93804 19.1667 0.833984 15.0626 0.833984 10C0.833984 4.93743 4.93804 0.833374 10.0007 0.833374C15.0632 0.833374 19.1673 4.93743 19.1673 10C19.1673 15.0626 15.0632 19.1667 10.0007 19.1667ZM10.0007 17.3334C14.0508 17.3334 17.334 14.0501 17.334 10C17.334 5.94995 14.0508 2.66671 10.0007 2.66671C5.95056 2.66671 2.66732 5.94995 2.66732 10C2.66732 14.0501 5.95056 17.3334 10.0007 17.3334ZM10.9173 10H14.584V11.8334H9.08398V5.41671H10.9173V10Z" fill="#0F431F" />
@@ -80,7 +80,7 @@ const page = () => {
 
       {/* Educator section start */}
       <div className="mt-10">
-        <h2 className="text-2xl text-[#111111] font-medium font-pepi mb-3">Educator</h2>
+        <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">Educator</h2>
         <div className="flex flex-col md:flex-row gap-8 items-center">
           <div>
             <Image className="w-full h-auto sm:w-[250px] sm:h-[250px] object-cover rounded-[10px]" src={educatorImg} alt="Educator Img" />
@@ -125,7 +125,7 @@ const page = () => {
 
       {/* Comment section start */}
       <div className="mt-10">
-        <h2 className="text-2xl text-[#111111] font-medium font-pepi mb-3">Comments (3)</h2>
+        <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">Comments (3)</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* chat card start */}

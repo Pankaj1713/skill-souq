@@ -63,7 +63,7 @@ export default function CourseOutline({ data }: any) {
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold text-secondary mb-3">
+      <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">
         Course Outline
       </h2>
       <p className="text-sm text-paragraph mb-6">
@@ -85,7 +85,7 @@ export default function CourseOutline({ data }: any) {
         const totalMinutes = Math.round(totalSeconds / 60);
 
         return (
-          <div key={index} className="border-b">
+          <div key={index} className={"border-b"}>
             <div
               className="py-4 flex justify-between items-center cursor-pointer"
               onClick={() => toggleSection(index)}
@@ -131,7 +131,7 @@ export default function CourseOutline({ data }: any) {
                       className="prose text-[#696E6A] text-sm"
                       dangerouslySetInnerHTML={{
                         __html:
-                          "<h3><strong>1. General Courses Page Description</strong></h3><blockquote>Explore a wide range of expertly designed courses that combine practical skills with in-depth knowledge. Whether you’re a beginner or looking to advance your career, our courses are tailored to help you learn at your own pace, guided by industry professionals.</blockquote><h3><strong>2. Individual Course Description (Example: Web Development)</strong></h3><blockquote>Master the art of building modern, responsive websites from scratch. This course covers HTML, CSS, JavaScript, and React, giving you hands-on experience with real-world projects. By the end, you’ll have the skills to create professional websites and web apps confidently.</blockquote><h3><strong>3. SEO-Friendly Meta Description</strong></h3><blockquote>Learn new skills with expert-led online courses. Flexible, affordable, and designed to help you grow in your career or passion.</blockquote><p><br></p>",
+                          section.description,
                       }}
                     />
 

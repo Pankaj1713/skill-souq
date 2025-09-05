@@ -117,7 +117,7 @@ const SingleCart = ({ data, courseId }: any) => {
 
   return (
     <div className="px-12 my-24 w-full">
-      <h1 className="text-2xl font-semibold mb-6">Shopping Cart</h1>
+      <h1 className="capitalize text-2xl font-semibold mb-6">Shopping Cart</h1>
 
       {cartData.items?.length > 0 && (
         <div className="grid grid-cols-[3fr_1fr] gap-8">
@@ -139,7 +139,7 @@ const SingleCart = ({ data, courseId }: any) => {
                       className="w-52 h-40 object-cover rounded-md"
                     />
                     <div className="mt-4">
-                      <h2 className="text-lg font-medium text-gray-900">
+                      <h2 className="capitalize text-lg font-medium text-gray-900">
                         {item.course.title}
                       </h2>
                       <p className="text-sm text-gray-600 mb-2">
@@ -263,7 +263,7 @@ const SingleCart = ({ data, courseId }: any) => {
       {!cartLoading && cartData.items?.length === 0 && (
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
-          <h1 className="mx-auto text-3xl font-bold text-secondary">
+          <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
             No Data Found
           </h1>
         </div>

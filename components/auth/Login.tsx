@@ -138,7 +138,7 @@ export default function LoginPage() {
       {/* Right Section */}
       <div className="w-full lg:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12">
         <div className="w-full max-w-xl">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl mb-8 leading-snug text-center font-pepi">
+          <h2 className="capitalize text-2xl md:text-3xl lg:text-4xl mb-8 leading-snug text-center font-pepi">
             Hey, Welcome back <br /> to the SkillSouq
           </h2>
 

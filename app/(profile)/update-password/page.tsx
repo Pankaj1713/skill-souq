@@ -6,7 +6,7 @@ import infoIcon from "../../../public/info-icon.svg";
 const page = () => {
   return (
     <div>
-      <h2 className="text-2xl text-[#111111]	font-medium font-pep mb-3">Update Password</h2>
+      <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pep mb-3">Update Password</h2>
 
       <form className="space-y-4 lg:max-w-[660px] ">
 

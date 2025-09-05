@@ -49,7 +49,7 @@ const CreditAddons = ({ isOpen, onClose }: IProps) => {
             exit="exit"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-[32px] font-medium text-[#1E242C] text-center font-pepi">
+            <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
               Schedule Live
             </h2>
           <div className="mt-4">

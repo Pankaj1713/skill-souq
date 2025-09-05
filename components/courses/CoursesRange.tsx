@@ -8,7 +8,7 @@ const CourseRangeSection = ({ title, data, loading }: any) => {
     <div className="py-6 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 text-center md:text-left mb-6">
+        <h2 className="capitalize text-3xl md:text-4xl font-semibold text-gray-900 text-center md:text-left mb-6">
           {title}
         </h2>
 
@@ -27,7 +27,7 @@ const CourseRangeSection = ({ title, data, loading }: any) => {
         {!loading && data?.length === 0 && (
           <div className="flex justify-center items-center h-[20vh]">
           <div className="flex flex-col items-center justify-center">
-            <h1 className="text-3xl font-bold text-center">
+            <h1 className="capitalize text-3xl font-bold text-center">
               No Courses Found
             </h1>
           </div>

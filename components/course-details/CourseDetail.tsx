@@ -7,7 +7,7 @@ export default function CourseDetail({ data }: any) {
     <div className="pt-12">
       {/* Course Details */}
       <section>
-        <h2 className="text-2xl font-semibold text-secondary mb-3">
+        <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">
           Course Details
         </h2>
 

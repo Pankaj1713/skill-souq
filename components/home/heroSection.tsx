@@ -66,7 +66,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                 pivot—SkillSouq is your space to grow.
               </p>
 
-              <Link href="/start">
+              <Link href="/login">
                 <Button
                   className="mt-6 sm:mt-8 md:mt-10"
                   variant="primary"
@@ -126,9 +126,9 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
               pivot—SkillSouq is your space to grow.
             </p>
 
-            <Link href="/start">
+            <Link href="/courses">
               <Button
-                className="mt-6 sm:mt-8 md:mt-10 bg-black"
+                className="mt-6 sm:mt-8 md:mt-10 bg-black hover:bg-[#D3F98B] hover:text-black"
                 variant="primary"
                 size="lg"
               >

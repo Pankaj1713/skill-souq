@@ -188,7 +188,7 @@ const page = () => {
 
   return (
     <div>
-      <h2 className="text-2xl text-[#111111]	font-medium font-pep mb-3">
+      <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pep mb-3">
         Edit Profile
       </h2>
 

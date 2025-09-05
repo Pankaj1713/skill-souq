@@ -8,7 +8,7 @@ const CoursesBanner = () => {
       <div className="flex items-center justify-between gap-10">
         {/* Left Text */}
         <div className="max-w-[500px]">
-          <h2 className="text-sm md:text-3xl lg:text-4xl font-medium mb-2">
+          <h2 className="capitalize text-sm md:text-3xl lg:text-4xl font-medium mb-2">
             Choose From Courses
           </h2>
           <p className="text-xs md:text-lg">

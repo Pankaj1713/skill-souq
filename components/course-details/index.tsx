@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import HeroSection from "./HeroSection";
 import CourseTabs from "./Tabs";
@@ -20,7 +21,7 @@ const CourseDetails = ({data,token}:any) => {
           />
         </div>
         <div className="text-center flex flex-col items-center md:text-left md:items-end">
-          <h2 className="font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
+          <h2 className="capitalize font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
             Learn Skills. Level Up
           </h2>
           <p className="text-md mt-2 max-w-sm md:max-w-md text-end">
@@ -29,9 +30,9 @@ const CourseDetails = ({data,token}:any) => {
             courses made for modern learners.
           </p>
           <div className="w-full flex justify-center mt-4 md:justify-end md:mt-4">
-            <button className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90">
+            <Link className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90" href={"/courses?paid=free"}>
               Try a Free Lesson
-            </button>
+            </Link>
           </div>
         </div>
       </div>

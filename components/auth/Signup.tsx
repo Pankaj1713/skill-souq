@@ -129,7 +129,7 @@ export default function SignupPage() {
       {/* Right Section */}
       <div className="w-full md:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12 md:py-0">
         <div className="max-w-xl w-full">
-          <h2 className="text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
+          <h2 className="capitalize text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
             Join And Become Part Of <br /> Educational Revolution
           </h2>
 

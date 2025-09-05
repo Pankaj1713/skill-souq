@@ -15,7 +15,7 @@ const page = () => {
   return (
     <div>
       <div className="mb-3">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Downloaded Courses</h2>
+        <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Downloaded Courses</h2>
       </div>
 
       <div className="space-y-2">

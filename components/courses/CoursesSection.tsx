@@ -172,7 +172,7 @@ export default function CourseSectionDetail({
           {courseData?.length > 0 && (
             <div>
               <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-                <h2 className="text-2xl md:text-4xl font-medium">
+                <h2 className="capitalize text-2xl md:text-4xl font-medium">
                   {selectedCategory} Courses ({totalCountValue})
                 </h2>
               </div>
@@ -195,7 +195,7 @@ export default function CourseSectionDetail({
           {!loading && courseData?.length === 0 && (
             <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">
               <Image src={emptyImage} alt="empty" width={164} height={160} />
-              <h1 className="mx-auto text-3xl font-bold text-secondary">
+              <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
                 No Data Found
               </h1>
             </div>

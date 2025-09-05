@@ -21,7 +21,7 @@ const MyCourseInstructor = ({ data, loading }: any) => {
         {!loading && data?.length === 0 && (
           <div className="flex justify-center items-center h-[20vh]">
             <div className="flex flex-col items-center justify-center">
-              <h1 className="text-3xl font-bold text-center">
+              <h1 className="capitalize text-3xl font-bold text-center">
                 No Courses Found
               </h1>
             </div>

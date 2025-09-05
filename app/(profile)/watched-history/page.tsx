@@ -15,7 +15,7 @@ const page = () => {
   return (
     <div>
       <div className="flex flex-col md:flex-row  justify-between gap-3 mb-5">
-        <h2 className="text-2xl text-[#111111]	font-medium font-pep flex-1 flex items-center"><a className="mr-3 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Watched History</h2>
+        <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pep flex-1 flex items-center"><a className="mr-3 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Watched History</h2>
         
 
         <div className="flex gap-2">

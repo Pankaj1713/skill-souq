@@ -76,7 +76,7 @@ const HeroSection = ({ data, token }: any) => {
           {/* Left Content */}
           <div className="flex items-center lg:h-screen order-2 lg:order-1">
             <div className="pt-8 lg:pt-[80px]">
-              <h2 className="text-xl md:text-2xl lg:text-4xl font-normal text-secondary dark:text-white mb-4 leading-tight font-pepi">
+              <h2 className="capitalize text-xl md:text-2xl lg:text-4xl font-normal text-secondary dark:text-white mb-4 leading-tight font-pepi">
                 {data?.title}
               </h2>
               <div
@@ -85,32 +85,50 @@ const HeroSection = ({ data, token }: any) => {
               />
 
               <div className="flex gap-4 justify-start items-center mt-6">
-                {!data?.isTaken && <Button
-                  className="bg-primary px-4 md:px-8"
-                  variant="primary"
-                  size="lg"
-                  onClick={() => buyHandler()}
-                >
-                  {buyLoading
-                    ? "Buying..."
-                    : `Buy at ${data?.currency} ${data?.price}`}
-                </Button>}
-                {!data?.isTaken && <Button
-                  className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8"
-                  variant="primary"
-                  size="lg"
-                  onClick={() => cartHandler()}
-                >
-                  {addCartLoading ? "Adding to Cart..." : "Add to Cart"}
-                </Button>}
-                {data?.isTaken && <Button
-                  className="bg-primary px-4 md:px-8"
-                  variant="primary"
-                  size="lg"
-                  onClick={() => router.push(`/my-course/${data?._id}`)}
-                >
-                  View Course
-                </Button>}
+                {!data?.isTaken && data?.price > 0 && (
+                  <Button
+                    className="bg-primary px-4 md:px-8 w-40"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => buyHandler()}
+                  >
+                    {buyLoading
+                      ? "Buying..."
+                      : `Buy at ${data?.currency} ${data?.price}`}
+                  </Button>
+                )}
+                {!data?.isTaken && data?.price > 0 && (
+                  <Button
+                    className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8 w-40"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => cartHandler()}
+                  >
+                    {addCartLoading ? "Adding to Cart..." : "Add to Cart"}
+                  </Button>
+                )}
+                {!data?.isTaken && data?.price == 0 && (
+                  <Button
+                    className="bg-primary text-primary hover:bg-[#A2D25F] px-4 md:px-8 w-40"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => cartHandler()}
+                  >
+                    {addCartLoading
+                      ? "Adding to my course..."
+                      : "Add to my course"}
+                  </Button>
+                )}
+                {data?.isTaken && (
+                  <Button
+                    className="bg-primary px-4 md:px-8 w-40"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => router.push(`/my-course/${data?._id}`)}
+                  >
+                    View Course
+                  </Button>
+                )}
                 <span onClick={wishlistHandler} className="cursor-pointer">
                   {isWishlist ? WishlistWithBg : WishlistWithoutBg}
                 </span>
@@ -120,7 +138,9 @@ const HeroSection = ({ data, token }: any) => {
                 <div className="flex flex-col items-start">
                   <span className="text-[#696E6A]">Course Price</span>
                   <span>
-                    {data?.currency} {data?.price}
+                    {data?.price > 0
+                      ? data?.currency + " " + data?.price
+                      : "Free"}
                   </span>
                 </div>
                 <div className="flex flex-col items-start">

@@ -12,7 +12,7 @@ const TestimonialSection = () => {
           height={40}
           alt="Quotes Icon"
         />
-        <h2 className="font-pepi text-3xl md:text-4xl font-medium">
+        <h2 className="capitalize font-pepi text-3xl md:text-4xl font-medium">
           Why People Love SkillSouq
         </h2>
       </div>

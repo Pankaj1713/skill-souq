@@ -79,7 +79,7 @@ export default function Accordion() {
 
       <div className="mb-10"> 
         <div className="mb-3">
-          <h2 className="text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>How may we help you?</h2>
+          <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>How may we help you?</h2>
         </div>
 
         <div>
