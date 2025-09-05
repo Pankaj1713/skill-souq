@@ -13,7 +13,7 @@ const CourseRangeSection = ({ title, data, loading }: any) => {
         </h2>
 
         {/* Cards */}
-        <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {loading
             ? [1, 2, 3, 4, 5, 6, 7].map((course) => <CardLoader key={course} />)
             : data.map((course: any) => (

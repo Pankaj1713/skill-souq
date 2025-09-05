@@ -86,8 +86,8 @@ export default function CourseSectionDetail({
 
   return (
     <div className="py-6 md:py-12 dark:bg-gray-900">
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-        <aside className="lg:col-span-1 space-y-6">
+      <div className="flex flex-col  md:flex-row gap-10">
+          <aside className="space-y-6">
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
               Courses Category
@@ -166,7 +166,7 @@ export default function CourseSectionDetail({
           </div>
         </aside>
 
-        <div className="lg:col-span-4 space-y-16">
+        <div className="flex-1">
           {/* Top Rated Courses */}
           {courseData?.length > 0 && (
             <div>
@@ -175,7 +175,7 @@ export default function CourseSectionDetail({
                   {selectedCategory} Courses ({totalCountValue})
                 </h2>
               </div>
-              <div className="flex gap-4 flex-wrap">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {loading
                   ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
                       <CardLoader key={course} />
