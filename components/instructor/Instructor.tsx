@@ -3,24 +3,30 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import StepTwo from "./StepTwo";
 import StepThree from "./StepThree";
+import StepSix from "./StepSix";
+import {
+  getCategoryApi,
+  getCoursesDetail,
+  getSubCategoryApi,
+} from "@/api/instructor/ApiService";
 import StepFour from "./StepFour";
 import StepFive from "./StepFive";
-import StepSix from "./StepSix";
-import { getCategoryApi, getSubCategoryApi } from "@/api/instructor/ApiService";
 
 const STORAGE_KEY = "instructor-step-one";
 
 const Instructor = () => {
   const router = useRouter();
+  const searchparam = useSearchParams();
   const [step, setStep] = useState<number>(1);
   const [categories, setCategories] = useState<any>([]);
   const [subCategories, setSubCategories] = useState<any>([]);
   const [loadingCategories, setLoadingCategories] = useState<boolean>(true);
-  const [loadingSubCategories, setLoadingSubCategories] = useState<boolean>(false);
+  const [loadingSubCategories, setLoadingSubCategories] =
+    useState<boolean>(false);
   const [showSubCategory, showsubCategory] = useState(false);
   const [category, setCategory] = useState<string>("");
   const [subCategory, setSubCategory] = useState<string | null>(null);
@@ -73,7 +79,7 @@ const Instructor = () => {
   };
 
   const handleBack = () => {
-    if (step > 1) setStep((prev) => prev - 1);
+    router.push("/instructor/courses");
   };
 
   const getCategory = async () => {
@@ -106,27 +112,97 @@ const Instructor = () => {
     getCategory();
   }, []);
 
+  const courseDetailHandler = async () => {
+    const coureseId: any = localStorage.getItem("course-id");
+    const response = await getCoursesDetail(coureseId);
+    console.log(response.data.data.objective1,response.data.data.objective2,response.data.data.requiredSkills);
+    const updatedData = {
+      stepThree: {
+        learningObjective1: response.data.data.objective1,
+        learningObjective2: response.data.data.objective2,
+        requirement: response.data.data.requiredSkills,
+      },
+    };
+    const updated = {
+      stepFiveData: {
+        courseImage: response.data.data.courseImages[0],
+        promoVideo: response.data.data.promotionalVideo,
+        promoVideoThumbnail: response.data.data.promoVideoThumbnail,
+        courseTitle: response.data.data.title,
+        courseDescription: response.data.data.description,
+        language: response.data.data.language,
+        level: response.data.data.level,
+        category: "",
+        subCategory: "",
+        currency: response.data.data.currency,
+        price: `${response.data.data.price}`,
+        welcomeMessage: response.data.data.welcomeMessage,
+        congratulationsMessage: response.data.data.congratsMessage,
+        weeklyStudy: response.data.data.weeklyStudy,
+        courseDuration: response.data.data.courseDuration,
+      },
+    };
+    // localStorage.setItem(
+    //   "instructor-step-one",
+    //   JSON.stringify({
+    //     category: response.data.data.category._id,
+    //     subCategory: response.data.data.subCategory._id,
+    //   })
+    // );
+    const updatedDataSection = {
+      stepFourData: {
+        sections: response.data.data.section.map((s:any) => ({
+          sectionTitle: s.title,
+          description: s.description,
+          parts: s.syllabus.map((p:any) => ({
+            title: p.title,
+            description: p.description,
+            videoUrl: p.videoUrl instanceof File ? p.videoUrl.name : p.videoUrl,
+            progreeField: 100,
+            thumbnail: p.thumbnail,
+            videoId: p.videoId,
+          })),
+        })),
+      },
+    };
+    setCategory(response.data.data.category._id);
+    setSubCategory(response.data.data.subCategory._id);
+    localStorage.setItem("instructor-step-four", JSON.stringify(updatedDataSection));
+    localStorage.setItem("instructor-step-five", JSON.stringify(updated));
+    localStorage.setItem("instructor-step-three", JSON.stringify(updatedData));
+  };
+
+  useEffect(() => {
+    if (searchparam.get("type") === "draft") {
+      courseDetailHandler();
+    }
+  }, [searchparam]);
+
   return (
     <div>
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-white shadow-sm mb-8">
-        <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={()=>router.push('/instructor/dashboard')}>
+      <div className="sticky top-0 z-50 bg-white shadow-sm">
+        {/* Header */}
+        <div className="flex flex-row md:flex-row justify-between items-center gap-2 mb-4 px-4 md:px-8 lg:px-12 pt-4 md:pt-8 pb-2">
+          <div
+            className="flex items-center gap-1 cursor-pointer"
+            onClick={() => router.push("/instructor/dashboard")}
+          >
             <Image
               src="/logo.svg"
               alt="SkillSouq Logo"
-              width={30}
-              height={30}
+              width={20}
+              height={20}
             />
-            <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
+            <h1 className="capitalize font-semibold text-lg md:text-xl">
+              SkillSouq
+            </h1>
           </div>
-          <div className="text-sm text-gray-500 flex items-center gap-2">
-            Step {step} of 6
-          </div>
+          <div className="text-sm text-gray-500">Step {step} of 6</div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-1 bg-gray-200 relative mb-0">
+        <div className="w-full h-1 bg-gray-200 relative">
           <div
             className="h-full bg-[#5AC485] transition-all duration-500"
             style={{ width: progressWidth }}
@@ -136,40 +212,40 @@ const Instructor = () => {
 
       {/* Step 1 */}
       {step === 1 && (
-        <div className="w-[510px] mx-auto px-4 md:px-6 xl:px-0">
+        <div className="w-full max-w-[510px] mx-auto px-4 sm:px-6 lg:px-0 mt-8 md:mt-12">
           <div className="text-center">
-            <h4 className="text-2xl font-medium font-pepi text-[#111111]">
+            <h4 className="text-xl md:text-2xl font-medium font-pepi text-[#111111]">
               Add course Category
             </h4>
-            <p className="text-black text-sm">
+            <p className="text-black text-sm md:text-base mt-2">
               Give a title that makes your course stand out in the crowd. Choose
               respective category to make it stand out in the crowd.
             </p>
           </div>
 
           {/* Category Selection */}
-          <div className="mt-9">
+          <div className="mt-8">
             <p className="text-sm text-[#696E6A] mb-2">Choose A Category</p>
-            <div className="flex gap-[10px] flex-col sm:flex-row justify-center border-primary">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-3">
               {loadingCategories
                 ? Array.from({ length: 2 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-full sm:w-[250px] h-[120px] bg-gray-200 animate-pulse rounded-md"
-                  />
-                ))
+                    <div
+                      key={i}
+                      className="w-full h-full bg-gray-200 animate-pulse rounded-md"
+                    />
+                  ))
                 : categories.map((item: any) => (
                     <div
                       key={item._id}
                       onClick={() => setCategory(item._id)}
-                      className={`cursor-pointer border-2 rounded-md p-2 ${
+                      className={`flex items-center justify-center rounded-md border w-full h-full cursor-pointer p-4 text-center transition ${
                         category === item._id
                           ? "border-primary"
-                          : "border-transparent"
+                          : "border-[#D6DCD8]"
                       }`}
                     >
                       <img
-                        className="w-full h-full object-cover"
+                        className="max-w-full max-h-full object-contain"
                         src={item.logo}
                         alt="Category Img"
                       />
@@ -180,40 +256,37 @@ const Instructor = () => {
 
           {/* Sub-category Selection */}
           {category && (
-            <div className="mt-9">
+            <div className="mt-8">
               <p className="text-sm text-[#696E6A] mb-2">
                 Choose A Sub-Category
               </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-[10px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {loadingSubCategories
                   ? Array.from({ length: 2 }).map((_, i) => (
                       <div
                         key={i}
-                        className="w-full sm:w-[250px] h-[120px] bg-gray-200 animate-pulse rounded-md"
+                        className="w-full h-[100px] bg-gray-200 animate-pulse rounded-md"
                       />
                     ))
                   : subCategories.map((item: any) => (
                       <div
                         key={item._id}
                         onClick={() => setSubCategory(item._id)}
-                        className={`flex rounded-[5px] border w-full sm:w-[250px] h-[120px] cursor-pointer ${
+                        className={`flex items-center justify-center rounded-md border w-full h-[100px] cursor-pointer p-4 text-center ${
                           subCategory === item._id
                             ? "border-primary"
                             : "border-[#D6DCD8]"
                         }`}
                       >
-                        <div className="flex justify-center items-center px-5 flex-1">
-                          <p className="font-sm font-bold text-[#000000]">
-                            {item.name}
-                          </p>
-                        </div>
+                        <p className="text-sm md:text-base font-bold text-[#000000]">
+                          {item.name}
+                        </p>
                       </div>
                     ))}
               </div>
             </div>
           )}
-
-          <div className="flex justify-center mt-8 gap-3 mb-8">
+          <div className="flex justify-center mt-8 gap-3 mb-8 mx-2">
             <button
               type="button"
               className="outline-secondary-button flex-1 md:flex-none"

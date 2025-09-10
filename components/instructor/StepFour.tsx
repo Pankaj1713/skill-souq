@@ -1,326 +1,275 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import moment from "moment";
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
 
-import videoImg from "../../public/video-img-2.png";
-import videoBtn from "../../public/video-btn.svg";
-import filledCircleIcon04 from "../../public/filled-circle-icon-04.svg";
-import filledCircleIcon05 from "../../public/filled-circle-icon-05.svg";
-import plusIcon from "../../public/plus-icon.svg";
-import videoBtn2 from "../../public/video-btn-2.svg";
-import { createVideo, uploadWithProgress } from "@/api/instructor/ApiService";
+import filledCircleIcon06 from "../../public/filled-circle-icon-06.svg";
+import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
+import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
+import filledCircleIcon10 from "../../public/filled-circle-icon-10.svg";
+import imgIcon from "../../public/img-icon.svg";
+import videoBtn from "../../public/video-btn-2.svg";
+import { addFileToS3Bucket } from "@/lib/Aws";
+import {
+  createCourses,
+  createVideo,
+  updateCourseDetails,
+  uploadWithProgress,
+} from "@/api/instructor/ApiService";
+import { stat } from "fs";
+import PromoVideo from "./PromoVideo";
 
-const STORAGE_KEY = "instructor-step-four";
-
-interface Part {
-  title: string;
-  description: string;
-  videoUrl: File | null | string;
-  progreeField: number;
-  thumbnail: string;
-  videoId: string;
-}
-
-interface Section {
-  sectionTitle: string;
-  description: string;
-  parts: Part[];
-}
+const STORAGE_KEY = "instructor-step-five";
+const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 const StepFour = ({ setStep }: any) => {
   const [formReady, setFormReady] = useState(false);
-  const [sections, setSections] = useState<Section[]>([
-    {
-      sectionTitle: "",
-      description: "",
-      parts: [
-        {
-          title: "",
-          description: "",
-          videoUrl: "",
-          progreeField: 0,
-          thumbnail: "",
-          videoId: "",
-        },
-      ],
-    },
-  ]);
+  const [imageLoading, setImageLoading] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    courseImage: null,
+    promoVideo: null,
+    promoVideoThumbnail: null,
+    courseTitle: "",
+    courseDescription: "",
+    language: "",
+    level: "",
+    category: "",
+    subCategory: "",
+    currency: "",
+    price: "",
+    welcomeMessage: "",
+    congratulationsMessage: "",
+    weeklyStudy: "",
+    courseDuration: "",
+  });
 
   // Load saved data on mount
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed.stepFourData?.sections) {
-        setSections(parsed.stepFourData.sections);
+    const savedData = localStorage.getItem(STORAGE_KEY);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed.stepFiveData) {
+        setFormData((prev) => ({
+          ...prev,
+          ...parsed.stepFiveData, // merge saved fields
+        }));
       }
     }
   }, []);
 
-  // Save to localStorage whenever sections changes
+  // Save to localStorage on every change
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     const parsed = saved ? JSON.parse(saved) : {};
-
-    const updatedData = {
+    const updated = {
       ...parsed,
-      stepFourData: {
-        sections: sections.map((s) => ({
-          sectionTitle: s.sectionTitle,
-          description: s.description,
-          parts: s.parts.map((p) => ({
-            title: p.title,
-            description: p.description,
-            videoUrl: p.videoUrl instanceof File ? p.videoUrl.name : p.videoUrl,
-            progreeField: p.progreeField,
-            thumbnail: p.thumbnail,
-            videoId: p.videoId,
-          })),
-        })),
-      },
+      stepFiveData: formData,
     };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  }, [formData]);
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
-  }, [sections]);
+  // Handlers
+  const handleChange = (field: any) => (e: any) => {
+    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+  };
 
-  // --- Navigation handlers ---
-  const handleNext = () => {
-    if (!isFormValidNext() && sections.length > 0) {
-      toast.error("Please fill all the fields");
+  const handleSaveAndGo = async (direction: "back" | "next") => {
+    if (direction === "next") {
+      const {
+        courseImage,
+        promoVideo,
+        promoVideoThumbnail,
+        courseTitle,
+        courseDescription,
+        language,
+        level,
+        category,
+        subCategory,
+        currency,
+        price,
+        welcomeMessage,
+        congratulationsMessage,
+        weeklyStudy,
+        courseDuration,
+      } = formData;
+
+      const cleanRequirement = courseDescription
+        .replace(/<(.|\n)*?>/g, "")
+        .trim();
+
+      if (
+        !courseImage ||
+        !promoVideo ||
+        !courseTitle.trim() ||
+        !cleanRequirement ||
+        !language.trim() ||
+        !level.trim() ||
+        !category.trim() ||
+        !subCategory.trim() ||
+        !currency.trim() ||
+        !price.trim() ||
+        !welcomeMessage.trim() ||
+        !congratulationsMessage.trim() ||
+        !weeklyStudy ||
+        !courseDuration
+      ) {
+        toast.error("Please fill all required fields before proceeding.");
+        return; // Stop navigation
+      }
+      const stepOneRaw = localStorage.getItem("instructor-step-one");
+      const stepOne = stepOneRaw ? JSON.parse(stepOneRaw) : {};
+
+      // Step 3
+      const stepThreeRaw = localStorage.getItem("instructor-step-three");
+      const stepThree = stepThreeRaw ? JSON.parse(stepThreeRaw).stepThree : {};
+
+      const stepFiveRaw = localStorage.getItem("instructor-step-five");
+      const stepFive = stepFiveRaw ? JSON.parse(stepFiveRaw).stepFiveData : {};
+
+      const payload = {
+        title: stepFive?.courseTitle || "",
+        description: stepFive?.courseDescription || "",
+        objective1: stepThree?.learningObjective1 || "",
+        objective2: stepThree?.learningObjective2 || "",
+        requiredSkills: stepThree?.requirement || "",
+        promotionalVideo: stepFive?.promoVideo || "",
+        courseImages: stepFive?.courseImage ? [stepFive.courseImage] : [],
+        category: stepOne?.category || "",
+        subCategory: stepOne?.subCategory || "",
+        currency: stepFive?.currency || "",
+        price: stepFive?.price ? Number(stepFive.price) : 0,
+        language: stepFive?.language || "",
+        level: stepFive?.level || "",
+        welcomeMessage: stepFive?.welcomeMessage || "",
+        congratsMessage: stepFive?.congratulationsMessage || "",
+        weeklyStudy: stepFive?.weeklyStudy || "",
+        courseDuration: stepFive?.courseDuration || "",
+      };
+      setLoading(true);
+      const coureseId = localStorage.getItem("course-id");
+      if (coureseId) {
+        try {
+          const response = await updateCourseDetails({
+            ...payload,
+            courseId: coureseId,
+            status: "draft",
+          });
+          setStep((prev: number) => prev + 1);
+        } catch (error: any) {
+          console.log(error);
+          toast.error(error?.response?.data?.message || "Something went wrong");
+          setLoading(false);
+        }
+      } else {
+        try {
+          const response = await createCourses({ ...payload, status: "draft" });
+          localStorage.setItem("course-id", response.data.data._id);
+          setStep((prev: number) => prev + 1);
+        } catch (error: any) {
+          console.log(error);
+          toast.error(error?.response?.data?.message || "Something went wrong");
+          setLoading(false);
+        }
+      }
+    } else {
+      setStep((prev: number) => (direction === "back" ? prev - 1 : prev + 1));
+    }
+  };
+
+  const handleFileUpload = async (e: any) => {
+    const file = e.target.files?.[0]; // single file
+    if (!file) return;
+
+    // ✅ validate type
+    if (!VALID_FILE_TYPES.includes(file.type)) {
+      toast.error("Invalid file type", {
+        description: "Only PNG, JPG, and JPEG are allowed.",
+      });
+      e.target.value = ""; // reset input
       return;
     }
-    const nextStep = 5;
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"),
-        step: nextStep,
-      })
-    );
-    setStep(nextStep);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
-  const handleBack = () => {
-    const prevStep = 3;
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"),
-        step: prevStep,
-      })
-    );
-    setStep(prevStep);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // --- Section handlers ---
-  const addSection = () => {
-    if (!isFormValid()) {
-      toast.error(
-        "Please fill all required fields before adding a new section."
-      );
+    // ✅ validate size
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error("File too large", {
+        description: "File size must not exceed 10MB.",
+      });
+      e.target.value = ""; // reset input
       return;
     }
-    setSections([
-      ...sections,
-      {
-        sectionTitle: "",
-        description: "",
-        parts: [
-          {
-            title: "",
-            description: "",
-            videoUrl: null,
-            progreeField: 0,
-            thumbnail: "",
-            videoId: "",
-          },
-        ],
-      },
-    ]);
+
+    try {
+      setImageLoading(true);
+      const response: any = await addFileToS3Bucket(file, "skillsouq");
+      setFormData((prev) => ({ ...prev, courseImage: response.imageUrl }));
+    } catch (err) {
+      toast.error("Upload failed", { description: "Could not upload file." });
+      console.error(err);
+    } finally {
+      setImageLoading(false);
+    }
+
+    e.target.value = "";
   };
 
-  const removeSection = (sectionIndex: number) => {
-    setSections(sections.filter((_, i) => i !== sectionIndex));
-  };
-
-  const handleSectionChange = (sectionIndex: number, value: string) => {
-    const updated = [...sections];
-    updated[sectionIndex].sectionTitle = value;
-    setSections(updated);
-  };
-
-  // --- Part handlers ---
-  const addPart = (sectionIndex: number) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts.push({
-      title: "",
-      description: "",
-      videoUrl: null,
-      progreeField: 0,
-      thumbnail: "",
-      videoId: "",
-    });
-    setSections(updated);
-  };
-
-  const removePart = (sectionIndex: number, partIndex: number) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts.splice(partIndex, 1);
-    setSections(updated);
-  };
-
-  const handlePartChange = (
-    sectionIndex: number,
-    partIndex: number,
-    field: keyof Part,
-    value: string | File | null
-  ) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts[partIndex][field] = value as never;
-    setSections(updated);
-  };
-
-  const handleDescriptionChange = (
-    sectionIndex: number,
-    partIndex: number,
-    value: string
-  ) => {
-    setSections((prev) => {
-      const updated = [...prev];
-      const part = { ...updated[sectionIndex].parts[partIndex] };
-
-      part.description = value;
-
-      updated[sectionIndex].parts[partIndex] = part;
-      return updated;
-    });
-  };
-
-  const handleDescriptionChangeSection = (
-    sectionIndex: number,
-    value: string
-  ) => {
-    const updated = [...sections];
-    updated[sectionIndex].description = value;
-    setSections(updated);
-  };
-
-  // --- Validations ---
-  const isFormValid = () => {
-    return sections.every(
-      (s) =>
-        s.sectionTitle.trim() !== "" &&
-        s.parts.every(
-          (p) =>
-            p.title.trim() !== "" &&
-            p.description.trim() !== "" &&
-            p.progreeField !== 0
-        )
-    );
-  };
-
-  const isFormValidNext = () => {
-    return sections.every(
-      (s) =>
-        s.sectionTitle.trim() !== "" &&
-        s.parts.every(
-          (p) =>
-            p.title.trim() !== "" &&
-            p.description.trim() !== "" &&
-            typeof p.videoUrl === "string" &&
-            p.videoUrl.trim() !== "" &&
-            p.progreeField === 100
-        )
-    );
-  };
-
-  // --- Upload logic ---
   const waitForThumbnail = async (url: string, retries = 10, delay = 2000) => {
     for (let i = 0; i < retries; i++) {
       try {
         const res = await fetch(url, { method: "HEAD" });
-        if (res.ok) return url;
-      } catch {}
+        if (res.ok) return url; // thumbnail exists
+      } catch (err) {
+        console.log("Thumbnail not ready yet, retrying...");
+      }
       await new Promise((r) => setTimeout(r, delay));
     }
     throw new Error("Thumbnail not generated in time");
   };
 
-  const handleFileUpload = async (
-    sectionIndex: number,
-    partIndex: number,
-    e: any
-  ) => {
-    const file = e.target.files[0];
+  const handleFileUploadVideo = async (e: any) => {
+    const file = e.target.files?.[0];
     if (!file) return;
 
-    // Reset progress
-    setSections((prev) =>
-      prev.map((section, si) =>
-        si === sectionIndex
-          ? {
-              ...section,
-              parts: section.parts.map((p, pi) =>
-                pi === partIndex ? { ...p, progreeField: 0 } : p
-              ),
-            }
-          : section
-      )
-    );
-
     try {
+      setVideoProgress(true);
+      // Step 1: Create video in Bunny
       const videoId = await createVideo(file.name);
+
+      // Step 2: Generate upload URL
       const uploadUrl = `https://video.bunnycdn.com/library/${process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID}/videos/${videoId}`;
 
-      await uploadWithProgress(file, uploadUrl, (percent) => {
-        setSections((prev) =>
-          prev.map((section, si) =>
-            si === sectionIndex
-              ? {
-                  ...section,
-                  parts: section.parts.map((p, pi) =>
-                    pi === partIndex ? { ...p, progreeField: percent } : p
-                  ),
-                }
-              : section
-          )
-        );
+      // Step 3: Upload with progress tracking
+      await uploadWithProgress(file, uploadUrl, (percent: any) => {
+        setVideoProgress(true);
       });
 
+      // Step 4: Generate HLS URL
       const hlsUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
       const thumbnailUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg?thumb=0`;
 
       const readyThumbnail = await waitForThumbnail(thumbnailUrl);
 
-      setSections((prev) =>
-        prev.map((section, si) =>
-          si === sectionIndex
-            ? {
-                ...section,
-                parts: section.parts.map((p, pi) =>
-                  pi === partIndex
-                    ? {
-                        ...p,
-                        videoUrl: hlsUrl,
-                        progreeField: 100,
-                        thumbnail: readyThumbnail,
-                        videoId: videoId,
-                      }
-                    : p
-                ),
-              }
-            : section
-        )
-      );
+      // Step 5: Save video URL in form state
+      setFormData((prev: any) => ({
+        ...prev,
+        promoVideo: hlsUrl,
+        promoVideoThumbnail: readyThumbnail,
+      }));
+
+      setVideoProgress(false);
     } catch (error) {
       console.error("Upload failed:", error);
+      setVideoProgress(false);
+    } finally {
+      e.target.value = ""; // reset input
+      setVideoProgress(false);
     }
   };
 
@@ -328,342 +277,539 @@ const StepFour = ({ setStep }: any) => {
     setFormReady(true);
   }, []);
 
-  // --- JSX ---
+  const handleBack = () => handleSaveAndGo("back");
+  const handleNext = () => handleSaveAndGo("next");
+
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0">
-      <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
-        {/* Sidebar */}
-        <div>
-          <div className="hidden md:block sticky top-36">
-            <h4 className="text-sm text-[#696E6A] font-semibold">
-              Course Planning
-            </h4>
-            <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
-              <button
-                className="text-sm text-[#0F431F] font-bold block text-left"
-                onClick={() =>
-                  document
-                    .getElementById("film-and-edit")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Film And Edit
-              </button>
-              <button
-                className="text-sm text-[#696E6A] block text-left"
-                onClick={() =>
-                  document
-                    .getElementById("syllabus")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Syllabus
-              </button>
+    <>
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
+          {/* left side bar start */}
+          <div>
+            <div className="hidden md:block sticky top-36">
+              <h4 className="text-sm text-[#696E6A] font-semibold">
+                Publish Course
+              </h4>
+              <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+                <button
+                  className="text-sm text-[#0F431F] font-bold block text-left"
+                  onClick={() =>
+                    document
+                      .getElementById("course-landing-page")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Course Landing Page
+                </button>
+                <button
+                  className="text-sm text-[#696E6A] block text-left"
+                  onClick={() =>
+                    document
+                      .getElementById("pricing")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Pricing
+                </button>
+                <button
+                  className="text-sm text-[#696E6A] block text-left"
+                  onClick={() =>
+                    document
+                      .getElementById("course-messages")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Course Messages
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+          {/* left side bar end */}
 
-        {/* Main */}
-        <div>
-          <section id="film-and-edit">
-            <div>
-              <div className="flex gap-3 items-center mb-3">
-                <i>
-                  <Image src={filledCircleIcon04} alt="" />
-                </i>
-                <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  Syllabus
-                </h3>
+          {/* right section start */}
+          <div>
+            <section id="course-landing-page">
+              <div>
+                <div className="flex gap-3 items-center mb-3">
+                  <i>
+                    <Image src={filledCircleIcon06} alt="Filled Circle Icon" />
+                  </i>
+                  <h3 className="text-2xl font-medium text-[#111111] font-pepi">
+                    Course Landing Page
+                  </h3>
+                </div>
+                <p className="text-sm text-[#111111] leading-[1.4]">
+                  Your course landing page is crucial to your success on Udemy.
+                  If it’s done right, it can also help you gain visibility in
+                  search engines like Google. As you complete this section,
+                  think about creating a compelling Course Landing Page that
+                  demonstrates why someone would want to enroll in your course.
+                  Learn more about creating your course landing page and course
+                  title standards.
+                </p>
               </div>
-              <p className="text-sm text-[#111111]">
-                Start putting together your course by creating sections,
-                lectures and practice activities...
-              </p>
-            </div>
-
-            {/* Sections */}
-            {sections.map((section, si) => (
-              <div
-                key={si}
-                className="mt-6 border rounded-lg bg-white p-6 space-y-4 shadow-sm relative"
-              >
-                <button
-                  onClick={() => removeSection(si)}
-                  className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
-                >
-                  ✖
-                </button>
-
-                {/* Section title */}
-                <div className="mb-4">
-                  <div className="flex flex-col xl:flex-row justify-between items-start gap-2">
-                    <h3 className="w-full xl:w-[10%] font-bold">
-                      Section {si + 1} :
-                    </h3>
-                    <div className="w-full xl:w-[90%] mb-12">
-                      <input
-                        type="text"
-                        placeholder="Section Title"
-                        className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={section.sectionTitle}
-                        onChange={(e) =>
-                          handleSectionChange(si, e.target.value)
+              <div className="mt-6">
+                <label className="text-sm font-bold text-[#111111] mb-2 block ">
+                  Course Image
+                </label>
+                <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
+                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
+                    {formData.courseImage ? (
+                      <>
+                        <img
+                          key={formData.courseImage}
+                          src={formData.courseImage}
+                          alt="Img Icon"
+                          className="w-full h-full object-cover rounded-[10px]"
+                        />
+                      </>
+                    ) : (
+                      <Image src={imgIcon} alt="Img Icon" />
+                    )}
+                  </div>
+                  <div className="flex-1 gap-2">
+                    <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
+                      Upload your course image here. It must meet our course
+                      image quality standards to be accepted. Important
+                      guidelines: 750x422 pixels; .jpg, .jpeg,. gif, or .png. no
+                      text on the image.
+                    </p>
+                    <div className="flex gap-2 items-center"> 
+                    <span className="outline-secondary-button w-full md:w-auto bg-white cursor-pointer">
+                      {imageLoading ? "Uploading..." : "Upload"}
+                    </span>
+                    {formData.courseImage && (
+                      <span
+                        className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            courseImage: null,
+                          }))
                         }
+                      >
+                        Remove
+                      </span>
+                    )}
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              <div className="mt-6">
+                <label className="text-sm font-bold text-[#111111] mb-2 block ">
+                  Promotional Video
+                </label>
+                <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
+                  <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
+                    {formData?.promoVideo ? (
+                      <PromoVideo
+                        src={formData?.promoVideo}
+                        thumbnail={formData?.promoVideoThumbnail || ""}
+                        videoBtn={videoBtn}
                       />
-                      {formReady && (
-                        <div className="rounded">
-                          <div className="bg-white rounded">
-                            <ReactQuill
-                              value={section.description}
-                              onChange={(value) =>
-                                handleDescriptionChangeSection(si, value)
-                              }
-                              theme="snow"
-                              style={{ height: "160px" }}
-                            />
-                          </div>
-                        </div>
-                      )}
+                    ) : (
+                      <Image src={videoBtn} alt="Img Icon" />
+                    )}
+                  </div>
+
+                  <div className="flex-1">
+                    <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
+                      Your promo video is a quick and compelling way for
+                      students to preview what they’ll learn in your course.
+                      Students considering your course are more likely to enroll
+                      if your promo video is well-made
+                    </p>
+                    <div className="flex gap-2 items-center"> 
+                    <span className="outline-secondary-button bg-white w-full md:w-auto">
+                      {!videoProgress ? "Upload" : "Uploading..."}
+                    </span>
+                    {formData?.promoVideo && (
+                      <span
+                        className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            promoVideoThumbnail: null,
+                            promoVideo: null,
+                          }))
+                        }
+                      >
+                        Remove
+                      </span>
+                    )}
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    onChange={handleFileUploadVideo}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </section>
+            <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
+            <section id="pricing">
+              <div>
+                <div className="flex gap-3 items-center mb-3">
+                  <i>
+                    <Image src={filledCircleIcon07} alt="Filled Circle Icon" />
+                  </i>
+                  <h3 className="text-2xl font-medium text-[#111111] font-pepi">
+                    Course Details
+                  </h3>
+                </div>
+                <p className="text-sm text-[#111111] leading-[1.4]">
+                  You must enter at least 2 learning objectives or outcomes that
+                  learners can expect to achieve after completing your course
+                </p>
+              </div>
+
+              <div className="mt-3">
+                <div>
+                  <label className="text-sm text-[#111111]">Course Title</label>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      placeholder="Course Title"
+                      value={formData.courseTitle}
+                      onChange={handleChange("courseTitle")}
+                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                    />
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                      100
+                    </span> */}
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <label className="text-sm text-[#111111]">
+                    Course Description
+                  </label>
+                  <div className="relative">
+                    {formReady && (
+                      <ReactQuill
+                        theme="snow"
+                        value={formData.courseDescription}
+                        onChange={(value) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            courseDescription: value,
+                          }))
+                        }
+                        style={{ height: "160px", marginBottom: "60px" }}
+                      />
+                    )}
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <h6 className="text-[#111111] text-sm font-bold mb-2">
+                    Basic Information
+                  </h6>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="relative">
+                      <select
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        value={formData.language}
+                        onChange={handleChange("language")}
+                      >
+                        <option value="">Select Language</option>
+                        <option value="English (U.S.)">English (U.S.)</option>
+                        <option value="french">French</option>
+                      </select>
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div className="relative">
+                      <select
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        value={formData.level}
+                        onChange={handleChange("level")}
+                      >
+                        <option value="">Select Level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                      </select>
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div className="relative">
+                      <select
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        value={formData.category}
+                        onChange={handleChange("category")}
+                      >
+                        <option value="">Select Category</option>
+                        <option value="IT and Software">IT and Software</option>
+                      </select>
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div className="relative">
+                      <select
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        value={formData.subCategory}
+                        onChange={handleChange("subCategory")}
+                      >
+                        <option value="">Select Subcategory</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile Development">
+                          Mobile Development
+                        </option>
+                        <option value="Frontend Development">
+                          Frontend Development
+                        </option>
+                        <option value="Backend Development">
+                          Backend Development
+                        </option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Machine Learning">
+                          Machine Learning
+                        </option>
+                        <option value="Artificial Intelligence">
+                          Artificial Intelligence
+                        </option>
+                        <option value="Blockchain">Blockchain</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                      </select>
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                      <input
+                        type="number"
+                        placeholder="Weekly Study"
+                        value={formData.weeklyStudy}
+                        onChange={handleChange("weeklyStudy")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      />
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        Hour
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                      <input
+                        type="number"
+                        placeholder="Course Duration"
+                        value={formData.courseDuration}
+                        onChange={handleChange("courseDuration")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      />
+
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                        Week
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Parts */}
-                {section.parts.map((part, pi) => (
-                  <div
-                    key={pi}
-                    className="border rounded-md p-4 bg-gray-50 relative flex flex-col gap-2"
-                  >
-                    <button
-                      onClick={() => removePart(si, pi)}
-                      className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
-                    >
-                      ✖
-                    </button>
-
-                    <input
-                      type="text"
-                      placeholder="Lecture Title"
-                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
-                      value={part.title}
-                      onChange={(e) =>
-                        handlePartChange(si, pi, "title", e.target.value)
-                      }
-                    />
-
-                    {formReady && (
-                      <div className="rounded">
-                        <div className="bg-white rounded">
-                          <ReactQuill
-                            value={part.description}
-                            onChange={(value) =>
-                              handleDescriptionChange(si, pi, value)
-                            }
-                            theme="snow"
-                            style={{ height: "160px" }}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    <div
-                      className="bg-[#F7F6F4] rounded-lg py-12 text-center relative overflow-hidden mt-12"
-                      style={{
-                        backgroundImage: part.thumbnail
-                          ? `url(${part.thumbnail})`
-                          : "none",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }}
-                    >
-                      <label className="cursor-pointer flex flex-col items-center z-10 relative">
-                        <Image src={videoBtn2} alt="Upload" />
-                        <span className="outline-secondary-button bg-white mt-4">
-                          {" "}
-                          Upload Video{" "}
-                        </span>
-                        <input
-                          type="file"
-                          accept="video/*"
-                          className="hidden"
-                          onChange={(e) => handleFileUpload(si, pi, e || null)}
-                        />
-                      </label>
-
-                      {part.progreeField > 0 && part.progreeField < 100 && (
-                        <div className="mt-2 w-full bg-gray-200 h-2 rounded-full">
-                          <div
-                            className="bg-primary h-2 rounded-full"
-                            style={{ width: `${part.progreeField}%` }}
-                          />
-                        </div>
-                      )}
-
-                      {part.thumbnail && (
-                        <div className="absolute inset-0 bg-black/30 rounded-lg"></div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-
-                {/* Add part */}
-                <button
-                  className="outline-secondary-button w-full md:w-auto bg-white mt-3"
-                  onClick={() => addPart(si)}
-                >
-                  <i>
-                    <Image src={plusIcon} alt="+" />
-                  </i>
-                  <span className="pl-1">Lecture</span>
-                </button>
               </div>
-            ))}
-
-            {/* Add Section */}
-            <div className="mt-6">
-              <button
-                className="outline-secondary-button bg-white w-full md:w-auto"
-                onClick={addSection}
-              >
-                <i>
-                  <Image src={plusIcon} alt="+" />
-                </i>
-                <span className="pl-1">Section</span>
-              </button>
-            </div>
-          </section>
-
-          <section id="syllabus">
+            </section>
             <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
             <div>
               <div className="flex gap-3 items-center mb-3">
                 <i>
-                  <Image src={filledCircleIcon05} alt="Filled Circle Icon" />
+                  <Image src={filledCircleIcon08} alt="Filled Circle Icon" />
                 </i>
                 <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  You Are Ready To Share Your Knowledge
+                  Set Price For Your Course
                 </h3>
               </div>
-            </div>
-            <div>
               <p className="text-sm text-[#111111] leading-[1.4]">
-                This is your moment! If you’ve structured your course and used
-                our guides, you're well prepared for the actual shoot. Pace
-                yourself, take time to make it just right, and fine-tune when
-                you edit.
+                Please select the currency and the price tier for your course.
+                If you’d like to offer your course for free, it must have a
+                total video length of less than 2 hours.
               </p>
             </div>
-            <div className="flex gap-5 items-start sm:items-center flex-col sm:flex-row mt-8">
+            <div className="flex justify-between items-center border border-[#0F431F] bg-[#ECF0ED] rounded-[5px] px-5 py-4 mt-4">
+              <h6 className="text-lg text-[#111111] font-medium mb-0">
+                Suggested Price
+              </h6>
+              <p className="text-sm text-[#696E6A] mb-0">Rs. 200- Rs. 500</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
               <div className="relative">
-                <Image
-                  className="w-full sm:w-[320px] h-[200px] object-cover rounded-[10px]"
-                  src={videoImg}
-                  alt="Video Img"
+                <select
+                  className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                  value={formData.currency}
+                  onChange={handleChange("currency")}
+                >
+                  <option value="">Select Currency</option>
+                  <option value="USD">USD</option>
+                  <option value="INR">INR</option>
+                  <option value="SAR">SAR</option>
+                </select>
+
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <input
+                  type="text"
+                  placeholder="Write a fair price"
+                  value={formData.price}
+                  onChange={handleChange("price")}
+                  className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                 />
-                <div className="absolute top-0 bottom-0 left-0 right-0 flex justify-center items-center">
-                  <a href="javascript://">
-                    <Image src={videoBtn} alt="Video Button" />
-                  </a>
-                </div>
               </div>
+            </div>
+
+            <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
+            <section id="course-messages">
               <div>
-                <h6 className="text-sm font-bold text-[#111111]">
-                  You Are In Good Company
-                </h6>
+                <div className="flex gap-3 items-center mb-3">
+                  <i>
+                    <Image src={filledCircleIcon10} alt="Filled Circle Icon" />
+                  </i>
+                  <h3 className="text-2xl font-medium text-[#111111] font-pepi">
+                    Course Messages
+                  </h3>
+                </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  Chat and get production help with other SkillSouq instructor.
+                  Write messages to your students (optional) that will be sent
+                  automatically when they join or complete your course to
+                  encourage students to engage with course content. If you do
+                  not wish to send a welcome or congratulations message, leave
+                  the text box blank.
                 </p>
-              </div>
-            </div>
-            <div className="mt-8">
-              <div>
-                <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  Tips For The Best Video Experience
-                </h4>
-              </div>
-              <div className="space-y-5">
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    Take breaks and review frequently.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    Check often for any changes such as new noises. Be aware of
-                    your own energy levels--filming can tire you out and that
-                    translates to the screen.
-                  </p>
+
+                <div className="mt-4">
+                  <label className="text-sm text-[#111111]">
+                    Welcome Message
+                  </label>
+                  <div className="relative">
+                    <textarea
+                      value={formData.welcomeMessage}
+                      onChange={handleChange("welcomeMessage")}
+                      placeholder="Insert your catchy welcome message"
+                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                    ></textarea>
+
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                      100
+                    </span> */}
+                  </div>
                 </div>
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    Build rapport.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    Students want to know who’s teaching them. Even for a course
-                    that is mostly screencasts, film yourself for your
-                    introduction. Or go the extra mile and film yourself
-                    introducing each section!
-                  </p>
-                </div>
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    Being on camera takes practice.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    Make eye contact with the camera and speak clearly. Do as
-                    many retakes as you need to get it right.
-                  </p>
-                </div>
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    Set yourself up for editing success.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    You can edit out long pauses, mistakes, and ums or ahs. Film
-                    a few extra activities or images that you can add in later
-                    to cover those cuts.
-                  </p>
-                </div>
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    Create audio marks.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    Clap when you start each take to easily locate the audio
-                    spike during editing. Use our guides to manage your
-                    recording day efficiently.
-                  </p>
-                </div>
-                <div>
-                  <h6 className="text-sm font-bold text-[#111111]">
-                    For screencasts, clean up.
-                  </h6>
-                  <p className="text-sm text-[#111111] leading-[1.4]">
-                    Move unrelated files and folders off your desktop and open
-                    any tabs in advance. Make on-screen text at least 24pt and
-                    use zooming to highlight.
-                  </p>
+                <div className="mt-3">
+                  <label className="text-sm text-[#111111]">
+                    Congratulations Message
+                  </label>
+                  <div className="relative">
+                    <textarea
+                      value={formData.congratulationsMessage}
+                      onChange={handleChange("congratulationsMessage")}
+                      placeholder="Insert your catchy congratulations message"
+                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                    ></textarea>
+
+                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
+                      100
+                    </span> */}
+                  </div>
                 </div>
               </div>
+            </section>
+
+            <div>
+              <div className="flex justify-center mt-8 gap-3 mb-8">
+                <button
+                  type="submit"
+                  className="outline-secondary-button flex-1 md:flex-none"
+                  onClick={handleBack}
+                >
+                  Back
+                </button>
+                <button
+                  type="submit"
+                  className="primary-button flex-1 md:flex-none"
+                  onClick={handleNext}
+                  disabled={loading}
+                >
+                  {loading ? "Loading..." : "Next"}
+                </button>
+              </div>
             </div>
-            <div className="flex justify-center mt-8 gap-3 mb-8">
-              <button
-                type="button"
-                className="outline-secondary-button flex-1 md:flex-none"
-                onClick={handleBack}
-              >
-                Back
-              </button>
-              <button
-                type="button"
-                className="primary-button flex-1 md:flex-none"
-                onClick={handleNext}
-              >
-                Next
-              </button>
-            </div>
-          </section>
+          </div>
+          {/* right section end */}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

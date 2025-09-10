@@ -1,8 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import { useForm, Controller } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
@@ -15,63 +18,73 @@ import filledCircleIcon03 from "../../public/filled-circle-icon-03.svg";
 
 const STORAGE_KEY = "instructor-step-three";
 
+// ✅ Validation schema
+const schema = yup.object().shape({
+  learningObjective1: yup.string().required("Learning objective 1 is required"),
+  learningObjective2: yup.string().required("Learning objective 2 is required"),
+  requirement: yup
+    .string()
+    .test("not-empty", "Requirement is required", (value:any) => {
+      const clean = value?.replace(/<(.|\n)*?>/g, "").trim();
+      return !!clean;
+    }),
+});
+
+type FormValues = yup.InferType<typeof schema>;
+
 const StepThree = ({ setStep }: any) => {
-  const [formReady, setFormReady] = useState(false);
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    getValues,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      learningObjective1: "",
+      learningObjective2: "",
+      requirement: "",
+    },
+  });
 
-  // ✅ all fields in state
-  const [learningObjective1, setLearningObjective1] = useState("");
-  const [learningObjective2, setLearningObjective2] = useState("");
-  const [requirement, setRequirement] = useState(""); // rich text
-
-  // ✅ load saved data on mount
+  // ✅ Load saved data
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const data = JSON.parse(saved);
       if (data.stepThree) {
-        setLearningObjective1(data.stepThree.learningObjective1 || "");
-        setLearningObjective2(data.stepThree.learningObjective2 || "");
-        setRequirement(data.stepThree.requirement || "");
+        setValue("learningObjective1", data.stepThree.learningObjective1 || "");
+        setValue("learningObjective2", data.stepThree.learningObjective2 || "");
+        setValue("requirement", data.stepThree.requirement || "");
       }
     }
-    setFormReady(true);
-  }, []);
+  }, [setValue]);
 
-  // ✅ auto-save to localStorage whenever state changes
+  // ✅ Auto-save
   useEffect(() => {
-    if (!formReady) return; // avoid saving before initial load
-    const updatedData = {
-      stepThree: {
-        learningObjective1,
-        learningObjective2,
-        requirement,
-      },
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
-  }, [learningObjective1, learningObjective2, requirement, formReady]);
+    const subscription = setInterval(() => {
+      const values = getValues();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ stepThree: values }));
+    }, 800); // save every 800ms
 
-  // ✅ navigation with validation
-  const handleSaveAndGo = (direction: "back" | "next") => {
-    const cleanRequirement = requirement.replace(/<(.|\n)*?>/g, "").trim();
+    return () => clearInterval(subscription);
+  }, [getValues]);
 
+  // ✅ Navigation
+  const onSubmit = (data: FormValues, direction: "back" | "next") => {
     if (direction === "next") {
-      if (
-        !learningObjective1.trim() ||
-        !learningObjective2.trim() ||
-        !cleanRequirement
-      ) {
-        toast("Please fill all required fields before proceeding.");
-        return;
-      }
+      setStep((prev: number) => prev + 1);
+    } else {
+      setStep((prev: number) => prev - 1);
     }
-
-    setStep((prev: number) => (direction === "back" ? prev - 1 : prev + 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <>
-      <div className="container mx-auto px-4 md:px-6 xl:px-0">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-8">
         <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
           {/* left side bar start */}
           <div>
@@ -148,29 +161,27 @@ const StepThree = ({ setStep }: any) => {
                 </p>
 
                 <div className="mt-4 space-y-2">
-                  <div className="relative">
+                   <div>
                     <input
-                      value={learningObjective1}
-                      onChange={(e) => setLearningObjective1(e.target.value)}
+                      {...register("learningObjective1")}
                       type="text"
                       placeholder="eg. Define the roles and responsibilities of the python developer"
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
-                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
-                      100
-                    </span> */}
+                    {errors.learningObjective1 && (
+                      <p className="text-red-500 text-sm">{errors.learningObjective1.message}</p>
+                    )}
                   </div>
-                  <div className="relative">
+                  <div>
                     <input
-                      value={learningObjective2}
-                      onChange={(e) => setLearningObjective2(e.target.value)}
+                      {...register("learningObjective2")}
                       type="text"
                       placeholder="eg. Identify and manage python developer"
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
-                    {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
-                      100
-                    </span> */}
+                    {errors.learningObjective2 && (
+                      <p className="text-red-500 text-sm">{errors.learningObjective2.message}</p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -186,13 +197,20 @@ const StepThree = ({ setStep }: any) => {
                   barrier for beginners.
                 </p>
                 <div className="mt-4 space-y-2">
-                  {formReady && (
-                    <ReactQuill
-                      theme="snow"
-                      value={requirement}
-                      onChange={setRequirement}
-                      style={{ height: "160px", marginBottom: "60px" }}
-                    />
+                  <Controller
+                    name="requirement"
+                    control={control}
+                    render={({ field }) => (
+                      <ReactQuill
+                        theme="snow"
+                        value={field.value}
+                        onChange={field.onChange}
+                        style={{ height: "160px", marginBottom: "60px" }}
+                      />
+                    )}
+                  />
+                  {errors.requirement && (
+                    <p className="text-red-500 text-sm">{errors.requirement.message}</p>
                   )}
                 </div>
               </div>
@@ -444,16 +462,16 @@ const StepThree = ({ setStep }: any) => {
             <div>
               <div className="flex justify-center mt-8 gap-3 mb-8">
                 <button
-                  type="submit"
+                  type="button"
                   className="outline-secondary-button flex-1 md:flex-none"
-                  onClick={() => handleSaveAndGo("back")}
+                  onClick={handleSubmit((data) => onSubmit(data, "back"))}
                 >
                   Back
                 </button>
                 <button
-                  type="submit"
+                  type="button"
                   className="primary-button flex-1 md:flex-none"
-                  onClick={() => handleSaveAndGo("next")}
+                   onClick={handleSubmit((data) => onSubmit(data, "next"))}
                 >
                   Next
                 </button>

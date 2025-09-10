@@ -43,10 +43,10 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
       toast.error("All fields are required!");
       return;
     }
-
+   const coureseId : any = localStorage.getItem("course-id");
     try {
       setIsLoading(true);
-      const response = await addCoupon(formData);
+      const response = await addCoupon({...formData, courseId: coureseId});
       toast.success("Coupon added successfully!");
       CouponHandler();
       onClose();

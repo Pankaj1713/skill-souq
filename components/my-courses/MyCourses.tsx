@@ -5,7 +5,7 @@ import CourseCard from "../card/CourseCard";
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 
-const MyCourses = ({ data, loading }: any) => {
+const MyCourses = ({ data, loading, type }: any) => {
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -15,7 +15,12 @@ const MyCourses = ({ data, loading }: any) => {
               <CourseCard
                 course={course}
                 key={course._id}
-                link={`/instructor/course/${course._id}`}
+                link={
+                  type == "draft"
+                    ? "/create-course?type=draft"
+                    : `/instructor/course/${course._id}`
+                }
+                type={type}
               />
             ))}
       </div>

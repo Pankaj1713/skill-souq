@@ -38,6 +38,7 @@ const page = () => {
     localStorage.removeItem("instructor-step-four");
     localStorage.removeItem("instructor-step-three");
     localStorage.removeItem("instructor-step-one");
+    localStorage.removeItem("course-id");
     router.push("/create-course");
   };
 
@@ -53,7 +54,7 @@ const page = () => {
         <div>
           <Tabs defaultValue={activeTab} className="w-full">
             <div className="flex justify-between flex-col lg:flex-row gap-3">
-                  <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent rounded-md">
+              <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent rounded-md">
                 <TabsList className="w-full justify-center md:justify-start overflow-x-auto">
                   <div className="w-full space-x-2 flex">
                     <TabsTrigger
@@ -77,13 +78,13 @@ const page = () => {
                     >
                       In Review
                     </TabsTrigger>
-                    {/* <TabsTrigger
+                    <TabsTrigger
                       value="draft"
-                      className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
                       onClick={() => setActiveTab("draft")}
                     >
-                      Draft(1)
-                    </TabsTrigger> */}
+                      Draft
+                    </TabsTrigger>
                   </div>
                 </TabsList>
               </div>
@@ -120,20 +121,20 @@ const page = () => {
             </div>
 
             <>
-              <TabsContent value="active">
-                <MyCourses data={courses} loading={loading} />
+              <TabsContent value="active" className="min-h-[60vh]">
+                <MyCourses data={courses} loading={loading} type="active" />
               </TabsContent>
 
-              <TabsContent value="inactive">
-                <MyCourses data={courses} loading={loading} />
+              <TabsContent value="inactive" className="min-h-[60vh]">
+                <MyCourses data={courses} loading={loading} type="inactive" />
               </TabsContent>
 
-              <TabsContent value="pending">
-                <MyCourses data={courses} loading={loading} />
+              <TabsContent value="pending" className="min-h-[60vh]">
+                <MyCourses data={courses} loading={loading} type="pending" />
               </TabsContent>
 
-              <TabsContent value="draft">
-                <MyCourses data={courses} loading={loading} />
+              <TabsContent value="draft" className="min-h-[60vh]">
+                <MyCourses data={courses} loading={loading} type="draft" />
               </TabsContent>
             </>
           </Tabs>

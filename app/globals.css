@@ -637,15 +637,15 @@
 }
 
 .bg-img-1 {
-  background-image: url(../app/assets/images/academics-bg.png);
+  background-image: url("../app/assets/images/academics-bg.png");
 }
 
 .bg-img-2 {
-  background-image: url(../app/assets/images/finance-bg.png);
+  background-image: url("../app/assets/images/finance-bg.png");
 }
 
 .zig-zag-bg {
-  background-image: url(../app/assets/images/creater-bg.png);
+  background-image: url("/creater-bg.png");
   height: 690px;
   width: 100%;
   background-repeat: no-repeat;

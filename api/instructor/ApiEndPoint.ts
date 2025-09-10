@@ -20,6 +20,6 @@ export const GET_PODCASTS = "/instructor/podcastList";
 
 export const CREATE_PODCAST = "instructor/createPodcast";
 
-export const GET_COURSE_DETAIL = "home/detail";
+export const GET_COURSE_DETAIL = "/home/detail/{slug}";
 
 export const UPDATE_COURSE_DETAILS = "instructor/updateCourse";

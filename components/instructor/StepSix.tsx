@@ -1,17 +1,29 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import moment from "moment";
 
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
 import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
-import { createCourses } from "@/api/instructor/ApiService";
+import filledCircleIcon09 from "../../public/filled-circle-icon-09.svg";
+import {
+  createCourses,
+  deleteCoupon,
+  getCoupon,
+  updateCourseDetails,
+} from "@/api/instructor/ApiService";
 import { toast } from "sonner";
+import AddNewCouponInstructor from "../modal/addNewCouponInstructor";
 
 const STORAGE_KEY = "instructor-step-six";
 
 const StepSix = ({ setStep }: any) => {
   const router = useRouter();
+  const [Coupon, setCoupon] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [couponList, setCouponList] = useState([]);
+  const [open, setOpen] = useState(false);
+  const [couponId, setCouponId] = useState("");
   const [formData, setFormData] = useState({
     assessmentDuration: "",
     questions: [
@@ -227,7 +239,7 @@ const StepSix = ({ setStep }: any) => {
       return;
     }
 
-    setLoading(true)
+    setLoading(true);
     const payload = {
       title: stepFive?.courseTitle || "",
       description: stepFive?.courseDescription || "",
@@ -247,67 +259,239 @@ const StepSix = ({ setStep }: any) => {
       congratsMessage: stepFive?.congratulationsMessage || "",
       weeklyStudy: stepFive?.weeklyStudy || "",
       courseDuration: stepFive?.courseDuration || "",
-      coupons: stepFive?.coupons.map((q: any) => q._id) || [], // if added later
+      coupons: couponList.map((q: any) => q._id) || [],
       assementDuration: stepSix?.assessmentDuration || 0,
       assessment: (stepSix?.questions || [])
-        .filter((q: any) => q.question) // remove empty questions
+        .filter((q: any) => q.question)
         .map((q: any) => ({
           question: q.question,
           options: q.options || [],
           marks: q.marks || 1,
         })),
     };
-
-    try {
-      const response = await createCourses(payload);
-      toast.success("Course created successfully!");
-      localStorage.removeItem("instructor-step-six");
-      localStorage.removeItem("instructor-step-five");
-      localStorage.removeItem("instructor-step-four");
-      localStorage.removeItem("instructor-step-three");
-      localStorage.removeItem("instructor-step-one");
-      router.push("/instructor/courses");
-    } catch (error: any) {
-      console.log(error);
-      toast.error(error?.response?.data?.message || "Something went wrong");
-      setLoading(false);
+    const coureseId = localStorage.getItem("course-id");
+    if (coureseId) {
+      try {
+        const response = await updateCourseDetails({
+          ...payload,
+          courseId: coureseId,
+          status: "pending",
+        });
+        toast.success("Course created successfully!");
+        localStorage.removeItem("instructor-step-six");
+        localStorage.removeItem("instructor-step-five");
+        localStorage.removeItem("instructor-step-four");
+        localStorage.removeItem("instructor-step-three");
+        localStorage.removeItem("instructor-step-one");
+        localStorage.removeItem("course-id");
+        router.push("/instructor/courses");
+      } catch (error: any) {
+        console.log(error);
+        toast.error(error?.response?.data?.message || "Something went wrong");
+        setLoading(false);
+      }
     }
   };
 
+  const CouponHandler = async () => {
+    const coureseId: any = localStorage.getItem("course-id");
+    try {
+      const response = await getCoupon(coureseId);
+      setCouponList(response.data.data);
+      setFormData((prev) => ({
+        ...prev,
+        coupons: response.data.data,
+      }));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const onDelete = async (id: string) => {
+    try {
+      const response = await deleteCoupon(id);
+      CouponHandler();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    CouponHandler();
+  }, []);
+
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-8">
       <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
         {/* left side bar */}
-        <div className="hidden md:block">
-          <h4 className="text-sm text-[#696E6A] font-semibold">
-            Publish Course
-          </h4>
-          <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
-            <button
-              className="text-sm text-[#0F431F] font-bold block text-left"
-              onClick={() =>
-                document
-                  .getElementById("assessment-duration")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Assessment Duration
-            </button>
-            <button
-              className="text-sm text-[#696E6A] block text-left"
-              onClick={() =>
-                document
-                  .getElementById("add-mcqs")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Add MCQs
-            </button>
+        <div>
+          <div className="hidden md:block sticky top-36">
+            <h4 className="text-sm text-[#696E6A] font-semibold">
+              Publish Course
+            </h4>
+            <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+              <button
+                className="text-sm text-[#0F431F] block text-left"
+                onClick={() =>
+                  document
+                    .getElementById("coupons")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Promotions & Coupons
+              </button>
+              <button
+                className="text-sm text-[#0F431F] font-bold block text-left"
+                onClick={() =>
+                  document
+                    .getElementById("assessment-duration")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Assessment Duration
+              </button>
+              <button
+                className="text-sm text-[#0F431F] block text-left"
+                onClick={() =>
+                  document
+                    .getElementById("add-mcqs")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Add MCQs
+              </button>
+            </div>
           </div>
         </div>
 
         {/* right section */}
         <div>
+          <section id="coupons">
+            <div className="flex gap-3 items-center mb-3">
+              <i>
+                <Image src={filledCircleIcon09} alt="Filled Circle Icon" />
+              </i>
+              <h3 className="text-2xl font-medium text-[#111111] font-pepi">
+                Promotions & Coupons
+              </h3>
+            </div>
+            <div>
+              <div className="border border-[#D6DCD8] rounded-[21px] overflow-hidden">
+                {/* Scroll wrapper */}
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-max">
+                    <thead>
+                      <tr className="bg-[#F4F4F4] text-sm font-medium">
+                        <th className="text-sm text-[#696E6A] font-medium text-left pl-5 py-3">
+                          Sr. no.
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                          Coupon Code
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                          Description
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                          Type
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                          Value
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                          Expiry
+                        </th>
+                        <th className="text-sm text-[#696E6A] font-medium text-center">
+                          Action
+                        </th>
+                      </tr>
+                    </thead>
+
+                    {couponList.length === 0 && (
+                      <tbody>
+                        <tr>
+                          <td className="pl-5 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          {/* <td className="text-center">-</td> */}
+                        </tr>
+                      </tbody>
+                    )}
+
+                    <tbody>
+                      {couponList.length > 0 &&
+                        couponList.map((coupon: any, index) => (
+                          <tr key={coupon._id}>
+                            <td className="py-3 text-[#111111] text-center">
+                              {index + 1}
+                            </td>
+                            <td className="py-3 text-[#111111] text-base">
+                              {coupon.code}
+                            </td>
+                            <td className="py-3 text-[#111111] text-base">
+                              {coupon.description}
+                            </td>
+                            <td className="py-3 text-[#111111] text-base">
+                              {coupon.type}
+                            </td>
+                            <td className="py-3 text-[#111111] text-base">
+                              {coupon.value}
+                            </td>
+                            <td className="py-3 text-[#111111] text-base">
+                              {moment(coupon.expiry).format("DD/MM/YYYY")}
+                            </td>
+                            <td className="text-center relative">
+                              <span
+                                onClick={() => {
+                                  setOpen(!open);
+                                  setCouponId(coupon._id);
+                                }}
+                                className="w-[23px] h-[23px] rounded-full inline-flex justify-center items-center bg-[#0F431F] cursor-pointer transition-colors duration-300 hover:bg-[#275535]"
+                              >
+                                <span>
+                                  <span className="w-[3px] h-[3px] rounded-full bg-white block"></span>
+                                  <span className="w-[3px] h-[3px] rounded-full bg-white block my-[1px]"></span>
+                                  <span className="w-[3px] h-[3px] rounded-full bg-white block"></span>
+                                </span>
+                              </span>
+
+                              {open && couponId === coupon._id && (
+                                <div className="absolute right-20 mt-[-28px] w-20 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                                  <button
+                                    onClick={() => {
+                                      // setOpen(false);
+                                      onDelete(coupon._id);
+                                    }}
+                                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                                  >
+                                    Delete
+                                  </button>
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="text-center mt-5">
+                <button
+                  type="submit"
+                  className="outline-secondary-button w-full md:w-auto"
+                  onClick={() => setCoupon(true)}
+                >
+                  Add New Coupon
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
+
           {/* Assessment Duration */}
           <section id="assessment-duration">
             <div>
@@ -484,6 +668,13 @@ const StepSix = ({ setStep }: any) => {
           </div>
         </div>
       </div>
+      {Coupon && (
+        <AddNewCouponInstructor
+          isOpen={Coupon}
+          onClose={() => setCoupon(false)}
+          CouponHandler={CouponHandler}
+        />
+      )}
     </div>
   );
 };

@@ -35,7 +35,7 @@ const StepTwo = ({ setStep }: any) => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <section className="zig-zag-bg">
           <h3 className="text-4xl font-pepi font-medium text-[#111111] max-w-[450px] text-center">
-            How Our Creators Are Earning Money In{" "}
+            How Our Creators Are Earning Money In{""}
             <span className="skew-bg">Lakhs</span>
           </h3>
         </section>

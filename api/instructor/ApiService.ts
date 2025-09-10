@@ -45,8 +45,8 @@ export async function addCoupon(data: any) {
   return axiosInstance.post(ADD_COUPON,data);
 }
 
-export async function getCoupon() {
-  return axiosInstance.get(GET_COUPON);
+export async function getCoupon(id: string) {
+  return axiosInstance.get(`${GET_COUPON}?courseId=${id}`);
 }
 
 export async function deleteCoupon(id: string) {
