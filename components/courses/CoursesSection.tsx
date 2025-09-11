@@ -183,6 +183,7 @@ export default function CourseSectionDetail({
                     ))
                   : courseData?.map((course: any) => (
                       <CourseCardPage
+                        type="courses"
                         key={course._id}
                         course={course}
                         link={`/course/${course._id}`}

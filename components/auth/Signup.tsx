@@ -150,7 +150,7 @@ export default function SignupPage() {
                 type="email"
                 placeholder="Example@gmail.com"
                 className={`w-full border ${
-                  errors.email ? "border-red-500" : "border-gray-300"
+                  errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                 } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                 {...register("email", {
                   required: "Email is required",
@@ -178,7 +178,7 @@ export default function SignupPage() {
                   type={!showPassword ? "text" : "password"}
                   placeholder="********"
                   className={`w-full border ${
-                    errors.password ? "border-red-500" : "border-gray-300"
+                    errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
                     required: "Password is required",

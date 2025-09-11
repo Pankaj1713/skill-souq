@@ -7,6 +7,9 @@ import moment from "moment";
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
+import { useForm, Controller } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import filledCircleIcon06 from "../../public/filled-circle-icon-06.svg";
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
@@ -28,11 +31,111 @@ const STORAGE_KEY = "instructor-step-five";
 const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
+type StepFourForm = {
+  courseImage: string;
+  promoVideo: string;
+  promoVideoThumbnail: string;
+  courseTitle: string;
+  courseDescription: string;
+  language: string;
+  level: string;
+  category: string;
+  subCategory: string;
+  currency: string;
+  price: string;
+  welcomeMessage: string;
+  congratulationsMessage: string;
+  weeklyStudy: string;
+  courseDuration: string;
+};
+
+const schema: yup.ObjectSchema<StepFourForm> = yup
+  .object({
+    courseImage: yup.string().required("Course image is required"),
+    promoVideo: yup.string().required("Promo video is required"),
+    promoVideoThumbnail: yup.string().required(),
+    courseTitle: yup.string().trim().required("Course title is required"),
+    courseDescription: yup
+      .string()
+      .required("Course description is required")
+      .test("not-empty-html", "Course description is required", (value) => {
+        if (typeof value !== "string") return false;
+        const clean = value.replace(/<(.|\n)*?>/g, "").trim();
+        return clean.length > 0;
+      }),
+    language: yup.string().trim().required("Language is required"),
+    level: yup.string().trim().required("Level is required"),
+    category: yup.string().trim().required("Category is required"),
+    subCategory: yup.string().trim().required("Subcategory is required"),
+    currency: yup.string().trim().required("Currency is required"),
+    price: yup
+      .string()
+      .trim()
+      .required("Price is required")
+      .test("is-positive-number", "Price must be a positive number", (value) => {
+        if (!value) return false;
+        const num = parseFloat(value);
+        return !isNaN(num) && num >= 0;
+      }),
+    welcomeMessage: yup.string().trim().required("Welcome message is required"),
+    congratulationsMessage: yup
+      .string()
+      .trim()
+      .required("Congratulations message is required"),
+    weeklyStudy: yup
+      .string()
+      .trim()
+      .required("Weekly study is required")
+      .test("is-positive-number", "Weekly study must be a positive number", (value) => {
+        if (!value) return false;
+        const num = parseFloat(value);
+        return !isNaN(num) && num > 0;
+      }),
+    courseDuration: yup
+      .string()
+      .trim()
+      .required("Course duration is required")
+      .test("is-positive-number", "Course duration must be a positive number", (value) => {
+        if (!value) return false;
+        const num = parseFloat(value);
+        return !isNaN(num) && num > 0;
+      }),
+  })
+  .required();
+
 const StepFour = ({ setStep }: any) => {
   const [formReady, setFormReady] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const [videoProgress, setVideoProgress] = useState(false);
   const [loading, setLoading] = useState(false);
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    getValues,
+    formState: { errors },
+  } = useForm<StepFourForm>({
+    resolver: yupResolver<StepFourForm>(schema),
+    defaultValues: {
+      courseImage: "",
+      promoVideo: "",
+      promoVideoThumbnail: "",
+      courseTitle: "",
+      courseDescription: "",
+      language: "",
+      level: "",
+      category: "",
+      subCategory: "",
+      currency: "",
+      price: "",
+      welcomeMessage: "",
+      congratulationsMessage: "",
+      weeklyStudy: "",
+      courseDuration: "",
+    },
+  });
   const [formData, setFormData] = useState({
     courseImage: null,
     promoVideo: null,
@@ -57,72 +160,48 @@ const StepFour = ({ setStep }: any) => {
     if (savedData) {
       const parsed = JSON.parse(savedData);
       if (parsed.stepFiveData) {
-        setFormData((prev) => ({
-          ...prev,
-          ...parsed.stepFiveData, // merge saved fields
-        }));
+        Object.entries(parsed.stepFiveData as Partial<StepFourForm>).forEach(
+          ([key, value]) => {
+            const normalized =
+              value === null || value === undefined ? "" : (value as any);
+            setValue(key as keyof StepFourForm, normalized as any, {
+              shouldDirty: false,
+              shouldValidate: false,
+            });
+          }
+        );
       }
     }
-  }, []);
+  }, [setValue]);
 
   // Save to localStorage on every change
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : {};
-    const updated = {
-      ...parsed,
-      stepFiveData: formData,
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-  }, [formData]);
+    const subscription = watch((value) => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : {};
+      const updated = {
+        ...parsed,
+        stepFiveData: value,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    });
+    return () => subscription.unsubscribe();
+  }, [watch]);
 
   // Handlers
   const handleChange = (field: any) => (e: any) => {
-    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+    setValue(field, e.target.value, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
   };
 
   const handleSaveAndGo = async (direction: "back" | "next") => {
     if (direction === "next") {
-      const {
-        courseImage,
-        promoVideo,
-        promoVideoThumbnail,
-        courseTitle,
-        courseDescription,
-        language,
-        level,
-        category,
-        subCategory,
-        currency,
-        price,
-        welcomeMessage,
-        congratulationsMessage,
-        weeklyStudy,
-        courseDuration,
-      } = formData;
-
-      const cleanRequirement = courseDescription
-        .replace(/<(.|\n)*?>/g, "")
-        .trim();
-
-      if (
-        !courseImage ||
-        !promoVideo ||
-        !courseTitle.trim() ||
-        !cleanRequirement ||
-        !language.trim() ||
-        !level.trim() ||
-        !category.trim() ||
-        !subCategory.trim() ||
-        !currency.trim() ||
-        !price.trim() ||
-        !welcomeMessage.trim() ||
-        !congratulationsMessage.trim() ||
-        !weeklyStudy ||
-        !courseDuration
-      ) {
+      const { courseImage, promoVideo, price } = getValues();
+      if (!courseImage || !promoVideo || !price?.trim()) {
         toast.error("Please fill all required fields before proceeding.");
-        return; // Stop navigation
+        return;
       }
       const stepOneRaw = localStorage.getItem("instructor-step-one");
       const stepOne = stepOneRaw ? JSON.parse(stepOneRaw) : {};
@@ -209,7 +288,10 @@ const StepFour = ({ setStep }: any) => {
     try {
       setImageLoading(true);
       const response: any = await addFileToS3Bucket(file, "skillsouq");
-      setFormData((prev) => ({ ...prev, courseImage: response.imageUrl }));
+      setValue("courseImage", response.imageUrl, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
     } catch (err) {
       toast.error("Upload failed", { description: "Could not upload file." });
       console.error(err);
@@ -257,11 +339,11 @@ const StepFour = ({ setStep }: any) => {
       const readyThumbnail = await waitForThumbnail(thumbnailUrl);
 
       // Step 5: Save video URL in form state
-      setFormData((prev: any) => ({
-        ...prev,
-        promoVideo: hlsUrl,
-        promoVideoThumbnail: readyThumbnail,
-      }));
+      setValue("promoVideo", hlsUrl, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setValue("promoVideoThumbnail", readyThumbnail, { shouldDirty: true });
 
       setVideoProgress(false);
     } catch (error) {
@@ -278,7 +360,7 @@ const StepFour = ({ setStep }: any) => {
   }, []);
 
   const handleBack = () => handleSaveAndGo("back");
-  const handleNext = () => handleSaveAndGo("next");
+  const handleNext = handleSubmit(() => handleSaveAndGo("next"));
 
   return (
     <>
@@ -354,11 +436,11 @@ const StepFour = ({ setStep }: any) => {
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
                   <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
-                    {formData.courseImage ? (
+                    {watch("courseImage") ? (
                       <>
                         <img
-                          key={formData.courseImage}
-                          src={formData.courseImage}
+                          key={(watch("courseImage") as string) || "img"}
+                          src={(watch("courseImage") as string) || ""}
                           alt="Img Icon"
                           className="w-full h-full object-cover rounded-[10px]"
                         />
@@ -374,31 +456,37 @@ const StepFour = ({ setStep }: any) => {
                       guidelines: 750x422 pixels; .jpg, .jpeg,. gif, or .png. no
                       text on the image.
                     </p>
-                    <div className="flex gap-2 items-center"> 
-                    <span className="outline-secondary-button w-full md:w-auto bg-white cursor-pointer">
-                      {imageLoading ? "Uploading..." : "Upload"}
-                    </span>
-                    {formData.courseImage && (
-                      <span
-                        className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
-                        onClick={() =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            courseImage: null,
-                          }))
-                        }
-                      >
-                        Remove
+                    <div className="flex gap-2 items-center">
+                      <span className="outline-secondary-button w-full md:w-auto bg-white cursor-pointer">
+                        {imageLoading ? "Uploading..." : "Upload"}
                       </span>
-                    )}
+                      {watch("courseImage") && (
+                        <span
+                          className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
+                          onClick={() =>
+                            setValue("courseImage", "", {
+                              shouldDirty: true,
+                              shouldValidate: true,
+                            })
+                          }
+                        >
+                          Remove
+                        </span>
+                      )}
                     </div>
                   </div>
                   <input
                     type="file"
+                    accept="image/*"
                     onChange={handleFileUpload}
                     className="hidden"
                   />
                 </label>
+                {errors.courseImage && (
+                  <p className="text-xs text-red-500 mt-1">
+                    {errors.courseImage.message as string}
+                  </p>
+                )}
               </div>
               <div className="mt-6">
                 <label className="text-sm font-bold text-[#111111] mb-2 block ">
@@ -406,10 +494,12 @@ const StepFour = ({ setStep }: any) => {
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
                   <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
-                    {formData?.promoVideo ? (
+                    {watch("promoVideo") ? (
                       <PromoVideo
-                        src={formData?.promoVideo}
-                        thumbnail={formData?.promoVideoThumbnail || ""}
+                        src={(watch("promoVideo") as string) || ""}
+                        thumbnail={
+                          (watch("promoVideoThumbnail") as string) || ""
+                        }
                         videoBtn={videoBtn}
                       />
                     ) : (
@@ -424,32 +514,40 @@ const StepFour = ({ setStep }: any) => {
                       Students considering your course are more likely to enroll
                       if your promo video is well-made
                     </p>
-                    <div className="flex gap-2 items-center"> 
-                    <span className="outline-secondary-button bg-white w-full md:w-auto">
-                      {!videoProgress ? "Upload" : "Uploading..."}
-                    </span>
-                    {formData?.promoVideo && (
-                      <span
-                        className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
-                        onClick={() =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            promoVideoThumbnail: null,
-                            promoVideo: null,
-                          }))
-                        }
-                      >
-                        Remove
+                    <div className="flex gap-2 items-center">
+                      <span className="outline-secondary-button bg-white w-full md:w-auto cursor-pointer">
+                        {!videoProgress ? "Upload" : "Uploading..."}
                       </span>
-                    )}
+                      {watch("promoVideo") && (
+                        <span
+                          className="!text-red-500 outline-secondary-button w-full md:w-auto bg-white cursor-pointer border !border-red-500"
+                          onClick={() => {
+                            setValue("promoVideoThumbnail", "", {
+                              shouldDirty: true,
+                            });
+                            setValue("promoVideo", "", {
+                              shouldDirty: true,
+                              shouldValidate: true,
+                            });
+                          }}
+                        >
+                          Remove
+                        </span>
+                      )}
                     </div>
                   </div>
                   <input
                     type="file"
+                    accept="video/*"
                     onChange={handleFileUploadVideo}
                     className="hidden"
                   />
                 </label>
+                {errors.promoVideo && (
+                  <p className="text-xs text-red-500 mt-1">
+                    {errors.promoVideo.message as string}
+                  </p>
+                )}
               </div>
             </section>
             <div className="border-t-2 border-t-[#D6DCD8] mt-14 mb-12"></div>
@@ -476,10 +574,14 @@ const StepFour = ({ setStep }: any) => {
                     <input
                       type="text"
                       placeholder="Course Title"
-                      value={formData.courseTitle}
-                      onChange={handleChange("courseTitle")}
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      {...(register as any)("courseTitle")}
+                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     />
+                    {errors.courseTitle && (
+                      <p className="text-xs text-red-500 mt-1">
+                        {errors.courseTitle.message as string}
+                      </p>
+                    )}
                     {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
                     </span> */}
@@ -491,17 +593,23 @@ const StepFour = ({ setStep }: any) => {
                   </label>
                   <div className="relative">
                     {formReady && (
-                      <ReactQuill
-                        theme="snow"
-                        value={formData.courseDescription}
-                        onChange={(value) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            courseDescription: value,
-                          }))
-                        }
-                        style={{ height: "160px", marginBottom: "60px" }}
+                      <Controller
+                        name="courseDescription"
+                        control={control}
+                        render={({ field }) => (
+                          <ReactQuill
+                            theme="snow"
+                            value={field.value}
+                            onChange={field.onChange}
+                            style={{ height: "160px", marginBottom: "60px" }}
+                          />
+                        )}
                       />
+                    )}
+                    {errors.courseDescription && (
+                      <p className="text-xs text-red-500 mt-1">
+                        {errors.courseDescription.message as string}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -512,9 +620,8 @@ const StepFour = ({ setStep }: any) => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                        value={formData.language}
-                        onChange={handleChange("language")}
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        {...(register as any)("language")}
                       >
                         <option value="">Select Language</option>
                         <option value="English (U.S.)">English (U.S.)</option>
@@ -536,12 +643,16 @@ const StepFour = ({ setStep }: any) => {
                           />
                         </svg>
                       </div>
+                      {errors.language && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.language.message as string}
+                        </p>
+                      )}
                     </div>
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                        value={formData.level}
-                        onChange={handleChange("level")}
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        {...(register as any)("level")}
                       >
                         <option value="">Select Level</option>
                         <option value="Beginner">Beginner</option>
@@ -564,12 +675,16 @@ const StepFour = ({ setStep }: any) => {
                           />
                         </svg>
                       </div>
+                      {errors.level && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.level.message as string}
+                        </p>
+                      )}
                     </div>
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                        value={formData.category}
-                        onChange={handleChange("category")}
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        {...(register as any)("category")}
                       >
                         <option value="">Select Category</option>
                         <option value="IT and Software">IT and Software</option>
@@ -590,12 +705,16 @@ const StepFour = ({ setStep }: any) => {
                           />
                         </svg>
                       </div>
+                      {errors.category && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.category.message as string}
+                        </p>
+                      )}
                     </div>
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                        value={formData.subCategory}
-                        onChange={handleChange("subCategory")}
+                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        {...(register as any)("subCategory")}
                       >
                         <option value="">Select Subcategory</option>
                         <option value="Web Development">Web Development</option>
@@ -634,34 +753,51 @@ const StepFour = ({ setStep }: any) => {
                           />
                         </svg>
                       </div>
+                      {errors.subCategory && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.subCategory.message as string}
+                        </p>
+                      )}
                     </div>
 
                     <div className="relative">
                       <input
                         type="number"
+                        min="0"
+                        step="1"
                         placeholder="Weekly Study"
-                        value={formData.weeklyStudy}
-                        onChange={handleChange("weeklyStudy")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        {...(register as any)("weeklyStudy")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
                         Hour
                       </div>
+                      {errors.weeklyStudy && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.weeklyStudy.message as string}
+                        </p>
+                      )}
                     </div>
 
                     <div className="relative">
                       <input
                         type="number"
+                        min="0"
+                        step="1"
                         placeholder="Course Duration"
-                        value={formData.courseDuration}
-                        onChange={handleChange("courseDuration")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                        {...(register as any)("courseDuration")}
+                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
                         Week
                       </div>
+                      {errors.courseDuration && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.courseDuration.message as string}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -693,9 +829,8 @@ const StepFour = ({ setStep }: any) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
               <div className="relative">
                 <select
-                  className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                  value={formData.currency}
-                  onChange={handleChange("currency")}
+                  className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                  {...(register as any)("currency")}
                 >
                   <option value="">Select Currency</option>
                   <option value="USD">USD</option>
@@ -718,15 +853,26 @@ const StepFour = ({ setStep }: any) => {
                     />
                   </svg>
                 </div>
+                {errors.currency && (
+                  <p className="text-xs text-red-500 mt-1">
+                    {errors.currency.message as string}
+                  </p>
+                )}
               </div>
               <div>
                 <input
-                  type="text"
+                  type="number"
+                  min="0"
+                  step="0.01"
                   placeholder="Write a fair price"
-                  value={formData.price}
-                  onChange={handleChange("price")}
-                  className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                  {...(register as any)("price")}
+                  className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 />
+                {errors.price && (
+                  <p className="text-xs text-red-500 mt-1">
+                    {errors.price.message as string}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -755,11 +901,15 @@ const StepFour = ({ setStep }: any) => {
                   </label>
                   <div className="relative">
                     <textarea
-                      value={formData.welcomeMessage}
-                      onChange={handleChange("welcomeMessage")}
+                      {...(register as any)("welcomeMessage")}
                       placeholder="Insert your catchy welcome message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
+                    {errors.welcomeMessage && (
+                      <p className="text-xs text-red-500 mt-1">
+                        {errors.welcomeMessage.message as string}
+                      </p>
+                    )}
 
                     {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100
@@ -772,11 +922,15 @@ const StepFour = ({ setStep }: any) => {
                   </label>
                   <div className="relative">
                     <textarea
-                      value={formData.congratulationsMessage}
-                      onChange={handleChange("congratulationsMessage")}
+                      {...(register as any)("congratulationsMessage")}
                       placeholder="Insert your catchy congratulations message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
+                    {errors.congratulationsMessage && (
+                      <p className="text-xs text-red-500 mt-1">
+                        {errors.congratulationsMessage.message as string}
+                      </p>
+                    )}
 
                     {/* <span className="absolute right-6 top-4 text-sm text-[#696E6A]">
                       100

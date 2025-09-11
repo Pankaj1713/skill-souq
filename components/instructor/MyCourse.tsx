@@ -12,6 +12,7 @@ const MyCourseInstructor = ({ data, loading }: any) => {
             ? [1, 2, 3, 4, 5, 6, 7].map((course) => <CardLoader key={course} />)
             : data.map((course: any) => (
                 <CourseCard
+                  type="instructor"
                   course={course}
                   key={course._id}
                   link={`/course/${course._id}`}

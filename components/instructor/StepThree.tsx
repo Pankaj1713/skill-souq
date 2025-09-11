@@ -20,8 +20,8 @@ const STORAGE_KEY = "instructor-step-three";
 
 // ✅ Validation schema
 const schema = yup.object().shape({
-  learningObjective1: yup.string().required("Learning objective 1 is required"),
-  learningObjective2: yup.string().required("Learning objective 2 is required"),
+  learningObjective1: yup.string().trim().required("Learning objective 1 is required"),
+  learningObjective2: yup.string().trim().required("Learning objective 2 is required"),
   requirement: yup
     .string()
     .test("not-empty", "Requirement is required", (value:any) => {
@@ -169,7 +169,7 @@ const StepThree = ({ setStep }: any) => {
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     {errors.learningObjective1 && (
-                      <p className="text-red-500 text-sm">{errors.learningObjective1.message}</p>
+                      <p className="text-red-500 text-xs">{errors.learningObjective1.message}</p>
                     )}
                   </div>
                   <div>
@@ -180,7 +180,7 @@ const StepThree = ({ setStep }: any) => {
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     {errors.learningObjective2 && (
-                      <p className="text-red-500 text-sm">{errors.learningObjective2.message}</p>
+                      <p className="text-red-500 text-xs">{errors.learningObjective2.message}</p>
                     )}
                   </div>
                 </div>
@@ -210,7 +210,7 @@ const StepThree = ({ setStep }: any) => {
                     )}
                   />
                   {errors.requirement && (
-                    <p className="text-red-500 text-sm">{errors.requirement.message}</p>
+                    <p className="text-red-500 text-xs">{errors.requirement.message}</p>
                   )}
                 </div>
               </div>

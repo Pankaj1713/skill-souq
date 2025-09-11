@@ -4,6 +4,7 @@ import Image from "next/image";
 import CourseCard from "../card/CourseCard";
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
+import CourseCardPage from "../card/CourseCardPage";
 
 const MyCourses = ({ data, loading, type }: any) => {
   return (
@@ -12,7 +13,7 @@ const MyCourses = ({ data, loading, type }: any) => {
         {loading
           ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
           : data?.map((course: any) => (
-              <CourseCard
+              <CourseCardPage
                 course={course}
                 key={course._id}
                 link={

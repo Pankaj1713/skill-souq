@@ -6,6 +6,9 @@ import { toast } from "sonner";
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import videoImg from "../../public/video-img-2.png";
 import videoBtn from "../../public/video-btn.svg";
@@ -24,7 +27,7 @@ const STORAGE_KEY = "instructor-step-four";
 interface Part {
   title: string;
   description: string;
-  videoUrl: File | null | string;
+  videoUrl: string;
   progreeField: number;
   thumbnail: string;
   videoId: string;
@@ -36,25 +39,97 @@ interface Section {
   parts: Part[];
 }
 
+type StepFiveForm = {
+  sections: Section[];
+};
+
+const partSchema = yup.object({
+  title: yup.string().trim().required("Lecture title is required"),
+  description: yup
+    .string()
+    .required("Lecture description is required")
+    .test("not-empty-html", "Lecture description is required", (value) => {
+      if (typeof value !== "string") return false;
+      const clean = value.replace(/<(.|\n)*?>/g, "").trim();
+      return clean.length > 0;
+    }),
+  videoUrl: yup.string().required("Lecture video is required"),
+  progreeField: yup
+    .number()
+    .required()
+    .min(100, "Video upload must be complete"),
+  thumbnail: yup.string().required(),
+  videoId: yup.string().required(),
+});
+const sectionSchema = yup.object({
+  sectionTitle: yup.string().trim().required("Section title is required"),
+  description: yup
+    .string()
+    .required("Section description is required")
+    .test("not-empty-html", "Section description is required", (value) => {
+      if (typeof value !== "string") return false;
+      const clean = value.replace(/<(.|\n)*?>/g, "").trim();
+      return clean.length > 0;
+    }),
+  parts: yup
+    .array()
+    .of(partSchema)
+    .min(1, "At least one lecture is required")
+    .required(),
+});
+
+const schema: yup.ObjectSchema<StepFiveForm> = yup
+  .object({
+    sections: yup
+      .array()
+      .of(sectionSchema)
+      .min(1, "At least one section is required")
+      .required(),
+  })
+  .required();
+
 const StepFive = ({ setStep }: any) => {
   const [formReady, setFormReady] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [sections, setSections] = useState<Section[]>([
-    {
-      sectionTitle: "",
-      description: "",
-      parts: [
+  const [dataLoaded, setDataLoaded] = useState(false);
+
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors },
+  } = useForm<StepFiveForm>({
+    resolver: yupResolver<StepFiveForm>(schema),
+    defaultValues: {
+      sections: [
         {
-          title: "",
+          sectionTitle: "",
           description: "",
-          videoUrl: "",
-          progreeField: 0,
-          thumbnail: "",
-          videoId: "",
+          parts: [
+            {
+              title: "",
+              description: "",
+              videoUrl: "",
+              progreeField: 0,
+              thumbnail: "",
+              videoId: "",
+            },
+          ],
         },
       ],
     },
-  ]);
+  });
+
+  const {
+    fields: sectionFields,
+    append: appendSection,
+    remove: removeSection,
+  } = useFieldArray({
+    control,
+    name: "sections",
+  });
 
   // Load saved data on mount
   useEffect(() => {
@@ -62,36 +137,56 @@ const StepFive = ({ setStep }: any) => {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed.stepFourData?.sections) {
-        setSections(parsed.stepFourData.sections);
+        const sections = parsed.stepFourData.sections.map((s: any) => ({
+          sectionTitle: s.sectionTitle || "",
+          description: s.description || "",
+          parts: s.parts.map((p: any) => ({
+            title: p.title || "",
+            description: p.description || "",
+            videoUrl: p.videoUrl || "",
+            progreeField: p.progreeField || 0,
+            thumbnail: p.thumbnail || "",
+            videoId: p.videoId || "",
+          })),
+        }));
+        reset({ sections });
+        setDataLoaded(true);
+      } else {
+        setDataLoaded(true);
       }
     }
-  }, []);
+  }, [reset]);
 
-  // Save to localStorage whenever sections changes
+  // Save to localStorage whenever form changes
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : {};
+    const subscription = watch((value) => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : {};
 
-    const updatedData = {
-      ...parsed,
-      stepFourData: {
-        sections: sections.map((s) => ({
-          sectionTitle: s.sectionTitle,
-          description: s.description,
-          parts: s.parts.map((p) => ({
-            title: p.title,
-            description: p.description,
-            videoUrl: p.videoUrl instanceof File ? p.videoUrl.name : p.videoUrl,
-            progreeField: p.progreeField,
-            thumbnail: p.thumbnail,
-            videoId: p.videoId,
-          })),
-        })),
-      },
-    };
+      const updatedData = {
+        ...parsed,
+        stepFourData: {
+          sections:
+            value.sections?.map((s) => ({
+              sectionTitle: s?.sectionTitle || "",
+              description: s?.description || "",
+              parts:
+                s?.parts?.map((p) => ({
+                  title: p?.title || "",
+                  description: p?.description || "",
+                  videoUrl: p?.videoUrl || "",
+                  progreeField: p?.progreeField || 0,
+                  thumbnail: p?.thumbnail || "",
+                  videoId: p?.videoId || "",
+                })) || [],
+            })) || [],
+        },
+      };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
-  }, [sections]);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
+    });
+    return () => subscription.unsubscribe();
+  }, [watch]);
 
   function convertSections(sections: any) {
     return sections.map((sec: any, index: any) => ({
@@ -110,11 +205,7 @@ const StepFive = ({ setStep }: any) => {
   }
 
   // --- Navigation handlers ---
-  const handleNext = async () => {
-    if (!isFormValidNext() && sections.length > 0) {
-      toast.error("Please fill all the fields");
-      return;
-    }
+  const handleNext = handleSubmit(async (data) => {
     const nextStep = 6;
     localStorage.setItem(
       STORAGE_KEY,
@@ -134,9 +225,6 @@ const StepFive = ({ setStep }: any) => {
     const stepFiveRaw = localStorage.getItem("instructor-step-five");
     const stepFive = stepFiveRaw ? JSON.parse(stepFiveRaw).stepFiveData : {};
 
-    const stepFourRaw = localStorage.getItem("instructor-step-four");
-    const stepFour = stepFourRaw ? JSON.parse(stepFourRaw).stepFourData : {};
-
     const payload = {
       title: stepFive?.courseTitle || "",
       description: stepFive?.courseDescription || "",
@@ -148,7 +236,7 @@ const StepFive = ({ setStep }: any) => {
       category: stepOne?.category || "",
       subCategory: stepOne?.subCategory || "",
       currency: stepFive?.currency || "",
-      section: convertSections(stepFour?.sections),
+      section: convertSections(data.sections),
       price: stepFive?.price ? Number(stepFive.price) : 0,
       language: stepFive?.language || "",
       level: stepFive?.level || "",
@@ -175,7 +263,7 @@ const StepFive = ({ setStep }: any) => {
       }
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  });
 
   const handleBack = () => {
     const prevStep = 4;
@@ -192,124 +280,42 @@ const StepFive = ({ setStep }: any) => {
 
   // --- Section handlers ---
   const addSection = () => {
-    if (!isFormValid()) {
-      toast.error(
-        "Please fill all required fields before adding a new section."
-      );
-      return;
-    }
-    setSections([
-      ...sections,
-      {
-        sectionTitle: "",
-        description: "",
-        parts: [
-          {
-            title: "",
-            description: "",
-            videoUrl: null,
-            progreeField: 0,
-            thumbnail: "",
-            videoId: "",
-          },
-        ],
-      },
-    ]);
-  };
-
-  const removeSection = (sectionIndex: number) => {
-    setSections(sections.filter((_, i) => i !== sectionIndex));
-  };
-
-  const handleSectionChange = (sectionIndex: number, value: string) => {
-    const updated = [...sections];
-    updated[sectionIndex].sectionTitle = value;
-    setSections(updated);
+    appendSection({
+      sectionTitle: "",
+      description: "",
+      parts: [
+        {
+          title: "",
+          description: "",
+          videoUrl: "",
+          progreeField: 0,
+          thumbnail: "",
+          videoId: "",
+        },
+      ],
+    });
   };
 
   // --- Part handlers ---
   const addPart = (sectionIndex: number) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts.push({
+    const currentSections = watch("sections");
+    const updatedSections = [...currentSections];
+    updatedSections[sectionIndex].parts.push({
       title: "",
       description: "",
-      videoUrl: null,
+      videoUrl: "",
       progreeField: 0,
       thumbnail: "",
       videoId: "",
     });
-    setSections(updated);
+    setValue("sections", updatedSections);
   };
 
   const removePart = (sectionIndex: number, partIndex: number) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts.splice(partIndex, 1);
-    setSections(updated);
-  };
-
-  const handlePartChange = (
-    sectionIndex: number,
-    partIndex: number,
-    field: keyof Part,
-    value: string | File | null
-  ) => {
-    const updated = [...sections];
-    updated[sectionIndex].parts[partIndex][field] = value as never;
-    setSections(updated);
-  };
-
-  const handleDescriptionChange = (
-    sectionIndex: number,
-    partIndex: number,
-    value: string
-  ) => {
-    setSections((prev) => {
-      const updated = [...prev];
-      const part = { ...updated[sectionIndex].parts[partIndex] };
-
-      part.description = value;
-
-      updated[sectionIndex].parts[partIndex] = part;
-      return updated;
-    });
-  };
-
-  const handleDescriptionChangeSection = (
-    sectionIndex: number,
-    value: string
-  ) => {
-    const updated = [...sections];
-    updated[sectionIndex].description = value;
-    setSections(updated);
-  };
-
-  // --- Validations ---
-  const isFormValid = () => {
-    return sections.every(
-      (s) =>
-        s.sectionTitle.trim() !== "" &&
-        s.parts.every(
-          (p) =>
-            p.title.trim() !== "" &&
-            p.description.trim() !== "" &&
-            p.progreeField !== 0
-        )
-    );
-  };
-
-  const isFormValidNext = () => {
-    return sections.every(
-      (s) =>
-        s.sectionTitle.trim() !== "" &&
-        s.parts.every(
-          (p) =>
-            p.title.trim() !== "" &&
-            p.description.trim() !== "" &&
-            typeof p.videoUrl === "string" &&
-            p.videoUrl.trim() !== "" &&
-            p.progreeField === 100
-        )
-    );
+    const currentSections = watch("sections");
+    const updatedSections = [...currentSections];
+    updatedSections[sectionIndex].parts.splice(partIndex, 1);
+    setValue("sections", updatedSections);
   };
 
   // --- Upload logic ---
@@ -332,37 +338,22 @@ const StepFive = ({ setStep }: any) => {
     const file = e.target.files[0];
     if (!file) return;
 
+    const currentSections = watch("sections");
+    const updatedSections = [...currentSections];
+
     // Reset progress
-    setSections((prev) =>
-      prev.map((section, si) =>
-        si === sectionIndex
-          ? {
-              ...section,
-              parts: section.parts.map((p, pi) =>
-                pi === partIndex ? { ...p, progreeField: 0 } : p
-              ),
-            }
-          : section
-      )
-    );
+    updatedSections[sectionIndex].parts[partIndex].progreeField = 0;
+    setValue("sections", updatedSections);
 
     try {
       const videoId = await createVideo(file.name);
       const uploadUrl = `https://video.bunnycdn.com/library/${process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID}/videos/${videoId}`;
 
       await uploadWithProgress(file, uploadUrl, (percent) => {
-        setSections((prev) =>
-          prev.map((section, si) =>
-            si === sectionIndex
-              ? {
-                  ...section,
-                  parts: section.parts.map((p, pi) =>
-                    pi === partIndex ? { ...p, progreeField: percent } : p
-                  ),
-                }
-              : section
-          )
-        );
+        const currentSections = watch("sections");
+        const updatedSections = [...currentSections];
+        updatedSections[sectionIndex].parts[partIndex].progreeField = percent;
+        setValue("sections", updatedSections);
       });
 
       const hlsUrl = `https://${process.env.NEXT_PUBLIC_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
@@ -370,26 +361,15 @@ const StepFive = ({ setStep }: any) => {
 
       const readyThumbnail = await waitForThumbnail(thumbnailUrl);
 
-      setSections((prev) =>
-        prev.map((section, si) =>
-          si === sectionIndex
-            ? {
-                ...section,
-                parts: section.parts.map((p, pi) =>
-                  pi === partIndex
-                    ? {
-                        ...p,
-                        videoUrl: hlsUrl,
-                        progreeField: 100,
-                        thumbnail: readyThumbnail,
-                        videoId: videoId,
-                      }
-                    : p
-                ),
-              }
-            : section
-        )
-      );
+      const finalSections = [...currentSections];
+      finalSections[sectionIndex].parts[partIndex] = {
+        ...finalSections[sectionIndex].parts[partIndex],
+        videoUrl: hlsUrl,
+        progreeField: 100,
+        thumbnail: readyThumbnail,
+        videoId: videoId,
+      };
+      setValue("sections", finalSections);
     } catch (error) {
       console.error("Upload failed:", error);
     }
@@ -453,142 +433,208 @@ const StepFive = ({ setStep }: any) => {
             </div>
 
             {/* Sections */}
-            {sections.map((section, si) => (
-              <div
-                key={si}
-                className="mt-6 border rounded-lg bg-white p-6 space-y-4 shadow-sm relative"
-              >
-                <button
-                  onClick={() => removeSection(si)}
-                  className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
+            {!dataLoaded ? (
+              <div className="text-center py-8">
+                <p>Loading form data...</p>
+              </div>
+            ) : (
+              watch("sections")?.map((section, si) => (
+                <div
+                  key={si}
+                  className="mt-6 border rounded-lg bg-white p-6 space-y-4 shadow-sm relative"
                 >
-                  ✖
-                </button>
+                  <button
+                    onClick={() => removeSection(si)}
+                    className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
+                  >
+                    ✖
+                  </button>
 
-                {/* Section title */}
-                <div className="mb-4">
-                  <div className="flex flex-col xl:flex-row justify-between items-start gap-2">
-                    <h3 className="w-full xl:w-[10%] font-bold">
-                      Section {si + 1} :
-                    </h3>
-                    <div className="w-full xl:w-[90%] mb-12">
-                      <input
-                        type="text"
-                        placeholder="Section Title"
-                        className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={section.sectionTitle}
-                        onChange={(e) =>
-                          handleSectionChange(si, e.target.value)
-                        }
+                  {/* Section title */}
+                  <div className="mb-4">
+                    <div className="flex flex-col xl:flex-row justify-between items-start gap-2">
+                      <h3 className="w-full xl:w-[10%] font-bold">
+                        Section {si + 1} :
+                      </h3>
+                      <div className="w-full xl:w-[90%] mb-12">
+                        <Controller
+                          name={`sections.${si}.sectionTitle`}
+                          control={control}
+                          render={({ field }) => (
+                            <input
+                              type="text"
+                              placeholder="Section Title"
+                              className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                              {...field}
+                            />
+                          )}
+                        />
+                        {errors.sections?.[si]?.sectionTitle && (
+                          <p className="text-xs text-red-500 mt-1 mb-1">
+                            {errors.sections[si]?.sectionTitle?.message}
+                          </p>
+                        )}
+                        {formReady && (
+                          <div className="rounded">
+                            <div className="bg-white rounded">
+                              <Controller
+                                name={`sections.${si}.description`}
+                                control={control}
+                                render={({ field }) => (
+                                  <ReactQuill
+                                    theme="snow"
+                                    style={{ height: "160px" }}
+                                    {...field}
+                                  />
+                                )}
+                              />
+                            </div>
+                          </div>
+                        )}
+                        {errors.sections?.[si]?.description && (
+                          <p className="text-xs text-red-500 mt-1 ml-2">
+                            {errors.sections[si]?.description?.message}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Parts */}
+                  {section.parts?.map((part, pi) => (
+                    <div
+                      key={pi}
+                      className="border rounded-md p-4 bg-gray-50 relative flex flex-col gap-2"
+                    >
+                      <button
+                        onClick={() => removePart(si, pi)}
+                        className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
+                      >
+                        ✖
+                      </button>
+
+                      <Controller
+                        name={`sections.${si}.parts.${pi}.title`}
+                        control={control}
+                        render={({ field }) => (
+                          <input
+                            type="text"
+                            placeholder="Lecture Title"
+                            className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                            {...field}
+                          />
+                        )}
                       />
+                      {errors.sections?.[si]?.parts?.[pi]?.title && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.sections[si]?.parts?.[pi]?.title?.message}
+                        </p>
+                      )}
+
                       {formReady && (
                         <div className="rounded">
                           <div className="bg-white rounded">
-                            <ReactQuill
-                              value={section.description}
-                              onChange={(value) =>
-                                handleDescriptionChangeSection(si, value)
-                              }
-                              theme="snow"
-                              style={{ height: "160px" }}
+                            <Controller
+                              name={`sections.${si}.parts.${pi}.description`}
+                              control={control}
+                              render={({ field }) => (
+                                <ReactQuill
+                                  theme="snow"
+                                  style={{ height: "160px" }}
+                                  {...field}
+                                />
+                              )}
                             />
                           </div>
                         </div>
                       )}
-                    </div>
-                  </div>
-                </div>
+                      {errors.sections?.[si]?.parts?.[pi]?.description && (
+                        <p className="text-xs text-red-500 mt-1 ml-2">
+                          {
+                            errors.sections[si]?.parts?.[pi]?.description
+                              ?.message
+                          }
+                        </p>
+                      )}
 
-                {/* Parts */}
-                {section.parts.map((part, pi) => (
-                  <div
-                    key={pi}
-                    className="border rounded-md p-4 bg-gray-50 relative flex flex-col gap-2"
-                  >
-                    <button
-                      onClick={() => removePart(si, pi)}
-                      className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-white rounded-full shadow w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-500"
-                    >
-                      ✖
-                    </button>
-
-                    <input
-                      type="text"
-                      placeholder="Lecture Title"
-                      className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
-                      value={part.title}
-                      onChange={(e) =>
-                        handlePartChange(si, pi, "title", e.target.value)
-                      }
-                    />
-
-                    {formReady && (
-                      <div className="rounded">
-                        <div className="bg-white rounded">
-                          <ReactQuill
-                            value={part.description}
-                            onChange={(value) =>
-                              handleDescriptionChange(si, pi, value)
+                      <div
+                        className="bg-[#F7F6F4] rounded-lg py-12 text-center relative overflow-hidden mt-12"
+                        style={{
+                          backgroundImage: part.thumbnail
+                            ? `url(${part.thumbnail})`
+                            : "none",
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                        }}
+                      >
+                        <label className="cursor-pointer flex flex-col items-center z-10 relative">
+                          <Image src={videoBtn2} alt="Upload" />
+                          <span className="outline-secondary-button bg-white mt-4">
+                            {" "}
+                            Upload Video{" "}
+                          </span>
+                          <input
+                            type="file"
+                            accept="video/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleFileUpload(si, pi, e || null)
                             }
-                            theme="snow"
-                            style={{ height: "160px" }}
                           />
-                        </div>
+                        </label>
+
+                        {part.progreeField > 0 &&
+                          part.progreeField <= 100 &&
+                          !part.thumbnail && (
+                            <div className="mt-2 w-full bg-gray-200 h-2 rounded-full">
+                              <div
+                                className="bg-primary h-2 rounded-full"
+                                style={{ width: `${part.progreeField}%` }}
+                              />
+                            </div>
+                          )}
+
+                        {part.progreeField > 0 &&
+                          part.progreeField < 100 &&
+                          part.thumbnail && (
+                            <div className="mt-2 w-full bg-gray-200 h-2 rounded-full">
+                              <div
+                                className="bg-[#D3F98B] h-2 rounded-full"
+                                style={{ width: `${part.progreeField}%` }}
+                              />
+                            </div>
+                          )}
+
+                        {part.thumbnail && (
+                          <div className="absolute inset-0 bg-black/30 rounded-lg"></div>
+                        )}
                       </div>
-                    )}
-
-                    <div
-                      className="bg-[#F7F6F4] rounded-lg py-12 text-center relative overflow-hidden mt-12"
-                      style={{
-                        backgroundImage: part.thumbnail
-                          ? `url(${part.thumbnail})`
-                          : "none",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }}
-                    >
-                      <label className="cursor-pointer flex flex-col items-center z-10 relative">
-                        <Image src={videoBtn2} alt="Upload" />
-                        <span className="outline-secondary-button bg-white mt-4">
-                          {" "}
-                          Upload Video{" "}
-                        </span>
-                        <input
-                          type="file"
-                          accept="video/*"
-                          className="hidden"
-                          onChange={(e) => handleFileUpload(si, pi, e || null)}
-                        />
-                      </label>
-
-                      {part.progreeField > 0 && part.progreeField < 100 && (
-                        <div className="mt-2 w-full bg-gray-200 h-2 rounded-full">
-                          <div
-                            className="bg-primary h-2 rounded-full"
-                            style={{ width: `${part.progreeField}%` }}
-                          />
-                        </div>
-                      )}
-
-                      {part.thumbnail && (
-                        <div className="absolute inset-0 bg-black/30 rounded-lg"></div>
+                      {errors.sections?.[si]?.parts?.[pi]?.videoUrl && (
+                        <p className="text-xs text-red-500 mt-1">
+                          {errors.sections[si]?.parts?.[pi]?.videoUrl?.message}
+                        </p>
                       )}
                     </div>
-                  </div>
-                ))}
+                  ))}
 
-                {/* Add part */}
-                <button
-                  className="outline-secondary-button w-full md:w-auto bg-white mt-3"
-                  onClick={() => addPart(si)}
-                >
-                  <i>
-                    <Image src={plusIcon} alt="+" />
-                  </i>
-                  <span className="pl-1">Lecture</span>
-                </button>
-              </div>
-            ))}
+                  {/* Add part */}
+                  <button
+                    className="outline-secondary-button w-full md:w-auto bg-white mt-3"
+                    onClick={() => addPart(si)}
+                  >
+                    <i>
+                      <Image src={plusIcon} alt="+" />
+                    </i>
+                    <span className="pl-1">Lecture</span>
+                  </button>
+                  {errors.sections?.[si]?.parts && (
+                    <p className="text-xs text-red-500 mt-1">
+                      {errors.sections[si]?.parts?.message}
+                    </p>
+                  )}
+                </div>
+              ))
+            )}
 
             {/* Add Section */}
             <div className="mt-6">
@@ -601,6 +647,11 @@ const StepFive = ({ setStep }: any) => {
                 </i>
                 <span className="pl-1">Section</span>
               </button>
+              {errors.sections && (
+                <p className="text-xs text-red-500 mt-1">
+                  {errors.sections.message}
+                </p>
+              )}
             </div>
           </section>
 
