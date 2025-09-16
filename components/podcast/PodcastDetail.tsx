@@ -1,62 +1,155 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import "quill/dist/quill.snow.css";
+import { toast } from "sonner"; // optional for notifications
+import { updateCourseDetails, updatePodcastDetails } from "@/api/instructor/ApiService";
 
-const PodcastDetails = () => {
-  const [isVisible, setIsVisible] = useState(false);
+const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
+
+const PodcastDetails = ({ formData, setFormData }: any) => {
+  const [isTitleEditing, setIsTitleEditing] = useState(false);
+  const [isDescriptionEditing, setIsDescriptionEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const getPlainTextFromHtml = (html: string) => {
+    if (!html) return "";
+    const temp = typeof window !== "undefined" ? document.createElement("div") : null;
+    if (!temp) return html;
+    temp.innerHTML = html;
+    return (temp.textContent || temp.innerText || "").replace(/\n/g, " ").trim();
+  };
+
+  // ✅ API call function
+  const saveCourseDetails = async () => {
+    try {
+      const response = await updatePodcastDetails(formData);
+      return response.data.data;
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to save podcast details.");
+    }
+  };
+
+  // ✅ Unified Save function
+  const handleSave = async () => {
+    const trimmedTitle = (formData?.title || "").trim();
+    const descriptionText = getPlainTextFromHtml(formData?.description || "");
+
+    if (!trimmedTitle) {
+      toast.error("Podcast title is required.");
+      return;
+    }
+
+    if (!descriptionText) {
+      toast.error("Podcast description is required.");
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      await saveCourseDetails();
+      setIsTitleEditing(false);
+      setIsDescriptionEditing(false);
+
+      toast.success("Podcast details saved successfully!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save podcast details. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <div>
-      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Podcast Details</h4>
+      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
+        Podcast Details
+      </h4>
 
+      {/* ==== Course Title Card ==== */}
       <div className="border border-[#0F431F] rounded-[12px] p-5">
-        <div>
-          <div className="flex justify-between">
-            <div>
-              <h5 className="text-lg text-[#111111] font-semibold">Podcast Title</h5>
-            </div>
-            <div>
-              <button className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline" onClick={() => setIsVisible(!isVisible)}>{isVisible ? "Cancel" : "Edit"}</button>
-            </div>
-          </div>
-          <p className="text-[#696E6A] text-base mt-2">Podcast Name</p>
+        <div className="flex justify-between">
+          <h5 className="text-lg text-[#111111] font-semibold">Podcast Title</h5>
+          <button
+            className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
+            onClick={() => setIsTitleEditing(!isTitleEditing)}
+          >
+            {isTitleEditing ? "Cancel" : "Edit"}
+          </button>
         </div>
 
-        {isVisible && (
+        {!isTitleEditing ? (
+          <p className="text-[#696E6A] text-base mt-2">
+            {formData.title}
+          </p>
+        ) : (
           <div className="mt-3">
-            <label className="text-sm text-[#111111]">Podcast Title</label>
-            <div>
-              <input
-                type="text"
-                placeholder="Podcast Title"
-                className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-              />
-            </div>
+            <input
+              type="text"
+              placeholder="Course Title"
+              value={formData.title}
+              onChange={(e) =>
+                setFormData((prev: any) => ({ ...prev, title: e.target.value }))
+              }
+              className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-gray-300 rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+            />
             <div className="mt-3">
-              <button className="primary-button w-full">Save</button>
+              <button
+                className="primary-button w-full"
+                onClick={handleSave}
+                disabled={isSaving}
+              >
+                {isSaving ? "Saving..." : "Save"}
+              </button>
             </div>
           </div>
         )}
       </div>
 
+      {/* ==== Course Description Card ==== */}
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
-          <div>
-            <h5 className="text-lg text-[#111111] font-semibold">Podcast Description</h5>
-          </div>
-          <div>
-            <a className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline" href="javascript://">Edit</a>
-          </div>
+          <h5 className="text-lg text-[#111111] font-semibold">
+            Podcast Description
+          </h5>
+          <button
+            className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
+            onClick={() => setIsDescriptionEditing(!isDescriptionEditing)}
+          >
+            {isDescriptionEditing ? "Cancel" : "Edit"}
+          </button>
         </div>
 
-        <div className="mt-3">
-          <p className="text-[#696E6A] text-base">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce auctor lacus est, at convallis eros placerat sit amet. Integer dignissim leo id efficitur dignissim. Suspendisse at quam suscipit, auctor ante quis, pellentesque justo. Pellentesque quis metus porttitor, vulputate lorem sit amet, varius erat. Vestibulum pulvinar sit amet augue sit amet lobortis. Morbi a felis imperdiet mauris porta efficitur a at purus. Vestibulum vel odio ultrices, volutpat turpis vel, dapibus dui. Cras vitae mi vestibulum, maximus risus sit amet, varius neque. Morbi ullamcorper a erat ut rutrum. Etiam sit amet purus nec tortor tempus lacinia. Mauris nec mi maximus, consectetur dui vitae, tincidunt lacus.</p>
-          <p className="text-[#696E6A] text-base mt-5">Nunc dapibus lorem leo, ac fermentum erat interdum quis. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nulla ut tellus lobortis, pharetra dolor sit amet, facilisis nulla. Morbi et elit non augue luctus scelerisque in non ipsum. Suspendisse posuere imperdiet eros eget tincidunt. Maecenas at dolor et arcu ultrices tempus. Fusce vitae mi nec massa molestie finibus in at risus. Praesent at euismod purus, sit amet dapibus tellus. Proin eget augue eros. Aenean eget est sapien. Ut sagittis elit sit amet egestas congue. Duis auctor sapien commodo finibus cursus. Nam pharetra, tortor eget scelerisque dignissim, neque lacus sollicitudin enim, a laoreet lorem arcu lobortis justo. Duis efficitur, lorem non placerat lacinia, justo purus lobortis dui, vel fermentum purus sem ac mi.</p>
-          <p className="text-[#696E6A] text-base mt-5">Nunc dapibus lorem leo, ac fermentum erat interdum quis. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nulla ut tellus lobortis, pharetra dolor sit amet, facilisis nulla. Morbi et elit non augue luctus scelerisque in non ipsum. Suspendisse posuere imperdiet eros eget tincidunt. Maecenas at dolor et arcu ultrices tempus. Fusce vitae mi nec massa molestie finibus in at risus. Praesent at euismod purus, sit amet dapibus tellus. Proin eget augue eros. Aenean eget est sapien. Ut sagittis elit sit amet egestas congue. Duis auctor sapien commodo finibus cursus. Nam pharetra, tortor eget scelerisque dignissim, neque lacus sollicitudin enim, a laoreet lorem arcu lobortis justo. Duis efficitur, lorem non placerat lacinia, justo purus lobortis dui, vel fermentum purus sem ac mi.</p>
-        </div>
-
+        {!isDescriptionEditing ? (
+          <div
+            className="mt-3 text-[#696E6A] text-base space-y-5"
+            dangerouslySetInnerHTML={{ __html: formData.description }}
+          />
+        ) : (
+          <div className="mt-3">
+            <ReactQuill
+              theme="snow"
+              value={formData.description}
+              onChange={(value) =>
+                setFormData((prev: any) => ({ ...prev, description: value }))
+              }
+              style={{ height: "160px", marginBottom: "60px" }}
+            />
+            <div className="mt-3">
+              <button
+                className="primary-button w-full"
+                onClick={handleSave}
+                disabled={isSaving}
+              >
+                {isSaving ? "Saving..." : "Save"}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default PodcastDetails
+export default PodcastDetails;

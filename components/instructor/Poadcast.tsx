@@ -49,7 +49,7 @@ const Poadcast = () => {
   };
 
   const handleBack = () => {
-    if (step > 1) setStep((prev) => prev - 1);
+    router.push("/instructor/podcasts");
   };
 
   const getCategory = async () => {

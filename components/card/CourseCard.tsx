@@ -10,25 +10,13 @@ import { Button } from "../ui/button";
 interface CourseCardProps {
   course: any;
   link: string;
-  type: string;
 }
 
-const CourseCard = ({ course, link, type }: CourseCardProps) => {
-  console.log("course", course);
+const CourseCard = ({ course, link }: CourseCardProps) => {
   return (
     <Link
       href={link}
       className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900 w-[260px] md:w-[375px] snap-start shrink-0"
-      onClick={() => {
-        if (type == "draft") {
-          localStorage.setItem("course-id", course._id);
-          // localStorage.removeItem("instructor-step-six");
-          // localStorage.removeItem("instructor-step-five");
-          // localStorage.removeItem("instructor-step-four");
-          // localStorage.removeItem("instructor-step-three");
-          // localStorage.removeItem("instructor-step-one");
-        }
-      }}
     >
       <img
         src={course?.courseImages?.[0]}

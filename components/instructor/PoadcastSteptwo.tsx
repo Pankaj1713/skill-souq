@@ -1,10 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import Hls from "hls.js";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
@@ -18,21 +22,55 @@ import {
 
 const STORAGE_KEY = "podcast-step-two";
 
+const stripHtmlToText = (html: string) =>
+  html.replace(/<(.|\n)*?>/g, "").trim();
+
+const schema = yup.object({
+  title: yup.string().trim().required("Title is required"),
+  description: yup
+    .string()
+    .transform((value) => stripHtmlToText(value || ""))
+    .test("not-empty", "Description is required", (value) => {
+      return typeof value === "string" && value.trim().length > 0;
+    }),
+  thumbnail: yup.string().optional(),
+  videoId: yup.string().optional(),
+  file: yup
+    .object({
+      url: yup.string().trim().required("Please upload audio/video"),
+      type: yup.string().oneOf(["video", "audio"]).required(),
+    })
+    .required(),
+});
+
+type PodcastFormValues = yup.InferType<typeof schema>;
+
 const PoadcastSteptwo = ({ setStep }: any) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formReady, setFormReady] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    thumbnail: "",
-    videoId: "",
-    file: {
-      url: "",
-      type: "",
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [activeSection, setActiveSection] = useState("podcast-title");
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+    reset,
+  } = useForm<PodcastFormValues>({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      title: "",
+      description: "",
+      thumbnail: "",
+      videoId: "",
+      file: { url: "", type: "" as any },
     },
   });
+
+  const watched = watch();
 
   // Load saved data on mount
   useEffect(() => {
@@ -40,13 +78,16 @@ const PoadcastSteptwo = ({ setStep }: any) => {
     if (savedData) {
       const parsed = JSON.parse(savedData);
       if (parsed.steptwoData) {
-        setFormData((prev) => ({
-          ...prev,
-          ...parsed.steptwoData,
-        }));
+        reset({
+          title: parsed.steptwoData.title || "",
+          description: parsed.steptwoData.description || "",
+          thumbnail: parsed.steptwoData.thumbnail || "",
+          videoId: parsed.steptwoData.videoId || "",
+          file: parsed.steptwoData.file || { url: "", type: "" },
+        });
       }
     }
-  }, []);
+  }, [reset]);
 
   // Save to localStorage on every change
   useEffect(() => {
@@ -54,48 +95,34 @@ const PoadcastSteptwo = ({ setStep }: any) => {
     const parsed = saved ? JSON.parse(saved) : {};
     const updated = {
       ...parsed,
-      steptwoData: formData,
+      steptwoData: watched,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-  }, [formData]);
+  }, [watched]);
 
-  const handleChange = (field: any) => (e: any) => {
-    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
-  };
-
-  const handleSaveAndGo = async () => {
-    const { title, description, file } = formData;
-    const cleanRequirement = description.replace(/<(.|\n)*?>/g, "").trim();
-
-    if (!title.trim() || !cleanRequirement || !file.url.trim()) {
-      toast.error("Please fill all required fields before proceeding.");
-      return;
-    }
-
+  const handleSaveAndGo = handleSubmit(async (data) => {
     const stepOneRaw = localStorage.getItem("podcast-step-one");
     const stepOne = stepOneRaw ? JSON.parse(stepOneRaw) : {};
 
-    const stepTwoRaw = localStorage.getItem("podcast-step-two");
-    const stepTwo = stepTwoRaw ? JSON.parse(stepTwoRaw).steptwoData : {};
-
     const payload = {
-      title: stepTwo?.title || "",
-      description: stepTwo?.description || "",
+      title: data.title || "",
+      description: data.description || "",
       category: stepOne?.category || "",
       thumbnail:
-        stepTwo?.file.type === "video"
-          ? stepTwo?.thumbnail
+        data.file.type === "video"
+          ? data.thumbnail
           : "https://skillsouqb.s3.me-central-1.amazonaws.com/skillsouq/5974743-james-mckinven-kDKXL4fnvI4-unsplash.jpg",
-      videoId: stepTwo?.videoId,
+      videoId: data.videoId,
       file: {
-        url: stepTwo?.file.url,
-        type: stepTwo?.file.type,
+        url: data.file.url,
+        type: data.file.type,
       },
+      status: "pending",
     };
 
     try {
       setLoading(true);
-      const response = await createPodcast(payload);
+      await createPodcast(payload);
       toast.success("Podcast created successfully!");
       localStorage.removeItem("podcast-step-two");
       localStorage.removeItem("podcast-step-one");
@@ -105,7 +132,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       toast.error(error?.response?.data?.message || "Something went wrong");
       setLoading(false);
     }
-  };
+  });
 
   const waitForThumbnail = async (url: string, retries = 10, delay = 2000) => {
     for (let i = 0; i < retries; i++) {
@@ -145,17 +172,25 @@ const PoadcastSteptwo = ({ setStep }: any) => {
         readyThumbnail = await waitForThumbnail(thumbnailUrl);
       }
 
-      setFormData((prev) => ({
-        ...prev,
-        file: {
+      setValue(
+        "file",
+        {
           url: hlsUrl,
           type: file.type.startsWith("video/") ? "video" : "audio",
         },
-        videoId,
-        thumbnail: readyThumbnail,
-      }));
+        { shouldValidate: true, shouldDirty: true }
+      );
+      setValue("videoId", videoId, { shouldDirty: true });
+      setValue("thumbnail", readyThumbnail, { shouldDirty: true });
 
       toast.success("File uploaded successfully!");
+      // Attempt autoplay for audio immediately after successful upload
+      if (!file.type.startsWith("video/") && audioRef.current) {
+        // Give the audio element a moment to receive the new src
+        setTimeout(() => {
+          audioRef.current?.play().catch(() => {});
+        }, 200);
+      }
     } catch (error) {
       console.error("Upload failed:", error);
       toast.error("Upload failed. Please try again.");
@@ -168,6 +203,51 @@ const PoadcastSteptwo = ({ setStep }: any) => {
   useEffect(() => {
     setFormReady(true);
   }, []);
+
+  // Initialize HLS for audio playback when using HLS playlist URLs
+  useEffect(() => {
+    const file = watch("file");
+    const url = file?.url as string | undefined;
+    const type = file?.type as string | undefined;
+
+    if (!audioRef.current || !url || type !== "audio") return;
+
+    let hlsInstance: Hls | null = null;
+
+    // Clear any previous src to avoid double-loading
+    audioRef.current.src = "";
+
+    if (Hls.isSupported()) {
+      hlsInstance = new Hls({ enableWorker: true });
+      hlsInstance.attachMedia(audioRef.current);
+      hlsInstance.on(Hls.Events.MEDIA_ATTACHED, () => {
+        hlsInstance?.loadSource(url);
+      });
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        audioRef.current?.play().catch(() => {});
+      });
+    } else if (audioRef.current.canPlayType("application/vnd.apple.mpegurl")) {
+      // Safari: native HLS support
+      audioRef.current.src = url;
+      audioRef.current.play().catch(() => {});
+    } else {
+      // Fallback: try setting src directly
+      audioRef.current.src = url;
+      audioRef.current.play().catch(() => {});
+    }
+
+    return () => {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watch("file")]);
+
+  const scrollToSection = (id: string) => {
+    setActiveSection(id);
+  };
 
   const handleBack = () => {
     setStep((prev: number) => prev - 1);
@@ -184,32 +264,32 @@ const PoadcastSteptwo = ({ setStep }: any) => {
             </h4>
             <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
               <button
-                className="text-sm text-[#0F431F] font-bold block text-left"
-                onClick={() =>
-                  document
-                    .getElementById("podcast-title")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+                className={`text-sm block text-left ${
+                  activeSection === "podcast-title"
+                    ? "text-[#0F431F] font-bold"
+                    : "text-[#696E6A]"
+                }`}
+                onClick={() => scrollToSection("podcast-title")}
               >
                 Podcast Title
               </button>
               <button
-                className="text-sm text-[#696E6A] block text-left"
-                onClick={() =>
-                  document
-                    .getElementById("podcast-description")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+                className={`text-sm block text-left ${
+                  activeSection === "podcast-description"
+                    ? "text-[#0F431F] font-bold"
+                    : "text-[#696E6A]"
+                }`}
+                onClick={() => scrollToSection("podcast-description")}
               >
                 Podcast Description
               </button>
               <button
-                className="text-sm text-[#696E6A] block text-left"
-                onClick={() =>
-                  document
-                    .getElementById("upload-audio-video")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+                className={`text-sm block text-left ${
+                  activeSection === "upload-audio-video"
+                    ? "text-[#0F431F] font-bold"
+                    : "text-[#696E6A]"
+                }`}
+                onClick={() => scrollToSection("upload-audio-video")}
               >
                 Upload Audio/Video
               </button>
@@ -219,7 +299,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
 
         {/* Right Section */}
         <div>
-          <section id="podcast-title">
+          <section id="podcast-header">
             <div className="mb-6">
               <h3 className="text-2xl font-medium text-[#111111] font-pepi">
                 Add New Podcast
@@ -234,11 +314,15 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               </label>
               <input
                 type="text"
-                value={formData.title}
-                onChange={handleChange("title")}
                 placeholder="Enter title here"
-                className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border-primary text-[#111111]"
+                className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                {...register("title")}
               />
+              {errors.title && (
+                <p className="mt-1 text-xs text-red-600">
+                  {errors.title.message as string}
+                </p>
+              )}
             </div>
           </section>
 
@@ -250,12 +334,20 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               {formReady && (
                 <ReactQuill
                   theme="snow"
-                  value={formData.description}
+                  value={watch("description")}
                   onChange={(value) =>
-                    setFormData((prev) => ({ ...prev, description: value }))
+                    setValue("description", value, {
+                      shouldValidate: true,
+                      shouldDirty: true,
+                    })
                   }
                   style={{ height: "160px", marginBottom: "60px" }}
                 />
+              )}
+              {errors.description && (
+                <p className="mt-1 text-xs text-red-600">
+                  {errors.description.message as string}
+                </p>
               )}
             </div>
           </section>
@@ -268,8 +360,8 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               <div
                 className="bg-[#F7F6F4] rounded-[10px] p-4 min-h-[200px] flex flex-col items-center justify-center mt-1"
                 style={{
-                  backgroundImage: formData.thumbnail
-                    ? `url(${formData.thumbnail})`
+                  backgroundImage: watch("thumbnail")
+                    ? `url(${watch("thumbnail")})`
                     : "none",
                   backgroundSize: "cover",
                   backgroundPosition: "center",
@@ -285,14 +377,21 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                     onChange={handleFileUpload}
                   />
                 </label>
+                {errors.file?.url && (
+                  <p className="mt-2 text-xs text-red-600 text-center">
+                    {errors.file.url.message as string}
+                  </p>
+                )}
 
                 {/* Preview */}
-                {formData.file.url && (
+                {watch("file")?.url && (
                   <div className="mt-4 w-full text-center">
-                    {formData.file.type === "audio" && (
+                    {watch("file")?.type === "audio" && (
                       <audio
-                        src={formData.file.url}
+                        ref={audioRef}
                         controls
+                        autoPlay
+                        playsInline
                         className="w-full"
                       />
                     )}

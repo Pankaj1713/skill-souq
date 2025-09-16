@@ -1,54 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import { modalVariants } from "@/lib/utils";
-import { addCoupon } from "@/api/instructor/ApiService";
+import { addCoupon, updateCoupon } from "@/api/instructor/ApiService";
 
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
   CouponHandler: () => void;
+  initialData?: any;
 }
 
-const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
-  const [isLoading, setIsLoading] = useState(false);
+type CouponForm = {
+  code: string;
+  description: string;
+  type: "flat" | "percentage";
+  value: number | string;
+  expiry: string;
+};
 
-  const [formData, setFormData] = useState({
-    code: "",
-    description: "",
-    type: "flat",
-    value: "",
-    expiry: "",
+const schema: yup.ObjectSchema<CouponForm> = yup
+  .object({
+    code: yup.string().trim().required("Coupon code is required"),
+    description: yup.string().trim().required("Description is required"),
+    type: yup
+      .mixed<"flat" | "percentage">()
+      .oneOf(["flat", "percentage"]) as yup.Schema<"flat" | "percentage">,
+    value: yup
+      .number()
+      .typeError("Value must be a number")
+      .positive("Value must be positive")
+      .when("type", (typeValue: unknown, s: any) => {
+        const t = Array.isArray(typeValue) ? typeValue[0] : typeValue;
+        return t === "percentage" ? s.max(100, "Percentage cannot exceed 100") : s;
+      })
+      .required("Value is required"),
+    expiry: yup.string().trim().required("Expiry date is required"),
+  })
+  .required();
+
+const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: IProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const today = new Date().toISOString().split("T")[0];
+
+  const { register, handleSubmit, formState: { errors }, watch, reset } = useForm<CouponForm>({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      code: initialData?.code || "",
+      description: initialData?.description || "",
+      type: initialData?.type || "flat",
+      value: initialData?.value ?? "",
+      expiry: initialData?.expiry ? initialData.expiry.split("T")[0] : "",
+    },
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleApply = async () => {
-    const { code, description, type, value, expiry } = formData;
-
-    if (!code || !description || !type || !value || !expiry) {
-      toast.error("All fields are required!");
-      return;
+  // Sync form with new initialData whenever modal (re)opens
+  useEffect(() => {
+    if (isOpen) {
+      reset({
+        code: initialData?.code || "",
+        description: initialData?.description || "",
+        type: (initialData?.type as any) || "flat",
+        value: (initialData?.value as any) ?? "",
+        expiry: initialData?.expiry ? initialData.expiry.split("T")[0] : "",
+      });
     }
-   const coureseId : any = localStorage.getItem("course-id");
+  }, [isOpen, initialData, reset]);
+
+  const onSubmit = async (data: CouponForm) => {
+    const coureseId : any = localStorage.getItem("course-id");
     try {
       setIsLoading(true);
-      const response = await addCoupon({...formData, courseId: coureseId});
-      toast.success("Coupon added successfully!");
+      if (initialData?._id) {
+        const updatedData : any= { ...data };
+        delete updatedData.code;
+        await updateCoupon({ ...updatedData, _id: initialData._id });
+        toast.success("Coupon updated successfully!");
+      } else {
+        await addCoupon({ ...data, courseId: coureseId });
+        toast.success("Coupon added successfully!");
+      }
       CouponHandler();
+      reset();
       onClose();
     } catch (error: any) {
       console.log(error);
@@ -85,12 +124,14 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
                 </label>
                 <input
                   type="text"
-                  name="code"
-                  value={formData.code}
-                  onChange={handleChange}
+                  {...register("code")}
+                  readOnly={!!initialData?._id}
                   placeholder="Enter coupon code"
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
+                {errors.code && (
+                  <p className="text-xs text-red-500 mt-1">{errors.code.message}</p>
+                )}
               </div>
 
               {/* Description */}
@@ -99,12 +140,13 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
                   Description
                 </label>
                 <textarea
-                  name="description"
-                  value={formData.description}
-                  onChange={handleChange}
+                  {...register("description")}
                   placeholder="Enter description"
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary max-h-[150px]"
                 />
+                {errors.description && (
+                  <p className="text-xs text-red-500 mt-1">{errors.description.message}</p>
+                )}
               </div>
 
               {/* Type */}
@@ -113,9 +155,7 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
                   Type
                 </label>
                 <select
-                  name="type"
-                  value={formData.type}
-                  onChange={handleChange}
+                  {...register("type")}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="flat">Flat</option>
@@ -131,16 +171,19 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
                 <div className="relative">
                   <input
                     type="number"
-                    name="value"
-                    value={formData.value}
-                    onChange={handleChange}
+                    min="0"
+                    step="1"
+                    {...register("value")}
                     placeholder="Enter discount value"
                     className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
-                  {formData.type === "percentage" && (
+                  {watch("type") === "percentage" && (
                     <span className="absolute right-6 top-4 text-sm text-[#111111]">
                       %
                     </span>
+                  )}
+                  {errors.value && (
+                    <p className="text-xs text-red-500 mt-1">{errors.value.message as string}</p>
                   )}
                 </div>
               </div>
@@ -152,22 +195,25 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler }: IProps) => {
                 </label>
                 <input
                   type="date"
-                  name="expiry"
-                  value={formData.expiry}
-                  onChange={handleChange}
+                  placeholder="YYYY-MM-DD"
+                  min={today}
+                  {...register("expiry")}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
+                {errors.expiry && (
+                  <p className="text-xs text-red-500 mt-1">{errors.expiry.message}</p>
+                )}
               </div>
             </div>
 
             {/* Submit */}
             <div className="mt-6">
               <button
-                onClick={handleApply}
+                onClick={handleSubmit(onSubmit)}
                 disabled={isLoading}
                 className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-60"
               >
-                {isLoading ? "Adding..." : "Add Coupon Code"}
+                {isLoading ? (initialData?._id ? "Updating..." : "Adding...") : (initialData?._id ? "Update Coupon" : "Add Coupon Code")}
               </button>
             </div>
           </motion.div>

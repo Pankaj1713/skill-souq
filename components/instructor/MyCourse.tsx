@@ -7,12 +7,11 @@ const MyCourseInstructor = ({ data, loading }: any) => {
   return (
     <div className="">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
           {loading
             ? [1, 2, 3, 4, 5, 6, 7].map((course) => <CardLoader key={course} />)
             : data.map((course: any) => (
                 <CourseCard
-                  type="instructor"
                   course={course}
                   key={course._id}
                   link={`/course/${course._id}`}

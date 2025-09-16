@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useForm, Controller } from "react-hook-form";
@@ -17,14 +17,19 @@ import filledCircleIcon02 from "../../public/filled-circle-icon-02.svg";
 import filledCircleIcon03 from "../../public/filled-circle-icon-03.svg";
 
 const STORAGE_KEY = "instructor-step-three";
-
 // ✅ Validation schema
 const schema = yup.object().shape({
-  learningObjective1: yup.string().trim().required("Learning objective 1 is required"),
-  learningObjective2: yup.string().trim().required("Learning objective 2 is required"),
+  learningObjective1: yup
+    .string()
+    .trim()
+    .required("Learning objective 1 is required"),
+  learningObjective2: yup
+    .string()
+    .trim()
+    .required("Learning objective 2 is required"),
   requirement: yup
     .string()
-    .test("not-empty", "Requirement is required", (value:any) => {
+    .test("not-empty", "Requirement is required", (value: any) => {
       const clean = value?.replace(/<(.|\n)*?>/g, "").trim();
       return !!clean;
     }),
@@ -33,6 +38,7 @@ const schema = yup.object().shape({
 type FormValues = yup.InferType<typeof schema>;
 
 const StepThree = ({ setStep }: any) => {
+  const [activeId, setActiveId] = useState<string>("intended-learners");
   const {
     register,
     control,
@@ -82,6 +88,32 @@ const StepThree = ({ setStep }: any) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "#intended-learners, #tips-and-resources, #test-video"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" } // adjust sensitivity
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const linkStyle = (id: string) =>
+    `block text-sm text-left font-bold transition-colors ${
+      activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
+    }`;
+
   return (
     <>
       <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-8">
@@ -94,7 +126,7 @@ const StepThree = ({ setStep }: any) => {
               </h4>
               <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
                 <button
-                  className="text-sm text-[#0F431F] font-bold block text-left"
+                  className={linkStyle("intended-learners")}
                   onClick={() =>
                     document
                       .getElementById("intended-learners")
@@ -105,7 +137,7 @@ const StepThree = ({ setStep }: any) => {
                 </button>
 
                 <button
-                  className="text-sm text-[#696E6A] block text-left"
+                  className={linkStyle("tips-and-resources")}
                   onClick={() =>
                     document
                       .getElementById("tips-and-resources")
@@ -116,7 +148,7 @@ const StepThree = ({ setStep }: any) => {
                 </button>
 
                 <button
-                  className="text-sm text-[#696E6A] block text-left"
+                  className={linkStyle("test-video")}
                   onClick={() =>
                     document
                       .getElementById("test-video")
@@ -161,7 +193,7 @@ const StepThree = ({ setStep }: any) => {
                 </p>
 
                 <div className="mt-4 space-y-2">
-                   <div>
+                  <div>
                     <input
                       {...register("learningObjective1")}
                       type="text"
@@ -169,7 +201,9 @@ const StepThree = ({ setStep }: any) => {
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     {errors.learningObjective1 && (
-                      <p className="text-red-500 text-xs">{errors.learningObjective1.message}</p>
+                      <p className="text-red-500 text-xs">
+                        {errors.learningObjective1.message}
+                      </p>
                     )}
                   </div>
                   <div>
@@ -180,7 +214,9 @@ const StepThree = ({ setStep }: any) => {
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     {errors.learningObjective2 && (
-                      <p className="text-red-500 text-xs">{errors.learningObjective2.message}</p>
+                      <p className="text-red-500 text-xs">
+                        {errors.learningObjective2.message}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -210,7 +246,9 @@ const StepThree = ({ setStep }: any) => {
                     )}
                   />
                   {errors.requirement && (
-                    <p className="text-red-500 text-xs">{errors.requirement.message}</p>
+                    <p className="text-red-500 text-xs">
+                      {errors.requirement.message}
+                    </p>
                   )}
                 </div>
               </div>
@@ -471,7 +509,7 @@ const StepThree = ({ setStep }: any) => {
                 <button
                   type="button"
                   className="primary-button flex-1 md:flex-none"
-                   onClick={handleSubmit((data) => onSubmit(data, "next"))}
+                  onClick={handleSubmit((data) => onSubmit(data, "next"))}
                 >
                   Next
                 </button>

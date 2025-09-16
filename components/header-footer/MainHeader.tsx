@@ -302,7 +302,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                         href={"/profile"}
                         className={`w-8 h-8 mx-auto rounded-full ${
                           isScrolled
-                            ? "bg-primary text-white"
+                            ? "bg-white text-primary"
                             : "bg-primary text-white"
                         } flex items-center justify-center text-xl font-semibold`}
                       >

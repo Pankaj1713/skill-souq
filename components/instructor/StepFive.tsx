@@ -89,6 +89,7 @@ const schema: yup.ObjectSchema<StepFiveForm> = yup
   .required();
 
 const StepFive = ({ setStep }: any) => {
+  const [activeId, setActiveId] = useState("film-and-edit");
   const [formReady, setFormReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
@@ -136,11 +137,12 @@ const StepFive = ({ setStep }: any) => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed.stepFourData?.sections) {
-        const sections = parsed.stepFourData.sections.map((s: any) => ({
+      const savedSections = parsed?.stepFourData?.sections;
+      if (Array.isArray(savedSections) && savedSections.length > 0) {
+        const sections = savedSections.map((s: any) => ({
           sectionTitle: s.sectionTitle || "",
           description: s.description || "",
-          parts: s.parts.map((p: any) => ({
+          parts: (s.parts || []).map((p: any) => ({
             title: p.title || "",
             description: p.description || "",
             videoUrl: p.videoUrl || "",
@@ -150,12 +152,38 @@ const StepFive = ({ setStep }: any) => {
           })),
         }));
         reset({ sections });
-        setDataLoaded(true);
-      } else {
-        setDataLoaded(true);
       }
+      setDataLoaded(true);
+    } else {
+      setDataLoaded(true);
     }
   }, [reset]);
+
+  // Ensure at least one section exists (first visit or if saved empty)
+  useEffect(() => {
+    if (!dataLoaded) return;
+    const current = watch("sections");
+    if (!Array.isArray(current) || current.length === 0) {
+      reset({
+        sections: [
+          {
+            sectionTitle: "",
+            description: "",
+            parts: [
+              {
+                title: "",
+                description: "",
+                videoUrl: "",
+                progreeField: 0,
+                thumbnail: "",
+                videoId: "",
+              },
+            ],
+          },
+        ],
+      });
+    }
+  }, [dataLoaded, reset, watch]);
 
   // Save to localStorage whenever form changes
   useEffect(() => {
@@ -379,9 +407,32 @@ const StepFive = ({ setStep }: any) => {
     setFormReady(true);
   }, []);
 
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "#film-and-edit, #syllabus"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const linkStyle = (id: string) =>
+    `block text-sm text-left font-bold transition-colors ${
+      activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
+    }`;
+
   // --- JSX ---
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-8">
       <div className="grid grid-cols-1 md:grid-cols-[25%_75%]">
         {/* Sidebar */}
         <div>
@@ -391,7 +442,7 @@ const StepFive = ({ setStep }: any) => {
             </h4>
             <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
               <button
-                className="text-sm text-[#0F431F] font-bold block text-left"
+                className={linkStyle("film-and-edit")}
                 onClick={() =>
                   document
                     .getElementById("film-and-edit")
@@ -401,7 +452,7 @@ const StepFive = ({ setStep }: any) => {
                 Film And Edit
               </button>
               <button
-                className="text-sm text-[#696E6A] block text-left"
+                className={linkStyle("syllabus")}
                 onClick={() =>
                   document
                     .getElementById("syllabus")

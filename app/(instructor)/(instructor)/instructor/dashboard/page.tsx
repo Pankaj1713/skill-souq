@@ -94,7 +94,7 @@ const page = () => {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 py-24 pb-12">
       <div className="bg-[#111111] p-6 rounded-[24px]">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-center">
           <div>
@@ -344,7 +344,7 @@ const page = () => {
       </div>
       {/* You might also like section start */}
       <div className="mt-12">
-        <div className="flex space-x-3 mb-4">
+        <div className="flex mb-4">
           <div className="flex-1">
             <h4 className="text-[24px] font-medium font-pepi">
               Hot-Selling Courses
@@ -359,7 +359,7 @@ const page = () => {
             </button>
           </div>
         </div>
-        <div className="pt-14">
+        <div className="pt-2">
           <MyCourseInstructor data={courseData} loading={loading} />
         </div>
       </div>

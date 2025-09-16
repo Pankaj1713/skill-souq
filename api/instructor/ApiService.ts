@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import axiosInstance from "../Instance";
-import { ADD_COUPON, CREATE_COURSE, CREATE_PODCAST, DELETE_COUPON, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_COURSES, GET_COURSE_DETAIL, GET_DASHBOARD, GET_PODCASTS, GET_SUB_CATEGORY_API, UPDATE_COURSE_DETAILS } from "./ApiEndPoint";
+import { ADD_COUPON, CREATE_COURSE, CREATE_PODCAST, DELETE_COUPON, DELETE_COURSE, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_COURSES, GET_COURSE_DETAIL, GET_DASHBOARD, GET_PODCASTS, GET_SUB_CATEGORY_API, UPDATE_COURSE_DETAILS, UPDATE_COUPON, GET_PODCAST_DETAIL, UPDATE_PODCAST_DETAILS, DELETE_PODCAST } from "./ApiEndPoint";
 
 export function getCategory() {
   return axiosInstance.get(GET_CATEGORY);
@@ -53,6 +53,10 @@ export async function deleteCoupon(id: string) {
   return axiosInstance.delete(`${DELETE_COUPON}?_id=${id}`);
 }
 
+export async function updateCoupon(data: any) {
+  return axiosInstance.put(UPDATE_COUPON, data);
+}
+
 export async function getCategoryApi() {
   return axiosInstance.get(GET_CATEGORY_API);
 }
@@ -81,6 +85,10 @@ export async function getCoursesDetail(id:string) {
   return axiosInstance.get(`${GET_COURSE_DETAIL}?_id=${id}`);
 }
 
+export async function getPodcastDetail(id:string) {
+  return axiosInstance.get(`${GET_PODCAST_DETAIL}?_id=${id}`);
+}
+
 export async function createPodcast(data: any) {
   return axiosInstance.post(CREATE_PODCAST, data);
 }
@@ -89,3 +97,18 @@ export async function updateCourseDetails(data: any) {
   return axiosInstance.put(UPDATE_COURSE_DETAILS, data);
 }
 
+export async function updatePodcastDetails(data: any) {
+  return axiosInstance.put(UPDATE_PODCAST_DETAILS, data);
+}
+
+export async function updateCourseActiveInactive(data: any) {
+  return axiosInstance.put(UPDATE_COURSE_DETAILS, data);
+}
+
+export async function deleteCourseApi(id: string) {
+  return axiosInstance.delete(`${DELETE_COURSE}?_id=${id}`);
+}
+
+export async function deletePodcastApi(id: string) {
+  return axiosInstance.delete(`${DELETE_PODCAST}?_id=${id}`);
+}

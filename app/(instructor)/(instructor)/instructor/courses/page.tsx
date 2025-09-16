@@ -43,7 +43,7 @@ const page = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 pt-12 pb-12">
       <div className="mt-12 mb-4">
         <h4 className="text-[24px] font-medium font-pepi text-[#111111]">
           My Courses

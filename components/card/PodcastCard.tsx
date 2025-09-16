@@ -13,7 +13,10 @@ interface Podcast {
 
 const PodcastCard = ({ podcast, link }: { podcast: Podcast; link: string }) => {
   return (
-    <Link className="rounded-xl overflow-hidden dark:bg-gray-900 w-[260px] md:w-[375px] snap-start shrink-0 test" href={link}>
+    <Link
+      className="rounded-xl overflow-hidden dark:bg-gray-900 w-[260px] md:w-[375px] snap-start shrink-0 test"
+      href={link}
+    >
       <div className="relative h-60 md:h-72 w-full">
         <img
           src={podcast?.thumbnail}

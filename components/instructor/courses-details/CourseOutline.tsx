@@ -41,6 +41,14 @@ export default function CourseOutline({ formData, setFormData }: any) {
   } | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const getPlainTextFromHtml = (html: string) => {
+    if (!html) return "";
+    const temp = typeof window !== "undefined" ? document.createElement("div") : null;
+    if (!temp) return html;
+    temp.innerHTML = html;
+    return (temp.textContent || temp.innerText || "").replace(/\n/g, " ").trim();
+  };
+
   const toggleSection = (index: number) => {
     setOpenSection(openSection === index ? null : index);
   };
@@ -114,6 +122,54 @@ export default function CourseOutline({ formData, setFormData }: any) {
   };
 
   const handleSave = async () => {
+    // Validation: ensure all required fields are present
+    if (!formData?.section || formData.section.length === 0) {
+      toast.error("At least one section is required.");
+      return;
+    }
+
+    for (let sIndex = 0; sIndex < formData.section.length; sIndex++) {
+      const section = formData.section[sIndex];
+      const sectionTitle = (section?.title || "").trim();
+      const sectionDescText = getPlainTextFromHtml(section?.description || "");
+
+      if (!sectionTitle) {
+        toast.error(`Section ${sIndex + 1} title is required.`);
+        return;
+      }
+
+      if (!sectionDescText) {
+        toast.error(`Section ${sIndex + 1} description is required.`);
+        return;
+      }
+
+      if (!section?.syllabus || section.syllabus.length === 0) {
+        toast.error(`Section ${sIndex + 1} must have at least one lecture.`);
+        return;
+      }
+
+      for (let lIndex = 0; lIndex < section.syllabus.length; lIndex++) {
+        const lecture = section.syllabus[lIndex];
+        const lectureTitle = (lecture?.title || "").trim();
+        const lectureDescText = getPlainTextFromHtml(lecture?.description || "");
+
+        if (!lectureTitle) {
+          toast.error(`Lecture ${lIndex + 1} title is required in section ${sIndex + 1}.`);
+          return;
+        }
+
+        if (!lectureDescText) {
+          toast.error(`Lecture ${lIndex + 1} description is required in section ${sIndex + 1}.`);
+          return;
+        }
+
+        if (!lecture?.videoUrl) {
+          toast.error(`Lecture ${lIndex + 1} video is required in section ${sIndex + 1}.`);
+          return;
+        }
+      }
+    }
+
     try {
       setSaving(true);
       await updateCourseOutline();
@@ -191,7 +247,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                       newSections[sIndex].title = e.target.value;
                       setFormData({ ...formData, section: newSections });
                     }}
-                    className="w-full border border-[#D6DCD8] rounded px-3 py-2 mb-3"
+                    className="w-full border border-[#D6DCD8] rounded px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {/* Section Description */}
                   <ReactQuill
@@ -359,7 +415,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                             e.target.value;
                           setFormData({ ...formData, section: newSections });
                         }}
-                        className="w-full border border-[#D6DCD8] rounded px-3 py-2 mb-3"
+                        className="w-full border border-[#D6DCD8] rounded px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                       <ReactQuill
                         theme="snow"

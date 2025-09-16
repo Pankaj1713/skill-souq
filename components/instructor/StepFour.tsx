@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import moment from "moment";
@@ -9,8 +9,8 @@ import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
 import { useForm, Controller } from "react-hook-form";
 import * as yup from "yup";
-import { yupResolver } from "@hookform/resolvers/yup";
 
+import { yupResolver } from "@hookform/resolvers/yup";
 import filledCircleIcon06 from "../../public/filled-circle-icon-06.svg";
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
 import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
@@ -24,7 +24,6 @@ import {
   updateCourseDetails,
   uploadWithProgress,
 } from "@/api/instructor/ApiService";
-import { stat } from "fs";
 import PromoVideo from "./PromoVideo";
 
 const STORAGE_KEY = "instructor-step-five";
@@ -34,13 +33,13 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 type StepFourForm = {
   courseImage: string;
   promoVideo: string;
-  promoVideoThumbnail: string;
+  promoVideoThumbnail?: string;
   courseTitle: string;
   courseDescription: string;
   language: string;
   level: string;
-  category: string;
-  subCategory: string;
+  // category: string;
+  // subCategory: string;
   currency: string;
   price: string;
   welcomeMessage: string;
@@ -53,7 +52,7 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
   .object({
     courseImage: yup.string().required("Course image is required"),
     promoVideo: yup.string().required("Promo video is required"),
-    promoVideoThumbnail: yup.string().required(),
+    promoVideoThumbnail: yup.string().optional(),
     courseTitle: yup.string().trim().required("Course title is required"),
     courseDescription: yup
       .string()
@@ -65,18 +64,22 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
       }),
     language: yup.string().trim().required("Language is required"),
     level: yup.string().trim().required("Level is required"),
-    category: yup.string().trim().required("Category is required"),
-    subCategory: yup.string().trim().required("Subcategory is required"),
+    // category: yup.string().trim().required("Category is required"),
+    // subCategory: yup.string().trim().required("Subcategory is required"),
     currency: yup.string().trim().required("Currency is required"),
     price: yup
       .string()
       .trim()
       .required("Price is required")
-      .test("is-positive-number", "Price must be a positive number", (value) => {
-        if (!value) return false;
-        const num = parseFloat(value);
-        return !isNaN(num) && num >= 0;
-      }),
+      .test(
+        "is-positive-number",
+        "Price must be a positive number",
+        (value) => {
+          if (!value) return false;
+          const num = parseFloat(value);
+          return !isNaN(num) && num >= 0;
+        }
+      ),
     welcomeMessage: yup.string().trim().required("Welcome message is required"),
     congratulationsMessage: yup
       .string()
@@ -86,24 +89,33 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
       .string()
       .trim()
       .required("Weekly study is required")
-      .test("is-positive-number", "Weekly study must be a positive number", (value) => {
-        if (!value) return false;
-        const num = parseFloat(value);
-        return !isNaN(num) && num > 0;
-      }),
+      .test(
+        "is-positive-number",
+        "Weekly study must be a positive number",
+        (value) => {
+          if (!value) return false;
+          const num = parseFloat(value);
+          return !isNaN(num) && num > 0;
+        }
+      ),
     courseDuration: yup
       .string()
       .trim()
       .required("Course duration is required")
-      .test("is-positive-number", "Course duration must be a positive number", (value) => {
-        if (!value) return false;
-        const num = parseFloat(value);
-        return !isNaN(num) && num > 0;
-      }),
+      .test(
+        "is-positive-number",
+        "Course duration must be a positive number",
+        (value) => {
+          if (!value) return false;
+          const num = parseFloat(value);
+          return !isNaN(num) && num > 0;
+        }
+      ),
   })
   .required();
 
 const StepFour = ({ setStep }: any) => {
+  const [activeId, setActiveId] = useState("course-landing-page");
   const [formReady, setFormReady] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const [videoProgress, setVideoProgress] = useState(false);
@@ -126,8 +138,8 @@ const StepFour = ({ setStep }: any) => {
       courseDescription: "",
       language: "",
       level: "",
-      category: "",
-      subCategory: "",
+      // category: "",
+      // subCategory: "",
       currency: "",
       price: "",
       welcomeMessage: "",
@@ -135,23 +147,6 @@ const StepFour = ({ setStep }: any) => {
       weeklyStudy: "",
       courseDuration: "",
     },
-  });
-  const [formData, setFormData] = useState({
-    courseImage: null,
-    promoVideo: null,
-    promoVideoThumbnail: null,
-    courseTitle: "",
-    courseDescription: "",
-    language: "",
-    level: "",
-    category: "",
-    subCategory: "",
-    currency: "",
-    price: "",
-    welcomeMessage: "",
-    congratulationsMessage: "",
-    weeklyStudy: "",
-    courseDuration: "",
   });
 
   // Load saved data on mount
@@ -187,14 +182,6 @@ const StepFour = ({ setStep }: any) => {
     });
     return () => subscription.unsubscribe();
   }, [watch]);
-
-  // Handlers
-  const handleChange = (field: any) => (e: any) => {
-    setValue(field, e.target.value, {
-      shouldDirty: true,
-      shouldValidate: true,
-    });
-  };
 
   const handleSaveAndGo = async (direction: "back" | "next") => {
     if (direction === "next") {
@@ -359,6 +346,31 @@ const StepFour = ({ setStep }: any) => {
     setFormReady(true);
   }, []);
 
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "#course-landing-page, #pricing, #course-messages"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      {
+        threshold: 0.4,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const linkStyle = (id: string) =>
+    `block text-sm text-left font-bold transition-colors ${
+      activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
+    }`;
+
   const handleBack = () => handleSaveAndGo("back");
   const handleNext = handleSubmit(() => handleSaveAndGo("next"));
 
@@ -374,7 +386,7 @@ const StepFour = ({ setStep }: any) => {
               </h4>
               <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
                 <button
-                  className="text-sm text-[#0F431F] font-bold block text-left"
+                  className={linkStyle("course-landing-page")}
                   onClick={() =>
                     document
                       .getElementById("course-landing-page")
@@ -383,8 +395,9 @@ const StepFour = ({ setStep }: any) => {
                 >
                   Course Landing Page
                 </button>
+
                 <button
-                  className="text-sm text-[#696E6A] block text-left"
+                  className={linkStyle("pricing")}
                   onClick={() =>
                     document
                       .getElementById("pricing")
@@ -393,8 +406,9 @@ const StepFour = ({ setStep }: any) => {
                 >
                   Pricing
                 </button>
+
                 <button
-                  className="text-sm text-[#696E6A] block text-left"
+                  className={linkStyle("course-messages")}
                   onClick={() =>
                     document
                       .getElementById("course-messages")
@@ -681,7 +695,7 @@ const StepFour = ({ setStep }: any) => {
                         </p>
                       )}
                     </div>
-                    <div className="relative">
+                    {/* <div className="relative">
                       <select
                         className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("category")}
@@ -710,8 +724,8 @@ const StepFour = ({ setStep }: any) => {
                           {errors.category.message as string}
                         </p>
                       )}
-                    </div>
-                    <div className="relative">
+                    </div> */}
+                    {/* <div className="relative">
                       <select
                         className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("subCategory")}
@@ -758,7 +772,7 @@ const StepFour = ({ setStep }: any) => {
                           {errors.subCategory.message as string}
                         </p>
                       )}
-                    </div>
+                    </div> */}
 
                     <div className="relative">
                       <input

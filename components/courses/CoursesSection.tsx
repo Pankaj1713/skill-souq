@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-import CourseCard from "../card/CourseCard";
 import {
   Pagination,
   PaginationContent,
@@ -183,7 +182,6 @@ export default function CourseSectionDetail({
                     ))
                   : courseData?.map((course: any) => (
                       <CourseCardPage
-                        type="courses"
                         key={course._id}
                         course={course}
                         link={`/course/${course._id}`}

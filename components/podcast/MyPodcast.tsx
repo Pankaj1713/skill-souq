@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
-import PodcastCard from "../card/PodcastCard";
+import PodcastCardPage from "../card/PodcastCardPage";
 
 const MyPodcast = ({ data, loading }: any) => {
   return (
@@ -12,7 +12,7 @@ const MyPodcast = ({ data, loading }: any) => {
         {loading
           ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
           : data?.map((course: any) => (
-              <PodcastCard
+              <PodcastCardPage
                 podcast={course}
                 key={course._id}
                 link={`/instructor/podcast/${course._id}`}

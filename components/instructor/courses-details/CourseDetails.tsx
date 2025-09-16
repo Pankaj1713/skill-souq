@@ -12,6 +12,14 @@ const CourseDetails = ({ formData, setFormData }: any) => {
   const [isDescriptionEditing, setIsDescriptionEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
+  const getPlainTextFromHtml = (html: string) => {
+    if (!html) return "";
+    const temp = typeof window !== "undefined" ? document.createElement("div") : null;
+    if (!temp) return html;
+    temp.innerHTML = html;
+    return (temp.textContent || temp.innerText || "").replace(/\n/g, " ").trim();
+  };
+
   // ✅ API call function
   const saveCourseDetails = async () => {
     try {
@@ -25,10 +33,18 @@ const CourseDetails = ({ formData, setFormData }: any) => {
 
   // ✅ Unified Save function
   const handleSave = async () => {
-    const dataToSave = {
-      title: formData.title,
-      description: formData.description,
-    };
+    const trimmedTitle = (formData?.title || "").trim();
+    const descriptionText = getPlainTextFromHtml(formData?.description || "");
+
+    if (!trimmedTitle) {
+      toast.error("Course title is required.");
+      return;
+    }
+
+    if (!descriptionText) {
+      toast.error("Course description is required.");
+      return;
+    }
 
     try {
       setIsSaving(true);
@@ -76,7 +92,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
               onChange={(e) =>
                 setFormData((prev: any) => ({ ...prev, title: e.target.value }))
               }
-              className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]"
+              className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-gray-300 rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
             />
             <div className="mt-3">
               <button

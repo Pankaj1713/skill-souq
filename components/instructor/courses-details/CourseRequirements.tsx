@@ -11,6 +11,14 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
+  const getPlainTextFromHtml = (html: string) => {
+    if (!html) return "";
+    const temp = typeof window !== "undefined" ? document.createElement("div") : null;
+    if (!temp) return html;
+    temp.innerHTML = html;
+    return (temp.textContent || temp.innerText || "").replace(/\n/g, " ").trim();
+  };
+
   const saveCourseDetails = async () => {
     try {
       const response = await updateCourseDetails(formData);
@@ -22,6 +30,11 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
   };
 
   const handleSave = async () => {
+    const requiredSkillsText = getPlainTextFromHtml(formData?.requiredSkills || "");
+    if (!requiredSkillsText) {
+      toast.error("Requirements are required.");
+      return;
+    }
     try {
       setIsSaving(true);
       await saveCourseDetails();

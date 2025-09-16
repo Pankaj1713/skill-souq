@@ -108,11 +108,9 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white px-4 ${
+      className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white ${
         isScrolled
-          ? token && pathname === "/"
-            ? "bg-primary dark:bg-gray-900/80 backdrop-blur-md"
-            : "bg-white/80"
+          ? "bg-primary dark:bg-gray-900/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -124,8 +122,19 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
               className="flex items-center gap-1 text-xl font-medium font-circular"
             >
               {" "}
-              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
-              <span className="font-circular font-bold">SkillSouq</span>
+              <Image
+                src={isScrolled ? "/logo-white.svg" : "/logo.svg"}
+                alt="Logo"
+                width={20}
+                height={20}
+              />
+              <span
+                className={`font-circular font-bold ${
+                  isScrolled ? "text-white" : "text-black"
+                }`}
+              >
+                SkillSouq
+              </span>
             </Link>
           </div>
 
@@ -143,55 +152,63 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
           </div> */}
 
           <div className="hidden md:flex items-center gap-6">
-            <nav className="flex items-center gap-6 font-medium">
+            <nav className="flex items-center gap-6 font-medium text-white">
               <Link
                 href="/instructor/courses"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                      ${
-                        pathname === "/instructor/courses"
-                          ? "text-primary bg-primary/10"
-                          : "text-gray-700"
-                      }
-                      hover:text-white hover:bg-primary hover:rounded-md`}
+                className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                    ${
+                      pathname === "/instructor/courses"
+                        ? isScrolled
+                          ? "text-white bg-[#0C3B1B]"
+                          : "text-primary bg-primary/10"
+                        : isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
               >
                 Courses
               </Link>
 
               <Link
                 href="/instructor/podcasts"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                        ${
-                          pathname === "/instructor/podcasts"
-                            ? "text-primary bg-primary/10"
-                            : "text-gray-700"
-                        }
-                        hover:text-white hover:bg-primary hover:rounded-md`}
+                className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                    ${
+                      pathname === "/instructor/podcasts"
+                        ? isScrolled
+                          ? "text-white bg-[#0C3B1B]"
+                          : "text-primary bg-primary/10"
+                        : isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
               >
                 Podcasts
               </Link>
 
               <Link
                 href="/instructor/earnings"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                        ${
-                          pathname === "/instructor/earnings"
-                            ? "text-primary bg-primary/10"
-                            : "text-gray-700"
-                        }
-                        hover:text-white hover:bg-primary hover:rounded-md`}
+                className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                    ${
+                      pathname === "/instructor/earnings"
+                        ? isScrolled
+                          ? "text-white bg-[#0C3B1B]"
+                          : "text-primary bg-primary/10"
+                        : isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
               >
                 Earnings
               </Link>
 
               <Link
                 href="/"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md transition-all duration-200
-                        ${
-                          pathname === "/"
-                            ? "text-primary bg-primary/10"
-                            : "text-gray-700"
-                        }
-                        hover:text-white hover:bg-primary hover:rounded-md`}
+                className={`flex items-center gap-1 px-4 py-3 rounded-md transition-all duration-200
+                  hover:text-white hover:bg-primary hover:rounded-md ${
+                    isScrolled
+                      ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                      : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                  }`}
               >
                 Switch to Learner
               </Link>
@@ -225,7 +242,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                   <div
                     className={`w-8 h-8 mx-auto rounded-full ${
                       isScrolled
-                        ? "bg-primary text-white"
+                        ? "bg-white text-primary"
                         : "bg-primary text-white"
                     } flex items-center justify-center text-xl font-semibold`}
                   >

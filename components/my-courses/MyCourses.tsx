@@ -1,27 +1,21 @@
 import React from "react";
 import Image from "next/image";
 
-import CourseCard from "../card/CourseCard";
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 import CourseCardPage from "../card/CourseCardPage";
 
-const MyCourses = ({ data, loading, type }: any) => {
+const MyCourses = ({ data, loading }: any) => {
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {loading
           ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
           : data?.map((course: any) => (
               <CourseCardPage
                 course={course}
                 key={course._id}
-                link={
-                  type == "draft"
-                    ? "/create-course?type=draft"
-                    : `/instructor/course/${course._id}`
-                }
-                type={type}
+                link={`/instructor/course/${course._id}`}
               />
             ))}
       </div>
