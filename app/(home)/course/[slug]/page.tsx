@@ -14,13 +14,15 @@ const page = async ({ params }: any) => {
   };
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/home/detail?_id=${courseId}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/home/detail/${courseId}`,
     {
       cache: "no-store",
       headers,
     }
   );
   const data = await response.json();
+
+  console.log(data);
 
   return (
     <div>

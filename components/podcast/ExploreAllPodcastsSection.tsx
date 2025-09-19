@@ -180,7 +180,7 @@ export default function ExploreAllPodcastsSection({
                       <CardLoader key={course} />
                     ))
                   : courseData?.map((podcast: any) => (
-                      <PodcastCardPage key={podcast._id} podcast={podcast} link={`/podcast/${podcast._id}`} />
+                      <PodcastCardPage key={podcast._id} podcast={podcast} link={`/podcast/${podcast.slug}`} />
                     ))}
               </div>
             </div>

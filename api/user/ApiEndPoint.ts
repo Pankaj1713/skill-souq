@@ -10,7 +10,7 @@ export const ADD_TO_CART = "user/addToCart";
 
 export const REMOVE_FROM_CART = "user/removeFromCart";
 
-export const GET_CART = "user/listCart";
+export const GET_CART = "/user/checkoutCart";
 
 export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
 
@@ -33,3 +33,9 @@ export const MARK_LECTURE_COMPLETE = "home/markLectureComplete";
 export const SUBMIT_ASSESSMENT = "home/submitAssessment";
 
 export const GET_WISHLIST = "home/wishlist";
+
+export const SYNC_CART = "user/syncCart";
+
+export const GET_MY_LOCAL_CART = "user/getCart";
+
+export const LIKE_UNLIKE_COURSE_VIDEO = "home/likeUnlikeSyllabus";

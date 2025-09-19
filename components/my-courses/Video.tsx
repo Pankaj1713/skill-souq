@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
+// @ts-ignore - plyr ships CJS/UMD; TS typings flag no default export in our setup
 import Plyr from "plyr";
 import "plyr/dist/plyr.css";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -12,6 +13,8 @@ import Image from "next/image";
 import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import downloadIcon from "../../public/download-icon.svg";
+import { LikeIconGreen } from "@/app/assets/svg";
+import { likeUnlikeCourseVideoApi } from "@/api/user/ApiService";
 
 const Video = ({
   data,
@@ -20,11 +23,14 @@ const Video = ({
   courseId,
   currentTime,
   setCurrentTime,
+  onBack,
+  setCourseData
 }: any) => {
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<any>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const [isReady, setIsReady] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -38,11 +44,11 @@ const Video = ({
 
   useEffect(() => {
     setVideoData(data);
-    setVideoShowing(true);
   }, [data]);
 
   const callApi = (time: number) => {
-    const isComplete = videoData.duration - time <= 5 ? true : false;
+    const isComplete =
+      videoData?.isCompleted === true || videoData.duration - time <= 5;
     const token: any = localStorage.getItem("auth-token");
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/home/markLectureComplete`, {
       method: "PUT",
@@ -73,8 +79,11 @@ const Video = ({
       const current = Math.floor(video.currentTime);
       setCurrentTime(current);
 
-      // Periodic API call
+      // Only call in the final 5 seconds window
+      const remainingSeconds = Math.ceil((videoData?.duration || 0) - current);
       if (
+        remainingSeconds <= 5 &&
+        remainingSeconds >= 0 &&
         current > 0 &&
         current % interval === 0 &&
         lastSavedTime !== current
@@ -124,6 +133,7 @@ const Video = ({
   useEffect(() => {
     if (!videoUrl || typeof window === "undefined") return;
     setVideoShowing(true);
+    setIsReady(false);
     const video = videoRef.current;
     if (!video) return;
 
@@ -151,6 +161,7 @@ const Video = ({
         "fullscreen",
       ],
       seekTime: 10,
+      clickToPlay: true,
     };
 
     const updateQuality = (newQuality: number) => {
@@ -186,7 +197,7 @@ const Video = ({
         playerRef.current = new Plyr(video, defaultOptions);
 
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
-        video.addEventListener("loadedmetadata", () => {
+        const onLoadedMetadata = () => {
           const startTime = videoData?.coveredDuration || 0;
           if (startTime > 0 && startTime < video.duration) {
             video.currentTime = startTime;
@@ -194,6 +205,16 @@ const Video = ({
           playerRef.current.play().catch((err: any) => {
             console.warn("Autoplay failed:", err);
           });
+        };
+
+        const onCanPlay = () => setIsReady(true);
+
+        video.addEventListener("loadedmetadata", onLoadedMetadata);
+        video.addEventListener("canplay", onCanPlay, { once: true });
+
+        // Cleanup for these listeners on instance teardown
+        playerRef.current?.on?.("destroyed", () => {
+          video.removeEventListener("loadedmetadata", onLoadedMetadata);
         });
       });
 
@@ -225,6 +246,8 @@ const Video = ({
       playerRef.current.play().catch((err: any) => {
         console.warn("Autoplay failed:", err);
       });
+      const onCanPlay = () => setIsReady(true);
+      video.addEventListener("canplay", onCanPlay, { once: true });
     }
 
     return () => {
@@ -232,13 +255,72 @@ const Video = ({
       playerRef.current = null;
       hlsRef.current?.destroy();
       hlsRef.current = null;
+      setIsReady(false);
     };
   }, [videoUrl, movie, data, setVideoShowing]);
 
+  const likeUnlikeCourseVideo = async () => {
+    try {
+      await likeUnlikeCourseVideoApi({
+        courseId,
+        sectionId: videoData?.sectionId,
+        syllabusId: videoData?.syllabusId,
+      });
+      setCourseData((prev: any) => {
+        const targetSectionIndex = videoData?.sectionIndex;
+        const targetVideoIndex = videoData?.videoIndex;
+        const updatedSections = prev.section.map((sec: any, sIdx: number) => {
+          if (sIdx === targetSectionIndex) {
+            const updatedSyllabus = sec.syllabus.map((vid: any, vIdx: number) => {
+              if (vIdx === targetVideoIndex) {
+                const currentLiked = !!vid.isLiked;
+                const nextIsLiked = !currentLiked;
+                const nextLikesCount =
+                  typeof vid.likesCount === "number"
+                    ? vid.likesCount + (currentLiked ? -1 : 1)
+                    : vid.likesCount;
+                return { ...vid, isLiked: nextIsLiked, likesCount: nextLikesCount };
+              }
+              return vid;
+            });
+            return { ...sec, syllabus: updatedSyllabus };
+          }
+          return sec;
+        });
+        return { ...prev, section: updatedSections };
+      });
+      setVideoData((prev: any) => ({
+        ...prev,
+        isLiked: !prev?.isLiked,
+        likesCount: typeof prev?.likesCount === "number"
+          ? prev.likesCount + (prev.isLiked ? -1 : 1)
+          : prev?.likesCount,
+      }));
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   return (
     <div>
-      {/* Top Navigation */}
-      <div className="flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
+      {/* Mobile compact header */}
+      <div className="sm:hidden sticky top-0 z-20 bg-white border-b border-[#D6DCD8] -mx-1 px-1 py-3 flex items-center gap-3">
+        <button
+          onClick={() =>
+            typeof onBack === "function" ? onBack() : router.back()
+          }
+          className="text-[#0F431F] flex items-center gap-2"
+        >
+          <FaArrowLeft size={18} />
+          <span className="font-medium">Back</span>
+        </button>
+        <div className="ml-auto text-sm text-[#111111] font-medium truncate max-w-[60%]">
+          {videoData?.title}
+        </div>
+      </div>
+
+      {/* Top Navigation (desktop/tablet) */}
+      <div className="hidden sm:flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
         <div>
           <div className="flex gap-2 text-sm text-[#696E6A]">
             <div className="text-[#0F431F] underline">
@@ -281,63 +363,102 @@ const Video = ({
 
       {/* Video Player */}
       {videoShowing && (
-        <div className="relative w-full !h-[400px]">
+        <div className="relative w-full h-[215px] md:h-[400px] overflow-hidden rounded-lg bg-black mt-8">
           <motion.div
-            className="relative bg-black"
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="relative bg-black overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
           >
             <button
-              onClick={() => router.back()}
+              onClick={() =>
+                typeof onBack === "function" ? onBack() : router.back()
+              }
               className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
             >
               <FaArrowLeft size={24} />
             </button>
 
-            <div className="inset-0 bg-black w-full !h-[400px]">
+            <div className="inset-0 bg-black w-full h-[400px]">
               <video
-                key={videoUrl} // 🔑 Remounts video element on URL change
+                key={videoUrl}
                 ref={videoRef}
                 controls
                 crossOrigin="anonymous"
                 preload="metadata"
                 playsInline
-                className="w-full h-full object-cover"
+                className={`block w-full h-full object-contain transition-opacity duration-200 ${
+                  isReady ? "opacity-100" : "opacity-0"
+                }`}
+                style={{
+                  WebkitBackfaceVisibility: "hidden",
+                  backfaceVisibility: "hidden",
+                  WebkitTransform: "translateZ(0)",
+                  transform: "translateZ(0)",
+                  objectFit: "contain",
+                  objectPosition: "center center",
+                }}
+                onClick={() => {
+                  const video = videoRef.current;
+                  if (!video) return;
+                  if (
+                    playerRef.current &&
+                    typeof playerRef.current.togglePlay === "function"
+                  ) {
+                    try {
+                      playerRef.current.togglePlay();
+                    } catch {
+                      if (video.paused) video.play();
+                      else video.pause();
+                    }
+                  } else {
+                    if (video.paused) video.play();
+                    else video.pause();
+                  }
+                }}
                 autoPlay
                 poster={poster}
               />
+              {!isReady && <div className="absolute inset-0 bg-black" />}
             </div>
           </motion.div>
         </div>
       )}
 
       {/* Action Buttons */}
-      <div className="flex justify-between mt-4">
+      <div className="flex justify-between mt-4 px-1 sm:px-0">
         <div className="flex gap-6 items-center">
           <a className="flex gap-2 items-center" href="javascript://">
-            <Image src={likeIcon} alt="Like Icon" />
+            {videoData?.isLiked ? (
+              <span onClick={() => likeUnlikeCourseVideo()}>{LikeIconGreen}</span>
+            ) : (
+              <Image
+                src={likeIcon}
+                alt="Like Icon"
+                onClick={() => likeUnlikeCourseVideo()}
+              />
+            )}
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
               Like
             </span>
           </a>
-          <a className="flex gap-2 items-center" href="javascript://">
+          {/* <a className="flex gap-2 items-center" href="javascript://">
             <Image src={shareIcon} alt="Share Icon" />
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
               Share
             </span>
-          </a>
+          </a> */}
         </div>
 
-        <div className="flex items-center space-x-6">
+        {/* <div className="flex items-center space-x-6">
           <a href="javascript://" className="flex items-center gap-2">
             <Image src={downloadIcon} alt="download Icon" />
             <span className="text-sm hidden sm:block text-[#111111] underline hover:text-[#0F431F] transition-colors">
               Download
             </span>
           </a>
-        </div>
+        </div> */}
       </div>
 
       {/* Description */}

@@ -770,3 +770,63 @@
   padding:0 8px !important;
 }
 }
+
+/* Mobile: keep controls at bottom; put progress as full-width first row */
+@media (max-width: 767px) {
+  .plyr--video.plyr--full-ui .plyr__controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px 6px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Ensure progress is first and full-width */
+  .plyr--video.plyr--full-ui .plyr__controls > .plyr__progress,
+  .plyr--video.plyr--full-ui .plyr__controls .plyr__progress {
+    order: -1 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Leave other controls unchanged */
+
+  .plyr--video .plyr__progress input[type="range"] {
+    --plyr-range-track-height: 6px;
+    --plyr-range-thumb-height: 12px;
+  }
+
+  .plyr--video.plyr--full-ui .plyr__controls .plyr__volume {
+    flex: 0 0 auto !important;
+    width: 75px !important;
+    max-width: 75px !important;
+    order: 1 !important;
+  }
+
+  /* Keep settings and fullscreen on the same line with volume */
+  .plyr--video.plyr--full-ui .plyr__controls .plyr__menu,
+  .plyr--video.plyr--full-ui .plyr__controls [data-plyr="fullscreen"] {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    min-width: 20px !important;
+  }
+
+  /* Keep default spacing; no global justify-content change */
+}
+
+/* Mobile: shrink all control buttons */
+@media (max-width: 767px) {
+  .plyr--video.plyr--full-ui .plyr__controls .plyr__control {
+    padding: 4px !important;
+    min-width: 14px !important;
+    min-height: 20px !important;
+    border-radius: 4px !important;
+  }
+
+  .plyr--video.plyr--full-ui .plyr__controls .plyr__control svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}

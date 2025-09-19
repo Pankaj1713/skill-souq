@@ -12,12 +12,15 @@ import {
 } from "@/api/user/ApiService";
 import { WishlistWithoutBg } from "@/app/assets/svg";
 import { WishlistWithBg } from "@/app/assets/svg";
+import { useLocalGetItem, useLocalSetItem } from "@/lib/localStorage";
 
 const HeroSection = ({ data, token }: any) => {
   const router = useRouter();
   const [buyLoading, setBuyLoading] = useState(false);
   const [addCartLoading, setAddCartLoading] = useState(false);
   const [isWishlist, setIsWishlist] = useState(data?.isWishlisted);
+  const setLocalItem = useLocalSetItem();
+  const getLocalItem = useLocalGetItem();
 
   const cartHandler = async () => {
     if (token) {
@@ -31,7 +34,26 @@ const HeroSection = ({ data, token }: any) => {
         setAddCartLoading(false);
       }
     } else {
-      toast.error("Please login to add course to cart");
+      // Guest flow: persist to localStorage
+      setAddCartLoading(true);
+      try {
+        const existingCart = getLocalItem<any[]>("guest_cart") || [];
+        const alreadyInCart = existingCart.some((item) => item?.id === data?._id);
+        const coursePayload = {
+          id: data?._id,
+        };
+        const updatedCart = alreadyInCart
+          ? existingCart
+          : [...existingCart, coursePayload];
+        setLocalItem("guest_cart", updatedCart);
+        toast.success(
+          alreadyInCart
+            ? "Course already in cart"
+            : "Course added to cart"
+        );
+      } finally {
+        setAddCartLoading(false);
+      }
     }
   };
 
@@ -42,10 +64,25 @@ const HeroSection = ({ data, token }: any) => {
         const response = await addToCart(data?._id);
         router.push(`/cart/${data?._id}`);
       } catch (error: any) {
-        router.push(`/cart/${data?._id}`);
+        toast.error(error?.response?.data?.message || "Something went wrong");
+        setBuyLoading(false);
       }
     } else {
-      toast.error("Please login to add course to cart");
+      // Guest flow: save both single-buy and cart in localStorage
+      setBuyLoading(true);
+      try {
+        const coursePayload = {
+          id: data?._id,
+        };
+        const existingCart = getLocalItem<any[]>("guest_cart") || [];
+        const updatedCart = existingCart.some((i) => i?.id === data?._id)
+          ? existingCart
+          : [...existingCart, coursePayload];
+        setLocalItem("guest_cart", updatedCart);
+        router.push(`/cart/${data?._id}`);
+      } finally {
+        setBuyLoading(false);
+      }
     }
   };
 
@@ -109,7 +146,7 @@ const HeroSection = ({ data, token }: any) => {
                 )}
                 {!data?.isTaken && data?.price == 0 && (
                   <Button
-                    className="bg-primary text-primary hover:bg-[#A2D25F] px-4 md:px-8 w-40"
+                    className="bg-primary text-white hover:bg-[#A2D25F] px-4 md:px-8 w-40"
                     variant="primary"
                     size="lg"
                     onClick={() => cartHandler()}

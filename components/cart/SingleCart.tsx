@@ -12,6 +12,7 @@ import {
   checkoutCartSingleCourse,
   getCartData,
   getCheckoutApi,
+  getMyLocalCart,
   removeFromCart,
 } from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
@@ -25,15 +26,30 @@ const SingleCart = ({ data, courseId }: any) => {
   const [couponCode, setCouponCode] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const availableCoins = data.coinsValue;
-  const payable = data.payable;
+  const availableCoins = data?.coinsValue;
+  const payable = data?.payable;
 
   const removeHandler = async (id: string) => {
     try {
       setCartLoading(true);
-      const response = await removeFromCart(id);
-      toast.success("Course removed from cart successfully!");
-      cartHandler();
+      const hasWindow = typeof window !== "undefined";
+      const token = hasWindow ? localStorage.getItem("auth-token") : null;
+
+      if (token) {
+        await removeFromCart(id);
+        toast.success("Course removed from cart successfully!");
+        await cartHandler();
+      } else {
+        // Guest: remove from local guest_cart and refresh
+        const rawGuest = hasWindow ? localStorage.getItem("guest_cart") : null;
+        const parsedGuest = rawGuest ? JSON.parse(rawGuest) : [];
+        const updated = Array.isArray(parsedGuest)
+          ? parsedGuest.filter((item: any) => item?.id !== id)
+          : [];
+        localStorage.setItem("guest_cart", JSON.stringify(updated));
+        toast.success("Course removed from cart successfully!");
+        await cartHandler();
+      }
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Something went wrong");
       setCartLoading(false);
@@ -43,11 +59,31 @@ const SingleCart = ({ data, courseId }: any) => {
   const cartHandler = async () => {
     try {
       setCartLoading(true);
-      const response = await getCheckoutApi({
-        coins: coinsToUse,
-        couponCode: couponCode,
-      });
-      setCartData(response.data.data);
+      const hasWindow = typeof window !== "undefined";
+      const token = hasWindow ? localStorage.getItem("auth-token") : null;
+
+      if (token) {
+        const response = await getCheckoutApi({
+          coins: coinsToUse,
+          couponCode: couponCode,
+          courseId: courseId,
+        });
+        setCartData(response.data.data);
+      } else {
+        const rawGuest = hasWindow ? localStorage.getItem("guest_cart") : null;
+        const parsedGuest = rawGuest ? JSON.parse(rawGuest) : [];
+        const courseIds: string[] = Array.isArray(parsedGuest)
+          ? parsedGuest
+              .map((item: any) => item?.id)
+              .filter((cid: any) => typeof cid === "string")
+          : [];
+        if (courseIds.length > 0) {
+          const res = await getMyLocalCart(courseIds, couponCode || undefined);
+          setCartData({ items: res?.data?.data });
+        } else {
+          setCartData({ items: [] });
+        }
+      }
     } catch (error: any) {
       console.error(error);
     } finally {
@@ -91,12 +127,37 @@ const SingleCart = ({ data, courseId }: any) => {
 
   const handleDiscount = async () => {
     try {
-      const response = await getCheckoutApi({
-        coins: coinsToUse,
-        couponCode: couponCode,
-        courseId: courseId,
-      });
-      setCartData(response.data.data);
+      const hasWindow = typeof window !== "undefined";
+      const token = hasWindow ? localStorage.getItem("auth-token") : null;
+
+      if (token) {
+        const response = await getCheckoutApi({
+          coins: coinsToUse,
+          couponCode: couponCode,
+          courseId: courseId,
+        });
+        setCartData(response.data.data);
+      } else {
+        // Guest: validate coupon using local cart endpoint
+        const rawGuest = hasWindow ? localStorage.getItem("guest_cart") : null;
+        const parsedGuest = rawGuest ? JSON.parse(rawGuest) : [];
+        const courseIds: string[] = Array.isArray(parsedGuest)
+          ? parsedGuest
+              .map((item: any) => item?.id)
+              .filter((cid: any) => typeof cid === "string")
+          : [];
+
+        if (courseIds.length > 0) {
+          const res = await getMyLocalCart(
+            courseIds,
+            couponCode || undefined,
+            token || undefined
+          );
+          setCartData( res?.data?.data ?? null);
+        } else {
+          setCartData({ items: [] });
+        }
+      }
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Something went wrong");
     }
@@ -116,21 +177,21 @@ const SingleCart = ({ data, courseId }: any) => {
   };
 
   return (
-    <div className="px-12 my-24 w-full">
+    <div className="my-24  container mx-auto px-4 md:px-6 xl:px-0">
       <h1 className="capitalize text-2xl font-semibold mb-6">Shopping Cart</h1>
 
       {cartData.items?.length > 0 && (
-        <div className="grid grid-cols-[3fr_1fr] gap-8">
+        <div className="flex flex-col lg:flex-row gap-8">
           {/* Cart Items */}
-          <div className="space-y-4">
+          <div className="flex-1 space-y-4">
             {cartLoading
               ? Array.from({
                   length:
                     cartData.items.length == 1 ? 1 : cartData.items.length - 1,
                 }).map((_, i) => <CartLoader key={i} />)
-              : cartData.items.map((item: any) => (
+              : cartData.items.map((item: any,index:any) => (
                   <div
-                    key={item._id}
+                    key={index}
                     className="flex gap-4 border rounded-lg items-start"
                   >
                     <img
@@ -155,12 +216,12 @@ const SingleCart = ({ data, courseId }: any) => {
                         >
                           Remove
                         </button>
-                        <button
+                        {(typeof window !== "undefined" && localStorage.getItem("auth-token")) && <button
                           className="text-primary underline"
                           onClick={() => wishlistHandler(item.course._id)}
                         >
                           Add to wishlist
-                        </button>
+                        </button>}
                       </div>
                     </div>
                   </div>
@@ -172,7 +233,7 @@ const SingleCart = ({ data, courseId }: any) => {
             {/* Total Section */}
             <p className="text-sm mb-2">Total</p>
             <p className="text-2xl font-semibold mb-4">
-              Rs {data?.total.toLocaleString()}
+              Rs {data?.total?.toLocaleString()}
             </p>
 
             {/* Coins Checkbox */}
@@ -181,6 +242,7 @@ const SingleCart = ({ data, courseId }: any) => {
                 type="checkbox"
                 className="accent-white mt-1"
                 checked={useCoins}
+                disabled={typeof window !== "undefined" && !localStorage.getItem("auth-token")}
                 onChange={async () => {
                   const newValue = !useCoins;
                   setUseCoins(newValue);
@@ -206,12 +268,16 @@ const SingleCart = ({ data, courseId }: any) => {
             {/* Coin Input */}
             <input
               type="number"
-              disabled={!useCoins}
+              disabled={
+                !useCoins || (typeof window !== "undefined" && !localStorage.getItem("auth-token"))
+              }
               value={coinsToUse ?? ""}
               onChange={handleCoinInput}
               placeholder="Enter coins"
               className={`w-full px-4 py-2 mb-4 rounded-md bg-green-800 text-white placeholder:text-green-200 outline-none ${
-                !useCoins ? "opacity-50 cursor-not-allowed" : ""
+                !useCoins || (typeof window !== "undefined" && !localStorage.getItem("auth-token"))
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
               }`}
             />
 

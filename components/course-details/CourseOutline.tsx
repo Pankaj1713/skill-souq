@@ -55,7 +55,7 @@ export default function CourseOutline({ data }: any) {
     };
   }, [data]);
 
-  const totalSeconds = data.section
+  const totalSeconds = data?.section
     .flatMap((sec: any) => sec.syllabus) // get all videos
     .reduce((sum: any, video: any) => sum + video.duration, 0);
 

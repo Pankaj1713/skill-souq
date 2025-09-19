@@ -184,7 +184,7 @@ export default function CourseSectionDetail({
                       <CourseCardPage
                         key={course._id}
                         course={course}
-                        link={`/course/${course._id}`}
+                        link={`/course/${course.slug}`}
                       />
                     ))}
               </div>

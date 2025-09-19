@@ -42,6 +42,11 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
   }, []);
 
   const handleFollow = async () => {
+    const token = localStorage.getItem("auth-token");
+    if (!token) {
+      toast.error("Please login to follow this profile");
+      return;
+    }
     setFollowLoading(true);
     try {
       const response = await followUser(instuctorData?._id);
@@ -130,11 +135,11 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
           )}
           <div className="border-b border-[#e5e5e5] mt-4"></div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm text-paragraph">
-            <div>
+            {/* <div>
               Company
               <br />
               {instuctorData?.company ? instuctorData?.company : "-"}
-            </div>
+            </div> */}
             <div>
               No of Courses
               <br />

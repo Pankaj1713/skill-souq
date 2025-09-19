@@ -14,10 +14,13 @@ import {
   GET_MY_COURSES,
   GET_PODCAST_BY_ID,
   GET_WISHLIST,
+  SYNC_CART,
   MARK_LECTURE_COMPLETE,
   REMOVE_FROM_CART,
   REMOVE_FROM_WISHLIST,
   SUBMIT_ASSESSMENT,
+  GET_MY_LOCAL_CART,
+  LIKE_UNLIKE_COURSE_VIDEO,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -67,6 +70,21 @@ export function removeFromCart(id: any) {
 
 export function getCartData() {
   return axiosInstance.get(GET_CART);
+}
+
+export function syncCart(courseIds: string[]) {
+  return axiosInstance.post(SYNC_CART, { courseIds });
+}
+
+export function getMyLocalCart(
+  courseIds: string[],
+  couponCode?: string,
+  token?: string
+) {
+  const body: any = { courseIds };
+  if (couponCode) body.couponCode = couponCode;
+  if (token) body.token = token;
+  return axiosInstance.post(GET_MY_LOCAL_CART, body);
 }
 
 export function getInstructorDeetails(id: any) {
@@ -124,4 +142,8 @@ export function getWishList() {
 
 export function submitAssessment(payload: any) {
   return axiosInstance.put(SUBMIT_ASSESSMENT, payload);
+}
+
+export function likeUnlikeCourseVideoApi(payload: any) {
+  return axiosInstance.put(LIKE_UNLIKE_COURSE_VIDEO, payload);
 }

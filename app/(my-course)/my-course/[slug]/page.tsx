@@ -14,7 +14,7 @@ const page = async ({ params }: any) => {
   };
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/home/detail?_id=${courseId}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/home/detail/{slug}?_id=${courseId}`,
     {
       cache: "no-store",
       headers,

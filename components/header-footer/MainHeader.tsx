@@ -251,10 +251,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     <MdOutlineDarkMode size={22} title="Dark mode" />
                   )}
                 </button> */}
-
-                {
                   <Link
-                    href={token ? "/cart" : "/login"}
+                    href={"/cart"}
                     className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
                     ${
                       pathname === "/cart"
@@ -270,7 +268,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   >
                     {hover || isScrolled ? CartWhite : Cart}
                   </Link>
-                }
                 {/* <div
                   className="relative cursor-pointer"
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
@@ -315,7 +312,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             </div>
 
             <div className="md:hidden flex gap-4">
-              <Link href={token ? "/cart" : "/login"}>{Cart}</Link>
+              <Link href={"/cart"}>{Cart}</Link>
               <button
                 className="text-black font-bold focus:outline-none"
                 onClick={toggleSidebar}
