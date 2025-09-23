@@ -39,3 +39,9 @@ export const SYNC_CART = "user/syncCart";
 export const GET_MY_LOCAL_CART = "user/getCart";
 
 export const LIKE_UNLIKE_COURSE_VIDEO = "home/likeUnlikeSyllabus";
+
+export const GET_COMMENTS = "home/getComments";
+
+export const ADD_COMMENT = "home/addComment";
+ 
+export const SAVE_PODCAST_PROGRESS = "home/view";

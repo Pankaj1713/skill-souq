@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { FaWallet } from "react-icons/fa";
 import { toast } from "sonner";
 import Image from "next/image";
@@ -22,11 +22,12 @@ const SingleCart = ({ data, courseId }: any) => {
   const [cartLoading, setCartLoading] = useState(false);
   const [cartData, setCartData] = useState(data || []);
   const [useCoins, setUseCoins] = useState(false);
-  const [coinsToUse, setCoinsToUse] = useState(0);
+  const [coinsToUse, setCoinsToUse] = useState<number | "">("");
   const [couponCode, setCouponCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isCouponApplied, setIsCouponApplied] = useState(false);
 
-  const availableCoins = data?.coinsValue;
+  const availableCoins = data?.usersCoins;
   const payable = data?.payable;
 
   const removeHandler = async (id: string) => {
@@ -91,20 +92,39 @@ const SingleCart = ({ data, courseId }: any) => {
     }
   };
 
-  // ✅ Handle coin input
-  const handleCoinInput = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = Number(e.target.value);
+  const discountDebounceRef = useRef<any>(null);
 
-    if (value > availableCoins) {
-      toast.error(`You only have ${availableCoins} coins`);
+  // ✅ Handle coin input
+  const handleCoinInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+
+    // Allow clearing the input without forcing 0
+    if (raw === "") {
+      setCoinsToUse("");
+      if (discountDebounceRef.current) clearTimeout(discountDebounceRef.current);
       return;
     }
 
-    setCoinsToUse(value);
+    const parsed = Math.max(0, Math.floor(Number(raw)) || 0);
+    if (parsed > availableCoins) {
+      toast.error(`You only have ${availableCoins} coins`);
+      setCoinsToUse(availableCoins);
+      if (discountDebounceRef.current) clearTimeout(discountDebounceRef.current);
+      if (useCoins) {
+        discountDebounceRef.current = setTimeout(() => {
+          handleDiscount(availableCoins);
+        }, 300);
+      }
+      return;
+    }
 
-    // Call API only if input is not empty and useCoins is enabled
-    if (useCoins && value > 0) {
-      await handleDiscount();
+    setCoinsToUse(parsed);
+
+    if (discountDebounceRef.current) clearTimeout(discountDebounceRef.current);
+    if (useCoins) {
+      discountDebounceRef.current = setTimeout(() => {
+        handleDiscount(parsed);
+      }, 300);
     }
   };
 
@@ -125,18 +145,25 @@ const SingleCart = ({ data, courseId }: any) => {
     }
   };
 
-  const handleDiscount = async () => {
+  const handleDiscount = async (
+    overrideCoins?: number | "",
+    overrideCouponCode?: string
+  ) => {
     try {
       const hasWindow = typeof window !== "undefined";
       const token = hasWindow ? localStorage.getItem("auth-token") : null;
 
+      const couponToUse = overrideCouponCode !== undefined ? overrideCouponCode : couponCode;
       if (token) {
+        const coinsParamRaw = overrideCoins !== undefined ? overrideCoins : coinsToUse;
+        const coinsParam = typeof coinsParamRaw === "number" ? coinsParamRaw : 0;
         const response = await getCheckoutApi({
-          coins: coinsToUse,
-          couponCode: couponCode,
+          coins: coinsParam,
+          couponCode: couponToUse,
           courseId: courseId,
         });
         setCartData(response.data.data);
+        setIsCouponApplied(Boolean(couponToUse));
       } else {
         // Guest: validate coupon using local cart endpoint
         const rawGuest = hasWindow ? localStorage.getItem("guest_cart") : null;
@@ -150,12 +177,14 @@ const SingleCart = ({ data, courseId }: any) => {
         if (courseIds.length > 0) {
           const res = await getMyLocalCart(
             courseIds,
-            couponCode || undefined,
+            couponToUse || undefined,
             token || undefined
           );
           setCartData( res?.data?.data ?? null);
+          setIsCouponApplied(Boolean(couponToUse));
         } else {
           setCartData({ items: [] });
+          setIsCouponApplied(false);
         }
       }
     } catch (error: any) {
@@ -251,14 +280,14 @@ const SingleCart = ({ data, courseId }: any) => {
                     // If user enables coins
                     if (availableCoins > 0) {
                       setCoinsToUse(availableCoins); // default all coins
-                      await handleDiscount(); // call API
+                      await handleDiscount(availableCoins); // call API
                     } else {
                       toast.error("No coins available");
                     }
                   } else {
                     // If user disables coins
-                    setCoinsToUse(0);
-                    await handleDiscount(); // call API again with 0 coins
+                    setCoinsToUse("");
+                    await handleDiscount(0); // call API again with 0 coins
                   }
                 }}
               />
@@ -271,7 +300,7 @@ const SingleCart = ({ data, courseId }: any) => {
               disabled={
                 !useCoins || (typeof window !== "undefined" && !localStorage.getItem("auth-token"))
               }
-              value={coinsToUse ?? ""}
+              value={useCoins ? (coinsToUse === "" ? "" : String(coinsToUse)) : ""}
               onChange={handleCoinInput}
               placeholder="Enter coins"
               className={`w-full px-4 py-2 mb-4 rounded-md bg-green-800 text-white placeholder:text-green-200 outline-none ${
@@ -285,7 +314,7 @@ const SingleCart = ({ data, courseId }: any) => {
             <div className="flex items-center gap-2 text-sm mb-4">
               <FaWallet className="text-white text-base" />
               <span>
-                Available balance: <strong>{cartData?.coinsValue} coins</strong>
+                Available balance: <strong>{cartData?.usersCoins} coins</strong>
               </span>
             </div>
 
@@ -313,15 +342,33 @@ const SingleCart = ({ data, courseId }: any) => {
                 type="text"
                 placeholder="Enter coupon"
                 value={couponCode}
-                className="flex-1 px-4 py-2 bg-transparent text-white placeholder:text-green-200 outline-none"
-                onChange={(e) => setCouponCode(e.target.value)}
+                className={`flex-1 px-4 py-2 bg-transparent text-white placeholder:text-green-200 outline-none ${isCouponApplied ? "opacity-60 cursor-not-allowed" : ""}`}
+                onChange={(e) => {
+                  if (isCouponApplied) return;
+                  setCouponCode(e.target.value);
+                }}
               />
-              <button
-                className="px-4 py-2 text-white font-medium hover:underline"
-                onClick={handleDiscount}
-              >
-                Apply
-              </button>
+              {!isCouponApplied ? (
+                <button
+                  className={`px-4 py-2 text-white font-medium hover:underline ${!couponCode?.trim() ? "opacity-60 cursor-not-allowed" : ""}`}
+                  disabled={!couponCode?.trim()}
+                  onClick={() => handleDiscount()}
+                >
+                  Apply
+                </button>
+              ) : (
+                <button
+                  className="px-4 py-2 text-white font-medium hover:underline"
+                  onClick={() => {
+                    setCouponCode("");
+                    setIsCouponApplied(false);
+                    const coinsParam = typeof coinsToUse === "number" ? coinsToUse : 0;
+                    handleDiscount(coinsParam, "");
+                  }}
+                >
+                  Remove
+                </button>
+              )}
             </div>
           </div>
         </div>

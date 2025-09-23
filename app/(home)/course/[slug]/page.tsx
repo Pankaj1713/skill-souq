@@ -22,8 +22,6 @@ const page = async ({ params }: any) => {
   );
   const data = await response.json();
 
-  console.log(data);
-
   return (
     <div>
       <CourseDetails data={data?.data} token={token}/>

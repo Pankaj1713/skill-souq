@@ -106,7 +106,32 @@ const VideoSideBar = ({ data, courseId }: any) => {
     }
   };
 
-  console.log(courseData,"fghjklgfhj")
+  // Update UI status when leaving the player on mobile
+  const handleVideoBack = () => {
+    const isComplete = (selectedVideo?.isCompleted === true) || (selectedVideo.duration - currentTime <= 5);
+    setCourseData((prev: any) => {
+      const updatedSections = prev.section.map((sec: any, sIndex: number) => {
+        if (sIndex === selectedVideo?.sectionIndex) {
+          const updatedSyllabus = sec.syllabus.map((vid: any, vIndex: number) => {
+            if (vIndex === selectedVideo?.videoIndex) {
+              const alreadyCompleted = vid.isCompleted;
+              const nextIsComplete = alreadyCompleted || vid.duration - currentTime <= 2;
+              return {
+                ...vid,
+                coveredDuration: currentTime,
+                isCompleted: nextIsComplete,
+              };
+            }
+            return vid;
+          });
+          return { ...sec, syllabus: updatedSyllabus };
+        }
+        return sec;
+      });
+      return { ...prev, section: updatedSections };
+    });
+    setVideoShowing(false);
+  };
 
   const changeHandlerAssisgment = async () => {
     const isComplete = (selectedVideo?.isCompleted === true) || (selectedVideo.duration - currentTime <= 5);
@@ -278,7 +303,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
               )}
             </div>
           ) : (
-            <div className="px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+            <div className="px-1 md:px-6 xl:pl-8 xl:pr-0 mb-20">
               {videoShowing && selectedVideo.sectionTitle ? (
                 <Video
                   data={selectedVideo}
@@ -287,7 +312,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
                   courseId={courseId}
                   currentTime={currentTime}
                   setCurrentTime={setCurrentTime}
-                  onBack={() => setVideoShowing(false)}
+                  onBack={handleVideoBack}
                   setCourseData={setCourseData}
                 />
               ) : isAssisgment ? (

@@ -13,7 +13,8 @@ const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <BackButtton />
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Overview</h2>
+      <BackButtton title="Overview" />
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
         <div className="p-5 sm:p-8 flex-1">

@@ -63,19 +63,37 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
     }
   };
 
+  const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
+
   return (
     <section>
-      <div className="flex flex-col md:flex-row gap-8  md:items-center">
-        <Image
-          src={EducatorImage}
-          alt="Light"
-          className="w-full h-auto sm:w-[250px] sm:h-[250px] object-cover rounded-[10px]"
-        />
-
+      <div className="flex flex-col md:flex-row gap-2 md:gap-8 md:items-center">
+        <div className="flex flex-row gap-4 justify-start items-center">
+          {data?.instructor?.image ? (
+            <img
+              className="w-[40px] h-[40px] md:w-[200px] md:h-[200px] object-cover rounded-[10px]"
+              src={data?.instructor?.image}
+              alt="Educator Img"
+            />
+          ) : (
+            <div className="w-[60px] h-[60px] md:w-[200px] md:h-[200px] object-cover rounded-[10px] bg-primary text-white md:mx-auto flex items-center justify-center text-[40px] md:text-[100px] font-semibold">
+              {getInitial(instuctorData?.name)}
+            </div>
+          )}
+          <Link
+            className={`block md:hidden text-sm font-semibold text-secondary ${
+              detail ? "" : "underline"
+            }`}
+            href={`/instructor/profile/${instuctorData?._id}`}
+          >
+            {instuctorData?.name}
+            {/* <span className="font-normal">Founder of zerotomastery.io</span> */}
+          </Link>
+        </div>
         <div className="flex-1">
           <div className="flex justify-between items-center">
             <Link
-              className={`text-sm font-semibold text-secondary ${
+              className={`text-sm font-semibold text-secondary hidden md:block ${
                 detail ? "" : "underline"
               }`}
               href={`/instructor/profile/${instuctorData?._id}`}

@@ -76,7 +76,7 @@ const PodcastSection = () => {
           {categoryDataLoading
             ? [1, 2, 3, 4, 5, 6, 7].map((course) => <CardLoader key={course} />)
             : categoryData.map((podcast: any) => (
-                <PodcastCard key={podcast._id} podcast={podcast} link={`/podcast/${podcast._id}`} />
+                <PodcastCard key={podcast._id} podcast={podcast} link={`/podcast/${podcast.slug}`} />
               ))}
         </div>
         {!categoryDataLoading && categoryData.length === 0 && (

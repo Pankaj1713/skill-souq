@@ -3,12 +3,8 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { setSidebarOpen } from "@/store/slice/authSlice";
-import { useAppDispatch } from "@/store/store";
-
 const ProfileSidebar = () => {
   const pathname = usePathname();
-  const dispatch = useAppDispatch();
 
   const links = [
     { href: "/profile", label: "Overview" },
@@ -34,11 +30,6 @@ const ProfileSidebar = () => {
               pathname === href ? "text-primary font-semibold" : ""
             }`}
             data-state={pathname === href ? "active" : "inactive"}
-            onClick={() => {
-              if (window.innerWidth < 1024) {
-                dispatch(setSidebarOpen(false));
-              }
-            }}
           >
             {label}
           </Link>

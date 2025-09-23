@@ -36,12 +36,12 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
   return (
     <>
       {!token ? (
-        <section className="bg-backgroundColor">
+        <section className="bg-backgroundColor h-screen flex items-end justify-center">
           <div className="dark:bg-gray-900 pt-10 flex flex-col lg:flex-row items-center justify-center md:justify-between container mx-auto px-4 md:px-6 xl:px-0">
             {/* Left Content */}
             <div className="flex-1 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
               <div className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl dark:text-white mb-6 leading-tight">
-                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-2xl sm:text-3xl xl:text-5xl font-adieu text-[#111111]">
+                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-3xl sm:text-3xl xl:text-5xl font-adieu text-[#111111]">
                   Master New Skills
                   <span className="hidden md:block">
                     <Image
@@ -51,7 +51,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                     />
                   </span>
                 </div>
-                <div className="font-adieu mt-2 text-2xl sm:text-3xl xl:text-5xl">
+                <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl">
                   Advance Your
                 </div>
                 <div className="relative inline-block mt-2">
@@ -102,7 +102,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
           </div>
         </section>
       ) : (
-        <section className="flex flex-col lg:flex-row bg-primary  items-center md:items-center lg:items-stretch justify-center">
+        <section className="flex flex-col lg:flex-row bg-primary items-center md:items-center lg:items-stretch justify-center h-screen">
           {/* Left Content */}
           <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-left">
             <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white my-6 leading-tight">

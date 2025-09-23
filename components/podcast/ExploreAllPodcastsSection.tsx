@@ -16,6 +16,7 @@ import {
 import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 import PodcastCardPage from "../card/PodcastCardPage";
+import CardLoaderpage from "../loader/CardLoaderPage";
 
 export default function ExploreAllPodcastsSection({
   data,
@@ -177,7 +178,7 @@ export default function ExploreAllPodcastsSection({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {loading
                   ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
-                      <CardLoader key={course} />
+                      <CardLoaderpage key={course} />
                     ))
                   : courseData?.map((podcast: any) => (
                       <PodcastCardPage key={podcast._id} podcast={podcast} link={`/podcast/${podcast.slug}`} />

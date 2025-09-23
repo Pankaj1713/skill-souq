@@ -7,21 +7,15 @@ import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import giftCard from "../../../public/gift-card-img.jpg";
 import rightArrowIcon from "../../../public/right-arrow.svg";
 import coinIcon from "../../../public/coin-icon.svg";
+import BackButtton from "@/components/auth/BackButtton";
 
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <div className="mb-3">
-        <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pepi flex items-center">
-          <a className="mr-3 pb-1 block md:hidden" href="javascript://">
-            <Image src={backArrow} alt="Back Arrow" />
-          </a>
-          Buy a Gift Card
-        </h2>
-      </div>
-
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Buy a Gift Card</h2>
+      <BackButtton title="Buy a Gift Card" />
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
         <div className="p-5 sm:p-8 flex-1">

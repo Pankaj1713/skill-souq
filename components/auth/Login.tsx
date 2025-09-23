@@ -48,6 +48,7 @@ export default function LoginPage() {
         id: response.data.data._id,
         name: response.data.data.name,
         email: response.data.data.email,
+        image: response.data.data.image,
         profileComplete: response.data.data.profileComplete,
       });
 

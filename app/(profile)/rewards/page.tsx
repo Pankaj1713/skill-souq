@@ -9,7 +9,8 @@ import BackButtton from "@/components/auth/BackButtton";
 const overview = () => {
   return (
     <div>
-      <BackButtton />
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Rewards</h2>
+      <BackButtton title="Rewards" />
 
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -81,7 +81,7 @@ export default function CourseSection() {
                 <CourseCard
                   course={course}
                   key={course._id}
-                  link={`/course/${course._id}`}
+                  link={`/course/${course.slug}`}
                 />
               ))}
         </div>

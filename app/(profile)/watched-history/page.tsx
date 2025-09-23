@@ -5,6 +5,7 @@ import React from 'react'
 import Image from 'next/image';
 import ovHero from "../../../public/ov-hero-img.png";
 import backArrow from "../../../public/back-arrow-dark-icon.svg";
+import BackButtton from '@/components/auth/BackButtton';
 function MyComponent() {
   <> 
     <Image src={backArrow} alt="Back Arrow" />
@@ -14,17 +15,8 @@ function MyComponent() {
 const page = () => {
   return (
     <div>
-      <div className="flex flex-col md:flex-row  justify-between gap-3 mb-5">
-        <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pep flex-1 flex items-center"><a className="mr-3 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Watched History</h2>
-        
-
-        <div className="flex gap-2">
-          <a className="border flex-1 md:flex-none border-[#D6DCD8] text-[12px] text-[#696E6A] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300" href="javascript://">Select</a>
-          <a className="border flex-1 md:flex-none border-[#FF4242] bg-[#FF4242] text-[12px] text-[#ffffff] font-bold h-[32px] px-5 inline-flex justify-center items-center rounded-[5px] hover:border-[#FF2424] hover:bg-[#FF2424] transition-colors duration-300" href="javascript://">Delete</a>
-
-        </div>
-      </div>
-
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Watched History</h2>
+      <BackButtton title="Watched History"/>
       <div className="space-y-2">
         <div className="border border-[#D6DCD8] rounded-[10px] p-4">
           <div className="flex flex-col sm:flex-row gap-4">

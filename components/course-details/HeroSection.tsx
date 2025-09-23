@@ -113,9 +113,14 @@ const HeroSection = ({ data, token }: any) => {
           {/* Left Content */}
           <div className="flex items-center lg:h-screen order-2 lg:order-1">
             <div className="pt-8 lg:pt-[80px]">
+              <div className="flex items-center justify-between">
               <h2 className="capitalize text-xl md:text-2xl lg:text-4xl font-normal text-secondary dark:text-white mb-4 leading-tight font-pepi">
                 {data?.title}
               </h2>
+              <span onClick={wishlistHandler} className="cursor-pointer block md:hidden">
+                  {isWishlist ? WishlistWithBg : WishlistWithoutBg}
+                </span>
+              </div>
               <div
                 className="mt-3 text-[#696E6A] text-base space-y-4 line-clamp-4 w-[70%]"
                 dangerouslySetInnerHTML={{ __html: data?.description }}
@@ -166,7 +171,7 @@ const HeroSection = ({ data, token }: any) => {
                     View Course
                   </Button>
                 )}
-                <span onClick={wishlistHandler} className="cursor-pointer">
+                <span onClick={wishlistHandler} className="cursor-pointer hidden md:block">
                   {isWishlist ? WishlistWithBg : WishlistWithoutBg}
                 </span>
               </div>

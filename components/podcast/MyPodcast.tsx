@@ -1,16 +1,16 @@
 import React from "react";
 import Image from "next/image";
 
-import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 import PodcastCardPage from "../card/PodcastCardPage";
+import CardLoaderpage from "../loader/CardLoaderPage";
 
 const MyPodcast = ({ data, loading }: any) => {
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
         {loading
-          ? [1, 2, 3, 4].map((course) => <CardLoader key={course} />)
+          ? [1, 2, 3, 4].map((course) => <CardLoaderpage key={course} />)
           : data?.map((course: any) => (
               <PodcastCardPage
                 podcast={course}

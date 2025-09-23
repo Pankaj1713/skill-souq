@@ -11,7 +11,8 @@ const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <BackButtton />
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Orders</h2>
+      <BackButtton title="Orders"/>
 
       {/* table start */}
       <div>

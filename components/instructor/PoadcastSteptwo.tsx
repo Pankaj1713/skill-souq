@@ -117,7 +117,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
         url: data.file.url,
         type: data.file.type,
       },
-      status: "pending",
+      status: "active",
     };
 
     try {

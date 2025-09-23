@@ -14,7 +14,7 @@ import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import downloadIcon from "../../public/download-icon.svg";
 import { LikeIconGreen } from "@/app/assets/svg";
-import { likeUnlikeCourseVideoApi } from "@/api/user/ApiService";
+import { likeUnlikeCourseVideoApi, markLectureComplete } from "@/api/user/ApiService";
 
 const Video = ({
   data,
@@ -31,6 +31,7 @@ const Video = ({
   const playerRef = useRef<any>(null);
   const hlsRef = useRef<Hls | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const currentTimeRef = useRef(0);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -49,22 +50,51 @@ const Video = ({
   const callApi = (time: number) => {
     const isComplete =
       videoData?.isCompleted === true || videoData.duration - time <= 5;
-    const token: any = localStorage.getItem("auth-token");
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/home/markLectureComplete`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        token: `${token.replace(/"/g, "")}`,
-      },
-      body: JSON.stringify({
+    try {
+      markLectureComplete({
         watchedDuration: time,
         courseId: courseId,
         sectionIndex: videoData?.sectionIndex,
         syllabusIndex: videoData?.videoIndex,
-        isComplete: isComplete,
-      }),
-      keepalive: true,
-    });
+        isComplete,
+      });
+    } catch {}
+  };
+
+  // Reliable final save for mobile (pagehide/visibilitychange/popstate) using sendBeacon fallback
+  const flushProgress = (time?: number) => {
+    const t = typeof time === "number" ? time : currentTimeRef.current || currentTime;
+    if (!t || t <= 0) return;
+
+    const isComplete =
+      videoData?.isCompleted === true || videoData.duration - t <= 5;
+    try {
+      const token: any = localStorage.getItem("auth-token");
+      const url = `/api/save-progress`;
+      const payload = {
+        watchedDuration: t,
+        courseId,
+        sectionIndex: videoData?.sectionIndex,
+        syllabusIndex: videoData?.videoIndex,
+        isComplete,
+      };
+      const blob = new Blob([JSON.stringify(payload)], {
+        type: "application/json",
+      });
+      if (navigator.sendBeacon) {
+        const beaconUrl = `${url}?token=${encodeURIComponent(
+          (token || "").replace(/"/g, "")
+        )}`;
+        const ok = navigator.sendBeacon(beaconUrl, blob);
+        if (!ok) {
+          try { markLectureComplete(payload); } catch {}
+        }
+      } else {
+        try { markLectureComplete(payload); } catch {}
+      }
+    } catch {
+      // ignore
+    }
   };
 
   useEffect(() => {
@@ -78,6 +108,7 @@ const Video = ({
     const updateTime = () => {
       const current = Math.floor(video.currentTime);
       setCurrentTime(current);
+      currentTimeRef.current = current;
 
       // Only call in the final 5 seconds window
       const remainingSeconds = Math.ceil((videoData?.duration || 0) - current);
@@ -110,25 +141,22 @@ const Video = ({
   }, [videoUrl, videoData?.duration, currentTime]);
 
   useEffect(() => {
-    const handleBeforeUnload = () => {
-      if (currentTime > 0) {
-        const token: any = localStorage.getItem("auth-token");
-        // Send final save using fetch + keepalive or sendBeacon
-        fetch("/api/save-progress", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            token: `${token.replace(/"/g, "")}`,
-          },
-          body: JSON.stringify({ videoId: videoUrl, time: currentTime }),
-          keepalive: true, // ensures it fires on close
-        });
-      }
+    const onPageHide = () => flushProgress();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") flushProgress();
     };
+    const onPopState = () => flushProgress();
 
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, [currentTime, videoUrl]);
+    window.addEventListener("pagehide", onPageHide);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("popstate", onPopState);
+
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [currentTime, videoData]);
 
   useEffect(() => {
     if (!videoUrl || typeof window === "undefined") return;
@@ -307,7 +335,9 @@ const Video = ({
       <div className="sm:hidden sticky top-0 z-20 bg-white border-b border-[#D6DCD8] -mx-1 px-1 py-3 flex items-center gap-3">
         <button
           onClick={() =>
-            typeof onBack === "function" ? onBack() : router.back()
+            typeof onBack === "function"
+              ? (flushProgress(), onBack())
+              : (flushProgress(), router.back())
           }
           className="text-[#0F431F] flex items-center gap-2"
         >
@@ -373,7 +403,7 @@ const Video = ({
           >
             <button
               onClick={() =>
-                typeof onBack === "function" ? onBack() : router.back()
+                typeof onBack === "function" ? (flushProgress(), onBack()) : (flushProgress(), router.back())
               }
               className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
             >

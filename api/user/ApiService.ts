@@ -21,6 +21,9 @@ import {
   SUBMIT_ASSESSMENT,
   GET_MY_LOCAL_CART,
   LIKE_UNLIKE_COURSE_VIDEO,
+  GET_COMMENTS,
+  ADD_COMMENT,
+  SAVE_PODCAST_PROGRESS,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -110,7 +113,7 @@ export function removeToWishlist(id: any) {
 export function checkoutCartSingleCourse(payload: any) {
   const data = {
     ...(payload.courseId ? { courseId: payload.courseId } : {}),
-    ...(payload.coins ? { courseId: payload.coins } : {}),
+    ...(payload.coins ? { coins: payload.coins } : {}),
     payable: payload.payable ?? 0,
     ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
   };
@@ -119,7 +122,7 @@ export function checkoutCartSingleCourse(payload: any) {
 
 export function getCheckoutApi(payload: any) {
   const params: any = {
-    ...(payload.coins ? { courseId: payload.coins } : {}),
+    ...(payload.coins ? { coins: payload.coins } : {}),
     ...(payload.courseId ? { courseId: payload.courseId } : {}),
     ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
     ...(payload.currency ? { currency: payload.currency } : {}),
@@ -146,4 +149,19 @@ export function submitAssessment(payload: any) {
 
 export function likeUnlikeCourseVideoApi(payload: any) {
   return axiosInstance.put(LIKE_UNLIKE_COURSE_VIDEO, payload);
+}
+
+export function getComments(params: { podcastId: string; page?: number; limit?: number; }) {
+  const { podcastId, page = 1, limit = 10 } = params;
+  return axiosInstance.get(
+    `${GET_COMMENTS}?podcastId=${encodeURIComponent(podcastId)}&page=${page - 1}&limit=${limit}`
+  );
+}
+
+export function addComment(payload: { podcastId: string; text: string; }) {
+  return axiosInstance.post(ADD_COMMENT, payload);
+}
+
+export function savePodcastProgress(payload: { podcastId: string; isComplete: boolean; timeStampInSec: number; }) {
+  return axiosInstance.put(SAVE_PODCAST_PROGRESS, payload);
 }

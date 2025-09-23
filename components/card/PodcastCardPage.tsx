@@ -9,9 +9,39 @@ interface Podcast {
   likes: number;
   duration: string;
   thumbnail: string;
+  lastTimeStamp: string;
 }
 
-const PodcastCardPage = ({ podcast, link }: { podcast: Podcast; link: string }) => {
+const PodcastCardPage = ({
+  podcast,
+  link,
+}: {
+  podcast: Podcast;
+  link: string;
+}) => {
+  let displayDuration;
+
+  const durationSec = Number(podcast?.duration) || 0;
+  if (durationSec < 60) {
+    displayDuration = `${Math.round(durationSec)} sec`;
+  } else {
+    displayDuration = `${Math.round(durationSec / 60)} min`;
+  }
+
+  const lastSec = Math.max(
+    0,
+    Math.min(Number(podcast?.lastTimeStamp) || 0, durationSec)
+  );
+  const percent =
+    durationSec > 0 ? Math.round((lastSec / durationSec) * 100) : 0;
+
+  const formatTime = (sec: number) => {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r.toString().padStart(2, "0")}`;
+  };
+
   return (
     <Link className="rounded-xl overflow-hidden dark:bg-gray-900" href={link}>
       <div className="relative h-60 md:h-72 w-full">
@@ -33,13 +63,24 @@ const PodcastCardPage = ({ podcast, link }: { podcast: Podcast; link: string }) 
           </h3>
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
             <FaClock className="text-xs" />
-            <span>44 min 15 sec</span>
+            <span>{displayDuration}</span>
           </div>
         </div>
 
-        <button className="mt-2 p-2 bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center">
-          <FaPlay />
-        </button>
+        {/* Progress ring → transparent gap → button */}
+        <div
+          className="rounded-full p-[3px]"
+          style={{
+            background: `conic-gradient(#0F431F ${percent}%, #E5E7EB 0)`,
+          }}
+          aria-label={`Played ${percent}%`}
+        >
+          <div className="rounded-full bg-white dark:bg-gray-900 p-[2px]">
+            <button className="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center">
+              <FaPlay />
+            </button>
+          </div>
+        </div>
       </div>
     </Link>
   );

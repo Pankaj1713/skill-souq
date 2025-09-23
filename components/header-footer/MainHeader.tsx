@@ -2,19 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { signOut } from "firebase/auth";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { FiSearch, FiShoppingCart, FiGlobe, FiMenu, FiX } from "react-icons/fi";
-import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
+import { FiSearch } from "react-icons/fi";
 import Image from "next/image";
-import Cookies from "js-cookie";
 
-import { Language } from "../../app/assets/svg";
+import {
+  Chat,
+  ChatBlack,
+  Language,
+  LanguageWhite,
+  Notification,
+  NotificationBlack,
+  Wallet,
+  WalletBlack,
+} from "../../app/assets/svg";
 import { Cart } from "../../app/assets/svg";
 import { CartWhite } from "../../app/assets/svg";
-import { Dark } from "../../app/assets/svg";
 import { Button } from "../ui/button";
-import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
@@ -26,13 +30,16 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const getItem = useLocalGetItem();
   const [token, setToken] = useState(tokenValue);
   const [isDark, setIsDark] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [hover, setHover] = useState(false);
+  const [hoverLanguage, setHoverLanguage] = useState(false);
+  const [hoverChat, setHoverChat] = useState(false);
+  const [hoverNotification, setHoverNotification] = useState(false);
+  const [hoverWallet, setHoverWallet] = useState(false);
 
   const { isLoggedInValue, profileUpdate } = useAppSelector(
     (state) => state.auth
@@ -124,7 +131,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       }`}
     >
       {!token || pathname !== "/" ? (
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <div className="container mx-auto px-3 md:px-6 xl:px-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <Link
@@ -135,11 +142,11 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <Image
                   src={isScrolled ? "/logo-white.svg" : "/logo.svg"}
                   alt="Logo"
-                  width={20}
-                  height={20}
+                  width={24}
+                  height={24}
                 />
                 <span
-                  className={`font-circular font-bold ${
+                  className={`font-circular font-bold text-2xl ${
                     isScrolled ? "text-white" : "text-black"
                   }`}
                 >
@@ -186,7 +193,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               <nav className="flex items-center gap-6 font-medium text-white">
                 <Link
                   href="/podcasts"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       pathname === "/podcasts"
                         ? isScrolled
@@ -202,7 +209,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 <Link
                   href="/courses"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       pathname === "/courses" || param?.slug
                         ? isScrolled
@@ -218,7 +225,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 <Link
                   href="/pricing"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       pathname === "/pricing"
                         ? isScrolled
@@ -235,7 +242,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 {token && (
                   <Link
                     href="/instructor/dashboard"
-                    className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                    className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                   hover:text-white hover:bg-primary hover:rounded-sm ${
                     isScrolled ? "" : "text-gray-700"
                   }`}
@@ -244,16 +251,68 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   </Link>
                 )}
 
-                {/* <button onClick={toggleDarkMode}>
-                  {isDark ? (
-                    <MdOutlineLightMode size={22} title="Light mode" />
-                  ) : (
-                    <MdOutlineDarkMode size={22} title="Dark mode" />
-                  )}
-                </button> */}
+                {token && (
                   <Link
-                    href={"/cart"}
-                    className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                    href="/cart"
+                    className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+                      ${
+                        pathname === "/cart"
+                          ? isScrolled
+                            ? "text-white bg-[#0C3B1B]"
+                            : "text-primary bg-primary/10"
+                          : isScrolled
+                          ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                          : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                      }`}
+                    onMouseEnter={() => setHoverNotification(true)}
+                    onMouseLeave={() => setHoverNotification(false)}
+                  >
+                    {hoverNotification || isScrolled ? Notification : NotificationBlack}
+                  </Link>
+                )}
+
+                {token && (
+                  <Link
+                    href="/cart"
+                    className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+                      ${
+                        pathname === "/cart"
+                          ? isScrolled
+                            ? "text-white bg-[#0C3B1B]"
+                            : "text-primary bg-primary/10"
+                          : isScrolled
+                          ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                          : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                      }`}
+                    onMouseEnter={() => setHoverChat(true)}
+                    onMouseLeave={() => setHoverChat(false)}
+                  >
+                    {hoverChat || isScrolled ? Chat : ChatBlack}
+                  </Link>
+                )}
+
+                {token && (
+                  <div
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                    ${
+                      langMenuOpen
+                        ? isScrolled
+                          ? "text-white bg-[#0C3B1B]"
+                          : "text-primary bg-primary/10"
+                        : isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                    onMouseEnter={() => setHoverWallet(true)}
+                    onMouseLeave={() => setHoverWallet(false)}
+                  >
+                    {hoverWallet || isScrolled ? Wallet : WalletBlack}
+                  </div>
+                )}
+
+                <Link
+                  href={"/cart"}
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       pathname === "/cart"
                         ? isScrolled
@@ -263,22 +322,35 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                         ? "hover:text-white hover:bg-secondary hover:rounded-sm"
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
-                    onMouseEnter={() => setHover(true)}
-                    onMouseLeave={() => setHover(false)}
-                  >
-                    {hover || isScrolled ? CartWhite : Cart}
-                  </Link>
-                {/* <div
-                  className="relative cursor-pointer"
-                  onClick={() => setLangMenuOpen(!langMenuOpen)}
+                  onMouseEnter={() => setHover(true)}
+                  onMouseLeave={() => setHover(false)}
                 >
-                  {Language}
-                </div> */}
+                  {hover || isScrolled ? CartWhite : Cart}
+                </Link>
+                <div
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                    ${
+                      langMenuOpen
+                        ? isScrolled
+                          ? "text-white bg-[#0C3B1B]"
+                          : "text-primary bg-primary/10"
+                        : isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                  onClick={() => setLangMenuOpen(!langMenuOpen)}
+                  onMouseEnter={() => setHoverLanguage(true)}
+                  onMouseLeave={() => setHoverLanguage(false)}
+                >
+                  {hoverLanguage || isScrolled ? LanguageWhite : Language}
+                </div>
 
                 {!token && (
                   <Button
                     variant="primary"
-                    className="px-8 py-4"
+                    className={`px-8 py-4 ${
+                      isScrolled ? "text-primary bg-white hover:bg-black hover:text-white" : "text-white hover:bg-[#D3F98B] hover:text-primary"
+                    }`}
                     onClick={() => {
                       router.push("/login");
                     }}
@@ -312,9 +384,25 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
             </div>
 
             <div className="md:hidden flex gap-4">
-              <Link href={"/cart"}>{Cart}</Link>
+              <Link
+                href={"/cart"}
+                className={`flex items-center gap-1 transition-all duration-200
+                    ${
+                      pathname === "/cart"
+                        ? isScrolled
+                          ? "text-white"
+                          : "text-primary"
+                        : isScrolled
+                        ? ""
+                        : "text-gray-700"
+                    }`}
+              >
+                {isScrolled ? CartWhite : Cart}
+              </Link>
               <button
-                className="text-black font-bold focus:outline-none"
+                className={`flex items-center gap-1 transition-all duration-200 ${
+                  isScrolled ? "text-white" : "text-gray-700"
+                }`}
                 onClick={toggleSidebar}
               >
                 <svg
@@ -336,7 +424,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
           </div>
         </div>
       ) : (
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <div className="container mx-auto px-3 md:px-6 xl:px-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <Link
@@ -347,10 +435,10 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <Image
                   src="/logo-white.svg"
                   alt="Logo"
-                  width={20}
-                  height={20}
+                  width={24}
+                  height={24}
                 />
-                <span className="font-circular font-bold text-white">
+                <span className="font-circular font-bold text-white text-2xl">
                   SkillSouq
                 </span>
               </Link>
@@ -379,7 +467,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               <nav className="flex items-center gap-6 font-medium text-white">
                 <Link
                   href="/podcasts"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-md transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-md transition-all duration-200
                 hover:text-white hover:bg-primary hover:rounded-md ${
                   isScrolled
                     ? "hover:text-white hover:bg-secondary hover:rounded-sm"
@@ -391,7 +479,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 <Link
                   href="/courses"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-md transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-md transition-all duration-200
                 hover:text-white hover:bg-primary hover:rounded-md ${
                   isScrolled
                     ? "hover:text-white hover:bg-secondary hover:rounded-sm"
@@ -403,7 +491,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 <Link
                   href="/pricing"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-md transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-md transition-all duration-200
                 hover:text-white hover:bg-primary hover:rounded-md ${
                   isScrolled
                     ? "hover:text-white hover:bg-secondary hover:rounded-sm"
@@ -415,7 +503,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 <Link
                   href="/instructor/dashboard"
-                  className={`flex items-center gap-1 px-4 py-3 rounded-md transition-all duration-200
+                  className={`flex items-center gap-1 px-3 py-3 rounded-md transition-all duration-200
                   hover:text-white hover:bg-primary hover:rounded-md ${
                     isScrolled
                       ? "hover:text-white hover:bg-secondary hover:rounded-sm"
@@ -428,7 +516,49 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
               <Link
                 href="/cart"
-                className={`flex items-center gap-1 px-4 py-3 rounded-sm transition-all duration-200
+                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+                    ${
+                      isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                onMouseEnter={() => setHover(true)}
+                onMouseLeave={() => setHover(false)}
+              >
+                {hover || isScrolled ? Notification : Notification}
+              </Link>
+
+              <Link
+                href="/cart"
+                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+                    ${
+                      isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                onMouseEnter={() => setHover(true)}
+                onMouseLeave={() => setHover(false)}
+              >
+                {hover || isScrolled ? Chat : Chat}
+              </Link>
+
+              <div
+                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                    ${
+                      isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                onClick={() => setLangMenuOpen(!langMenuOpen)}
+                onMouseEnter={() => setHoverLanguage(true)}
+                onMouseLeave={() => setHoverLanguage(false)}
+              >
+                {hoverLanguage || isScrolled ? Wallet : Wallet}
+              </div>
+
+              <Link
+                href="/cart"
+                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       isScrolled
                         ? "hover:text-white hover:bg-secondary hover:rounded-sm"
@@ -439,6 +569,20 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               >
                 {hover || isScrolled ? CartWhite : CartWhite}
               </Link>
+
+              <div
+                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                    ${
+                      isScrolled
+                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                    }`}
+                onClick={() => setLangMenuOpen(!langMenuOpen)}
+                onMouseEnter={() => setHoverLanguage(true)}
+                onMouseLeave={() => setHoverLanguage(false)}
+              >
+                {hoverLanguage || isScrolled ? LanguageWhite : LanguageWhite}
+              </div>
 
               <Link
                 className="hidden md:flex items-center gap-2 cursor-pointer"
@@ -464,9 +608,16 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               </Link>
             </div>
             <div className="md:hidden flex gap-4">
-              <Link href={token ? "/cart" : "/login"}>{CartWhite}</Link>
+              <Link
+                href={"/cart"}
+                className={`flex items-center gap-1 transition-all duration-200`}
+              >
+                {isScrolled ? CartWhite : CartWhite}
+              </Link>
               <button
-                className="text-white focus:outline-none"
+                className={`flex items-center gap-1 transition-all duration-200 ${
+                  isScrolled ? "text-white" : "text-white"
+                }`}
                 onClick={toggleSidebar}
               >
                 <svg
@@ -500,8 +651,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               className="flex items-center gap-1 text-xl font-medium font-circular"
             >
               {" "}
-              <Image src="/logo.svg" alt="Logo" width={20} height={20} />
-              <span className="font-circular font-bold text-black">
+              <Image src="/logo.svg" alt="Logo" width={24} height={24} />
+              <span className="font-circular font-bold text-black text-2xl">
                 SkillSouq
               </span>
             </Link>

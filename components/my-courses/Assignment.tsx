@@ -11,7 +11,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
+      <div className="hidden sm:flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
         <div className="flex gap-2 text-sm text-[#696E6A]">
           <div className="text-[#0F431F] underline">{data?.title}</div> &gt;{" "}
           <div className="text-[#0F431F] underline">Assignment</div>{" "}

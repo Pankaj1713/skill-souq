@@ -4,6 +4,7 @@ import React from 'react'
 import Image from 'next/image';
 import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import ovHero from "../../../public/ov-hero-img.png";
+import BackButtton from '@/components/auth/BackButtton';
 function MyComponent() {
   <> 
     <Image src={backArrow} alt="Back Arrow" />
@@ -14,6 +15,8 @@ function MyComponent() {
 const page = () => {
   return (
     <div>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Downloaded Courses</h2>
+      <BackButtton title="Downloaded Courses"/>
       <div className="mb-3">
         <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Downloaded Courses</h2>
       </div>
