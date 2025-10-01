@@ -16,6 +16,7 @@ import {
   setEditProfileUpdate,
   setProfileUpdate,
 } from "@/store/slice/authSlice";
+import BackButtton from "@/components/auth/BackButtton";
 
 const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
@@ -188,9 +189,10 @@ const page = () => {
 
   return (
     <div>
-      <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pep mb-3">
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">
         Edit Profile
       </h2>
+      <BackButtton title="Edit Profile" />
 
       <div className="flex flex-col sm:flex-row gap-6">
         <div>

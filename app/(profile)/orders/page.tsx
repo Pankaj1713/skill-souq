@@ -1,17 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 import coinIcon from "../../../public/coin-icon.svg";
 import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import BackButtton from "@/components/auth/BackButtton";
+import { getTransactionsApi } from "@/api/user/ApiService";
 
 const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Example of how to use the new transactions API
+  const fetchTransactions = async () => {
+    try {
+      setLoading(true);
+      const response = await getTransactionsApi({
+        type: "course", // Filter by transaction type
+        page: 1,        // Current page
+        limit: 10       // Items per page
+      });
+      setTransactions(response.data.data);
+    } catch (error) {
+      console.error("Error fetching transactions:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    // Uncomment to fetch real data
+    fetchTransactions();
+  }, []);
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Orders</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Orders</h2>
       <BackButtton title="Orders"/>
 
       {/* table start */}
@@ -44,221 +69,69 @@ const overview = () => {
               </tr>
             </thead>
             <tbody>
-              <tr className="hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  1
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #2345
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  5
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 1000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  2
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #4534
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  3
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 2000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  3
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #9009
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  6
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 3000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  4
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #1345
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  2
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 4000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  5
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #4321
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  6
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 5000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  6
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #9865
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  1
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 6000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  7
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #7383
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  5
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 7000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  8
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #0984
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  4
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 8000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
-              <tr className="hover:bg-gray-100">
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  9
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  #9840
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold">
-                  29/Apr/2025, 10:30PM
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  2
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Rs. 9000
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  20
-                </td>
-                <td>
-                  {" "}
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
+                    Loading transactions...
+                  </td>
+                </tr>
+              ) : transactions?.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
+                    No transactions found
+                  </td>
+                </tr>
+              ) : (
+                transactions?.map((transaction: any, index: number) => {
+                  // Format date
+                  const formatDate = (dateString: string) => {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true
+                    });
+                  };
+
+                  // Format amount with currency
+                  const formatAmount = (amount: number, currency: string) => {
+                    const currencySymbol = currency === 'usd' ? '$' : 'Rs.';
+                    return `${currencySymbol} ${amount}`;
+                  };
+
+                  return (
+                    <tr 
+                      key={transaction._id} 
+                      className={index % 2 === 0 ? "hover:bg-gray-100" : "bg-[#ECF0ED] hover:bg-gray-100"}
+                    >
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {index + 1}
+                      </td>
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {transaction.transactionId || `#${transaction._id.slice(-4)}`}
+                      </td>
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {formatDate(transaction.createdAt)}
+                      </td>
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {transaction.courses ? transaction.courses.length : 0}
+                      </td>
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {formatAmount(transaction.amount, transaction.currency)}
+                      </td>
+                      <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                        {transaction.coins || 0}
+                      </td>
+                      <td className="p-4">
+                        <Image src={coinIcon} alt="Coin Icon" />
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>

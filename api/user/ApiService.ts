@@ -24,6 +24,11 @@ import {
   GET_COMMENTS,
   ADD_COMMENT,
   SAVE_PODCAST_PROGRESS,
+  DASHBOARD_DETAILS,
+  GET_FOLLOWING_LIST,
+  GET_TRANSACTIONS,
+  GET_WATCH_HISTORY,
+  DELETE_WATCH_HISTORY,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -164,4 +169,37 @@ export function addComment(payload: { podcastId: string; text: string; }) {
 
 export function savePodcastProgress(payload: { podcastId: string; isComplete: boolean; timeStampInSec: number; }) {
   return axiosInstance.put(SAVE_PODCAST_PROGRESS, payload);
+}
+
+export function getDashboardDetailsApi() {
+  return axiosInstance.get(DASHBOARD_DETAILS);
+}
+
+export function getFollowingListApi() {
+  return axiosInstance.get(GET_FOLLOWING_LIST);
+}
+
+export function getTransactionsApi(params: {
+  type?: string;
+  course?: string;
+  page?: number;
+  limit?: number;
+}) {
+  const { type, course, page = 1, limit = 10 } = params;
+  
+  const queryParams = new URLSearchParams();
+  if (type) queryParams.append('type', type);
+  if (course) queryParams.append('course', course);
+  queryParams.append('page', (page - 1).toString()); // Convert to 0-based indexing
+  queryParams.append('limit', limit.toString());
+
+  return axiosInstance.get(`${GET_TRANSACTIONS}?${queryParams.toString()}`);
+}
+
+export function getWatchHistoryApi() {
+  return axiosInstance.get(GET_WATCH_HISTORY);
+}
+
+export function deleteWatchHistoryApi(payload: { _ids: string[] }) {
+  return axiosInstance.delete(DELETE_WATCH_HISTORY, { data: payload });
 }

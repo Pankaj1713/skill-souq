@@ -22,6 +22,7 @@ import { Button } from "../ui/button";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
+import socketServices from "@/lib/services/SocketServices";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
   const pathname = usePathname();
@@ -40,6 +41,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [hoverChat, setHoverChat] = useState(false);
   const [hoverNotification, setHoverNotification] = useState(false);
   const [hoverWallet, setHoverWallet] = useState(false);
+  const [socketConnected, setSocketConnected] = useState(false);
+  const [localIsLoggedIn, setLocalIsLoggedIn] = useState(false);
 
   const { isLoggedInValue, profileUpdate } = useAppSelector(
     (state) => state.auth
@@ -105,6 +108,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
       setImage(userDetails?.image);
       setFullName(userDetails.name);
+      setLocalIsLoggedIn(loggedIn);
     }
   }, [isLoggedInValue, profileUpdate]);
 
@@ -119,6 +123,19 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
+
+  useEffect(() => {
+    if (localIsLoggedIn) {
+      const token = localStorage.getItem("auth-token");
+      socketServices.initializeSocket(
+        JSON.parse(token || "")
+      );
+  
+      return () => {
+        socketServices.disconnect();
+      };
+    }
+  }, [localIsLoggedIn]);
 
   return (
     <header
@@ -273,10 +290,10 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 {token && (
                   <Link
-                    href="/cart"
+                    href="/chat"
                     className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                       ${
-                        pathname === "/cart"
+                        pathname === "/chat"
                           ? isScrolled
                             ? "text-white bg-[#0C3B1B]"
                             : "text-primary bg-primary/10"
@@ -529,7 +546,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               </Link>
 
               <Link
-                href="/cart"
+                href="/chat"
                 className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       isScrolled

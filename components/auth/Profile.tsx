@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import ProfileCard from "./ProfileCard";
 import ProfileSidebar from "./ProfileSidebar";
@@ -21,12 +21,16 @@ const Profile = ({ children }: any) => {
     }
   }, []);
 
-  // Close the sidebar after route changes on mobile to avoid showing current content briefly
+  const didMountRef = useRef(false);
+
   useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       dispatch(setSidebarOpen(false));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
@@ -46,6 +50,7 @@ const Profile = ({ children }: any) => {
 
       {/* Content */}
       <div
+        key={pathname}
         className={`${
           isSidebarOpen ? "hidden" : "block"
         } lg:block flex-1 pb-6 px-4 md:px-6 lg:px-8 overflow-y-auto min-h-screen`}

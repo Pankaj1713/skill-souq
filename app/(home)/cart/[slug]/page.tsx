@@ -3,11 +3,15 @@
 import React from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js"
 
 import SingleCart from "@/components/cart/SingleCart";
 import { getCheckoutApi, getMyLocalCart } from "@/api/user/ApiService";
 import emptyImage from "./../../../assets/images/empty.svg";
 import ShoppingCartSingleSkeleton from "@/components/loader/ShopingSingleLoader";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const Page = () => {
   const params = useParams();
@@ -51,6 +55,7 @@ const Page = () => {
 
   return (
     <div>
+      <Elements stripe={stripePromise}>
       {isLoading ? <div className="my-24  container mx-auto px-4 md:px-6 xl:px-0"><ShoppingCartSingleSkeleton /></div> : (
         <SingleCart data={cartData} courseId={courseId} />
       )}
@@ -60,6 +65,7 @@ const Page = () => {
             No Data Found
           </h1>
         </div>}
+        </Elements>
     </div>
   );
 };

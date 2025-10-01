@@ -2,11 +2,15 @@
 
 import React from "react";
 import Image from "next/image";
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 
 import emptyImage from "./../../assets/images/empty.svg";
 import Cart from "@/components/cart/Cart";
 import { getCartData, getMyLocalCart, syncCart } from "@/api/user/ApiService";
 import ShoppingCartSkeleton from "@/components/loader/ShopingLoader";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const Page = () => {
   const [cartData, setCartData] = React.useState<any>(null);
@@ -73,6 +77,7 @@ const Page = () => {
 
   return (
     <div>
+      <Elements stripe={stripePromise}>
       {isLoading ?  <div className="my-24  container mx-auto px-4 md:px-6 xl:px-0"><ShoppingCartSkeleton /></div> : <Cart data={cartData} />}
       {!!error &&    <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
@@ -80,6 +85,7 @@ const Page = () => {
             No Data Found
           </h1>
         </div>}
+        </Elements>
     </div>
   );
 };

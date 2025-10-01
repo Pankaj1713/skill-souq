@@ -24,7 +24,7 @@ export const REMOVE_FROM_WISHLIST = "home/removeFromWishlist";
 
 export const GET_CHECKOUT_API = "user/checkoutCart";
 
-export const CHECKOUT_CART_SINGLE_COURSE = "user/buy";
+export const CHECKOUT_CART_SINGLE_COURSE = "user/payment";
 
 export const GET_MY_COURSES = "user/myCourses";
 
@@ -45,3 +45,13 @@ export const GET_COMMENTS = "home/getComments";
 export const ADD_COMMENT = "home/addComment";
  
 export const SAVE_PODCAST_PROGRESS = "home/view";
+
+export const DASHBOARD_DETAILS = "user/myDashboard";
+
+export const GET_FOLLOWING_LIST = "user/following";
+
+export const GET_TRANSACTIONS = "user/transactions";
+
+export const GET_WATCH_HISTORY = "user/getWatchHistory";
+
+export const DELETE_WATCH_HISTORY = "user/deleteWatchHistory";

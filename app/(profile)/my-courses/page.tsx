@@ -10,7 +10,7 @@ const page = () => {
 
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">My Courses</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">My Courses</h2>
       <BackButtton title="My Courses" />
 
       {/* tabs section start */}
