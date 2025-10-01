@@ -2,14 +2,10 @@
 
 import React, { Suspense } from "react";
 import { Loader2 } from "lucide-react";
-import Footer from "@/components/home/Footer";
-import Header from "@/components/HeaderComponent/MainHeader";
 
 export default function Wrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
-
       <Suspense
         fallback={
           <div className="h-screen w-screen flex justify-center items-center">
@@ -19,8 +15,6 @@ export default function Wrapper({ children }: { children: React.ReactNode }) {
       >
         <main className="flex-grow">{children}</main>
       </Suspense>
-
-      <Footer />
     </div>
   );
 }

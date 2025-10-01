@@ -3,9 +3,9 @@
 import AWS from 'aws-sdk';
 
 AWS.config.update({
-  region: process.env.NEXT_PUBLIC_COGNITO_POOL_REGION!,
+  region: process.env.NEXT_PUBLIC_AWS_REGION!,
   credentials: new AWS.CognitoIdentityCredentials({
-    IdentityPoolId: process.env.NEXT_PUBLIC_COGNITO_POOL_ID!,
+    IdentityPoolId: process.env.NEXT_PUBLIC_COGNITO_IDENTITY_POOL_ID!,
   }),
 });
 

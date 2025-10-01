@@ -1,0 +1,161 @@
+"use client";
+
+import { toast } from "sonner";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import moment from "moment";
+
+import { getMyCourses } from "@/api/user/ApiService";
+import emptyImage from "@/app/assets/images/empty.svg";
+import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
+
+const Progress = ({ value }: any) => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [courses, setCourses] = useState([]);
+
+  const courseHandler = async () => {
+    try {
+      setLoading(true);
+      const response = await getMyCourses(
+        value === "Progress" ? "in_progress" : "completed"
+      );
+      setCourses(response.data.meta);
+      setLoading(false);
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    }
+  };
+
+  useEffect(() => {
+    courseHandler();
+  }, []);
+
+  return (
+    <div>
+      {loading
+        ? Array(3)
+            .fill(null)
+            .map((_, i) => <CourseCardSkeleton key={i} />)
+        : courses.map((course: any) => {
+            const allVideosWithSection = course.course.section.flatMap(
+              (sec: any, index: any) =>
+                sec.syllabus.map((video: any, i: any) => ({
+                  ...video,
+                  sectionTitle: sec.title,
+                  sectionIndex: index,
+                  videoIndex: i,
+                  sectionLength: course.course.section.length,
+                  videoLength: course.course.section[index].syllabus.length,
+                }))
+            );
+
+            const lastTrueIndex = allVideosWithSection
+              .map((x: any, i: any) => i)
+              .reverse()
+              .find((i: any) => allVideosWithSection[i].isCompleted);
+
+            let video;
+            if (lastTrueIndex < allVideosWithSection.length - 1) {
+              video = allVideosWithSection[lastTrueIndex + 1];
+            } else if (lastTrueIndex === allVideosWithSection.length - 1) {
+              video = {
+                title: "Assignment",
+                duration: +course.course.assementDuration * 60,
+              };
+            } else {
+              video = allVideosWithSection[0];
+            }
+
+            return (
+              <div
+                className="border border-[#D6DCD8] rounded-[10px] p-4 mb-2"
+                key={course._id}
+              >
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <div>
+                    <img
+                      className="w-full h-[200px] sm:w-[87px] sm:h-[87px] object-cover rounded-[10px]"
+                      src={course.course.courseImages[0]}
+                      alt="OV Hero Img"
+                    />
+                  </div>
+                  <div className="sm:flex-1">
+                    <div>
+                      <h5 className="text-[18px] text-[#111111] font-semibold">
+                        {course.course.title}
+                      </h5>
+                      <p className="text-sm text-[#696E6A] mt-2">
+                        {course?.course?.instructor?.name}
+                      </p>
+                    </div>
+                    <p className="text-sm text-[#696E6A] mt-3">
+                      Course •{" "}
+                      {course?.percentage
+                        ? course.percentage + "%"
+                        : "Not Started"}
+                    </p>
+                  </div>
+                </div>
+                <div className="bg-[#ECF0ED] p-5 rounded-[5px] border border-[#0F431F] mt-4 block">
+                  <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+                    <div className="text-center sm:text-left">
+                      <h5 className="text-[18px] text-[#111111] font-medium">
+                        {value === "Progress"
+                          ? course?.percentage
+                            ? video?.title
+                            : course.course.section[0].syllabus[0].title
+                          : "Course completed successfully"}
+                      </h5>
+                      <p className="text-sm text-[#696E6A] mt-1">
+                        {value === "Progress"
+                          ? course?.percentage
+                            ? video?.duration < 60
+                              ? `${Math.round(video?.duration)} seconds`
+                              : `${Math.round(video?.duration / 60)} minutes`
+                            : course.course.section[0].syllabus[0].duration < 60
+                            ? `${Math.round(
+                                course.course.section[0].syllabus[0].duration
+                              )} seconds`
+                            : `${Math.round(
+                                course.course.section[0].syllabus[0].duration /
+                                  60
+                              )} minutes`
+                          : moment(course.updatedAt).format("DD/MM/YYYY")}
+                      </p>
+                    </div>
+                    <button
+                      className="primary-button  w-full md:w-auto"
+                      onClick={() => {
+                        if (value === "Progress") {
+                          router.push(`/my-course/${course.course._id}`);
+                        } else {
+                          router.push(`/congratulations`);
+                        }
+                      }}
+                    >
+                      {course?.percentage
+                        ? value === "Progress"
+                          ? "Continue"
+                          : "View & Download Certificate"
+                        : "Get Started"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+      {!loading && courses?.length === 0 && (
+        <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
+          <Image src={emptyImage} alt="empty" width={164} height={160} />
+          <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
+            No Data Found
+          </h1>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Progress;

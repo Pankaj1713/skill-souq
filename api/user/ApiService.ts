@@ -1,8 +1,205 @@
 import axiosInstance from "../Instance";
 import {
+  ADD_TO_CART,
+  ADD_TO_WISHLIST,
+  CHECKOUT_CART_SINGLE_COURSE,
+  FOLLOW_USER,
+  GET_CART,
   GET_CATEGORY,
+  GET_CATEGORY_BY_ID,
+  GET_CHECKOUT_API,
+  GET_COURSES,
+  GET_INSTRUCTOR_DETAILS,
+  GET_INSTRUCTOR_REVIEWS,
+  GET_MY_COURSES,
+  GET_PODCAST_BY_ID,
+  GET_WISHLIST,
+  SYNC_CART,
+  MARK_LECTURE_COMPLETE,
+  REMOVE_FROM_CART,
+  REMOVE_FROM_WISHLIST,
+  SUBMIT_ASSESSMENT,
+  GET_MY_LOCAL_CART,
+  LIKE_UNLIKE_COURSE_VIDEO,
+  GET_COMMENTS,
+  ADD_COMMENT,
+  SAVE_PODCAST_PROGRESS,
+  DASHBOARD_DETAILS,
+  GET_FOLLOWING_LIST,
+  GET_TRANSACTIONS,
+  GET_WATCH_HISTORY,
+  DELETE_WATCH_HISTORY,
 } from "./ApiEndPoint";
 
 export function getCategory() {
   return axiosInstance.get(GET_CATEGORY);
+}
+
+export function getCategoryById(id: string) {
+  return axiosInstance.get(`${GET_CATEGORY_BY_ID}?category=${id}`);
+}
+
+export function getPodcastById(id: string) {
+  return axiosInstance.get(`${GET_PODCAST_BY_ID}?category=${id}`);
+}
+
+export function getCourses(payload: any) {
+  const { page, category, instructorId } = payload;
+  return axiosInstance.get(
+    `${GET_CATEGORY_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
+      instructorId ? `instructorId=${instructorId}` : ""
+    }`
+  );
+}
+
+export function getPodcasts(payload: any) {
+  const { page, category, instructorId } = payload;
+  return axiosInstance.get(
+    `${GET_PODCAST_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
+      instructorId ? `instructorId=${instructorId}` : ""
+    }`
+  );
+}
+
+export function getCoursesInstructor(payload: any) {
+  const { instructorId } = payload;
+  return axiosInstance.get(
+    `${GET_COURSES}?limit=12&instructorId=${instructorId}`
+  );
+}
+
+export function addToCart(id: any) {
+  return axiosInstance.post(ADD_TO_CART, { courseId: id });
+}
+
+export function removeFromCart(id: any) {
+  return axiosInstance.put(REMOVE_FROM_CART, { courseId: id });
+}
+
+export function getCartData() {
+  return axiosInstance.get(GET_CART);
+}
+
+export function syncCart(courseIds: string[]) {
+  return axiosInstance.post(SYNC_CART, { courseIds });
+}
+
+export function getMyLocalCart(
+  courseIds: string[],
+  couponCode?: string,
+  token?: string
+) {
+  const body: any = { courseIds };
+  if (couponCode) body.couponCode = couponCode;
+  if (token) body.token = token;
+  return axiosInstance.post(GET_MY_LOCAL_CART, body);
+}
+
+export function getInstructorDeetails(id: any) {
+  return axiosInstance.get(`${GET_INSTRUCTOR_DETAILS}?_id=${id}`);
+}
+
+export function getInstructorReviews(id: any) {
+  return axiosInstance.get(`${GET_INSTRUCTOR_REVIEWS}?instructorId=${id}`);
+}
+
+export function followUser(id: any) {
+  return axiosInstance.put(`${FOLLOW_USER}?_id=${id}`);
+}
+
+export function addToWishlist(id: any) {
+  return axiosInstance.put(`${ADD_TO_WISHLIST}?_id=${id}`);
+}
+
+export function removeToWishlist(id: any) {
+  return axiosInstance.delete(`${REMOVE_FROM_WISHLIST}?_id=${id}`);
+}
+
+export function checkoutCartSingleCourse(payload: any) {
+  const data = {
+    ...(payload.courseId ? { courseId: payload.courseId } : {}),
+    ...(payload.coins ? { coins: payload.coins } : {}),
+    payable: payload.payable ?? 0,
+    ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
+  };
+  return axiosInstance.post(`${CHECKOUT_CART_SINGLE_COURSE}`, data);
+}
+
+export function getCheckoutApi(payload: any) {
+  const params: any = {
+    ...(payload.coins ? { coins: payload.coins } : {}),
+    ...(payload.courseId ? { courseId: payload.courseId } : {}),
+    ...(payload.couponCode ? { couponCode: payload.couponCode } : {}),
+    ...(payload.currency ? { currency: payload.currency } : {}),
+  };
+
+  return axiosInstance.get(GET_CHECKOUT_API, { params });
+}
+
+export function getMyCourses(status: string) {
+  return axiosInstance.get(`${GET_MY_COURSES}?status=${status}`);
+}
+
+export function markLectureComplete(payload: any) {
+  return axiosInstance.put(MARK_LECTURE_COMPLETE, payload);
+}
+
+export function getWishList() {
+  return axiosInstance.get(GET_WISHLIST);
+}
+
+export function submitAssessment(payload: any) {
+  return axiosInstance.put(SUBMIT_ASSESSMENT, payload);
+}
+
+export function likeUnlikeCourseVideoApi(payload: any) {
+  return axiosInstance.put(LIKE_UNLIKE_COURSE_VIDEO, payload);
+}
+
+export function getComments(params: { podcastId: string; page?: number; limit?: number; }) {
+  const { podcastId, page = 1, limit = 10 } = params;
+  return axiosInstance.get(
+    `${GET_COMMENTS}?podcastId=${encodeURIComponent(podcastId)}&page=${page - 1}&limit=${limit}`
+  );
+}
+
+export function addComment(payload: { podcastId: string; text: string; }) {
+  return axiosInstance.post(ADD_COMMENT, payload);
+}
+
+export function savePodcastProgress(payload: { podcastId: string; isComplete: boolean; timeStampInSec: number; }) {
+  return axiosInstance.put(SAVE_PODCAST_PROGRESS, payload);
+}
+
+export function getDashboardDetailsApi() {
+  return axiosInstance.get(DASHBOARD_DETAILS);
+}
+
+export function getFollowingListApi() {
+  return axiosInstance.get(GET_FOLLOWING_LIST);
+}
+
+export function getTransactionsApi(params: {
+  type?: string;
+  course?: string;
+  page?: number;
+  limit?: number;
+}) {
+  const { type, course, page = 1, limit = 10 } = params;
+  
+  const queryParams = new URLSearchParams();
+  if (type) queryParams.append('type', type);
+  if (course) queryParams.append('course', course);
+  queryParams.append('page', (page - 1).toString()); // Convert to 0-based indexing
+  queryParams.append('limit', limit.toString());
+
+  return axiosInstance.get(`${GET_TRANSACTIONS}?${queryParams.toString()}`);
+}
+
+export function getWatchHistoryApi() {
+  return axiosInstance.get(GET_WATCH_HISTORY);
+}
+
+export function deleteWatchHistoryApi(payload: { _ids: string[] }) {
+  return axiosInstance.delete(DELETE_WATCH_HISTORY, { data: payload });
 }

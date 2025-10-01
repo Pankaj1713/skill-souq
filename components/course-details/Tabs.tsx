@@ -1,0 +1,186 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+import CourseDetail from "./CourseDetail";
+import Requirements from "./Requirements";
+import Educator from "./Educator";
+import Review from "./Review";
+import WhyToLearn from "./WhyToLearn";
+import CourseOutline from "./CourseOutline";
+import CourseRangeSection from "../courses/CoursesRange";
+import { getCoursesInstructor } from "@/api/user/ApiService";
+
+const CourseTabs = ({ data }: any) => {
+  const [activeTab, setActiveTab] = useState("course-detail");
+  const [totalsReviews, setTotalsReviews] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [courseData, setCourseData] = useState([]);
+
+  const detailRef = useRef<HTMLDivElement>(null);
+  const outlineRef = useRef<HTMLDivElement>(null);
+  const requirementsRef = useRef<HTMLDivElement>(null);
+  const educatorRef = useRef<HTMLDivElement>(null);
+  const reviewRef = useRef<HTMLDivElement>(null);
+
+  const sectionRefs = [
+    { key: "course-detail", ref: detailRef },
+    { key: "outline", ref: outlineRef },
+    { key: "requirements", ref: requirementsRef },
+    { key: "educator", ref: educatorRef },
+    { key: "review", ref: reviewRef },
+  ];
+
+  const scrollToRef = (ref: React.RefObject<HTMLDivElement>) => {
+    const headerHeight = document.querySelector("header")?.clientHeight || 100;
+    if (ref.current) {
+      const elementPosition =
+        ref.current.getBoundingClientRect().top + window.pageYOffset;
+      const offsetPosition = elementPosition - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  // ✅ Scroll Spy Logic
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: "-150px 0px -60% 0px",
+      threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const found = sectionRefs.find(
+          (sec) => sec.ref.current === entry.target
+        );
+        if (entry.isIntersecting && found) {
+          setActiveTab(found.key);
+        }
+      });
+    }, observerOptions);
+
+    sectionRefs.forEach((section) => {
+      if (section.ref.current) {
+        observer.observe(section.ref.current);
+      }
+    });
+
+    return () => {
+      sectionRefs.forEach((section) => {
+        if (section.ref.current) observer.unobserve(section.ref.current);
+      });
+    };
+  }, []);
+
+  const coursesHandler = async () => {
+    try {
+      setLoading(true);
+      const response = await getCoursesInstructor({
+        instructorId: data?.instructor?._id,
+      });
+      setCourseData(response.data.data);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    coursesHandler();
+  }, []);
+
+  return (
+    <div>
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
+        <Tabs value={activeTab} className="w-full">
+          <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
+              <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
+                <TabsTrigger
+                  value="course-detail"
+                  onClick={() => scrollToRef(detailRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Course Details
+                </TabsTrigger>
+                <TabsTrigger
+                  value="outline"
+                  onClick={() => scrollToRef(outlineRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Course Outline
+                </TabsTrigger>
+                <TabsTrigger
+                  value="requirements"
+                  onClick={() => scrollToRef(requirementsRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Requirements
+                </TabsTrigger>
+                <TabsTrigger
+                  value="educator"
+                  onClick={() => scrollToRef(educatorRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Educator
+                </TabsTrigger>
+                <TabsTrigger
+                  value="review"
+                  onClick={() => scrollToRef(reviewRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Review
+                </TabsTrigger>
+              </TabsList>
+        
+          </div>
+          <>
+            <div>
+              <div ref={detailRef} className="border-b border-gray-200 pb-10">
+                <CourseDetail data={data} />
+              </div>
+
+              <div ref={outlineRef} className="pt-14">
+                <CourseOutline data={data} />
+              </div>
+
+              <div ref={requirementsRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Requirements data={data} />
+              </div>
+
+              <div ref={educatorRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Educator
+                  data={data}
+                  setTotalsReviews={setTotalsReviews}
+                  detail={false}
+                />
+              </div>
+
+              <div ref={reviewRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Review data={data} totalsReviews={totalsReviews} />
+              </div>
+            </div>
+            <div className="pt-14">
+              <WhyToLearn />
+            </div>
+          </>
+        </Tabs>
+      </div>
+      <div className="pt-14">
+        <CourseRangeSection
+          title="Courses You May Be Interested In"
+          data={courseData}
+          loading={loading}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default CourseTabs;

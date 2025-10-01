@@ -1,0 +1,293 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { FaApple } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import { useForm } from "react-hook-form";
+import Cookies from "js-cookie";
+
+import SignupImage from "../../app/assets/images/signup-image.svg";
+import { signUp, socialLogin } from "@/api/auth/ApiService";
+import { useLocalSetItem } from "@/lib/localStorage";
+import { signInWithGoogle } from "@/lib/firebaseAuth";
+import { setLoginModal } from "@/store/slice/authSlice";
+import { useAppDispatch } from "@/store/store";
+import closeEye from "@/app/assets/images/closeEye.svg";
+import openEye from "@/app/assets/images/openEye.svg";
+
+type FormData = {
+  email: string;
+  password: string;
+  terms: boolean;
+};
+
+export default function SignupPage() {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const setItem = useLocalSetItem();
+  const [showPassword, setShowPassword] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>();
+
+  const onSubmit = async (data: FormData) => {
+    try {
+      setIsLoading(true);
+      const response = await signUp({
+        email: data.email,
+        password: data.password,
+        referralCode: "",
+      });
+      toast.success("Signup successful!");
+      setItem("userDetails", {
+        id: response.data.data._id,
+        email: response.data.data.email,
+        profileComplete: response.data.data.profileComplete,
+      });
+      setItem("token-form", response.data.data.token);
+      router.push("/onboarding");
+    } catch (error: any) {
+      const message = error?.response?.data?.message || "Signup failed!";
+      toast.error(message);
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      setIsLoading(true);
+      const user = await signInWithGoogle();
+      console.log("User Info:", user);
+      const payload = {
+        email: user.email,
+        type: "google",
+        loginId: user.uid,
+        name: user.displayName,
+        image: user.photoURL,
+      };
+      const response = await socialLogin(payload);
+
+      setItem("userDetails", {
+        id: response.data.data?._id,
+        name: response.data.data?.name,
+        email: response.data.data?.email,
+        profileComplete: response.data.data?.profileComplete,
+      });
+
+      if (response.data.data.profileComplete) {
+        router.push("/");
+        Cookies.set("token", response.data.data.token, {
+          expires: 360,
+          path: "/",
+          sameSite: "Lax",
+          secure: true,
+        });
+        setItem("auth-token", response.data.data.token);
+        setItem("loggedIn", true);
+        dispatch(setLoginModal(true));
+      } else {
+        setItem("token-form", response.data.data.token);
+        router.push("/onboarding");
+      }
+    } catch (error) {
+      console.log("Login failed", error);
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col md:flex-row h-auto min-h-screen">
+      {/* Left Section */}
+      <div className="w-full md:w-1/2 relative h-64 lg:h-[100vh]">
+        <div className="absolute top-8 lg:top-32 left-1/2 transform -translate-x-1/2 z-10">
+          <div className="md:flex items-center gap-2 hidden">
+            <Image src="/logo.svg" alt="Logo" width={50} height={50} />
+            <span className="text-2xl lg:text-6xl font-bold text-black">
+              SkillSouq
+            </span>
+          </div>
+        </div>
+        <Image
+          src={SignupImage}
+          alt="Girl with Book"
+          className="w-full h-full object-cover hidden md:block"
+        />
+        <Image
+          src={SignupImage}
+          alt="Girl with Book"
+          className="w-full h-64 object-cover md:hidden"
+        />
+      </div>
+
+      {/* Right Section */}
+      <div className="w-full md:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12 md:py-0">
+        <div className="max-w-xl w-full">
+          <h2 className="capitalize text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
+            Join And Become Part Of <br /> Educational Revolution
+          </h2>
+
+          <form
+            className="px-0 sm:px-4 md:px-16"
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+          >
+            {/* Email */}
+            <div className="mb-4">
+              <label
+                htmlFor="email"
+                className="block text-sm text-secondary mb-1"
+              >
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="Example@gmail.com"
+                className={`w-full border ${
+                  errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: "Email is invalid",
+                  },
+                })}
+              />
+              {errors.email && (
+                <p className="text-red-500 text-xs">{errors.email.message}</p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div className="mb-4">
+              <label
+                htmlFor="password"
+                className="block text-sm text-secondary mb-1"
+              >
+                Password
+              </label>
+              <div className="relative flex items-center">
+                <input
+                  type={!showPassword ? "text" : "password"}
+                  placeholder="********"
+                  className={`w-full border ${
+                    errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                  } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                  {...register("password", {
+                    required: "Password is required",
+                    minLength: {
+                      value: 8,
+                      message: "Password must be at least 8 characters",
+                    },
+                    pattern: {
+                      value:
+                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
+                      message:
+                        "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                    },
+                  })}
+                />
+                <button
+                  type="button"
+                  className="absolute right-3 text-gray-600"
+                >
+                  {showPassword ? (
+                    <Image
+                      src={closeEye}
+                      alt={`close`}
+                      width={24}
+                      height={24}
+                      priority
+                      onClick={() => setShowPassword(false)}
+                    />
+                  ) : (
+                    <Image
+                      src={openEye}
+                      alt={`close`}
+                      width={24}
+                      height={24}
+                      priority
+                      onClick={() => setShowPassword(true)}
+                    />
+                  )}
+                </button>
+              </div>
+              {errors.password && (
+                <p className="text-red-500 text-xs">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            {/* Terms */}
+            <div className="text-sm gap-2 mt-2 mb-8">
+              <div className="flex items-center gap-2 mb-1">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  className="accent-[#D3F98B] w-5 h-5"
+                  {...register("terms", {
+                    required: "You must accept the terms",
+                  })}
+                />
+                <label htmlFor="terms" className="text-gray-600 text-sm">
+                  I accept the Terms & Conditions
+                </label>
+              </div>
+              {errors.terms && (
+                <p className="text-red-500 text-xs">{errors.terms.message}</p>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-primary text-white py-4 px-8 rounded-md hover:bg-green-950 transition text-lg"
+            >
+              {isLoading ? "Signing up..." : "Sign Up"}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="flex items-center my-6 px-2 md:px-16">
+            <div className="flex-grow border-t border-[#E5E5E5]"></div>
+            <span className="mx-4 text-[#424242] text-md">or</span>
+            <div className="flex-grow border-t border-[#E5E5E5]"></div>
+          </div>
+
+          {/* Social Buttons */}
+          <div className="flex justify-center gap-4 mb-8">
+            <button
+              className="border border-[#EEEEEE] rounded-md p-3 hover:bg-gray-100 transition bg-[#FAFAFA]"
+              onClick={handleGoogleLogin}
+            >
+              <FcGoogle className="text-3xl" />
+            </button>
+            <button className="border border-[#EEEEEE] rounded-md p-3 hover:bg-gray-100 transition bg-[#FAFAFA]">
+              <FaApple className="text-3xl" />
+            </button>
+          </div>
+
+          {/* Bottom Link */}
+          <p className="text-center text-base text-[#696E6A]">
+            No Account yet?{" "}
+            <Link
+              href="/login"
+              className="text-primary font-semibold hover:underline"
+            >
+              Login
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
