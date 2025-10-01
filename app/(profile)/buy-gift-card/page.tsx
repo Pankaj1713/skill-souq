@@ -14,7 +14,7 @@ const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Buy a Gift Card</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Buy a Gift Card</h2>
       <BackButtton title="Buy a Gift Card" />
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">

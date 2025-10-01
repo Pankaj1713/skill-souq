@@ -15,11 +15,8 @@ function MyComponent() {
 const page = () => {
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Downloaded Courses</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Downloaded Courses</h2>
       <BackButtton title="Downloaded Courses"/>
-      <div className="mb-3">
-        <h2 className="capitalize text-2xl text-[#111111]	font-medium font-pepi flex items-center"><a className="mr-3 pb-1 block md:hidden" href="javascript://"><Image src={backArrow} alt="Back Arrow" /></a>Downloaded Courses</h2>
-      </div>
 
       <div className="space-y-2">
         <div className="border border-[#D6DCD8] rounded-[10px] p-4">

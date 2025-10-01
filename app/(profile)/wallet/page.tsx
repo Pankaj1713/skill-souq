@@ -10,7 +10,7 @@ const overview = () => {
   const [FollowingTotal, setFollowingTotal] = useState(false);
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">Wallet</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Wallet</h2>
       <BackButtton title="Wallet"/>
 
       {/* coin card start */}
