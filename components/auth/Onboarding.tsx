@@ -32,7 +32,7 @@ export default function OnboardingStep1() {
   const setItem = useLocalSetItem();
   const removeItem = useLocalRemoveItem();
   const dispatch = useAppDispatch();
-  const [gender, setGender] = useState("Male");
+  const [gender, setGender] = useState("male");
   const [loading, setLoading] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<any>([]);
 
@@ -40,15 +40,13 @@ export default function OnboardingStep1() {
     selectedSkills.includes(option.value)
   );
 
-  console.log("selectedSkills", selectedOptions);
-
   const methods = useForm({
     shouldUnregister: false,
     mode: "onBlur",
     defaultValues: {
       fullName: "",
       email: "",
-      gender: "Male",
+      gender: "male",
       language: "English",
       jobTitle: "",
       industry: "",
@@ -118,8 +116,9 @@ export default function OnboardingStep1() {
       skills: data.skills,
       goal: data.goal,
       profileComplete: true,
-      countryCode: data.countryCode,
-      number: data.number,
+      countryCode: `+${data.countryCode}`,
+      number: data.number.replace(`${data.countryCode}`, ""),
+      gender: data.gender,
     };
     setLoading(true);
     const token: any = localStorage.getItem("token-form");
@@ -134,13 +133,13 @@ export default function OnboardingStep1() {
       });
       removeItem("token-form");
       localStorage.removeItem("onboardingData");
-      Cookies.set("token", token, {
+      Cookies.set("token", token.replace(/"/g, ""), {
         expires: 360,
         path: "/",
         sameSite: "Lax",
         secure: true,
       });
-      setItem("auth-token", token);
+      setItem("auth-token", token.replace(/"/g, ""));
       setItem("loggedIn", true);
       dispatch(setLoginModal(true));
       userData.name = data.fullName;
@@ -158,38 +157,29 @@ export default function OnboardingStep1() {
   return (
     <div className="flex">
       <div className="w-full flex flex-col justify-center bg-white relative">
-        <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/logo.svg"
-              alt="SkillSouq Logo"
-              width={30}
-              height={30}
-            />
-            <h1 className="font-semibold text-xl">SkillSouq</h1>
-          </div>
-          <div className="text-sm text-gray-500 flex items-center gap-2">
-            Step {step} of 2
-            {/* <svg
-              width="30"
-              height="30"
-              viewBox="0 0 30 30"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M20.0828 11.2435C20.4489 10.8774 20.4489 10.2838 20.0828 9.91765C19.7167 9.55154 19.1231 9.55154 18.757 9.91765L15.0005 13.6742L11.244 9.91765C10.8779 9.55154 10.2843 9.55154 9.91815 9.91765C9.55204 10.2838 9.55204 10.8774 9.91815 11.2435L13.6747 15L9.91814 18.7565C9.55203 19.1226 9.55203 19.7162 9.91814 20.0823C10.2843 20.4484 10.8779 20.4484 11.244 20.0823L15.0005 16.3258L18.757 20.0823C19.1231 20.4484 19.7167 20.4484 20.0828 20.0823C20.4489 19.7162 20.4489 19.1226 20.0828 18.7565L16.3263 15L20.0828 11.2435Z"
-                fill="#696E6A"
+        <div className="sticky top-0 z-50 bg-white shadow-sm mb-8">
+          <div className="flex justify-between items-center mb-4 px-6 md:px-12 pt-6 md:pt-12 pb-2">
+            <div className="flex items-center gap-2">
+              <Image
+                src="/logo.svg"
+                alt="SkillSouq Logo"
+                width={30}
+                height={30}
               />
-            </svg> */}
+              <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
+            </div>
+            <div className="text-sm text-gray-500 flex items-center gap-2">
+              Step {step} of 2
+            </div>
           </div>
-        </div>
 
-        <div className="w-full h-1 bg-gray-200 relative mb-8">
-          <div
-            className="h-full bg-[#5AC485] transition-all duration-500"
-            style={{ width: progressWidth }}
-          />
+          {/* Progress Bar */}
+          <div className="w-full h-1 bg-gray-200 relative mb-0">
+            <div
+              className="h-full bg-[#5AC485] transition-all duration-500"
+              style={{ width: progressWidth }}
+            />
+          </div>
         </div>
 
         <FormProvider {...methods}>
@@ -206,7 +196,7 @@ export default function OnboardingStep1() {
             {/* Step 1 */}
             {step === 1 && (
               <>
-                <h2 className="text-3xl mb-2 mt-2 lg:mt-8 font-medium text-secondary text-center">
+                <h2 className="capitalize text-3xl mb-2 mt-2 lg:mt-8 font-medium text-secondary text-center">
                   Hey, Like To Know Little Bit About You
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">
@@ -240,7 +230,8 @@ export default function OnboardingStep1() {
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
-                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                        value:
+                          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                         message: "Email is invalid",
                       },
                     })}
@@ -295,21 +286,21 @@ export default function OnboardingStep1() {
                     Gender
                   </label>
                   <div className="flex gap-4">
-                    {["Male", "Female"].map((g) => (
+                    {[{ value: "male", label: "Male" }, { value: "female", label: "Female" }].map((g) => (
                       <button
-                        key={g}
+                        key={g.value}
                         type="button"
                         onClick={() => {
-                          setGender(g);
-                          setValue("gender", g);
+                          setGender(g.value);
+                          setValue("gender", g.value);
                         }}
                         className={`w-1/2 border rounded px-4 py-4 ${
-                          gender === g
+                          gender === g.value
                             ? "border-primary text-primary font-semibold"
                             : "border-gray-300 text-[#696E6A]"
                         }`}
                       >
-                        {g}
+                        {g.label}
                       </button>
                     ))}
                   </div>
@@ -337,7 +328,7 @@ export default function OnboardingStep1() {
                 <div className="flex justify-center mt-6 gap-4 mb-8">
                   <button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded font-bold"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                   >
                     Next
                   </button>
@@ -348,7 +339,7 @@ export default function OnboardingStep1() {
             {/* Step 2 */}
             {step === 2 && (
               <>
-                <h2 className="text-3xl mb-2 mt-8 font-medium text-secondary text-center">
+                <h2 className="capitalize text-3xl mb-2 mt-8 font-medium text-secondary text-center">
                   Thanks, Now We Need To Know Your Profession
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">
@@ -533,14 +524,14 @@ export default function OnboardingStep1() {
                 <div className="flex justify-center mt-6 gap-4 mb-8">
                   <Button
                     type="button"
-                    className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white"
+                    className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white w-full md:w-auto"
                     onClick={() => setStep(1)}
                   >
                     Back
                   </Button>
                   <Button
                     type="submit"
-                    className="px-8 py-3 bg-primary text-white rounded font-bold"
+                    className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                     disabled={loading}
                   >
                     {loading ? "Submitting..." : "Finish"}
@@ -559,14 +550,14 @@ export default function OnboardingStep1() {
               alt="Smile"
               width={80}
               height={80}
-              className="absolute top-50 right-20 hidden md:block"
+              className="absolute top-50 right-20 hidden lg:block"
             />
             <Image
               src={Helix}
               alt="Helix"
               width={80}
               height={80}
-              className="absolute bottom-10 left-20 hidden md:block"
+              className="absolute bottom-10 left-20 hidden lg:block"
             />
           </>
         )}
@@ -577,14 +568,14 @@ export default function OnboardingStep1() {
               alt="Lines"
               width={80}
               height={80}
-              className="absolute bottom-52 right-20 hidden md:block"
+              className="absolute bottom-52 right-20 hidden lg:block"
             />
             <Image
               src={Star}
               alt="Star"
               width={40}
               height={40}
-              className="absolute top-50 left-32 hidden md:block"
+              className="absolute top-50 left-32 hidden lg:block"
             />
           </>
         )}

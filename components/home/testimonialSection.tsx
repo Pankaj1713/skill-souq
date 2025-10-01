@@ -3,7 +3,8 @@ import React from "react";
 
 const TestimonialSection = () => {
   return (
-    <div className="px-4 py-10 md:py-20 md:px-[250px] lg:px-[400px] dark:bg-gray-900">
+    <div className="px-4 py-10 md:py-20 xl:px-[400px] dark:bg-gray-900">
+        <div className="container mx-auto px-4 md:px-6 xl:px-0">
       <div className="flex flex-col items-start gap-2 mb-4 max-w-[48rem]">
         <Image
           src="/heroSection/quotes.png"
@@ -11,7 +12,7 @@ const TestimonialSection = () => {
           height={40}
           alt="Quotes Icon"
         />
-        <h2 className="font-pepi text-3xl md:text-4xl font-medium">
+        <h2 className="capitalize font-pepi text-3xl md:text-4xl font-medium">
           Why People Love SkillSouq
         </h2>
       </div>
@@ -30,7 +31,7 @@ const TestimonialSection = () => {
             alt="Fatima"
             width={180}
             height={180}
-            className="absolute -top-10 -left-52 hidden md:block"
+            className="absolute -top-10 -left-52 hidden xl:block"
           />
         </div>
         <div>
@@ -46,7 +47,7 @@ const TestimonialSection = () => {
           alt="Smile Icon"
           width={80}
           height={80}
-          className="absolute -top-20 -right-24 hidden md:block"
+          className="absolute -top-20 -right-24 hidden xl:block"
         />
       </div>
 
@@ -65,7 +66,7 @@ const TestimonialSection = () => {
             alt="Sara"
             width={200}
             height={200}
-            className="rounded-xl absolute -top-20 -right-24 hidden md:block"
+            className="rounded-xl absolute -top-20 -right-24 hidden xl:block"
           />
         </div>
 
@@ -75,9 +76,10 @@ const TestimonialSection = () => {
           alt="Smile Icon"
           width={80}
           height={80}
-          className="absolute top-20 -left-24 hidden md:block"
+          className="absolute top-20 -left-24 hidden xl:block"
         />
       </div>
+    </div>
     </div>
   );
 };

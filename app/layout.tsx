@@ -1,5 +1,6 @@
 import "./globals.css";
-import { Manrope, Montserrat } from "next/font/google";
+import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
 import ClientProviders from "./ClientProviders";
 
 const manrope = Manrope({
@@ -8,6 +9,12 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
+export const metadata: Metadata = {
+  title: "SkillSouq | Learn New Skills Online",
+  description:
+    "Discover expert-led courses on SkillSouq. Learn technology, business, design, and more at your own pace.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -15,6 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <link rel="icon" href="/favicon.png" />
       <body className={manrope.className}>
         <ClientProviders>{children}</ClientProviders>
       </body>

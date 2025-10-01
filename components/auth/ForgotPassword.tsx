@@ -217,7 +217,7 @@ export default function ForgotPassword() {
               width={30}
               height={30}
             />
-            <h1 className="font-semibold text-xl">SkillSouq</h1>
+            <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
           </div>
         </div>
         <div className="w-full h-[2px] bg-[#D6DCD8] relative mb-8"></div>
@@ -225,7 +225,7 @@ export default function ForgotPassword() {
         {/* Step 1: Email */}
         {step === 1 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
-            <h2 className="text-3xl mb-2 font-medium text-secondary text-center">
+            <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
               Forgot Password
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
@@ -264,7 +264,7 @@ export default function ForgotPassword() {
         {/* Step 2: OTP */}
         {step === 2 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
-            <h2 className="text-3xl mb-2 font-medium text-secondary text-center">
+            <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
               Verification
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
@@ -323,7 +323,7 @@ export default function ForgotPassword() {
         {/* Step 3: New Password */}
         {step === 3 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
-            <h2 className="text-3xl mb-2 font-medium text-secondary text-center">
+            <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
               New Password
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
@@ -445,7 +445,7 @@ export default function ForgotPassword() {
         {/* Step 4: Success */}
         {step === 4 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
-            <h2 className="text-3xl mb-2 font-medium text-secondary text-center">
+            <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
               Successful!
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">

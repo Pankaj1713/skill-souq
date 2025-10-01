@@ -14,7 +14,7 @@ const JoinForFreeToday = () => {
         height={200}
         className=" object-contain"
       />
-      <h2 className="text-3xl font-medium text-center text-secondary dark:text-white">
+      <h2 className="capitalize text-3xl font-medium text-center text-secondary dark:text-white">
         Join For Free Today
       </h2>
       <p className="text-center text-secondary dark:text-gray-300 max-w-xl text-sm">

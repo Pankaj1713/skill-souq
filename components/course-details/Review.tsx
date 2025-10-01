@@ -1,17 +1,39 @@
+"use client";
+
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import ReviewImage from "../../app/assets/images/login-image.svg";
+import { getInstructorReviews } from "@/api/user/ApiService";
 
-const Review = () => {
+const Review = ({ data, totalsReviews }: any) => {
+  const [instuctorReviewData, setInstuctorReviewData] = useState<any>({});
+
+  const instructorHandler = async () => {
+    try {
+      const response = await getInstructorReviews(data?.instructor?._id);
+      setInstuctorReviewData(response.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    instructorHandler();
+  }, []);
+
   return (
-    <div className="py-12">
-      <section>
-        <h2 className="text-2xl font-semibold text-secondary mb-3">Review</h2>
-        <p className="text-sm text-paragraph mb-6">4.5K Ratings in Total</p>
+    <section>
+      <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">Review</h2>
+      <p className="text-sm text-paragraph mb-6">
+        {totalsReviews} Ratings in Total
+      </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-[300px]">
-          {[1, 2, 3, 4].map((item) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {instuctorReviewData.length === 0 ? (
+          <div>No reviews found</div>
+        ) : (
+          [1, 2, 3, 4].map((item) => (
             <div
               key={item}
               className="bg-white border border-gray-200 rounded-lg p-4 text-sm text-gray-700 flex flex-col justify-between items-start"
@@ -42,7 +64,7 @@ const Review = () => {
                     "SkillSouq completely changed the way I approach learning. The courses are super engaging, easy to follow, and actually fun! Highly recommend."}
                 </p>
               </div>
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-2 items-center mt-8">
                 <Image
                   src={ReviewImage}
                   alt="Smile Decoration"
@@ -53,13 +75,10 @@ const Review = () => {
                 </p>
               </div>
             </div>
-          ))}
-        </div>
-        <button className="text-green-700 font-semibold mt-6 text-sm">
-          Show More
-        </button>
-      </section>
-    </div>
+          ))
+        )}
+      </div>
+    </section>
   );
 };
 

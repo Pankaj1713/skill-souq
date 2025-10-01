@@ -13,3 +13,9 @@ export const VERIFY_EMAIL = "user/verify";
 export const RESEND_EMAIL = "user/resend";
 
 export const SOCIAL_LOGIN = "user/socialLogin";
+
+export const GET_PROFILE = "user/profile";
+
+export const UPDATE_PROFILE = "user/edit";
+
+export const LOGOUT = "user/logout";

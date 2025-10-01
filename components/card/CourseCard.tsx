@@ -9,29 +9,37 @@ import { Button } from "../ui/button";
 
 interface CourseCardProps {
   course: any;
+  link: string;
 }
 
-const CourseCard = ({ course }: CourseCardProps) => {
+const CourseCard = ({ course, link }: CourseCardProps) => {
   return (
-    <Link href="/course/slug" className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900">
+    <Link
+      href={link}
+      className="bg-white rounded-xl overflow-hidden shadow-sm border dark:bg-gray-900 w-[260px] md:w-[375px] snap-start shrink-0"
+    >
       <img
-        src={course.image}
-        alt={course.title}
-        className="w-full h-48 object-cover"
+        src={course?.courseImages?.[0]}
+        alt={course?.title}
+        className="w-full h-32 md:h-48 object-cover"
       />
-      <div className="p-4 space-y-1">
-        <h3 className="font-semibold text-lg ">{course.title}</h3>
-        <p className="text-textGray text-sm">{course.author}</p>
-        <p className="text-primary text-lg font-semibold">{course.price}</p>
+      <div className="p-4">
+        <h3 className="font-semibold text-lg capitalize">{course?.title}</h3>
+        <p className="text-textGray text-sm capitalize">
+          {course?.instructor?.name}
+        </p>
+        <p className="text-primary text-lg font-semibold !mt-2">
+          {course?.price > 0 ? course?.currency + " " + course?.price : "Free"}
+        </p>
         <div className="flex justify-between">
           <div className="flex items-center text-sm text-gray-700 gap-1">
             <FaStar className="text-primary" />
-            {course.rating} Rating ({course.reviews} Reviews)
+            {course?.avgRating} Rating ({course?.reviews} Reviews)
           </div>
           <div className="flex items-center gap-1 text-sm mt-1 text-white">
             <Button>
               <FaEye />
-              {course.views}
+              {course?.views}
             </Button>
           </div>
         </div>

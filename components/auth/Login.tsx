@@ -37,8 +37,8 @@ export default function LoginPage() {
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const response = await login({
         email: data.email,
         password: data.password,
@@ -48,6 +48,7 @@ export default function LoginPage() {
         id: response.data.data._id,
         name: response.data.data.name,
         email: response.data.data.email,
+        image: response.data.data.image,
         profileComplete: response.data.data.profileComplete,
       });
 
@@ -138,7 +139,7 @@ export default function LoginPage() {
       {/* Right Section */}
       <div className="w-full lg:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12">
         <div className="w-full max-w-xl">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl mb-8 leading-snug text-center font-pepi">
+          <h2 className="capitalize text-2xl md:text-3xl lg:text-4xl mb-8 leading-snug text-center font-pepi">
             Hey, Welcome back <br /> to the SkillSouq
           </h2>
 
@@ -158,14 +159,14 @@ export default function LoginPage() {
                 type="email"
                 placeholder="Example@gmail.com"
                 className={`w-full border ${
-                  errors.email ? "border-red-500" : "border-gray-300"
-                } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                  errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                } text-[#696E6A] rounded-md px-4 py-3 mb-1`}
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                     message: "Email is invalid",
-                  }
+                  },
                 })}
               />
               {errors.email && (
@@ -185,20 +186,20 @@ export default function LoginPage() {
                   type={!showPassword ? "text" : "password"}
                   placeholder="********"
                   className={`w-full border ${
-                    errors.password ? "border-red-500" : "border-gray-300"
+                    errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
                     required: "Password is required",
-                    minLength: {
-                      value: 8,
-                      message: "Password must be at least 8 characters",
-                    },
-                    pattern: {
-                      value:
-                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
-                      message:
-                        "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
-                    },
+                    // minLength: {
+                    //   value: 8,
+                    //   message: "Password must be at least 8 characters",
+                    // },
+                    // pattern: {
+                    //   value:
+                    //     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
+                    //   message:
+                    //     "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                    // },
                   })}
                 />
                 <button

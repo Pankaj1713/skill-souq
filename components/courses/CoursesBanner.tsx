@@ -2,51 +2,43 @@ import Image from "next/image";
 import React from "react";
 
 const CoursesBanner = () => {
-  
   return (
-    <section className="bg-[#FAF9F7] dark:bg-gray-900 py-24 md:py-16 px-4 sm:px-6 md:pl-12 md:pr-24 md:pt-20 md:pb-0">
-      <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10">
+    <section className="bg-[#FAF9F7] dark:bg-gray-900 pt-16 md:pt-20 md:pb-0">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0">
+      <div className="flex items-center justify-between gap-10">
         {/* Left Text */}
-        <div className="max-w-xl text-center md:text-left">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-4 text-gray-900 dark:text-white">
+        <div className="max-w-[500px]">
+          <h2 className="capitalize text-sm md:text-3xl lg:text-4xl font-medium mb-2">
             Choose From Courses
           </h2>
-          <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+          <p className="text-xs md:text-lg">
             Choose from a variety of available courses and get the best
-            professional experience and learn new things every day.
+            professional experience and learn new things everyday
           </p>
         </div>
-
-        {/* Right Image with Icons */}
-        <div className="relative w-full md:w-1/2 justify-center mx-auto hidden md:flex">
-          {/* Top-left icon (hidden on small) */}
+      {/* right Text */}
+        <div className="pt-6 lg:pt-0">
+       
           <Image
-            src="/coursesImages/leftIcon.svg"
-            alt="Top Left Icon"
-            width={40}
-            height={40}
-            className="absolute top-2 left-16 sm:top-4 sm:left-24 md:top-14 md:left-60"
-          />
-
-          {/* Main image - centered */}
-          <Image
-            src="/coursesImages/courses.png"
+            src="/coursesImages/c-img01.png"
             alt="Students"
-            width={600}
-            height={400}
-            className="h-auto object-contain"
+            width={376}
+            height={308}
+            className="hidden md:block"
             priority
           />
 
-          {/* Bottom-right icon (hidden on small) */}
           <Image
-            src="/coursesImages/rightIcon.svg"
-            alt="Bottom Right Icon"
-            width={40}
-            height={40}
-            className="absolute top-6 right-4 sm:top-10 sm:right-6 md:top-28 md:right-0"
+            src="/coursesImages/c-img02.png"
+            alt="Students"
+            width={320}
+            height={308}
+            className="block md:hidden"
+            priority
           />
+ 
         </div>
+      </div>
       </div>
     </section>
   );

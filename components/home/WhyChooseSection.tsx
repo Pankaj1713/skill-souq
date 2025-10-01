@@ -2,7 +2,8 @@ import Image from "next/image";
 
 const WhyChooseSection = () => {
   return (
-    <section className="bg-white py:10 md:py-20 px-6 md:px-12 dark:bg-gray-900">
+    <section className="bg-white py:10 md:py-20 dark:bg-gray-900">
+      <div className=" container mx-auto px-4 md:px-6 xl:px-0">
       <div className="relative text-center mb-16 py-12 md:py-0">
         <img
           src="/heroSection/starburst.svg"
@@ -19,7 +20,7 @@ const WhyChooseSection = () => {
       </div>
 
       <div>
-        <h3 className="font-pepi text-2xl font-medium mb-10 text-center md:text-end">
+        <h3 className="font-pepi text-2xl font-medium mb-10">
           Why Choose SkillSouq
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8">
@@ -78,6 +79,7 @@ const WhyChooseSection = () => {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

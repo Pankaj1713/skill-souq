@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+
+import { modalVariants } from "@/lib/utils";
+import { addCoupon, updateCoupon } from "@/api/instructor/ApiService";
+
+interface IProps {
+  isOpen: boolean;
+  onClose: () => void;
+  CouponHandler: () => void;
+  initialData?: any;
+  param: string;
+}
+
+type CouponForm = {
+  code: string;
+  description: string;
+  type: "flat" | "percentage";
+  value: number | string;
+  expiry: string;
+};
+
+const schema: yup.ObjectSchema<CouponForm> = yup
+  .object({
+    code: yup.string().trim().required("Coupon code is required"),
+    description: yup.string().trim().required("Description is required"),
+    type: yup
+      .mixed<"flat" | "percentage">()
+      .oneOf(["flat", "percentage"]) as yup.Schema<"flat" | "percentage">,
+    value: yup
+      .number()
+      .typeError("Value must be a number")
+      .positive("Value must be positive")
+      .when("type", (typeValue: unknown, s: any) => {
+        const t = Array.isArray(typeValue) ? typeValue[0] : typeValue;
+        return t === "percentage" ? s.max(100, "Percentage cannot exceed 100") : s;
+      })
+      .required("Value is required"),
+    expiry: yup.string().trim().required("Expiry date is required"),
+  })
+  .required();
+
+const AddNewCouponInstructorPage = ({ isOpen, onClose,CouponHandler, initialData,param }: IProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const today = new Date().toISOString().split("T")[0];
+
+  const { register, handleSubmit, formState: { errors }, watch, reset } = useForm<CouponForm>({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      code: initialData?.code || "",
+      description: initialData?.description || "",
+      type: initialData?.type || "flat",
+      value: initialData?.value ?? "",
+      expiry: initialData?.expiry ? initialData.expiry.split("T")[0] : "",
+    },
+  });
+
+  // Sync form with new initialData whenever modal (re)opens
+  useEffect(() => {
+    if (isOpen) {
+      reset({
+        code: initialData?.code || "",
+        description: initialData?.description || "",
+        type: (initialData?.type as any) || "flat",
+        value: (initialData?.value as any) ?? "",
+        expiry: initialData?.expiry ? initialData.expiry.split("T")[0] : "",
+      });
+    }
+  }, [isOpen, initialData, reset]);
+
+  const onSubmit = async (data: CouponForm) => {
+    try {
+      setIsLoading(true);
+      if (initialData?._id) {
+        const updatedData : any= { ...data };
+        delete updatedData.code;
+        await updateCoupon({ ...updatedData, _id: initialData._id });
+        toast.success("Coupon updated successfully!");
+      } else {
+        await addCoupon({ ...data, courseId: param });
+        toast.success("Coupon added successfully!");
+      }
+      CouponHandler();
+      reset();
+      onClose();
+    } catch (error: any) {
+      console.log(error);
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
+          onClick={onClose}
+        >
+          <motion.div
+            className="bg-white rounded-2xl shadow-lg w-[90%] max-w-[595px] p-8"
+            variants={modalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="capitalize text-[20px] font-bold text-[#111111] font-pepi">
+              Add New Coupon
+            </h2>
+
+            <div className="mt-4 space-y-3">
+              {/* Coupon Code */}
+              <div>
+                <label className="block text-sm text-secondary mb-1">
+                  Coupon Code
+                </label>
+                <input
+                  type="text"
+                  {...register("code")}
+                  readOnly={!!initialData?._id}
+                  placeholder="Enter coupon code"
+                  className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                {errors.code && (
+                  <p className="text-xs text-red-500 mt-1">{errors.code.message}</p>
+                )}
+              </div>
+
+              {/* Description */}
+              <div>
+                <label className="block text-sm text-secondary mb-1">
+                  Description
+                </label>
+                <textarea
+                  {...register("description")}
+                  placeholder="Enter description"
+                  className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary max-h-[150px]"
+                />
+                {errors.description && (
+                  <p className="text-xs text-red-500 mt-1">{errors.description.message}</p>
+                )}
+              </div>
+
+              {/* Type */}
+              <div>
+                <label className="block text-sm text-secondary mb-1">
+                  Type
+                </label>
+                <select
+                  {...register("type")}
+                  className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="flat">Flat</option>
+                  <option value="percentage">Percentage</option>
+                </select>
+              </div>
+
+              {/* Value */}
+              <div>
+                <label className="block text-sm text-secondary mb-1">
+                  Value
+                </label>
+                <div className="relative">
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    {...register("value")}
+                    placeholder="Enter discount value"
+                    className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                  {watch("type") === "percentage" && (
+                    <span className="absolute right-6 top-4 text-sm text-[#111111]">
+                      %
+                    </span>
+                  )}
+                  {errors.value && (
+                    <p className="text-xs text-red-500 mt-1">{errors.value.message as string}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Expiry Date */}
+              <div>
+                <label className="block text-sm text-secondary mb-1">
+                  Expiry Date
+                </label>
+                <input
+                  type="date"
+                  placeholder="YYYY-MM-DD"
+                  min={today}
+                  {...register("expiry")}
+                  className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                {errors.expiry && (
+                  <p className="text-xs text-red-500 mt-1">{errors.expiry.message}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Submit */}
+            <div className="mt-6">
+              <button
+                onClick={handleSubmit(onSubmit)}
+                disabled={isLoading}
+                className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-60"
+              >
+                {isLoading ? (initialData?._id ? "Updating..." : "Adding...") : (initialData?._id ? "Update Coupon" : "Add Coupon Code")}
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default AddNewCouponInstructorPage;

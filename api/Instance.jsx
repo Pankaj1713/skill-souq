@@ -11,9 +11,9 @@ axiosInstance.interceptors.request.use(
 
       if (config.headers) {
         if (token) {
-          config.headers["Authorization"] = `Bearer ${token.replace(/"/g, '')}`;
+          config.headers["token"] = `${token.replace(/"/g, '')}`;
         } else {
-          config.headers["Authorization"] = "";
+          config.headers["token"] = "";
         }
 
         config.headers["Timezone"] = timeZone;

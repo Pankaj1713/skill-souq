@@ -38,8 +38,8 @@ export default function SignupPage() {
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const response = await signUp({
         email: data.email,
         password: data.password,
@@ -61,8 +61,8 @@ export default function SignupPage() {
   };
 
   const handleGoogleLogin = async () => {
-    setIsLoading(true);
     try {
+      setIsLoading(true);
       const user = await signInWithGoogle();
       console.log("User Info:", user);
       const payload = {
@@ -105,7 +105,7 @@ export default function SignupPage() {
   return (
     <div className="flex flex-col md:flex-row h-auto min-h-screen">
       {/* Left Section */}
-      <div className="w-full md:w-1/2 relative">
+      <div className="w-full md:w-1/2 relative h-64 lg:h-[100vh]">
         <div className="absolute top-8 lg:top-32 left-1/2 transform -translate-x-1/2 z-10">
           <div className="md:flex items-center gap-2 hidden">
             <Image src="/logo.svg" alt="Logo" width={50} height={50} />
@@ -129,7 +129,7 @@ export default function SignupPage() {
       {/* Right Section */}
       <div className="w-full md:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12 md:py-0">
         <div className="max-w-xl w-full">
-          <h2 className="text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
+          <h2 className="capitalize text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
             Join And Become Part Of <br /> Educational Revolution
           </h2>
 
@@ -150,14 +150,14 @@ export default function SignupPage() {
                 type="email"
                 placeholder="Example@gmail.com"
                 className={`w-full border ${
-                  errors.email ? "border-red-500" : "border-gray-300"
+                  errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                 } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                     message: "Email is invalid",
-                  }
+                  },
                 })}
               />
               {errors.email && (
@@ -178,7 +178,7 @@ export default function SignupPage() {
                   type={!showPassword ? "text" : "password"}
                   placeholder="********"
                   className={`w-full border ${
-                    errors.password ? "border-red-500" : "border-gray-300"
+                    errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
                     required: "Password is required",

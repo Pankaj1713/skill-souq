@@ -8,11 +8,15 @@ import Requirements from "./Requirements";
 import Educator from "./Educator";
 import Review from "./Review";
 import WhyToLearn from "./WhyToLearn";
-import CourseRangeSection from "../courses/CoursesRange";
 import CourseOutline from "./CourseOutline";
+import CourseRangeSection from "../courses/CoursesRange";
+import { getCoursesInstructor } from "@/api/user/ApiService";
 
-const CourseTabs = () => {
+const CourseTabs = ({ data }: any) => {
   const [activeTab, setActiveTab] = useState("course-detail");
+  const [totalsReviews, setTotalsReviews] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [courseData, setCourseData] = useState([]);
 
   const detailRef = useRef<HTMLDivElement>(null);
   const outlineRef = useRef<HTMLDivElement>(null);
@@ -74,75 +78,107 @@ const CourseTabs = () => {
     };
   }, []);
 
+  const coursesHandler = async () => {
+    try {
+      setLoading(true);
+      const response = await getCoursesInstructor({
+        instructorId: data?.instructor?._id,
+      });
+      setCourseData(response.data.data);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    coursesHandler();
+  }, []);
+
   return (
-    <div className="pt-10">
-      <Tabs value={activeTab} className="w-full">
-        <div className="sticky top-[70px] z-40  ">
-          <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white/80 px-12">
-            <TabsTrigger
-              value="course-detail"
-              onClick={() => scrollToRef(detailRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
-            >
-              Course Details
-            </TabsTrigger>
-            <TabsTrigger
-              value="outline"
-              onClick={() => scrollToRef(outlineRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
-            >
-              Course Outline
-            </TabsTrigger>
-            <TabsTrigger
-              value="requirements"
-              onClick={() => scrollToRef(requirementsRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
-            >
-              Requirements
-            </TabsTrigger>
-            <TabsTrigger
-              value="educator"
-              onClick={() => scrollToRef(educatorRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
-            >
-              Educator
-            </TabsTrigger>
-            <TabsTrigger
-              value="review"
-              onClick={() => scrollToRef(reviewRef)}
-              className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white/10 text-[#696E6A] rounded-none"
-            >
-              Review
-            </TabsTrigger>
-          </TabsList>
-        </div>
-
-        <>
-          <div className="px-12">
-            <div ref={detailRef}>
-              <CourseDetail />
-            </div>
-
-            <div ref={outlineRef} className="pt-8">
-              <CourseOutline />
-            </div>
-
-            <div ref={requirementsRef} className="pt-8">
-              <Requirements />
-            </div>
-
-            <div ref={educatorRef} className="pt-8">
-              <Educator />
-            </div>
-
-            <div ref={reviewRef} className="pt-8">
-              <Review />
-            </div>
+    <div>
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
+        <Tabs value={activeTab} className="w-full">
+          <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
+              <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
+                <TabsTrigger
+                  value="course-detail"
+                  onClick={() => scrollToRef(detailRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Course Details
+                </TabsTrigger>
+                <TabsTrigger
+                  value="outline"
+                  onClick={() => scrollToRef(outlineRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Course Outline
+                </TabsTrigger>
+                <TabsTrigger
+                  value="requirements"
+                  onClick={() => scrollToRef(requirementsRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Requirements
+                </TabsTrigger>
+                <TabsTrigger
+                  value="educator"
+                  onClick={() => scrollToRef(educatorRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Educator
+                </TabsTrigger>
+                <TabsTrigger
+                  value="review"
+                  onClick={() => scrollToRef(reviewRef)}
+                  className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
+                >
+                  Review
+                </TabsTrigger>
+              </TabsList>
+        
           </div>
-          <WhyToLearn />
-          <CourseRangeSection />
-        </>
-      </Tabs>
+          <>
+            <div>
+              <div ref={detailRef} className="border-b border-gray-200 pb-10">
+                <CourseDetail data={data} />
+              </div>
+
+              <div ref={outlineRef} className="pt-14">
+                <CourseOutline data={data} />
+              </div>
+
+              <div ref={requirementsRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Requirements data={data} />
+              </div>
+
+              <div ref={educatorRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Educator
+                  data={data}
+                  setTotalsReviews={setTotalsReviews}
+                  detail={false}
+                />
+              </div>
+
+              <div ref={reviewRef} className="pt-14 border-b border-gray-200 pb-10">
+                <Review data={data} totalsReviews={totalsReviews} />
+              </div>
+            </div>
+            <div className="pt-14">
+              <WhyToLearn />
+            </div>
+          </>
+        </Tabs>
+      </div>
+      <div className="pt-14">
+        <CourseRangeSection
+          title="Courses You May Be Interested In"
+          data={courseData}
+          loading={loading}
+        />
+      </div>
     </div>
   );
 };

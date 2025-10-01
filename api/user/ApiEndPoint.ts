@@ -1,1 +1,57 @@
-export const GET_CATEGORY = "user/category";
+export const GET_CATEGORY = "home/catgories";
+
+export const GET_CATEGORY_BY_ID  = "home/list";
+
+export const GET_PODCAST_BY_ID  = "home/podcasts";
+
+export const GET_COURSES = "home/list";
+
+export const ADD_TO_CART = "user/addToCart";
+
+export const REMOVE_FROM_CART = "user/removeFromCart";
+
+export const GET_CART = "/user/checkoutCart";
+
+export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
+
+export const GET_INSTRUCTOR_REVIEWS = "home/reviews";
+
+export const FOLLOW_USER = "user/followUnfollow";
+
+export const ADD_TO_WISHLIST = "home/addToWishlist";
+
+export const REMOVE_FROM_WISHLIST = "home/removeFromWishlist";
+
+export const GET_CHECKOUT_API = "user/checkoutCart";
+
+export const CHECKOUT_CART_SINGLE_COURSE = "user/payment";
+
+export const GET_MY_COURSES = "user/myCourses";
+
+export const MARK_LECTURE_COMPLETE = "home/markLectureComplete";
+
+export const SUBMIT_ASSESSMENT = "home/submitAssessment";
+
+export const GET_WISHLIST = "home/wishlist";
+
+export const SYNC_CART = "user/syncCart";
+
+export const GET_MY_LOCAL_CART = "user/getCart";
+
+export const LIKE_UNLIKE_COURSE_VIDEO = "home/likeUnlikeSyllabus";
+
+export const GET_COMMENTS = "home/getComments";
+
+export const ADD_COMMENT = "home/addComment";
+ 
+export const SAVE_PODCAST_PROGRESS = "home/view";
+
+export const DASHBOARD_DETAILS = "user/myDashboard";
+
+export const GET_FOLLOWING_LIST = "user/following";
+
+export const GET_TRANSACTIONS = "user/transactions";
+
+export const GET_WATCH_HISTORY = "user/getWatchHistory";
+
+export const DELETE_WATCH_HISTORY = "user/deleteWatchHistory";
