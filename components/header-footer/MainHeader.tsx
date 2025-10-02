@@ -179,14 +179,14 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <input
                   type="text"
                   placeholder="What do you want to learn?"
-                  className={`font-semibold pl-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm dark:text-white dark:placeholder:text-gray-400 ${
+                  className={`font-semibold ps-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm dark:text-white dark:placeholder:text-gray-400 ${
                     isScrolled
                       ? "text-white placeholder:text-white"
                       : "placeholder:text-primary text-primary"
                   }`}
                 />
                 <FiSearch
-                  className={`font-semibold absolute left-3 top-5 dark:text-gray-400 ${
+                  className={`font-semibold absolute start-3 top-5 dark:text-gray-400 ${
                     isScrolled ? "text-white" : "text-primary"
                   }`}
                 />

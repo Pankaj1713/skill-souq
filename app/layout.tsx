@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+   <html lang="en">
       <link rel="icon" href="/favicon.png" />
       <body className={manrope.className}>
         <ClientProviders>{children}</ClientProviders>
