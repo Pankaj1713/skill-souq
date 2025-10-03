@@ -213,7 +213,7 @@ const page = () => {
           </div>
           <div className="p-5 rounded-[10px] border border-[#D6DCD8] mt-4 block">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-              <div className="text-center sm:text-left">
+              <div className="text-center sm:text-start">
                 <h5 className="text-sm text-[#696E6A]">Reason</h5>
                 <p className=" text-base text-[#111111] font-medium">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
@@ -271,10 +271,10 @@ const page = () => {
               <table className="w-full">
                 <thead>
                   <tr>
-                    <th className="text-[#696E6A] text-sm font-medium border-b border-b-[#D6DCD8] py-2 pl-5 text-left">
+                    <th className="text-[#696E6A] text-sm font-medium border-b border-b-[#D6DCD8] py-2 ps-5 text-start">
                       Subject
                     </th>
-                    <th className="text-[#696E6A] text-sm font-medium border-b border-b-[#D6DCD8] text-right py-2">
+                    <th className="text-[#696E6A] text-sm font-medium border-b border-b-[#D6DCD8] text-end py-2">
                       No of courses
                     </th>
                   </tr>
@@ -287,7 +287,7 @@ const page = () => {
                         <p className="text-sm text-[#111111]">Academics</p>
                       </div>
                     </td>
-                    <td className="py-2 text-right">
+                    <td className="py-2 text-end">
                       {dashboardData?.academics}
                     </td>
                   </tr>
@@ -298,7 +298,7 @@ const page = () => {
                         <p className="text-sm text-[#111111]">Finance</p>
                       </div>
                     </td>
-                    <td className="py-2 text-right">
+                    <td className="py-2 text-end">
                       {dashboardData?.finance}
                     </td>
                   </tr>
@@ -320,7 +320,7 @@ const page = () => {
                 className="bg-[#0F431F] h-[70px] rounded-[8px] flex items-center transition-all duration-1000 ease-out"
                 style={{ width: academicsWidth, minWidth: "60px" }}
               >
-                <p className="text-sm text-white font-bold pl-8 whitespace-nowrap">
+                <p className="text-sm text-white font-bold ps-8 whitespace-nowrap">
                   Academics ({parseInt(academicsWidth)}%) :-{" "}
                   {dashboardData?.studentsEnrollmentAcademics}
                 </p>
@@ -333,7 +333,7 @@ const page = () => {
                 className="bg-[#D3F98B] h-[70px] rounded-[8px] flex items-center transition-all duration-1000 ease-out"
                 style={{ width: financeWidth, minWidth: "60px" }}
               >
-                <p className="text-sm text-[#0F431F] font-bold pl-8 whitespace-nowrap">
+                <p className="text-sm text-[#0F431F] font-bold ps-8 whitespace-nowrap">
                   Finance ({parseInt(financeWidth)}%) :-{" "}
                   {dashboardData?.studentsEnrollmentFinance}
                 </p>

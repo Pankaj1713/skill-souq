@@ -8,7 +8,7 @@ const WhyToLearn = () => {
       Why To Learn Via Skillsouq
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div className="text-center md:text-left">
+        <div className="text-center md:text-start">
           <div className="flex items-center justify-center md:justify-start mb-4">
             <Image
               src="/heroSection/icon1.svg"
@@ -25,7 +25,7 @@ const WhyToLearn = () => {
           </p>
         </div>
 
-        <div className="text-center md:text-left">
+        <div className="text-center md:text-start">
           <div className="flex items-center justify-center md:justify-start mb-4">
             <Image
               src="/heroSection/icon2.svg"
@@ -44,7 +44,7 @@ const WhyToLearn = () => {
           </p>
         </div>
 
-        <div className="text-center md:text-left">
+        <div className="text-center md:text-start">
           <div className="flex items-center justify-center md:justify-start mb-4">
             <Image
               src="/heroSection/icon3.svg"

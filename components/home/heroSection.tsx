@@ -61,9 +61,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
               </div>
 
               <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed text-start">
-                Join thousands leveling up their skills at SkillSouq. First
-                lesson's on us. Whether it’s a passion project or a career
-                pivot—SkillSouq is your space to grow.
+                Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
               </p>
              <div className="text-start">
               <Link href="/login">
@@ -121,10 +119,8 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                 </div>
               </div>
             </div>
-            <p className="mt-4 text-white dark:text-gray-300 text-sm sm:text-base max-w-md sm:max-w-lg leading-relaxed">
-              Join thousands leveling up their skills at SkillSouq. First
-              lesson's on us. Whether it’s a passion project or a career
-              pivot—SkillSouq is your space to grow.
+            <p className="mt-4 text-white dark:text-gray-300 text-sm sm:text-base max-w-md sm:max-w-lg leading-relaxed text-start">
+              Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
             </p>
 
             <Link href="/courses">
