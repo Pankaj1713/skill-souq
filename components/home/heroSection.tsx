@@ -39,7 +39,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
         <section className="bg-backgroundColor h-screen flex items-end justify-center">
           <div className="dark:bg-gray-900 pt-10 flex flex-col lg:flex-row items-center justify-center md:justify-between container mx-auto px-4 md:px-6 xl:px-0">
             {/* Left Content */}
-            <div className="flex-1 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
+            <div className="flex-1 text-center lg:text-start mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
               <div className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl dark:text-white mb-6 leading-tight">
                 <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-3xl sm:text-3xl xl:text-5xl font-adieu text-[#111111] text-start">
                   Master New Skills
@@ -103,7 +103,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
       ) : (
         <section className="flex flex-col lg:flex-row bg-primary items-center md:items-center lg:items-stretch justify-center h-screen">
           {/* Left Content */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-left">
+          <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-start">
             <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white my-6 leading-tight">
               <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
                 Welcome Back,

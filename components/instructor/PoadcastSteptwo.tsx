@@ -264,7 +264,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
             </h4>
             <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "podcast-title"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"
@@ -274,7 +274,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 Podcast Title
               </button>
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "podcast-description"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"
@@ -284,7 +284,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 Podcast Description
               </button>
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "upload-audio-video"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"

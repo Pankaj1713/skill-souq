@@ -126,7 +126,7 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
                 {open && (
                   <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded shadow-lg z-10">
                     <button
-                      className="flex gap-2 items-center justify-start w-full text-left px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
+                      className="flex gap-2 items-center justify-start w-full text-start px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
                       onClick={() => alert("Report this profile clicked")}
                     >
                       <svg

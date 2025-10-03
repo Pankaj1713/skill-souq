@@ -101,7 +101,7 @@ function MessageScrollList({
                     <div className="max-w-[85%] md:max-w-[65%] lg:max-w-[45%]">
                       {isFirstInBlock && senderName && (
                         <div
-                          className={`text-[14px] font-semibold mb-1 ${isMyMessage ? 'text-right' : 'text-left'}`}
+                          className={`text-[14px] font-semibold mb-1 ${isMyMessage ? 'text-end' : 'text-start'}`}
                           style={{ color: isMyMessage ? '#5E5E5E' : getNameColorById(item?.send_by?._id) }}
                         >
                           {senderName}
@@ -128,7 +128,7 @@ function MessageScrollList({
                           }`}
                         >
                           <div dangerouslySetInnerHTML={{ __html: item.message }} />
-                          <div className={`mt-1 w-full text-right text-[10px] ${isMyMessage ? "text-white/80" : "text-[#5E5E5E]"}`}>
+                          <div className={`mt-1 w-full text-end text-[10px] ${isMyMessage ? "text-white/80" : "text-[#5E5E5E]"}`}>
                             {moment(item?.createdAt).format("hh:mm A")}
                           </div>
                         </div>

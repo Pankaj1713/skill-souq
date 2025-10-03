@@ -367,7 +367,7 @@ const StepFour = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 

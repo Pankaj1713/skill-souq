@@ -16,11 +16,11 @@ const overview = () => {
       {/* coin card start */}
 
       <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5">
-        <div className="flex-1 w-full md:w-auto text-center sm:text-left">
+        <div className="flex-1 w-full md:w-auto text-center sm:text-start">
           <h6 className="text-base text-[#696E6A] font-semibold">
             Available coins to gift:-
           </h6>
-          <div className="flex items-center justify-center sm:justify-start space-x-2 mt-1">
+          <div className="flex items-center justify-center sm:justify-start space-x-2 rtl:space-x-reverse mt-1">
             <div>
               <Image src={coinIcon} alt="Coin Icon" />
             </div>
@@ -45,19 +45,19 @@ const overview = () => {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
                   Sr. no.
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
                   Date
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
                   Status
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
                   Credited by/debited for
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
                   Coins
                 </th>
               </tr>

@@ -19,7 +19,7 @@ const overview = () => {
         </div>
 
         <div className="flex gap-4 mt-8">
-          <div className="bg-[#BFA8FF] rounded-[20px] p-4  h-auto sm:min-h-[196px] flex flex-1 items-center text-center sm:text-left">
+          <div className="bg-[#BFA8FF] rounded-[20px] p-4  h-auto sm:min-h-[196px] flex flex-1 items-center text-center sm:text-start">
             <div>
               <h4 className="text-[40px] text-[#111111] font-semibold mb-2">30</h4>
               <div className="flex gap-3">
@@ -30,7 +30,7 @@ const overview = () => {
               </div>
             </div>
           </div>
-          <div className="bg-[#FEE6C2] rounded-[20px] p-4 h-auto sm:min-h-[196px] flex flex-1 items-center text-center sm:text-left">
+          <div className="bg-[#FEE6C2] rounded-[20px] p-4 h-auto sm:min-h-[196px] flex flex-1 items-center text-center sm:text-start">
             <div>
               <h4 className="text-[40px] text-[#111111] font-semibold mb-2">100</h4>
               <div className="flex gap-3">
@@ -56,7 +56,7 @@ const overview = () => {
               placeholder="Enter Code"
               className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
             />
-            <a href="javascript://" className="absolute right-6 top-[11px] text-base text-[#111111] underline hover:text-[#0F431F] transition-colors duration-300">
+            <a href="javascript://" className="absolute end-6 top-[11px] text-base text-[#111111] underline hover:text-[#0F431F] transition-colors duration-300">
               Tap to copy
             </a>
           </div>

@@ -418,7 +418,7 @@ const StepSix = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -479,22 +479,22 @@ const StepSix = ({ setStep }: any) => {
                   <table className="w-full min-w-max">
                     <thead>
                       <tr className="bg-[#F4F4F4] text-sm font-medium">
-                        <th className="text-sm text-[#696E6A] font-medium text-left pl-5 py-3">
+                        <th className="text-sm text-[#696E6A] font-medium text-start pl-5 py-3">
                           Sr. no.
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                        <th className="text-sm text-[#696E6A] font-medium text-start">
                           Coupon Code
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                        <th className="text-sm text-[#696E6A] font-medium text-start">
                           Description
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                        <th className="text-sm text-[#696E6A] font-medium text-start">
                           Type
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                        <th className="text-sm text-[#696E6A] font-medium text-start">
                           Value
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-left">
+                        <th className="text-sm text-[#696E6A] font-medium text-start">
                           Expiry
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-center">

@@ -27,7 +27,7 @@ const overview = () => {
             urna, sit amet lacinia mauris ipsum sit amet lacus.
           </p>
           <div className="mt-4">
-            <button className="primary-button space-x-2 w-full md:w-auto">
+            <button className="primary-button space-x-2 rtl:space-x-reverse w-full md:w-auto">
               <span>Gift Coins</span>{" "}
               <span>
                 <Image src={rightArrowIcon} alt="Right Arrow Icon" />
@@ -46,11 +46,11 @@ const overview = () => {
       {/* Choose From A Variety Of Courses section end */}
 
       <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5 mt-6">
-        <div className="flex-1 w-full md:w-auto text-center sm:text-left">
+        <div className="flex-1 w-full md:w-auto text-center sm:text-start">
           <h6 className="text-base text-[#696E6A] font-semibold">
             Available coins to gift:-
           </h6>
-          <div className="flex items-center justify-center sm:justify-start space-x-2 mt-1">
+          <div className="flex items-center justify-center sm:justify-start space-x-2 rtl:space-x-reverse mt-1">
             <div>
               <Image src={coinIcon} alt="Coin Icon" />
             </div>

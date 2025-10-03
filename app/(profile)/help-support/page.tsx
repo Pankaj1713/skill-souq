@@ -11,7 +11,7 @@ const AccordionItem = ({ title, content, isOpen, onToggle }: any) => {
   return (
     <div className="bg-white border border-gray-200 rounded-lg">
       <button
-        className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 rounded-lg transition-colors"
+        className="w-full flex items-center justify-between p-6 text-start hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 rounded-lg transition-colors"
         onClick={onToggle}
       >
         <span className="text-lg font-medium text-gray-900">{title}</span>

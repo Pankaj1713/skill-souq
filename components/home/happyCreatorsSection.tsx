@@ -17,7 +17,7 @@ const HappyCreatorsSection = () => {
                 className="object-contain"
               />
             </div>
-            <div className="text-center flex flex-col items-center md:text-left md:items-end">
+            <div className="text-center flex flex-col items-center md:text-start md:items-end">
               <h2 className="capitalize font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
                 Learn Skills. Level Up
               </h2>
