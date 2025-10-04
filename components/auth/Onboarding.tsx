@@ -319,7 +319,7 @@ export default function OnboardingStep1() {
                       <option>Arabic</option>
                     </select>
                     <ChevronDown
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                       size={24}
                     />
                   </div>
@@ -384,7 +384,7 @@ export default function OnboardingStep1() {
                       ))}
                     </select>
                     <ChevronDown
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                       size={24}
                     />
                   </div>
@@ -414,7 +414,7 @@ export default function OnboardingStep1() {
                       ))}
                     </select>
                     <ChevronDown
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                       size={24}
                     />
                   </div>
@@ -448,7 +448,7 @@ export default function OnboardingStep1() {
                       ))}
                     </select>
                     <ChevronDown
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                       size={24}
                     />
                   </div>
@@ -510,7 +510,7 @@ export default function OnboardingStep1() {
                       ))}
                     </select>
                     <ChevronDown
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                      className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                       size={24}
                     />
                   </div>

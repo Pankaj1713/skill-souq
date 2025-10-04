@@ -435,7 +435,7 @@ const StepSix = ({ setStep }: any) => {
             <h4 className="text-sm text-[#696E6A] font-semibold">
               Publish Course
             </h4>
-            <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+            <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
                 className={linkStyle("coupons")}
                 onClick={() =>

@@ -196,6 +196,9 @@
   text-align: right;
 }
 
+[dir="rtl"] .ql-editor{
+ text-align: right;
+}
 
 
 .react-tel-input .search {
