@@ -1,4 +1,4 @@
-import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss"; 
 const { fontFamily } = require("tailwindcss/defaultTheme");
 const rtl = require("tailwindcss-rtl");
 
@@ -78,8 +78,18 @@ export default {
       },
     },
   },
+  variants: {
+    extend: {
+      gridAutoFlow: ["rtl"],
+      order: ["rtl"],
+      margin: ["rtl"],
+      padding: ["rtl"],
+      space: ["rtl"],
+      textAlign: ["rtl"],
+    },
+  },
   plugins: [
     require("tailwindcss-animate"),
-    rtl, // ✅ RTL plugin added safely
+    rtl,
   ],
 } satisfies Config;

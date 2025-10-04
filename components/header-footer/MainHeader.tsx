@@ -464,9 +464,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <input
                   type="text"
                   placeholder="What do you want to learn?"
-                  className="pl-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-white dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-400"
+                  className="ps-10 pe-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-white dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-400"
                 />
-                <FiSearch className="absolute left-3 top-5 text-white dark:text-gray-400" />
+                <FiSearch className="absolute right-3 top-5 text-white dark:text-gray-400" />
               </div>
             </div>
             {/* 
