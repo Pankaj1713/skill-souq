@@ -65,7 +65,7 @@ const page = () => {
 
             <>
               <TabsContent value="active">
-                <div  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
                   <div className="dark:bg-gray-800 rounded-xl overflow-hidden transition-colors duration-300">
                     <div className="relative h-72 w-full">
                       <img
@@ -367,15 +367,21 @@ const page = () => {
               </TabsContent>
 
               <TabsContent value="inactive">
-                Inactive content
+                <div className="rtl:text-right">
+                  Inactive content
+                </div>
               </TabsContent>
 
               <TabsContent value="inreview">
-                In Review content
+                <div className="rtl:text-right">
+                  In Review content
+                </div>
               </TabsContent>
 
               <TabsContent value="draft">
+                <div className="rtl:text-right">
                 Draft content
+                </div>
               </TabsContent>
             </>
           </Tabs>

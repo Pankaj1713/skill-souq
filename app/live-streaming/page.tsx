@@ -133,15 +133,15 @@ export default function Page() {
                   <TabsContent value="chat">
                     <div className="chat-section">
                       <div className="px-4 border-b border-b-[#D6DCD8] py-3">
-                        <h4 className="text-xl text-[#111111] font-pepi">
+                        <h4 className="text-xl text-[#111111] font-pepi rtl:text-right">
                           Chat
                         </h4>
                       </div>
 
                       <div className="chating-area">
                         <div className="p-4">
-                          <div className="h-[38.5vh] overflow-y-scroll">
-                            <div className="flex ltr:flex-row rtl:flex-row-reverse space-x-3 mb-3 rtl:space-x-reverse">
+                          <div className="h-[38.5vh] overflow-y-scroll direction-rtl">
+                            <div className="flex space-x-3 rtl:space-x-reverse mb-3">
                               <img
                                 src="https://ui-avatars.com/api/?name=John+Doe&size=32"
                                 className="w-8 h-8 rounded-full"
@@ -156,7 +156,7 @@ export default function Page() {
                               </div>
                             </div>
 
-                            <div className="flex ltr:flex-row rtl:flex-row-reverse space-x-3 mb-3 rtl:space-x-reverse">
+                            <div className="flex space-x-3 rtl:space-x-reverse mb-3">
                               <img
                                 src="https://ui-avatars.com/api/?name=John+Doe&size=32"
                                 className="w-8 h-8 rounded-full"
@@ -171,7 +171,7 @@ export default function Page() {
                               </div>
                             </div>
 
-                            <div className="flex ltr:flex-row rtl:flex-row-reverse space-x-3 mb-3 rtl:space-x-reverse">
+                            <div className="flex space-x-3 rtl:space-x-reverse mb-3">
                               <img
                                 src="https://ui-avatars.com/api/?name=John+Doe&size=32"
                                 className="w-8 h-8 rounded-full"
@@ -186,12 +186,12 @@ export default function Page() {
                               </div>
                             </div>
 
-                            <div className="flex ltr:flex-row rtl:flex-row-reverse space-x-3 mb-3 rtl:space-x-reverse">
+                            <div className="flex space-x-3 rtl:space-x-reverse mb-3">
                               <img
                                 src="https://ui-avatars.com/api/?name=John+Doe&size=32"
                                 className="w-8 h-8 rounded-full"
                               />
-                              <div className="flex flex-col ltr:text-left rtl:text-right">
+                              <div className="flex flex-col rtl:space-x-reverse">
                                 <span className="text-base font-semibold text-[#0F431F] pt-[2px] pb-1">
                                   John Doe
                                 </span>
@@ -219,7 +219,7 @@ export default function Page() {
 
                   <TabsContent value="help">
                     <div className="px-4 py-3">
-                      <h4 className="text-xl text-[#111111] font-pepi">
+                      <h4 className="text-xl text-[#111111] font-pepi rtl:text-right">
                         Help
                       </h4>
                     </div>
@@ -227,7 +227,7 @@ export default function Page() {
 
                   <TabsContent value="stat">
                     <div className="px-4 py-3">
-                      <h4 className="text-xl text-[#111111] font-pepi">
+                      <h4 className="text-xl text-[#111111] font-pepi rtl:text-right">
                         Stat
                       </h4>
                     </div>

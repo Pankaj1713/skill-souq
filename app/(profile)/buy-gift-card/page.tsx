@@ -30,7 +30,7 @@ const overview = () => {
             <button className="primary-button space-x-2 rtl:space-x-reverse w-full md:w-auto">
               <span>Gift Coins</span>{" "}
               <span>
-                <Image src={rightArrowIcon} alt="Right Arrow Icon" />
+                <Image className="rtl:rotate-180" src={rightArrowIcon} alt="Right Arrow Icon" />
               </span>{" "}
             </button>
           </div>

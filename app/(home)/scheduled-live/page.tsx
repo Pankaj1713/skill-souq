@@ -29,7 +29,7 @@ const page = () => {
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Title</th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Date & Time</th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Description</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pr-4 text-start whitespace-nowrap">Action</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pe-4 text-start whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody>

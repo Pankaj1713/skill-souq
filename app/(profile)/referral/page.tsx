@@ -54,7 +54,7 @@ const overview = () => {
             <input
               type="text"
               placeholder="Enter Code"
-              className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+              className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
             />
             <a href="javascript://" className="absolute end-6 top-[11px] text-base text-[#111111] underline hover:text-[#0F431F] transition-colors duration-300">
               Tap to copy

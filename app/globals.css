@@ -200,6 +200,17 @@
  text-align: right;
 }
 
+[dir="rtl"] .lucide.lucide-chevron-right, [dir="rtl"] .lucide.lucide-chevron-left {
+transform: rotate(180deg);
+}
+ 
+[dir="rtl"] [data-state="active"].links-trigger-custom{
+    border-left: solid 1px #0f431f;
+    border-right:none; 
+    background: linear-gradient(100deg, #e1e9e3 0%, #ffffff 100%);
+
+}
+
 
 .react-tel-input .search {
   padding: 8px 12px;
@@ -1063,3 +1074,5 @@
     min-width: 350px !important;
   }
 }
+
+.direction-rtl { direction: rtl; }
