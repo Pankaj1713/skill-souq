@@ -25,6 +25,7 @@
     "@stripe/stripe-js": "^7.9.0",
     "@tiptap/react": "^2.14.0",
     "@tiptap/starter-kit": "^2.14.0",
+    "agora-rtc-sdk-ng": "^4.24.0",
     "aws-sdk": "^2.1692.0",
     "axios": "^1.7.9",
     "class-variance-authority": "^0.7.1",

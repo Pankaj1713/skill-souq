@@ -19,7 +19,13 @@ import {
 import { Cart } from "../../app/assets/svg";
 import { CartWhite } from "../../app/assets/svg";
 import { Button } from "../ui/button";
-import { useAppSelector } from "@/store/store";
+import { useAppSelector, useAppDispatch } from "@/store/store";
+import {
+  setProfile,
+  setProfileLoading,
+  setProfileError,
+} from "@/store/slice/profileSlice";
+import { getProfileApi } from "@/api/user/ApiService";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
 import socketServices from "@/lib/services/SocketServices";
@@ -28,6 +34,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const pathname = usePathname();
   const param = useParams();
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const getItem = useLocalGetItem();
   const [token, setToken] = useState(tokenValue);
   const [isDark, setIsDark] = useState(false);
@@ -36,6 +43,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [image, setImage] = useState("");
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [walletPopupOpen, setWalletPopupOpen] = useState(false);
   const [hover, setHover] = useState(false);
   const [hoverLanguage, setHoverLanguage] = useState(false);
   const [hoverChat, setHoverChat] = useState(false);
@@ -46,6 +54,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
   const { isLoggedInValue, profileUpdate } = useAppSelector(
     (state) => state.auth
+  );
+  const { profile, loading: profileLoading } = useAppSelector(
+    (state) => state.profile
   );
 
   useEffect(() => {
@@ -112,6 +123,23 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     }
   }, [isLoggedInValue, profileUpdate]);
 
+  // Fetch profile data when user is logged in
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (token && localIsLoggedIn) {
+        try {
+          dispatch(setProfileLoading(true));
+          const response = await getProfileApi();
+          dispatch(setProfile(response.data.data));
+        } catch (error: any) {
+          dispatch(setProfileError(error.message || "Failed to fetch profile"));
+        }
+      }
+    };
+
+    fetchProfile();
+  }, [token, localIsLoggedIn, dispatch]);
+
   const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
 
   const handleLinkClick = () => {
@@ -124,18 +152,37 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     setSidebarOpen(!isSidebarOpen);
   };
 
+  const handleWalletClick = () => {
+    setWalletPopupOpen(!walletPopupOpen);
+  };
+
   useEffect(() => {
     if (localIsLoggedIn) {
       const token = localStorage.getItem("auth-token");
-      socketServices.initializeSocket(
-        JSON.parse(token || "")
-      );
-  
+      socketServices.initializeSocket(JSON.parse(token || ""));
+
       return () => {
         socketServices.disconnect();
       };
     }
   }, [localIsLoggedIn]);
+
+  // Close wallet popup when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (walletPopupOpen) {
+        const target = event.target as Element;
+        if (!target.closest("[data-wallet-popup]")) {
+          setWalletPopupOpen(false);
+        }
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [walletPopupOpen]);
 
   return (
     <header
@@ -270,10 +317,10 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
 
                 {token && (
                   <Link
-                    href="/cart"
+                    href="/notification"
                     className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                       ${
-                        pathname === "/cart"
+                        pathname === "/notification"
                           ? isScrolled
                             ? "text-white bg-[#0C3B1B]"
                             : "text-primary bg-primary/10"
@@ -284,7 +331,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     onMouseEnter={() => setHoverNotification(true)}
                     onMouseLeave={() => setHoverNotification(false)}
                   >
-                    {hoverNotification || isScrolled ? Notification : NotificationBlack}
+                    {hoverNotification || isScrolled
+                      ? Notification
+                      : NotificationBlack}
                   </Link>
                 )}
 
@@ -309,21 +358,72 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 )}
 
                 {token && (
-                  <div
-                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
-                    ${
-                      langMenuOpen
-                        ? isScrolled
-                          ? "text-white bg-[#0C3B1B]"
-                          : "text-primary bg-primary/10"
-                        : isScrolled
-                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
-                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
-                    }`}
-                    onMouseEnter={() => setHoverWallet(true)}
-                    onMouseLeave={() => setHoverWallet(false)}
-                  >
-                    {hoverWallet || isScrolled ? Wallet : WalletBlack}
+                  <div className="relative" data-wallet-popup>
+                    <div
+                      className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                        ${
+                          langMenuOpen
+                            ? isScrolled
+                              ? "text-white bg-[#0C3B1B]"
+                              : "text-primary bg-primary/10"
+                            : isScrolled
+                            ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                            : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                        }`}
+                      onMouseEnter={() => setHoverWallet(true)}
+                      onMouseLeave={() => setHoverWallet(false)}
+                      onClick={handleWalletClick}
+                    >
+                      {hoverWallet || isScrolled ? Wallet : WalletBlack}
+                    </div>
+
+                    {/* Small popup near wallet icon */}
+                    {walletPopupOpen && profile && (
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 px-5 py-3 min-w-[180px] z-50">
+                    <div className="">
+                      <div className="text-[#696E6A] dark:text-[#696E6A] text-lg mb-1">
+                        Available coins
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center">
+                          <svg
+                            width="24"
+                            height="25"
+                            viewBox="0 0 24 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g clipPath="url(#clip0_1768_3548)">
+                              <path
+                                d="M12 4.73047C7.71586 4.73047 4.23047 8.21586 4.23047 12.5C4.23047 16.7841 7.71586 20.2695 12 20.2695C16.2841 20.2695 19.7695 16.7841 19.7695 12.5C19.7695 8.21586 16.2841 4.73047 12 4.73047ZM15.5056 12.5L12 16.0056L8.49436 12.5L12 8.99436L15.5056 12.5Z"
+                                fill="#0F431F"
+                              />
+                              <path
+                                d="M20.4853 4.01469C18.2188 1.74823 15.2053 0.5 12 0.5C8.79469 0.5 5.78123 1.74823 3.51469 4.01469C1.24823 6.28123 0 9.29469 0 12.5C0 15.7053 1.24823 18.7188 3.51469 20.9853C5.78123 23.2518 8.79469 24.5 12 24.5C15.2053 24.5 18.2188 23.2518 20.4853 20.9853C22.7518 18.7188 24 15.7053 24 12.5C24 9.29469 22.7518 6.28123 20.4853 4.01469ZM12 21.6758C6.94045 21.6758 2.82422 17.5595 2.82422 12.5C2.82422 7.44045 6.94045 3.32422 12 3.32422C17.0595 3.32422 21.1758 7.44045 21.1758 12.5C21.1758 17.5595 17.0595 21.6758 12 21.6758Z"
+                                fill="#0F431F"
+                              />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_1768_3548">
+                                <rect
+                                  width="24"
+                                  height="24"
+                                  fill="white"
+                                  transform="translate(0 0.5)"
+                                />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                        <span className="text-[#111111] dark:text-blue-400 font-bold text-2xl">
+                          {profile.wallet || 0}
+                        </span>
+                      </div>
+                    </div>
+                    {/* Arrow pointing up */}
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white dark:bg-gray-800 border-l border-t border-gray-200 dark:border-gray-600 rotate-45"></div>
+                  </div>
+                )}
                   </div>
                 )}
 
@@ -366,7 +466,9 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   <Button
                     variant="primary"
                     className={`px-8 py-4 ${
-                      isScrolled ? "text-primary bg-white hover:bg-black hover:text-white" : "text-white hover:bg-[#D3F98B] hover:text-primary"
+                      isScrolled
+                        ? "text-primary bg-white hover:bg-black hover:text-white"
+                        : "text-white hover:bg-[#D3F98B] hover:text-primary"
                     }`}
                     onClick={() => {
                       router.push("/login");
@@ -381,7 +483,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                       <img
                         src={image}
                         alt="User Profile"
-                        className="w-8 h-8 rounded-full"
+                        className="w-8 h-8 rounded-full cursor-pointer"
+                        onClick={() => router.push("/profile")}
                       />
                     ) : (
                       <Link
@@ -532,7 +635,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               </nav>
 
               <Link
-                href="/cart"
+                href="/notification"
                 className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       isScrolled
@@ -553,24 +656,74 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                         ? "hover:text-white hover:bg-secondary hover:rounded-sm"
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
-                onMouseEnter={() => setHover(true)}
-                onMouseLeave={() => setHover(false)}
+                onMouseEnter={() => setHoverChat(true)}
+                onMouseLeave={() => setHoverChat(false)}
               >
                 {hover || isScrolled ? Chat : Chat}
               </Link>
 
-              <div
-                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
-                    ${
-                      isScrolled
-                        ? "hover:text-white hover:bg-secondary hover:rounded-sm"
-                        : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
-                    }`}
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                onMouseEnter={() => setHoverLanguage(true)}
-                onMouseLeave={() => setHoverLanguage(false)}
-              >
-                {hoverLanguage || isScrolled ? Wallet : Wallet}
+              <div className="relative" data-wallet-popup>
+                <div
+                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200 cursor-pointer
+                      ${
+                        isScrolled
+                          ? "hover:text-white hover:bg-secondary hover:rounded-sm"
+                          : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
+                      }`}
+                  onClick={handleWalletClick}
+                  onMouseEnter={() => setHoverLanguage(true)}
+                  onMouseLeave={() => setHoverLanguage(false)}
+                >
+                  {hoverLanguage || isScrolled ? Wallet : Wallet}
+                </div>
+
+                {/* Small popup near wallet icon */}
+                {walletPopupOpen && profile && (
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 px-5 py-3 min-w-[180px] z-50">
+                    <div className="">
+                      <div className="text-[#696E6A] dark:text-[#696E6A] text-lg mb-1">
+                        Available coins
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center">
+                          <svg
+                            width="24"
+                            height="25"
+                            viewBox="0 0 24 25"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g clipPath="url(#clip0_1768_3548)">
+                              <path
+                                d="M12 4.73047C7.71586 4.73047 4.23047 8.21586 4.23047 12.5C4.23047 16.7841 7.71586 20.2695 12 20.2695C16.2841 20.2695 19.7695 16.7841 19.7695 12.5C19.7695 8.21586 16.2841 4.73047 12 4.73047ZM15.5056 12.5L12 16.0056L8.49436 12.5L12 8.99436L15.5056 12.5Z"
+                                fill="#0F431F"
+                              />
+                              <path
+                                d="M20.4853 4.01469C18.2188 1.74823 15.2053 0.5 12 0.5C8.79469 0.5 5.78123 1.74823 3.51469 4.01469C1.24823 6.28123 0 9.29469 0 12.5C0 15.7053 1.24823 18.7188 3.51469 20.9853C5.78123 23.2518 8.79469 24.5 12 24.5C15.2053 24.5 18.2188 23.2518 20.4853 20.9853C22.7518 18.7188 24 15.7053 24 12.5C24 9.29469 22.7518 6.28123 20.4853 4.01469ZM12 21.6758C6.94045 21.6758 2.82422 17.5595 2.82422 12.5C2.82422 7.44045 6.94045 3.32422 12 3.32422C17.0595 3.32422 21.1758 7.44045 21.1758 12.5C21.1758 17.5595 17.0595 21.6758 12 21.6758Z"
+                                fill="#0F431F"
+                              />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_1768_3548">
+                                <rect
+                                  width="24"
+                                  height="24"
+                                  fill="white"
+                                  transform="translate(0 0.5)"
+                                />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                        <span className="text-[#111111] dark:text-blue-400 font-bold text-2xl">
+                          {profile.wallet || 0}
+                        </span>
+                      </div>
+                    </div>
+                    {/* Arrow pointing up */}
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white dark:bg-gray-800 border-l border-t border-gray-200 dark:border-gray-600 rotate-45"></div>
+                  </div>
+                )}
               </div>
 
               <Link

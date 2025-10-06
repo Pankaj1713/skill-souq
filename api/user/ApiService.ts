@@ -29,6 +29,11 @@ import {
   GET_TRANSACTIONS,
   GET_WATCH_HISTORY,
   DELETE_WATCH_HISTORY,
+  GET_REWARDS,
+  CLAIM_REWARD,
+  GET_PROFILE,
+  GET_FAQS,
+  CHANGE_PASSWORD,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -202,4 +207,49 @@ export function getWatchHistoryApi() {
 
 export function deleteWatchHistoryApi(payload: { _ids: string[] }) {
   return axiosInstance.delete(DELETE_WATCH_HISTORY, { data: payload });
+}
+
+export function getRewardsApi(params: {
+  page?: number;
+  limit?: number;
+}) {
+  const { page = 1, limit = 10 } = params;
+  
+  const queryParams = new URLSearchParams();
+  queryParams.append('page', (page - 1).toString()); // Convert to 0-based indexing
+  queryParams.append('limit', limit.toString());
+
+  return axiosInstance.get(`${GET_REWARDS}?${queryParams.toString()}`);
+}
+
+export function claimRewardApi(rewardId: string) {
+  return axiosInstance.put(`${CLAIM_REWARD}?_id=${rewardId}`);
+}
+
+export function getProfileApi() {
+  return axiosInstance.get(GET_PROFILE);
+}
+
+export function getFaqsApi(params: {
+  type?: string;
+  search?: string;
+  page?: number;
+  limit?: number;
+}) {
+  const { type, search, page = 1, limit = 10 } = params;
+  
+  const queryParams = new URLSearchParams();
+  if (type) queryParams.append('type', type);
+  if (search) queryParams.append('search', search);
+  queryParams.append('page', (page - 1).toString()); // Convert to 0-based indexing
+  queryParams.append('limit', limit.toString());
+
+  return axiosInstance.get(`${GET_FAQS}?${queryParams.toString()}`);
+}
+
+export function changePasswordApi(payload: {
+  oldPassword: string;
+  newPassword: string;
+}) {
+  return axiosInstance.put(CHANGE_PASSWORD, payload);
 }

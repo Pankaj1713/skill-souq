@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { FaApple } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -23,19 +23,38 @@ type FormData = {
   email: string;
   password: string;
   terms: boolean;
+  referralCode?: string;
+  hasInviteCode?: boolean;
 };
 
 export default function SignupPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const setItem = useLocalSetItem();
+  const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasInviteCode, setHasInviteCode] = useState(false);
+  const [inviteCodeFromUrl, setInviteCodeFromUrl] = useState("");
+  
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<FormData>();
+
+  // Check for invite code in URL parameters
+  useEffect(() => {
+    const inviteCode = searchParams.get('Invitecode');
+    if (inviteCode) {
+      setInviteCodeFromUrl(inviteCode);
+      setHasInviteCode(true);
+      setValue('referralCode', inviteCode);
+      setValue('hasInviteCode', true);
+    }
+  }, [searchParams, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -43,16 +62,16 @@ export default function SignupPage() {
       const response = await signUp({
         email: data.email,
         password: data.password,
-        referralCode: "",
+        referralCode: data.referralCode || "",
       });
-      toast.success("Signup successful!");
-      setItem("userDetails", {
-        id: response.data.data._id,
-        email: response.data.data.email,
-        profileComplete: response.data.data.profileComplete,
-      });
-      setItem("token-form", response.data.data.token);
-      router.push("/onboarding");
+      toast.success("Signup successful!, Verify your email to login");
+      // setItem("userDetails", {
+      //   id: response.data.data._id,
+      //   email: response.data.data.email,
+      //   profileComplete: response.data.data.profileComplete,
+      // });
+      // setItem("token-form", response.data.data.token);
+      router.push("/login");
     } catch (error: any) {
       const message = error?.response?.data?.message || "Signup failed!";
       toast.error(message);
@@ -94,7 +113,6 @@ export default function SignupPage() {
         dispatch(setLoginModal(true));
       } else {
         setItem("token-form", response.data.data.token);
-        router.push("/onboarding");
       }
     } catch (error) {
       console.log("Login failed", error);
@@ -225,6 +243,57 @@ export default function SignupPage() {
                 </p>
               )}
             </div>
+
+            {/* Invite Code Checkbox */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="checkbox"
+                  id="hasInviteCode"
+                  className="accent-[#D3F98B] w-5 h-5"
+                  checked={hasInviteCode}
+                  onChange={(e) => {
+                    setHasInviteCode(e.target.checked);
+                    setValue('hasInviteCode', e.target.checked);
+                    if (!e.target.checked) {
+                      setValue('referralCode', '');
+                    }
+                  }}
+                />
+                <label htmlFor="hasInviteCode" className="text-gray-600 text-sm">
+                  I have an invitation code
+                </label>
+              </div>
+            </div>
+
+            {/* Invite Code Input - Only show when checkbox is checked */}
+            {hasInviteCode && (
+              <div className="mb-4">
+                <label
+                  htmlFor="referralCode"
+                  className="block text-sm text-secondary mb-1"
+                >
+                  Invitation Code
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter invitation code"
+                  className={`w-full border ${
+                    errors.referralCode ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                  } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                  {...register("referralCode", {
+                    required: hasInviteCode ? "Invitation code is required" : false,
+                    minLength: {
+                      value: 3,
+                      message: "Invitation code must be at least 3 characters",
+                    },
+                  })}
+                />
+                {errors.referralCode && (
+                  <p className="text-red-500 text-xs">{errors.referralCode.message}</p>
+                )}
+              </div>
+            )}
 
             {/* Terms */}
             <div className="text-sm gap-2 mt-2 mb-8">

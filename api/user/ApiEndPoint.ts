@@ -55,3 +55,13 @@ export const GET_TRANSACTIONS = "user/transactions";
 export const GET_WATCH_HISTORY = "user/getWatchHistory";
 
 export const DELETE_WATCH_HISTORY = "user/deleteWatchHistory";
+
+export const GET_REWARDS = "user/rewards";
+
+export const CLAIM_REWARD = "user/claimReward";
+
+export const GET_PROFILE = "user/profile";
+
+export const GET_FAQS = "home/faqs";
+
+export const CHANGE_PASSWORD = "user/changePassword";

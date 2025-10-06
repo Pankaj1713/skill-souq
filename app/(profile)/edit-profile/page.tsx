@@ -17,6 +17,7 @@ import {
   setProfileUpdate,
 } from "@/store/slice/authSlice";
 import BackButtton from "@/components/auth/BackButtton";
+import TimeDisplay from "@/components/common/TimeDisplay";
 
 const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
@@ -28,6 +29,7 @@ const page = () => {
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
   const [gender, setGender] = useState("male");
+  const [profileData, setProfileData] = useState<any>(null);
   const getItem = useLocalGetItem();
   const setItem = useLocalSetItem();
 
@@ -76,10 +78,14 @@ const page = () => {
 
   const getInitial = (name: string) => name?.charAt(0)?.toUpperCase() || "?";
 
+
   const profileHandler = async () => {
     try {
       const response = await getProfile();
       const data = response.data.data;
+      
+      // Store the full profile data
+      setProfileData(data);
 
       const fullPhone =
         data.countryCode && data.number
@@ -189,7 +195,7 @@ const page = () => {
 
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6">
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
         Edit Profile
       </h2>
       <BackButtton title="Edit Profile" />
@@ -394,7 +400,16 @@ const page = () => {
                 />
               </svg>
             </div>
-            <p className="text-sm text-[#696E6A] ">Learn updated 2 weeks ago</p>
+            {profileData && (profileData.passTimestamp || profileData.updatedAt || profileData.lastSeen || profileData.createdAt) ? (
+              <TimeDisplay
+                timestamp={profileData.passTimestamp || profileData.updatedAt || profileData.lastSeen || profileData.createdAt}
+                context="profile"
+                className="text-sm text-[#696E6A]"
+                updateInterval={60000} // Update every minute
+              />
+            ) : (
+              <p className="text-sm text-[#696E6A]">Learn updated recently</p>
+            )}
           </Link>
         </div>
       </div>

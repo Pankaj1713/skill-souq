@@ -285,7 +285,7 @@ const WatchedHistoryPage = () => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Watch History Found
+            No Data Found
           </h1>
         </div>
       )}
