@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image';
 import deleteIcon from "../../../public/delete-icon.svg"
 function MyComponent() {
-  <><Image src={deleteIcon} alt="Check Icon" /></>
+  <><Image src={deleteIcon} alt="Delete Icon" /></>
 }
 const page = () => {
   return (

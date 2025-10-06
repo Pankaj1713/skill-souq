@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { FiSearch } from "react-icons/fi";
-import Image from "next/image";
-
+import Image from "next/image"; 
+import deleteIcon from "../../public/delete-icon.svg"
+function MyComponent() {
+  <><Image src={deleteIcon} alt="deleteIcon Icon" /></>
+}
 import {
   Chat,
   ChatBlack,
@@ -43,6 +46,11 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
   const [hoverWallet, setHoverWallet] = useState(false);
   const [socketConnected, setSocketConnected] = useState(false);
   const [localIsLoggedIn, setLocalIsLoggedIn] = useState(false);
+  
+  // Notification flyover state and refs
+  const [isFlyoverOpen, setIsFlyoverOpen] = useState(false);
+  const flyoverRef = useRef(null);
+  const notificationIconRef = useRef(null);
 
   const { isLoggedInValue, profileUpdate } = useAppSelector(
     (state) => state.auth
@@ -83,6 +91,25 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
       setIsDark(true);
     }
   }, []);
+
+  // Handle click outside for notification flyover
+  useEffect(() => {
+    if (!isFlyoverOpen) return;
+    
+    function handleClickOutside(event) {
+      if (
+        flyoverRef.current &&
+        !flyoverRef.current.contains(event.target) &&
+        notificationIconRef.current &&
+        !notificationIconRef.current.contains(event.target)
+      ) {
+        setIsFlyoverOpen(false);
+      }
+    }
+    
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isFlyoverOpen]);
 
   const toggleDarkMode = () => {
     const html = document.documentElement;
@@ -192,19 +219,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 />
               </div>
             </div>
-
-            {/* <div className="md:hidden flex items-center gap-4">
-              <button onClick={toggleDarkMode}>
-                {isDark ? (
-                  <MdOutlineLightMode size={22} title="Light mode" />
-                ) : (
-                  <MdOutlineDarkMode size={22} title="Dark mode" />
-                )}
-              </button>
-              <button onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-              </button>
-            </div> */}
 
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium text-white">
@@ -469,16 +483,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 <FiSearch className="absolute right-3 top-5 text-white dark:text-gray-400" />
               </div>
             </div>
-            {/* 
-            <div className="md:hidden flex items-center gap-4">
-              <button onClick={toggleDarkMode}>
-                {isDark ? (
-                  Dark
-                ) : (
-                  <MdOutlineDarkMode size={22} title="Dark mode" />
-                )}
-              </button>
-            </div> */}
 
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center gap-6 font-medium text-white">
@@ -531,20 +535,141 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 </Link>
               </nav>
 
-              <Link
-                href="/cart"
-                className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+              {/* Notification Icon with Toggle */}
+              <div ref={notificationIconRef}>
+                <button
+                  type="button"
+                  className={`notification-icon flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
                     ${
                       isScrolled
                         ? "hover:text-white hover:bg-secondary hover:rounded-sm"
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
-                onMouseEnter={() => setHover(true)}
-                onMouseLeave={() => setHover(false)}
-              >
-                {hover || isScrolled ? Notification : Notification}
-              </Link>
+                  onClick={() => setIsFlyoverOpen((prev) => !prev)}
+                  onMouseEnter={() => setHover(true)}
+                  onMouseLeave={() => setHover(false)}
+                >
+                  {hover || isScrolled ? Notification : Notification}
+                </button>
+              </div>
 
+              {/* Notification Flyover Panel */}
+              <div
+                ref={flyoverRef}
+                className={`notification-flyover bg-white fixed top-0 bottom-0 z-10 w-[496px] h-screen ltr:rounded-tl-[32px] rtl:rounded-tr-[32px] ltr:rounded-bl-[32px] rtl:rounded-br-[32px] transition-all duration-300 ease-in-out ${
+                  isFlyoverOpen ? "end-0" : "end-[-496px]"
+                }`}
+              >
+                  <div className="px-[50px] pt-[50px] overflow-y-auto h-[93vh]">
+                    <div>
+                      <div className="flex pb-[20px] space-x-3 border-b border-b-[#E5E5E5]">
+                        <div className="flex-1">
+                          <h4 className="text-[24px] font-medium">Notification</h4>
+                        </div>
+                        <div className="pt-2">
+                          <button className="text-base font-medium text-[#0F431F] underline transition-colors duration-300 hover:text-black">Clear all</button>
+                        </div>
+                      </div>
+                      
+                      <div className="flex space-x-3 mt-4">
+                        <div className="flex-1">
+                          <h4 className="text-lg font-bold mb-4">Unread Notifications</h4>
+                        </div>
+                        <div>
+                          <button className="text-base font-medium text-[#0F431F] underline transition-colors duration-300 hover:text-black">Mark all as read</button>
+                        </div>
+                      </div>
+                
+                      <div className="space-y-4">
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                
+                      <div className="flex space-x-3 mb-3 mt-6">
+                        <div className="flex-1">
+                          <h4 className="text-lg font-bold mb-1">Previous Notifications</h4>
+                        </div>
+                      </div>
+                
+                      <div className="space-y-4">
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                
+                        <div className="flex border rounded-[12px] p-[20px] items-center gap-3">
+                          <div className="flex-1 space-y-2">
+                            <h6 className="text-base text-[#111111] font-semibold">Lorem ipsum dolor sit amet.</h6>
+                            <p className="text-sm text-[#696E6A] font-semibold">Duis ultrices porta tortor tristique tristique.</p>
+                            <span className="text-[12px] text-[#696E6A] block">10:00 AM</span>
+                          </div>
+                          <div>
+                            <button className="w-10 h-10 rounded-full inline-flex justify-center transition-colors duration-300 hover:bg-red-200">
+                              <Image src={deleteIcon} alt="Delete Icon" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+                </div>
               <Link
                 href="/chat"
                 className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
