@@ -211,7 +211,7 @@ export default function Page() {
                         type="text"
                         placeholder="Write a comment..."
                       />
-                      <button className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300">
+                      <button className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300 rtl:rotate-180">
                         <Image src={enterChatIcon} alt="Enter Chat Icon" />
                       </button>
                     </div>

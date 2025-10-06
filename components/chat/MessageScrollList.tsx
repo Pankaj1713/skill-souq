@@ -84,7 +84,7 @@ function MessageScrollList({
                     key={i}
                   >
                     {/* Left avatar spacer (always reserves space) */}
-                    <div className="mr-2 self-start w-8 flex-shrink-0">
+                    <div className="me-2 self-start w-8 flex-shrink-0">
                       {shouldShowLeftAvatar ? (
                         senderImage ? (
                           <img src={senderImage} alt={senderName} className="w-8 h-8 rounded-full object-cover" />
@@ -123,8 +123,8 @@ function MessageScrollList({
                           className={`rounded-xl px-4 py-3 text-sm md:text-base break-words whitespace-pre-line min-w-[120px] inline-block max-w-full
                           ${
                             isMyMessage
-                              ? `bg-primary text-white ${isFirstInBlock ? 'rounded-tr-none' : ''}`
-                              : `bg-[#F2F2F2] text-black ${isFirstInBlock ? 'rounded-tl-none' : ''}`
+                              ? `bg-primary text-white ${isFirstInBlock ? 'rounded-te-none' : ''}`
+                              : `bg-[#F2F2F2] text-black ${isFirstInBlock ? 'rounded-ts-none' : ''}`
                           }`}
                         >
                           <div dangerouslySetInnerHTML={{ __html: item.message }} />
@@ -136,7 +136,7 @@ function MessageScrollList({
                     </div>
 
                     {/* Right avatar spacer (always reserves space) */}
-                    <div className="ml-2 self-start w-8 flex-shrink-0">
+                    <div className="ms-2 self-start w-8 flex-shrink-0">
                       {shouldShowRightAvatar ? (
                         senderImage ? (
                           <img src={senderImage} alt={senderName} className="w-8 h-8 rounded-full object-cover" />

@@ -479,7 +479,7 @@ const StepSix = ({ setStep }: any) => {
                   <table className="w-full min-w-max">
                     <thead>
                       <tr className="bg-[#F4F4F4] text-sm font-medium">
-                        <th className="text-sm text-[#696E6A] font-medium text-start pl-5 py-3">
+                        <th className="text-sm text-[#696E6A] font-medium text-start ps-5 py-3">
                           Sr. no.
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
@@ -497,7 +497,7 @@ const StepSix = ({ setStep }: any) => {
                         <th className="text-sm text-[#696E6A] font-medium text-start">
                           Expiry
                         </th>
-                        <th className="text-sm text-[#696E6A] font-medium text-center">
+                        <th className="text-sm text-[#696E6A] font-medium">
                           Action
                         </th>
                       </tr>
@@ -506,13 +506,13 @@ const StepSix = ({ setStep }: any) => {
                     {couponList.length === 0 && !loadingCoupon && (
                       <tbody>
                         <tr>
-                          <td className="pl-5 text-[#111111] text-base text-center">-</td>
-                          <td className="py-3 text-[#111111] text-base text-center">-</td>
-                          <td className="py-3 text-[#111111] text-base text-center">-</td>
-                          <td className="py-3 text-[#111111] text-base text-center">-</td>
-                          <td className="py-3 text-[#111111] text-base text-center">-</td>
-                          <td className="py-3 text-[#111111] text-base text-center">-</td>
-                          <td className="text-center">-</td>
+                          <td className="ps-5 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td className="py-3 text-[#111111] text-base">-</td>
+                          <td>-</td>
                         </tr>
                       </tbody>
                     )}
@@ -520,22 +520,22 @@ const StepSix = ({ setStep }: any) => {
                     {loadingCoupon && (
                       <tbody>
                         <tr>
-                          <td className="pl-5 text-[#111111] text-base text-center">
+                          <td className="ps-5 text-[#111111] text-base">
                             Loading
                           </td>
-                          <td className="py-3 text-[#111111] text-base text-center">
+                          <td className="py-3 text-[#111111] text-base">
                             Loading
                           </td>
-                          <td className="py-3 text-[#111111] text-base text-center">
+                          <td className="py-3 text-[#111111] text-base">
                             Loading
                           </td>
-                          <td className="py-3 text-[#111111] text-base text-center">
+                          <td className="py-3 text-[#111111] text-base">
                             Loading
                           </td>
-                          <td className="py-3 text-[#111111] text-base text-center">
+                          <td className="py-3 text-[#111111] text-base">
                             Loading
                           </td>
-                          <td className="py-3 text-[#111111] text-base text-center">
+                          <td className="py-3 text-[#111111] text-base">
                             Loading
                           </td>
                           <td className="text-center">Loading</td>
@@ -548,22 +548,22 @@ const StepSix = ({ setStep }: any) => {
                         !loadingCoupon &&
                         couponList.map((coupon: any, index) => (
                           <tr key={coupon._id}>
-                            <td className="py-3 text-[#111111] text-center">
+                            <td className="py-3 text-[#111111]">
                               {index + 1}
                             </td>
-                            <td className="py-3 text-[#111111] text-base text-center">
+                            <td className="py-3 text-[#111111] text-base">
                               {coupon.code}
                             </td>
-                            <td className="py-3 text-[#111111] text-base text-center">
+                            <td className="py-3 text-[#111111] text-base">
                               {coupon.description}
                             </td>
-                            <td className="py-3 text-[#111111] text-base text-center">
+                            <td className="py-3 text-[#111111] text-base">
                               {coupon.type}
                             </td>
-                            <td className="py-3 text-[#111111] text-base text-center">
+                            <td className="py-3 text-[#111111] text-base">
                               {coupon.value}
                             </td>
-                            <td className="py-3 text-[#111111] text-base text-center">
+                            <td className="py-3 text-[#111111] text-base">
                               {moment(coupon.expiry).format("DD/MM/YYYY")}
                             </td>
 
@@ -667,12 +667,12 @@ const StepSix = ({ setStep }: any) => {
                         min="0"
                         step="1"
                         placeholder="Enter duration"
-                        className="w-full h-[50px] px-5 py-2 text-sm border border-gray-300 text-[#696E6A] rounded-[5px] text-[#111111] focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-full h-[50px] px-5 py-2 text-sm border border-gray-300 text-[#696E6A] rounded-[5px]  focus:outline-none focus:ring-2 focus:ring-primary"
                         {...field}
                       />
                     )}
                   />
-                  <div className="pointer-events-none absolute inset-y-0 right-8 flex items-center px-4 text-gray-700">
+                  <div className="pointer-events-none absolute inset-y-0 end-8 flex items-center px-4 text-gray-700">
                     Minutes
                   </div>
                 </div>
@@ -755,13 +755,13 @@ const StepSix = ({ setStep }: any) => {
                             <input
                               type="text"
                               placeholder={`Option ${optIndex + 1}`}
-                              className="flex-1 h-[50px] px-3 text-sm border border-gray-300 text-[#696E6A] rounded text-[#111111] focus:outline-none focus:ring-2 focus:ring-primary"
+                              className="flex-1 h-[50px] px-3 text-sm border border-gray-300 text-[#696E6A] rounded focus:outline-none focus:ring-2 focus:ring-primary"
                               {...field}
                             />
                           )}
                         />
 
-                        <label className="flex items-center text-sm cursor-pointer select-none">
+                        <label className="flex items-center text-sm cursor-pointer select-none ps-2">
                           <Controller
                             name={`questions.${qIndex}.options.${optIndex}.isCorrect`}
                             control={control}
@@ -794,7 +794,7 @@ const StepSix = ({ setStep }: any) => {
                                   className="hidden peer"
                                 />
                                 <span
-                                  className="w-6 h-6 mr-2 flex items-center justify-center border-2 border-gray-400 rounded 
+                                  className="w-6 h-6 me-2 flex items-center justify-center border-2 border-gray-400 rounded 
           peer-checked:bg-primary peer-checked:border-primary"
                                 >
                                   <svg

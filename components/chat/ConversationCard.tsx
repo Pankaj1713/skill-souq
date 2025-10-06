@@ -61,7 +61,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
               >
                 <Link href={""} className="cursor-pointer">
                   <div className="flex relative">
-                    <div className="relative self-center mr-3 shrink-0">
+                    <div className="relative self-center me-3 shrink-0">
                       <img
                         src={
                           item?.courseId?.courseImages[0]

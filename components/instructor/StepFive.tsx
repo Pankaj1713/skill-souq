@@ -676,7 +676,7 @@ const StepFive = ({ setStep }: any) => {
                     <i>
                       <Image src={plusIcon} alt="+" />
                     </i>
-                    <span className="pl-1">Lecture</span>
+                    <span className="ps-1">Lecture</span>
                   </button>
                   {errors.sections?.[si]?.parts && (
                     <p className="text-xs text-red-500 mt-1">
@@ -696,7 +696,7 @@ const StepFive = ({ setStep }: any) => {
                 <i>
                   <Image src={plusIcon} alt="+" />
                 </i>
-                <span className="pl-1">Section</span>
+                <span className="ps-1">Section</span>
               </button>
               {errors.sections && (
                 <p className="text-xs text-red-500 mt-1">

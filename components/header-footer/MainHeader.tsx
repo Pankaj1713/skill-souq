@@ -210,7 +210,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               <nav className="flex items-center gap-6 font-medium text-white">
                 <Link
                   href="/podcasts"
-                  className={`flex items-center gap-1 px-3 py-3 rounded-sm transition-all duration-200
+                  className={`
                     ${
                       pathname === "/podcasts"
                         ? isScrolled
