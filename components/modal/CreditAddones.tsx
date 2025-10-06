@@ -6,13 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import { modalVariants } from "@/lib/utils";
 
-
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const CreditAddons = ({ isOpen, onClose}: IProps) => {
+const CreditAddons = ({ isOpen, onClose }: IProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -50,19 +49,21 @@ const CreditAddons = ({ isOpen, onClose}: IProps) => {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
-            Credit Add-ons
+              Credit Add-ons
             </h2>
             <p className="text-base font-medium text-[#696E6A] text-center">
-              Add extra credits for just $2 and unlock even more courses or premium content. Perfect for when you’re ready to learn more without waiting for your monthly credits to renew.
+              Add extra credits for just $2 and unlock even more courses or
+              premium content. Perfect for when you’re ready to learn more
+              without waiting for your monthly credits to renew.
             </p>
 
             <div className="space-y-2">
-            <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
-               Add Credit Add-ons Plan in $2
-            </button>
-            <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
-              Skip for Now
-            </button>
+              <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
+                Add Credit Add-ons Plan in $2
+              </button>
+              <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
+                Skip for Now
+              </button>
             </div>
           </motion.div>
         </div>

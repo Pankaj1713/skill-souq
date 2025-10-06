@@ -4,12 +4,11 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 import coinIcon from "../../../public/coin-icon.svg";
-import backArrow from "../../../public/back-arrow-dark-icon.svg";
+import emptyImage from "@/app/assets/images/empty.svg";
 import BackButtton from "@/components/auth/BackButtton";
 import { getTransactionsApi } from "@/api/user/ApiService";
 
 const overview = () => {
-  const [FollowingTotal, setFollowingTotal] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,8 +18,8 @@ const overview = () => {
       setLoading(true);
       const response = await getTransactionsApi({
         type: "course", // Filter by transaction type
-        page: 1,        // Current page
-        limit: 10       // Items per page
+        page: 1, // Current page
+        limit: 10, // Items per page
       });
       setTransactions(response.data.data);
     } catch (error) {
@@ -34,10 +33,13 @@ const overview = () => {
     // Uncomment to fetch real data
     fetchTransactions();
   }, []);
+
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Orders</h2>
-      <BackButtton title="Orders"/>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
+        Orders
+      </h2>
+      <BackButtton title="Orders" />
 
       {/* table start */}
       <div>
@@ -72,13 +74,30 @@ const overview = () => {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="p-8 text-center text-[#696E6A]">
-                    Loading transactions...
+                    <div className="flex justify-center items-center">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
+                      <span className="ml-2 text-[#696E6A]">
+                        Loading transactions...
+                      </span>
+                    </div>
                   </td>
                 </tr>
               ) : transactions?.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
-                    No transactions found
+                <tr className="w-full text-center">
+                  <td
+                    colSpan={7}
+                    className="w-full gap-8 mt-8 h-[40vh] text-center"
+                  >
+                    <Image
+                      src={emptyImage}
+                      alt="empty"
+                      width={164}
+                      height={160}
+                      className="mx-auto text-center mb-4"
+                    />
+                    <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
+                      No Data Found
+                    </h1>
                   </td>
                 </tr>
               ) : (
@@ -86,32 +105,37 @@ const overview = () => {
                   // Format date
                   const formatDate = (dateString: string) => {
                     const date = new Date(dateString);
-                    return date.toLocaleDateString('en-GB', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      hour12: true
+                    return date.toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: true,
                     });
                   };
 
                   // Format amount with currency
                   const formatAmount = (amount: number, currency: string) => {
-                    const currencySymbol = currency === 'usd' ? '$' : 'Rs.';
+                    const currencySymbol = currency === "usd" ? "$" : "Rs.";
                     return `${currencySymbol} ${amount}`;
                   };
 
                   return (
-                    <tr 
-                      key={transaction._id} 
-                      className={index % 2 === 0 ? "hover:bg-gray-100" : "bg-[#ECF0ED] hover:bg-gray-100"}
+                    <tr
+                      key={transaction._id}
+                      className={
+                        index % 2 === 0
+                          ? "hover:bg-gray-100"
+                          : "bg-[#ECF0ED] hover:bg-gray-100"
+                      }
                     >
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                         {index + 1}
                       </td>
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                        {transaction.transactionId || `#${transaction._id.slice(-4)}`}
+                        {transaction.transactionId ||
+                          `#${transaction._id.slice(-4)}`}
                       </td>
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                         {formatDate(transaction.createdAt)}
