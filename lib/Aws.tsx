@@ -9,6 +9,7 @@ AWS.config.update({
   }),
 });
 
+
 export async function addFileToS3Bucket(
   image: File,
   albumName: string
