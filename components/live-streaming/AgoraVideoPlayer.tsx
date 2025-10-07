@@ -118,7 +118,6 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
   // Handle external stream end trigger
   useEffect(() => {
     if (shouldEndStream && isStreaming) {
-      console.log('🛑 External trigger to end stream');
       handleEndLive();
     }
   }, [shouldEndStream, isStreaming]);
@@ -160,12 +159,9 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
 
   // Handle end live
   const handleEndLive = async () => {
-    console.log('🛑 AgoraVideoPlayer: Ending live stream...');
     try {
       await stopStreaming();
-      console.log('✅ AgoraVideoPlayer: Streaming stopped');
       await leaveChannel();
-      console.log('✅ AgoraVideoPlayer: Left channel');
       if (onEndLive) {
         onEndLive();
       }

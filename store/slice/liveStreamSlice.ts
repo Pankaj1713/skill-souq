@@ -125,7 +125,8 @@ const liveStreamSlice = createSlice({
       state.data = null;
       state.isLive = false;
       state.error = null;
-      clearLocalStorage();
+      // Don't clear localStorage - keep liveStreamData for restoration
+      // clearLocalStorage();
     },
     setLiveStatus: (state, action) => {
       state.isLive = action.payload;
@@ -148,11 +149,11 @@ const liveStreamSlice = createSlice({
         state.error = null;
         console.log('✅ Live stream session restored from localStorage');
       } else if (storedData) {
-        // Clear expired data
-        clearLocalStorage();
+        // Don't clear expired data from localStorage - keep it for reference
+        // clearLocalStorage();
         state.data = null;
         state.isLive = false;
-        console.log('🗑️ Expired live stream session cleared');
+        console.log('ℹ️ Expired live stream session found, but keeping data in localStorage');
       } else {
         console.log('ℹ️ No live stream session found in localStorage');
       }

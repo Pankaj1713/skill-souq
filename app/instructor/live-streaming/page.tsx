@@ -104,7 +104,6 @@ const page = () => {
     }
   }, [liveStreamData?._id, liveStreamData?.isLive, joinSession]);
 
-  // Auto leave session when component unmounts
   useEffect(() => {
     return () => {
       if (liveStreamData?._id) {
@@ -254,7 +253,8 @@ const page = () => {
   const handleEndLive = () => {
     setIsLiveEnded(true);
     setShouldEndStream(true);
-    // Use socket to end session (will handle redirect to dashboard)
+    // // Use socket to end session (will handle redirect to dashboard)
+    leaveSession();
     endSession();
   };
 
@@ -677,7 +677,6 @@ const page = () => {
           quiz={currentQuiz}
           onClose={clearCurrentQuiz}
           onAnswer={(optionIndex) => {
-            console.log("Quiz answered:", optionIndex);
             submitQuizAnswer(currentQuiz.id, optionIndex);
           }}
         />
@@ -689,7 +688,6 @@ const page = () => {
           poll={currentPoll}
           onClose={clearCurrentPoll}
           onVote={(optionIndex) => {
-            console.log("Poll voted:", optionIndex);
             // Handle poll vote if needed
           }}
         />

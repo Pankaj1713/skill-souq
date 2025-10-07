@@ -1,12 +1,12 @@
-import { useEffect, useState, useCallback } from 'react';
-import { toast } from 'sonner';
-import socketServices from '@/lib/services/SocketServices';
+import { useEffect, useState, useCallback } from "react";
+import { toast } from "sonner";
+import socketServices from "@/lib/services/SocketServices";
 
 interface Message {
   id: string;
   userId: string;
   message: string;
-  type: 'text' | 'image' | 'system';
+  type: "text" | "image" | "system";
   timestamp: string;
   userName?: string;
 }
@@ -52,96 +52,111 @@ export const useLiveStreamChat = ({
   const [currentPoll, setCurrentPoll] = useState<Poll | null>(null);
 
   // Send a message
-  const sendMessage = useCallback((message: string, type: 'text' | 'image' = 'text') => {
-    if (!sessionId || !userId || !message.trim()) return;
+  const sendMessage = useCallback(
+    (message: string, type: "text" | "image" = "text") => {
+      if (!sessionId || !userId || !message.trim()) return;
 
-    const payload = {
-      sessionId,
-      userId,
-      message: message.trim(),
-      type,
-    };
+      const payload = {
+        sessionId,
+        userId,
+        message: message.trim(),
+        type,
+      };
 
-    console.log('📤 Sending message:', payload);
-    socketServices.emit('send_session_message', payload);
-  }, [sessionId, userId]);
+      socketServices.emit("send_session_message", payload);
+    },
+    [sessionId, userId]
+  );
 
   // Get messages with pagination
-  const getMessages = useCallback((page: number = 0, limit: number = 50) => {
-    if (!sessionId) return;
+  const getMessages = useCallback(
+    (page: number = 0, limit: number = 50) => {
+      if (!sessionId) return;
 
-    const payload = {
-      page,
-      limit,
-      sessionId,
-    };
+      const payload = {
+        page,
+        limit,
+        sessionId,
+      };
 
-    console.log('📥 Getting messages:', payload);
-    setIsLoadingMessages(true);
-    socketServices.emit('get_messages', payload);
-  }, [sessionId]);
+      setIsLoadingMessages(true);
+      socketServices.emit("get_messages", payload);
+    },
+    [sessionId]
+  );
 
   // Create a quiz
-  const createQuiz = useCallback((question: string, options: string[], duration: number, correctOptionIndex: number) => {
-    if (!sessionId || !userId || !question.trim() || options.length < 2) {
-      toast.error('Please provide a valid question and at least 2 options');
-      return;
-    }
+  const createQuiz = useCallback(
+    (
+      question: string,
+      options: string[],
+      duration: number,
+      correctOptionIndex: number
+    ) => {
+      if (!sessionId || !userId || !question.trim() || options.length < 2) {
+        toast.error("Please provide a valid question and at least 2 options");
+        return;
+      }
 
-    const payload = {
-      sessionId,
-      instructorId: userId,
-      question: question.trim(),
-      options,
-      duration,
-      correctOption : correctOptionIndex,
-    };
+      const payload = {
+        sessionId,
+        instructorId: userId,
+        question: question.trim(),
+        options,
+        duration,
+        correctOption: correctOptionIndex,
+      };
 
-    console.log('📤 Creating quiz:', payload);
-    socketServices.emit('create_quiz', payload);
-    toast.success('Quiz created successfully!');
-  }, [sessionId, userId]);
+      socketServices.emit("create_quiz", payload);
+      toast.success("Quiz created successfully!");
+    },
+    [sessionId, userId]
+  );
 
   // Create a poll
-  const createPoll = useCallback((question: string, options: string[]) => {
-    if (!sessionId || !question.trim() || options.length < 2) {
-      toast.error('Please provide a valid question and at least 2 options');
-      return;
-    }
+  const createPoll = useCallback(
+    (question: string, options: string[]) => {
+      if (!sessionId || !question.trim() || options.length < 2) {
+        toast.error("Please provide a valid question and at least 2 options");
+        return;
+      }
 
-    const payload = {
-      sessionId,
-      question: question.trim(),
-      options,
-    };
+      const payload = {
+        sessionId,
+        question: question.trim(),
+        options,
+      };
 
-    console.log('📤 Creating poll:', payload);
-    socketServices.emit('create_poll', payload);
-    toast.success('Poll created successfully!');
-  }, [sessionId]);
+      socketServices.emit("create_poll", payload);
+      toast.success("Poll created successfully!");
+    },
+    [sessionId]
+  );
 
   // Submit quiz answer
-  const submitQuizAnswer = useCallback((quizId: string, optionIndex: number) => {
-    if (!sessionId || !userId || !quizId) {
-      toast.error('Unable to submit quiz answer');
-      return;
-    }
+  const submitQuizAnswer = useCallback(
+    (quizId: string, optionIndex: number) => {
+      if (!sessionId || !userId || !quizId) {
+        toast.error("Unable to submit quiz answer");
+        return;
+      }
 
-    const payload = {
-      sessionId,
-      quizId,
-      userId,
-      optionIndex,
-    };
+      const payload = {
+        sessionId,
+        quizId,
+        userId,
+        optionIndex,
+      };
 
-    console.log('📤 Submitting quiz answer:', payload);
-    socketServices.emit('submit_quiz_answer', payload);
-  }, [sessionId, userId]);
+      socketServices.emit("submit_quiz_answer", payload);
+    },
+    [sessionId, userId]
+  );
 
   // Join live streaming session
   const joinSession = useCallback(() => {
     if (!sessionId) {
-      toast.error('Unable to join session');
+      toast.error("Unable to join session");
       return;
     }
 
@@ -149,14 +164,13 @@ export const useLiveStreamChat = ({
       sessionId,
     };
 
-    console.log('📤 Joining session:', payload);
-    socketServices.emit('join_session', payload);
+    socketServices.emit("join_session", payload);
   }, [sessionId]);
 
   // Leave live streaming session
   const leaveSession = useCallback(() => {
     if (!sessionId) {
-      toast.error('Unable to leave session');
+      toast.error("Unable to leave session");
       return;
     }
 
@@ -164,34 +178,41 @@ export const useLiveStreamChat = ({
       sessionId,
     };
 
-    console.log('📤 Leaving session:', payload);
-    socketServices.emit('leave_session', payload);
+    socketServices.emit("leave_session", payload);
   }, [sessionId]);
 
   // Set up socket listeners
   useEffect(() => {
     if (!sessionId) return;
 
-    console.log('🔌 Setting up live stream chat socket listeners');
-
     // Listen for new messages
     const handleNewMessage = (data: any) => {
-      console.log('📨 Received new message:', data);
-      setMessages(prev => {
+      setMessages((prev) => {
         // Ensure prev is always an array
         const prevArray = Array.isArray(prev) ? prev : [];
-        return [data, ...prevArray];
+        return [...prevArray, data]; // Add new message at the end (bottom)
       });
     };
 
     // Listen for messages response
     const handleGetMessagesResponse = (data: any) => {
-      console.log('📥 Received messages response:', data);
       setIsLoadingMessages(false);
-      if (data && Array.isArray(data.messages)) {
-        setMessages(data.messages);
+      if (data && Array.isArray(data.data)) {
+        // Sort messages by timestamp to ensure oldest first, newest last
+        const sortedMessages = data.data.sort((a: any, b: any) => {
+          const timeA = new Date(a.createdAt || a.timestamp).getTime();
+          const timeB = new Date(b.createdAt || b.timestamp).getTime();
+          return timeA - timeB;
+        });
+        setMessages(sortedMessages);
       } else if (Array.isArray(data)) {
-        setMessages(data);
+        // Sort messages by timestamp to ensure oldest first, newest last
+        const sortedMessages = data.sort((a: any, b: any) => {
+          const timeA = new Date(a.createdAt || a.timestamp).getTime();
+          const timeB = new Date(b.createdAt || b.timestamp).getTime();
+          return timeA - timeB;
+        });
+        setMessages(sortedMessages);
       } else {
         setMessages([]);
       }
@@ -199,52 +220,47 @@ export const useLiveStreamChat = ({
 
     // Listen for new quiz
     const handleNewQuiz = (data: any) => {
-      console.log('📨 Received new quiz:', data);
       setCurrentQuiz(data);
-      setQuizzes(prev => [data, ...prev]);
-      toast.info('New quiz available!');
+      setQuizzes((prev) => [data, ...prev]);
+      toast.info("New quiz available!");
     };
 
     // Listen for new poll
     const handleNewPoll = (data: any) => {
-      console.log('📨 Received new poll:', data);
       setCurrentPoll(data);
-      setPolls(prev => [data, ...prev]);
-      toast.info('New poll available!');
+      setPolls((prev) => [data, ...prev]);
+      toast.info("New poll available!");
     };
 
     // Listen for join session response
     const handleJoinSessionResponse = (data: any) => {
-      console.log('📥 Received join session response:', data);
-      toast.success('Successfully joined the live session!');
+      console.log("Received join session response:");
     };
 
     // Listen for leave session response
     const handleLeaveSessionResponse = (data: any) => {
-      console.log('📥 Received leave session response:', data);
-      toast.info('Left the live session');
+      console.log("Received leave session response:");
     };
 
     // Set up listeners
-    socketServices.on('new_message', handleNewMessage);
-    socketServices.on('get_messages_response', handleGetMessagesResponse);
-    socketServices.on('new_quiz', handleNewQuiz);
-    socketServices.on('new_poll', handleNewPoll);
-    socketServices.on('join_session_response', handleJoinSessionResponse);
-    socketServices.on('leave_session_response', handleLeaveSessionResponse);
+    socketServices.on("new_message", handleNewMessage);
+    socketServices.on("get_messages_response", handleGetMessagesResponse);
+    socketServices.on("new_quiz", handleNewQuiz);
+    socketServices.on("new_poll", handleNewPoll);
+    socketServices.on("join_session_response", handleJoinSessionResponse);
+    socketServices.on("leave_session_response", handleLeaveSessionResponse);
 
     // Load initial messages
     getMessages(0, 50);
 
     // Cleanup listeners
     return () => {
-      console.log('🧹 Cleaning up live stream chat socket listeners');
-      socketServices.removeListener('new_message');
-      socketServices.removeListener('get_messages_response');
-      socketServices.removeListener('new_quiz');
-      socketServices.removeListener('new_poll');
-      socketServices.removeListener('join_session_response');
-      socketServices.removeListener('leave_session_response');
+      socketServices.removeListener("new_message");
+      socketServices.removeListener("get_messages_response");
+      socketServices.removeListener("new_quiz");
+      socketServices.removeListener("new_poll");
+      socketServices.removeListener("join_session_response");
+      socketServices.removeListener("leave_session_response");
     };
   }, [isLive, sessionId, getMessages]);
 
@@ -253,7 +269,7 @@ export const useLiveStreamChat = ({
     if (currentQuiz && currentQuiz.duration > 0) {
       const timer = setTimeout(() => {
         setCurrentQuiz(null);
-        toast.info('Quiz time ended!');
+        toast.info("Quiz time ended!");
       }, currentQuiz.duration * 1000);
 
       return () => clearTimeout(timer);
@@ -268,7 +284,7 @@ export const useLiveStreamChat = ({
     currentQuiz,
     currentPoll,
     isLoadingMessages,
-    
+
     // Actions
     sendMessage,
     getMessages,
@@ -277,7 +293,7 @@ export const useLiveStreamChat = ({
     submitQuizAnswer,
     joinSession,
     leaveSession,
-    
+
     // Utilities
     clearCurrentQuiz: () => setCurrentQuiz(null),
     clearCurrentPoll: () => setCurrentPoll(null),

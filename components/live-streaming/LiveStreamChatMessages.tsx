@@ -19,12 +19,10 @@ interface LiveStreamChatMessagesProps {
 }
 
 const LiveStreamChatMessages: React.FC<LiveStreamChatMessagesProps> = ({
-  messages = [],
+  messages,
   currentUserId,
   isLoading = false,
 }) => {
-
-  console.log(messages,"fghjkhgfjkjh")
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 

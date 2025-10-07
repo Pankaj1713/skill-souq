@@ -71,6 +71,23 @@ export const useLiveStreamSession = () => {
     setIsRestoring(false);
   };
 
+  // Prevent browser reload popup
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Prevent the reload popup by not setting returnValue
+      e.preventDefault();
+      // Don't set e.returnValue to prevent the popup
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
   return {
     liveStreamData,
     loading,
