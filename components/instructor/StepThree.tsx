@@ -110,7 +110,7 @@ const StepThree = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -124,7 +124,7 @@ const StepThree = ({ setStep }: any) => {
               <h4 className="text-sm text-[#696E6A] font-semibold">
                 Course Planning
               </h4>
-              <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+              <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
                 <button
                   className={linkStyle("intended-learners")}
                   onClick={() =>

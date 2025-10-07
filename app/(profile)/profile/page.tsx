@@ -158,7 +158,7 @@ const overview = () => {
                           <p
                             className={`text-sm ${
                               isHighProgress ? "text-[#0F431F]" : "text-white"
-                            } font-bold pl-8`}
+                            } font-bold ps-8`}
                           >
                             {category.category} {percentage}%
                           </p>
@@ -179,7 +179,7 @@ const overview = () => {
               Learning Progress
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-6">
-              <div className="pr-0 xl:pr-8">
+              <div className="pe-0 xl:pe-8">
                 <h6 className="text-[#696E6A] text-sm">Total Learning Time</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.totalLearningTime || 0} Mins
@@ -192,7 +192,7 @@ const overview = () => {
                 </div>
               </div>
 
-              <div className="pr-0 xl:pr-8">
+              <div className="pe-0 xl:pe-8">
                 <h6 className="text-[#696E6A] text-sm">Courses Completed</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.coursesCompleted || 0}
@@ -209,7 +209,7 @@ const overview = () => {
                 </div>
               </div>
 
-              <div className="pr-0 xl:pr-8">
+              <div className="pe-0 xl:pe-8">
                 <h6 className="text-[#696E6A] text-sm">Course Completion</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.overallCompletionPercentage || 0} %
@@ -226,7 +226,7 @@ const overview = () => {
                 </div>
               </div>
 
-              <div className="pr-0 xl:pr-8">
+              <div className="pe-0 xl:pe-8">
                 <h6 className="text-[#696E6A] text-sm">Courses In Progress</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.overallInProgressPercentage || 0} %

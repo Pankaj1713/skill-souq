@@ -31,7 +31,7 @@ const TestimonialSection = () => {
             alt="Fatima"
             width={180}
             height={180}
-            className="absolute -top-10 -left-52 hidden xl:block"
+            className="absolute -top-10 -start-52 hidden xl:block"
           />
         </div>
         <div>
@@ -47,7 +47,7 @@ const TestimonialSection = () => {
           alt="Smile Icon"
           width={80}
           height={80}
-          className="absolute -top-20 -right-24 hidden xl:block"
+          className="absolute -top-20 -end-24 hidden xl:block"
         />
       </div>
 
@@ -66,7 +66,7 @@ const TestimonialSection = () => {
             alt="Sara"
             width={200}
             height={200}
-            className="rounded-xl absolute -top-20 -right-24 hidden xl:block"
+            className="rounded-xl absolute -top-20 -end-24 hidden xl:block"
           />
         </div>
 
@@ -76,7 +76,7 @@ const TestimonialSection = () => {
           alt="Smile Icon"
           width={80}
           height={80}
-          className="absolute top-20 -left-24 hidden xl:block"
+          className="absolute top-20 -start-24 hidden xl:block"
         />
       </div>
     </div>

@@ -210,25 +210,25 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
               <table className="w-full min-w-max">
                 <thead>
                   <tr className="bg-[#F4F4F4] text-sm font-medium">
-                    <th className="text-sm text-[#696E6A] font-medium text-center pl-5 py-3">
+                    <th className="text-sm text-[#696E6A] font-medium ps-5 py-3 text-start">
                       Sr. no.
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Coupon Code
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Description
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Type
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Value
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Expiry
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
                       Action
                     </th>
                   </tr>
@@ -237,13 +237,13 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 {couponList.length === 0 && !loading && (
                   <tbody>
                     <tr>
-                      <td className="pl-5 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="text-center">-</td>
+                      <td className="ps-5 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td>-</td>
                     </tr>
                   </tbody>
                 )}
@@ -251,13 +251,13 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 {loading && (
                   <tbody>
                     <tr>
-                      <td className="pl-5 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="text-center">Loading</td>
+                      <td className="ps-5 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td>Loading</td>
                     </tr>
                   </tbody>
                 )}
@@ -267,22 +267,22 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                     !loading &&
                     couponList.map((coupon: any, index) => (
                       <tr key={coupon._id}>
-                        <td className="py-3 text-[#111111] text-center">
+                        <td className="py-3 text-[#111111]">
                           {index + 1}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.code}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.description}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.type}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.value}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {moment(coupon.expiry).format("DD/MM/YYYY")}
                         </td>
 

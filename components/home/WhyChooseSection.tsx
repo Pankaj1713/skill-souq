@@ -8,7 +8,7 @@ const WhyChooseSection = () => {
         <img
           src="/heroSection/starburst.svg"
           alt="decor"
-          className="absolute lg:-top-12 top-2 left-0 md:block w-[200px] h-[160px] md:w-[200px] md:h-[200px] "
+          className="absolute lg:-top-12 top-2 start-0 md:block w-[200px] h-[160px] md:w-[200px] md:h-[200px] "
         />
         <div className="font-pepi relative z-10 text-xl md:text-3xl lg:text-4xl font-medium text-[#0F431F] dark:text-white text-center leading-snug md:text-start">
           <span className="ml-0 md:ml-36">
@@ -24,7 +24,7 @@ const WhyChooseSection = () => {
           Why Choose SkillSouq
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8">
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-start">
             <div className="flex items-center justify-center md:justify-start mb-4">
               <Image
                 src="/heroSection/icon1.svg"
@@ -41,7 +41,7 @@ const WhyChooseSection = () => {
             </p>
           </div>
 
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-start">
             <div className="flex items-center justify-center md:justify-start mb-4">
               <Image
                 src="/heroSection/icon2.svg"
@@ -60,7 +60,7 @@ const WhyChooseSection = () => {
             </p>
           </div>
 
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-start">
             <div className="flex items-center justify-center md:justify-start mb-4">
               <Image
                 src="/heroSection/icon3.svg"

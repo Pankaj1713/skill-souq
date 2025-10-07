@@ -18,7 +18,7 @@ export const CourseCardSkeleton = () => {
         {/* Bottom skeleton */}
         <div className="bg-[#ECF0ED] p-5 rounded-[5px] border border-[#0F431F] mt-4 block">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-            <div className="text-center sm:text-left w-full sm:w-auto">
+            <div className="text-center sm:text-start w-full sm:w-auto">
               <div className="h-5 bg-gray-200 rounded w-48 mb-2" />
               <div className="h-4 bg-gray-200 rounded w-32" />
             </div>

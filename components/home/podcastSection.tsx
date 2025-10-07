@@ -46,7 +46,7 @@ const PodcastSection = () => {
   return (
     <div className="py-4 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        <h2 className="capitalize font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6 capitalize">
+        <h2 className="capitalize font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-start mb-6">
           Voices that inspire, podcast that matter.
         </h2>
 

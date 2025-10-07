@@ -8,7 +8,7 @@ const CourseRangeSection = ({ title, data, loading }: any) => {
     <div className="py-6 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         {/* Heading */}
-        <h2 className="capitalize text-3xl md:text-4xl font-semibold text-gray-900 text-center md:text-left mb-6">
+        <h2 className="capitalize text-3xl md:text-4xl font-semibold text-gray-900 text-center md:text-start mb-6">
           {title}
         </h2>
 

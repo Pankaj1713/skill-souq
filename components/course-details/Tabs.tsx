@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { DirectionProvider } from "@radix-ui/react-direction";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import CourseDetail from "./CourseDetail";
@@ -17,6 +18,9 @@ const CourseTabs = ({ data }: any) => {
   const [totalsReviews, setTotalsReviews] = useState(0);
   const [loading, setLoading] = useState(true);
   const [courseData, setCourseData] = useState([]);
+
+  // direction state that follows <body dir> (or <html dir>)
+  const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
 
   const detailRef = useRef<HTMLDivElement>(null);
   const outlineRef = useRef<HTMLDivElement>(null);
@@ -46,6 +50,39 @@ const CourseTabs = ({ data }: any) => {
     }
   };
 
+  // detect initial direction from body/html/document and update if it changes
+  useEffect(() => {
+    const resolveDir = () => {
+      if (typeof document === "undefined") return "ltr";
+      const bodyDir = document.body?.getAttribute("dir") || "";
+      const htmlDir = document.documentElement?.getAttribute("dir") || "";
+      const docDir = document.dir || "";
+      const resolved = bodyDir || htmlDir || docDir || "ltr";
+      return resolved === "rtl" ? "rtl" : "ltr";
+    };
+
+    setDirection(resolveDir());
+
+    // observe changes to dir on <html> or <body> so UI updates if dir changes dynamically
+    if (typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === "attributes" && (m.attributeName === "dir")) {
+            setDirection(resolveDir());
+            break;
+          }
+        }
+      });
+
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+      if (document.body) {
+        observer.observe(document.body, { attributes: true, attributeFilter: ["dir"] });
+      }
+
+      return () => observer.disconnect();
+    }
+  }, []);
+
   // ✅ Scroll Spy Logic
   useEffect(() => {
     const observerOptions = {
@@ -56,9 +93,7 @@ const CourseTabs = ({ data }: any) => {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const found = sectionRefs.find(
-          (sec) => sec.ref.current === entry.target
-        );
+        const found = sectionRefs.find((sec) => sec.ref.current === entry.target);
         if (entry.isIntersecting && found) {
           setActiveTab(found.key);
         }
@@ -99,8 +134,9 @@ const CourseTabs = ({ data }: any) => {
   return (
     <div>
       <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
-        <Tabs value={activeTab} className="w-full">
-          <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
+        <DirectionProvider dir={direction}>
+          <Tabs value={activeTab} className="w-full">
+            <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
               <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
                 <TabsTrigger
                   value="course-detail"
@@ -138,39 +174,48 @@ const CourseTabs = ({ data }: any) => {
                   Review
                 </TabsTrigger>
               </TabsList>
-        
-          </div>
-          <>
-            <div>
-              <div ref={detailRef} className="border-b border-gray-200 pb-10">
-                <CourseDetail data={data} />
-              </div>
-
-              <div ref={outlineRef} className="pt-14">
-                <CourseOutline data={data} />
-              </div>
-
-              <div ref={requirementsRef} className="pt-14 border-b border-gray-200 pb-10">
-                <Requirements data={data} />
-              </div>
-
-              <div ref={educatorRef} className="pt-14 border-b border-gray-200 pb-10">
-                <Educator
-                  data={data}
-                  setTotalsReviews={setTotalsReviews}
-                  detail={false}
-                />
-              </div>
-
-              <div ref={reviewRef} className="pt-14 border-b border-gray-200 pb-10">
-                <Review data={data} totalsReviews={totalsReviews} />
-              </div>
             </div>
-            <div className="pt-14">
-              <WhyToLearn />
-            </div>
-          </>
-        </Tabs>
+            <>
+              <div>
+                <div ref={detailRef} className="border-b border-gray-200 pb-10">
+                  <CourseDetail data={data} />
+                </div>
+
+                <div ref={outlineRef} className="pt-14">
+                  <CourseOutline data={data} />
+                </div>
+
+                <div
+                  ref={requirementsRef}
+                  className="pt-14 border-b border-gray-200 pb-10"
+                >
+                  <Requirements data={data} />
+                </div>
+
+                <div
+                  ref={educatorRef}
+                  className="pt-14 border-b border-gray-200 pb-10"
+                >
+                  <Educator
+                    data={data}
+                    setTotalsReviews={setTotalsReviews}
+                    detail={false}
+                  />
+                </div>
+
+                <div
+                  ref={reviewRef}
+                  className="pt-14 border-b border-gray-200 pb-10"
+                >
+                  <Review data={data} totalsReviews={totalsReviews} />
+                </div>
+              </div>
+              <div className="pt-14">
+                <WhyToLearn />
+              </div>
+            </>
+          </Tabs>
+        </DirectionProvider>
       </div>
       <div className="pt-14">
         <CourseRangeSection

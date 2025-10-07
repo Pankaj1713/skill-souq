@@ -19,22 +19,26 @@ const chooseplan = () => {
       <div className="pt-4">
         <Tabs defaultValue="Monthly" className="w-full">
           <div className="custom-tab">
-            <TabsList className="border">
-              <TabsTrigger value="Monthly"
-                className="data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors">
+            <TabsList className="border flex flex-row rtl:flex-row-reverse">
+              <TabsTrigger
+                value="Monthly"
+                className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
+              >
                 Monthly
               </TabsTrigger>
               <TabsTrigger
                 value="Annual"
-                className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors">
+                className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
+              >
                 Annual
               </TabsTrigger>
             </TabsList>
           </div>
+
           <>
             <div className="mt-[30px]">
               <TabsContent value="Monthly">
-                <div className="flex flex-col md:flex-row gap-3">
+                <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-3">
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
@@ -44,7 +48,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
@@ -52,7 +56,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
@@ -76,7 +80,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
@@ -84,7 +88,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
@@ -108,7 +112,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon2} alt="Check Icon" />
@@ -116,7 +120,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={checkIcon2} alt="Cross Icon" />
@@ -134,7 +138,7 @@ const chooseplan = () => {
               </TabsContent>
 
               <TabsContent value="Annual">
-                     <div className="flex flex-col md:flex-row gap-3">
+             <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-3">
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
@@ -144,7 +148,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
@@ -152,7 +156,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
@@ -176,7 +180,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
@@ -184,7 +188,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
@@ -208,7 +212,7 @@ const chooseplan = () => {
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
-                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon2} alt="Check Icon" />
@@ -216,7 +220,7 @@ const chooseplan = () => {
                           </li>
                         ))}
                         {[...Array(5)].map((_, i) => (
-                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base">
+                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
                             <span>Quisque Posuere</span>
                             <span className="text-red-600 text-xl">
                               <Image src={checkIcon2} alt="Cross Icon" />

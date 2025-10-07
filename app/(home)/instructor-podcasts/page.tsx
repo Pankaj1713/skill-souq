@@ -17,10 +17,10 @@ const page = () => {
         {/* tabs section start */}
         <div>
           <Tabs defaultValue="active" className="w-full">
-            <div className="flex justify-between flex-col lg:flex-row gap-3">
+            <div className="flex justify-between flex-col lg:flex-row gap-3 ltr:flex-row rtl:flex-row-reverse">
               <div>
                 <TabsList className="justify-start overflow-x-auto">
-                  <div className="w-[510px] sm:w-full space-x-2 flex">
+                  <div className="w-[510px] sm:w-full space-x-2 rtl:space-x-reverse flex ltr:flex-row rtl:flex-row-reverse">
                     <TabsTrigger value="active"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white">
                       Active (10)
@@ -48,7 +48,7 @@ const page = () => {
               </div>
             </div>
 
-            <div className="mb-7 mt-4 flex  gap-3">
+            <div className="mb-7 mt-4 flex ltr:flex-row rtl:flex-row-reverse  gap-3">
               <div className="flex-1">
                 <input
                   type="text"
@@ -104,12 +104,12 @@ const page = () => {
                         100
                       </div>
                     </div>
-                    <div className="flex justify-between items-center pt-2">
+                    <div className="flex justify-between items-center rtl:flex-row-reverse pt-2">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                          Podcast name
+                        <h3 className="text-lg rtl:text-right font-semibold text-gray-800 dark:text-white">
+                          Podcast name first
                         </h3>
-                        <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
+                        <div className="flex ltr:flex-row rtl:flex-row-reverse items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
                           <svg
                             stroke="currentColor"
                             fill="currentColor"
@@ -178,12 +178,12 @@ const page = () => {
                         100
                       </div>
                     </div>
-                    <div className="flex justify-between items-center pt-2">
+                    <div className="flex justify-between items-center rtl:flex-row-reverse pt-2">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                          Podcast name
+                        <h3 className="text-lg rtl:text-right font-semibold text-gray-800 dark:text-white">
+                          Podcast name first
                         </h3>
-                        <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
+                        <div className="flex ltr:flex-row rtl:flex-row-reverse items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
                           <svg
                             stroke="currentColor"
                             fill="currentColor"
@@ -252,12 +252,12 @@ const page = () => {
                         100
                       </div>
                     </div>
-                    <div className="flex justify-between items-center pt-2">
+                    <div className="flex justify-between items-center rtl:flex-row-reverse pt-2">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                          Podcast name
+                        <h3 className="text-lg rtl:text-right font-semibold text-gray-800 dark:text-white">
+                          Podcast name first
                         </h3>
-                        <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
+                        <div className="flex ltr:flex-row rtl:flex-row-reverse items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
                           <svg
                             stroke="currentColor"
                             fill="currentColor"
@@ -326,12 +326,12 @@ const page = () => {
                         100
                       </div>
                     </div>
-                    <div className="flex justify-between items-center pt-2">
+                    <div className="flex justify-between items-center rtl:flex-row-reverse pt-2">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                          Podcast name
+                        <h3 className="text-lg rtl:text-right font-semibold text-gray-800 dark:text-white">
+                          Podcast name last
                         </h3>
-                        <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
+                        <div className="flex ltr:flex-row rtl:flex-row-reverse items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
                           <svg
                             stroke="currentColor"
                             fill="currentColor"
@@ -367,15 +367,21 @@ const page = () => {
               </TabsContent>
 
               <TabsContent value="inactive">
-                Inactive content
+                <div className="rtl:text-right">
+                  Inactive content
+                </div>
               </TabsContent>
 
               <TabsContent value="inreview">
-                In Review content
+                <div className="rtl:text-right">
+                  In Review content
+                </div>
               </TabsContent>
 
               <TabsContent value="draft">
+                <div className="rtl:text-right">
                 Draft content
+                </div>
               </TabsContent>
             </>
           </Tabs>

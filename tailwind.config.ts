@@ -1,5 +1,6 @@
-import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss"; 
 const { fontFamily } = require("tailwindcss/defaultTheme");
+const rtl = require("tailwindcss-rtl");
 
 export default {
   darkMode: ["class"],
@@ -77,5 +78,18 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  variants: {
+    extend: {
+      gridAutoFlow: ["rtl"],
+      order: ["rtl"],
+      margin: ["rtl"],
+      padding: ["rtl"],
+      space: ["rtl"],
+      textAlign: ["rtl"],
+    },
+  },
+  plugins: [
+    require("tailwindcss-animate"),
+    rtl,
+  ],
 } satisfies Config;

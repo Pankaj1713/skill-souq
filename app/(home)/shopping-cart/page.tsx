@@ -85,7 +85,7 @@ const page = () => {
 
             {/* Coins Section */}
             <div className="space-y-2">
-              <label className="flex items-center space-x-2">
+              <label className="flex items-center space-x-2 rtl:space-x-reverse">
                 <input type="checkbox" className="accent-white w-4 h-4" />
                 <span className="text-sm">
                   Use <strong className="font-bold">20 coins</strong> and pay <strong className="font-bold">Rs 8,000</strong>
@@ -96,7 +96,7 @@ const page = () => {
                 placeholder="Enter no of coins you want to use"
                 className="w-full text-sm py-3 px-4 h-[50px] rounded-md bg-[#0A3A19] placeholder-[#696E6A] text-white outline-none"
               />
-              <div className="flex items-center text-sm space-x-2">
+              <div className="flex items-center text-sm space-x-2 rtl:space-x-reverse">
                 <span>
                   <Image src={walletIcon} alt="wallet Icon" />
                 </span>
