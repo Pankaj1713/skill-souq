@@ -174,13 +174,12 @@ const page = () => {
             >
               View Scheduled Live
             </a>
-            <a
+            <button
               className="secondary-button"
-              href="javascript://"
               onClick={() => setModGoLive(true)}
             >
               Go Live
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -223,7 +222,8 @@ const page = () => {
               <div className="flex gap-2 flex-col sm:flex-row w-full md:w-auto">
                 <a
                   href="javascript://"
-                  className="primary-button whitespace-nowrap w-full md:w-auto">
+                  className="primary-button whitespace-nowrap w-full md:w-auto"
+                >
                   View Course
                 </a>
               </div>
@@ -298,9 +298,7 @@ const page = () => {
                         <p className="text-sm text-[#111111]">Finance</p>
                       </div>
                     </td>
-                    <td className="py-2 text-end">
-                      {dashboardData?.finance}
-                    </td>
+                    <td className="py-2 text-end">{dashboardData?.finance}</td>
                   </tr>
                 </tbody>
               </table>

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import axiosInstance from "../Instance";
-import { ADD_COUPON, CREATE_COURSE, CREATE_PODCAST, DELETE_COUPON, DELETE_COURSE, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_COURSES, GET_COURSE_DETAIL, GET_DASHBOARD, GET_PODCASTS, GET_SUB_CATEGORY_API, UPDATE_COURSE_DETAILS, UPDATE_COUPON, GET_PODCAST_DETAIL, UPDATE_PODCAST_DETAILS, DELETE_PODCAST } from "./ApiEndPoint";
+import { ADD_COUPON, CREATE_COURSE, CREATE_PODCAST, DELETE_COUPON, DELETE_COURSE, GET_CATEGORY, GET_CATEGORY_API, GET_COUPON, GET_COURSES, GET_COURSE_DETAIL, GET_DASHBOARD, GET_PODCASTS, GET_SUB_CATEGORY_API, UPDATE_COURSE_DETAILS, UPDATE_COUPON, GET_PODCAST_DETAIL, UPDATE_PODCAST_DETAILS, DELETE_PODCAST, GO_LIVE } from "./ApiEndPoint";
 
 export function getCategory() {
   return axiosInstance.get(GET_CATEGORY);
@@ -111,4 +111,8 @@ export async function deleteCourseApi(id: string) {
 
 export async function deletePodcastApi(id: string) {
   return axiosInstance.delete(`${DELETE_PODCAST}?_id=${id}`);
+}
+
+export async function goLive(data: { channelName: string; expireTime: number }) {
+  return axiosInstance.post(GO_LIVE, data);
 }

@@ -16,6 +16,7 @@ import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
+import socketServices from "@/lib/services/SocketServices";
 
 const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const getItem = useLocalGetItem();
@@ -30,6 +31,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
   const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const [localIsLoggedIn, setLocalIsLoggedIn] = useState(false);
 
   useEffect(() => {
     if (tokenValue) {
@@ -38,6 +40,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
       const token: any = localStorage.getItem("auth-token");
       setToken(token);
     }
+    setLocalIsLoggedIn(true)
   }, [isLoggedInValue]);
 
   useEffect(() => {
@@ -105,6 +108,17 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
+
+  useEffect(() => {
+    if (localIsLoggedIn) {
+      const token = localStorage.getItem("auth-token");
+      socketServices.initializeSocket(JSON.parse(token || ""));
+
+      return () => {
+        socketServices.disconnect();
+      };
+    }
+  }, [localIsLoggedIn]);
 
   return (
     <header

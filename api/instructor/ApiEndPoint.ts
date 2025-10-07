@@ -33,3 +33,5 @@ export const GET_PODCAST_DETAIL = "instructor/podcastDetail";
 export const UPDATE_COURSE_DETAILS = "instructor/updateCourse";
 
 export const UPDATE_PODCAST_DETAILS = "instructor/updatePodcast";
+
+export const GO_LIVE = "instructor/goLive";

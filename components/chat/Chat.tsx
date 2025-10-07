@@ -47,7 +47,6 @@ const Chat = () => {
       };
       socketServices.emit("chat_details", payload);
       socketServices.on("chat_details_response", (data: any) => {
-        console.log(data.data.data, "fghjklhfgjkgfhjkl");
         setIsChatFetching(false);
         setMessageList(data.data.data);
       });

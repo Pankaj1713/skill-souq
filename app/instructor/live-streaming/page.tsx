@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { useLiveStreamSession } from "@/hooks/useLiveStreamSession";
+import { useLiveStreamSocket } from "@/hooks/useLiveStreamSocket";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AgoraVideoPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
@@ -47,8 +49,19 @@ interface PollErrors {
 }
 
 const page = () => {
+  const { liveStreamData, loading, error, isRestoring, endLiveStream } = useLiveStreamSession();
+  
+  // Socket functionality for session management
+  const { endSession } = useLiveStreamSocket({
+    sessionId: liveStreamData?._id,
+    isLive: liveStreamData?.isLive,
+    onSessionEnded: endLiveStream,
+    onEndStream: () => setShouldEndStream(true),
+  });
+  
   // Live stream state
   const [isLiveEnded, setIsLiveEnded] = useState(false);
+  const [shouldEndStream, setShouldEndStream] = useState(false);
 
   // Quiz state
   const [quizData, setQuizData] = useState<QuizData>({
@@ -164,42 +177,10 @@ const page = () => {
   // Handle end live stream
   const handleEndLive = () => {
     setIsLiveEnded(true);
-    // You can add navigation or other logic here
+    setShouldEndStream(true);
+    // Use socket to end session (will handle redirect to dashboard)
+    endSession();
   };
-
-  const [token, setToken] = useState<string | null>(null);
-
-  const fetchToken = async () => {
-    try {
-      const channelName = "skillsouq-live";
-      const isHost = true;
-      const tokenServer = "http://192.168.1.93:8080";
-
-      const role = isHost ? 'publisher' : 'subscriber';
-      const uid = isHost ? 1001 : 2001;
-      const url = `${tokenServer}/rtc/${channelName}/${role}/uid/${uid}`;
-      
-      const res = await fetch(url);
-      
-      if (!res.ok) {
-        return null;
-      }
-      
-      const json = await res.json();
-      return json?.rtcToken || json?.token || null;
-    } catch (e) {
-      return null;
-    }
-  };
-
-  useEffect(() => {
-    const getToken = async () => {
-      const fetchedToken = await fetchToken();
-      setToken(fetchedToken);
-    };
-
-    getToken();
-  }, []);
 
   return (
     <div>
@@ -213,17 +194,36 @@ const page = () => {
               <div className="p-6 flex justify-end">
                 <div className="inline-flex items-center justify-center rounded-[4px] bg-[#FF4242] h-[24px] w-auto p-2">
                   <Image src={ViewEyeIcon} alt="View Eye Icon" />
-                  <span className="text-sm text-white pl-1">10</span>
+                  <span className="text-sm text-white pl-1">{liveStreamData?.users?.length || 0}</span>
                 </div>
               </div>
             </div>
-            <AgoraVideoPlayerWrapper
-              channelName="skillsouq-live"
-              token={token || undefined}
-              uid={1001}
-              role={UserRole.HOST}
-              onEndLive={handleEndLive}
-            />
+            {liveStreamData ? (
+              <AgoraVideoPlayerWrapper
+                channelName={liveStreamData.channelName}
+                token={liveStreamData.rtcToken}
+                uid={liveStreamData.uid}
+                role={UserRole.HOST}
+                onEndLive={handleEndLive}
+                shouldEndStream={shouldEndStream}
+              />
+            ) : isRestoring ? (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-white text-lg">Restoring live stream session...</div>
+              </div>
+            ) : loading ? (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-white text-lg">Starting live stream...</div>
+              </div>
+            ) : error ? (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-red-500 text-lg">Error: {error}</div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-white text-lg">No live stream data available</div>
+              </div>
+            )}
           </div>
           <div className="right-section h-screen flex flex-col">
             <div className="px-4">

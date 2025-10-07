@@ -28,7 +28,7 @@ const VideoControls: React.FC<VideoControlsProps> = ({
   return (
     <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center space-x-4 bg-black bg-opacity-50 rounded-lg p-3">
       {/* Start/Stop Streaming Button */}
-      {!isStreaming ? (
+      {/* {!isStreaming ? (
         <button
           onClick={onStartStreaming}
           className="flex items-center justify-center w-12 h-12 bg-red-600 hover:bg-red-700 rounded-full transition-colors"
@@ -44,7 +44,7 @@ const VideoControls: React.FC<VideoControlsProps> = ({
         >
           <div className="w-4 h-4 bg-white rounded-sm"></div>
         </button>
-      )}
+      )} */}
 
       {/* Video Toggle */}
       <button

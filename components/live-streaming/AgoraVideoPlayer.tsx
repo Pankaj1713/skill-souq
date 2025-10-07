@@ -11,6 +11,7 @@ interface AgoraVideoPlayerProps {
   uid?: string | number;
   role?: UserRole;
   onEndLive?: () => void;
+  shouldEndStream?: boolean; // New prop to trigger stream end
 }
 
 const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
@@ -19,6 +20,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
   uid,
   role = UserRole.HOST,
   onEndLive,
+  shouldEndStream = false,
 }) => {
   const localVideoRef = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
@@ -101,6 +103,26 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
     }
   }, [isClient, isJoined, joinChannel]);
 
+  // Auto-start streaming when joined with valid token (for hosts)
+  useEffect(() => {
+    if (isClient && isJoined && !isStreaming && role === UserRole.HOST && token) {
+      // Add a small delay to ensure everything is ready
+      const timer = setTimeout(() => {
+        startStreaming();
+      }, 500);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [isClient, isJoined, isStreaming, role, token, startStreaming]);
+
+  // Handle external stream end trigger
+  useEffect(() => {
+    if (shouldEndStream && isStreaming) {
+      console.log('🛑 External trigger to end stream');
+      handleEndLive();
+    }
+  }, [shouldEndStream, isStreaming]);
+
   // Handle video playback when track is available and enabled
   useEffect(() => {
     if (localVideoTrack && localVideoRef.current && isClient && isVideoEnabled) {
@@ -138,10 +160,17 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
 
   // Handle end live
   const handleEndLive = async () => {
-    await stopStreaming();
-    await leaveChannel();
-    if (onEndLive) {
-      onEndLive();
+    console.log('🛑 AgoraVideoPlayer: Ending live stream...');
+    try {
+      await stopStreaming();
+      console.log('✅ AgoraVideoPlayer: Streaming stopped');
+      await leaveChannel();
+      console.log('✅ AgoraVideoPlayer: Left channel');
+      if (onEndLive) {
+        onEndLive();
+      }
+    } catch (error) {
+      console.error('❌ AgoraVideoPlayer: Error ending live stream:', error);
     }
   };
 
@@ -321,8 +350,8 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
         </div>
       )}
 
-      {/* Start Streaming Button - show when joined but not streaming */}
-      {role === UserRole.HOST && isJoined && !isStreaming && (
+      {/* Start Streaming Button - show when joined but not streaming and no token (manual start) */}
+      {role === UserRole.HOST && isJoined && !isStreaming && !token && (
         <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-20">
           <div className="text-center text-white">
             <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">

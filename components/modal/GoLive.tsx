@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/store/store";
+import { goLiveAsync } from "@/store/slice/liveStreamSlice";
+import { createDefaultLiveStreamParams } from "@/lib/liveStreamUtils";
 
 import { modalVariants } from "@/lib/utils";
 
@@ -10,9 +14,12 @@ import { modalVariants } from "@/lib/utils";
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
+  customChannelName?: string; // Optional custom channel name
 }
 
-const CreditAddons = ({ isOpen, onClose }: IProps) => {
+const CreditAddons = ({ isOpen, onClose, customChannelName }: IProps) => {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -34,6 +41,29 @@ const CreditAddons = ({ isOpen, onClose }: IProps) => {
       setIsLoading(false);
     }
   };
+
+  const goLiveHandler = async () => {
+    try {
+      setIsLoading(true);
+      
+      // Create live stream parameters with dynamic channel name
+      const params = createDefaultLiveStreamParams(customChannelName);
+
+      console.log("params", params);
+      
+      await dispatch(goLiveAsync(params)).unwrap();
+      toast.success("Live stream started successfully!");
+      onClose();
+      // Navigate to live streaming page - data will be persisted in localStorage
+      router.push("/instructor/live-streaming");
+    } catch (error: any) {
+      console.error("Failed to start live stream:", error);
+      toast.error(error || "Failed to start live stream");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
   return (
     <AnimatePresence>
       {isOpen && (
@@ -57,8 +87,12 @@ const CreditAddons = ({ isOpen, onClose }: IProps) => {
             </p>
 
             <div className="space-y-2">
-              <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
-                Start Now
+              <button 
+                className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-50 disabled:cursor-not-allowed" 
+                onClick={goLiveHandler}
+                disabled={isLoading}
+              >
+                {isLoading ? "Starting..." : "Start Now"}
               </button>
               <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
                 Schedule for Later
