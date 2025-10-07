@@ -277,7 +277,8 @@ const page = () => {
                 <label className="block text-sm text-[#111111] mb-1">
                   Phone Number
                 </label>
-                <Controller
+                
+                <Controller 
                   name="number"
                   control={control}
                   render={({ field }) => (
@@ -294,12 +295,12 @@ const page = () => {
                       inputStyle={{
                         width: "100%",
                         height: "3.5rem",
-                        borderRadius: "0.375rem",
-                        borderColor: "#D1D5DB",
+                        borderRadius: "0.375rem"
                       }}
                     />
                   )}
                 />
+              
                 {errors.number && (
                   <p className="text-red-500 text-xs mt-1">
                     {errors.number.message}
@@ -347,7 +348,7 @@ const page = () => {
                     <option>Arabic</option>
                   </select>
                   <ChevronDown
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
+                    className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
                     size={24}
                   />
                 </div>
@@ -360,7 +361,7 @@ const page = () => {
                       required: "About is required",
                     })}
                     placeholder="Write a brief description about yourself here"
-                    className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
+                    className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                   ></textarea>
                   {errors.bio && (
                     <p className="text-red-500 text-xs mt-1">

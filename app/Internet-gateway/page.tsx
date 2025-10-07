@@ -20,8 +20,8 @@ const page = () => {
           <div className="flex flex-col sm:flex-row gap-5 justify-between items-center">
             <div className="flex gap-10 items-center">
               <div>
-                <a href="">
-                  <Image src={backArrow} alt="Stat Fill Icon" />
+                <a href="" >
+                  <Image className="rtl:scale-x-[-1]" src={backArrow} alt="Stat Fill Icon" />
                 </a>
               </div>
               <div className="flex-1">

@@ -94,7 +94,7 @@ export default function ExploreAllPodcastsSection({
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
               Podcast Category
             </h3>
-            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-l border-[#DCE3DD] dark:border-gray-700 px-2">
+            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {[
                 {
                   _id: "",
@@ -131,7 +131,7 @@ export default function ExploreAllPodcastsSection({
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
               Ratings
             </h3>
-            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-l border-[#DCE3DD] dark:border-gray-700 px-2">
+            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {["All", "4.5 and above", "4.0 and above", "3.5 and above"].map(
                 (rating) => (
                   <li
@@ -151,7 +151,7 @@ export default function ExploreAllPodcastsSection({
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
               Pricing
             </h3>
-            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-l border-[#DCE3DD] dark:border-gray-700 px-2">
+            <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {["All", "Paid", "Free"].map((price) => (
                 <li
                   key={price}

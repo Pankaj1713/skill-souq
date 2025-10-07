@@ -39,9 +39,9 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
         <section className="bg-backgroundColor h-screen flex items-end justify-center">
           <div className="dark:bg-gray-900 pt-10 flex flex-col lg:flex-row items-center justify-center md:justify-between container mx-auto px-4 md:px-6 xl:px-0">
             {/* Left Content */}
-            <div className="flex-1 text-center lg:text-left mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
+            <div className="flex-1 text-center lg:text-start mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
               <div className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl dark:text-white mb-6 leading-tight">
-                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-3xl sm:text-3xl xl:text-5xl font-adieu text-[#111111]">
+                <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-3xl sm:text-3xl xl:text-5xl font-adieu text-[#111111] text-start">
                   Master New Skills
                   <span className="hidden md:block">
                     <Image
@@ -51,21 +51,19 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                     />
                   </span>
                 </div>
-                <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl">
-                  Advance Your
-                </div>
-                <div className="relative inline-block mt-2">
+                <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl text-start">
+                  Advance Your <div className="relative inline-block mt-2 text-start">
                   <span className="absolute inset-0 bg-[#D3F98B] dark:bg-[#A2D25F] -skew-y-6 rounded-sm" />
                   <span className="relative text-primary px-4">Career</span>
                 </div>
+                </div>
+                
               </div>
 
-              <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                Join thousands leveling up their skills at SkillSouq. First
-                lesson's on us. Whether it’s a passion project or a career
-                pivot—SkillSouq is your space to grow.
+              <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed text-start">
+                Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
               </p>
-
+             <div className="text-start">
               <Link href="/login">
                 <Button
                   className="mt-6 sm:mt-8 md:mt-10"
@@ -75,6 +73,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                   Start Learning Today
                 </Button>
               </Link>
+              </div>
             </div>
 
             {/* Right Image */}
@@ -104,7 +103,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
       ) : (
         <section className="flex flex-col lg:flex-row bg-primary items-center md:items-center lg:items-stretch justify-center h-screen">
           {/* Left Content */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-left">
+          <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-start">
             <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white my-6 leading-tight">
               <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
                 Welcome Back,
@@ -120,10 +119,8 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                 </div>
               </div>
             </div>
-            <p className="mt-4 text-white dark:text-gray-300 text-sm sm:text-base max-w-md sm:max-w-lg leading-relaxed">
-              Join thousands leveling up their skills at SkillSouq. First
-              lesson's on us. Whether it’s a passion project or a career
-              pivot—SkillSouq is your space to grow.
+            <p className="mt-4 text-white dark:text-gray-300 text-sm sm:text-base max-w-md sm:max-w-lg leading-relaxed text-start">
+              Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
             </p>
 
             <Link href="/courses">

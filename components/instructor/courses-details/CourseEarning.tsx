@@ -16,10 +16,10 @@ const CourseEarning = ({ courseDetails }: any) => {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Sr. no.</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Student Name</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Date & Time</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">Total Earning</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Sr. no.</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Student Name</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Date & Time</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Total Earning</th>
               </tr>
             </thead>
             <tbody>

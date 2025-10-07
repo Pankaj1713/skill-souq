@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image';
 import deleteIcon from "../../../public/delete-icon.svg"
 function MyComponent() {
-  <><Image src={deleteIcon} alt="Check Icon" /></>
+  <><Image src={deleteIcon} alt="Delete Icon" /></>
 }
 const page = () => {
   return (
@@ -17,7 +17,7 @@ const page = () => {
         </div>
       </div>
       <div className="overflow-x-auto">
-        <div className="mt-4 space-x-2 w-[600px]">
+        <div className="mt-4 space-x-2 rtl:space-x-reverse w-[600px]">
           <button className="rounded border border-[#0F431F] bg-[#0F431F] text-base text-white px-4 py-0.5 font-semibold hover:bg-primary/90 transition-colors duration-300">All</button>
           <button className="rounded border border-[#0F431F] text-base text-[#0F431F] px-4 py-0.5 font-semibold hover:border-black hover:text-black transition-colors duration-300">Likes</button>
           <button className="rounded border border-[#0F431F] text-base text-[#0F431F] px-4 py-0.5 font-semibold hover:border-black hover:text-black transition-colors duration-300">Reviews</button>

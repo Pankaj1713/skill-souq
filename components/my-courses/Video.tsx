@@ -405,7 +405,7 @@ const Video = ({
               onClick={() =>
                 typeof onBack === "function" ? (flushProgress(), onBack()) : (flushProgress(), router.back())
               }
-              className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
+              className="absolute top-4 start-4 rtl:rotate-180 z-50 text-white hover:bg-opacity-80 transition"
             >
               <FaArrowLeft size={24} />
             </button>

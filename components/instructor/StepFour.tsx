@@ -367,7 +367,7 @@ const StepFour = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -384,7 +384,7 @@ const StepFour = ({ setStep }: any) => {
               <h4 className="text-sm text-[#696E6A] font-semibold">
                 Publish Course
               </h4>
-              <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+              <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
                 <button
                   className={linkStyle("course-landing-page")}
                   onClick={() =>
@@ -589,7 +589,7 @@ const StepFour = ({ setStep }: any) => {
                       type="text"
                       placeholder="Course Title"
                       {...(register as any)("courseTitle")}
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     />
                     {errors.courseTitle && (
                       <p className="text-xs text-red-500 mt-1">
@@ -634,7 +634,7 @@ const StepFour = ({ setStep }: any) => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("language")}
                       >
                         <option value="">Select Language</option>
@@ -642,7 +642,7 @@ const StepFour = ({ setStep }: any) => {
                         <option value="french">French</option>
                       </select>
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center h-[50px] px-4 text-gray-700">
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -665,7 +665,7 @@ const StepFour = ({ setStep }: any) => {
                     </div>
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("level")}
                       >
                         <option value="">Select Level</option>
@@ -674,7 +674,7 @@ const StepFour = ({ setStep }: any) => {
                         <option value="Advanced">Advanced</option>
                       </select>
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 h-[50px] end-0 flex items-center px-4 text-gray-700">
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -781,10 +781,10 @@ const StepFour = ({ setStep }: any) => {
                         step="1"
                         placeholder="Weekly Study"
                         {...(register as any)("weeklyStudy")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 h-[50px] end-0 flex items-center px-4 text-gray-700">
                         Hour
                       </div>
                       {errors.weeklyStudy && (
@@ -801,10 +801,10 @@ const StepFour = ({ setStep }: any) => {
                         step="1"
                         placeholder="Course Duration"
                         {...(register as any)("courseDuration")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 end-0 h-[50px] flex items-center px-4 text-gray-700">
                         Week
                       </div>
                       {errors.courseDuration && (
@@ -843,7 +843,7 @@ const StepFour = ({ setStep }: any) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
               <div className="relative">
                 <select
-                  className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                  className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                   {...(register as any)("currency")}
                 >
                   <option value="">Select Currency</option>
@@ -852,7 +852,7 @@ const StepFour = ({ setStep }: any) => {
                   <option value="SAR">SAR</option>
                 </select>
 
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                <div className="pointer-events-none absolute h-[50px] inset-y-0 end-0 flex items-center px-4 text-gray-700">
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -880,7 +880,7 @@ const StepFour = ({ setStep }: any) => {
                   step="0.01"
                   placeholder="Write a fair price"
                   {...(register as any)("price")}
-                  className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                  className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 />
                 {errors.price && (
                   <p className="text-xs text-red-500 mt-1">
@@ -917,7 +917,7 @@ const StepFour = ({ setStep }: any) => {
                     <textarea
                       {...(register as any)("welcomeMessage")}
                       placeholder="Insert your catchy welcome message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
                     {errors.welcomeMessage && (
                       <p className="text-xs text-red-500 mt-1">
@@ -938,7 +938,7 @@ const StepFour = ({ setStep }: any) => {
                     <textarea
                       {...(register as any)("congratulationsMessage")}
                       placeholder="Insert your catchy congratulations message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
                     {errors.congratulationsMessage && (
                       <p className="text-xs text-red-500 mt-1">

@@ -262,9 +262,9 @@ const PoadcastSteptwo = ({ setStep }: any) => {
             <h4 className="text-sm text-[#696E6A] font-semibold">
               Publish Podcast
             </h4>
-            <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+            <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "podcast-title"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"
@@ -274,7 +274,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 Podcast Title
               </button>
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "podcast-description"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"
@@ -284,7 +284,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 Podcast Description
               </button>
               <button
-                className={`text-sm block text-left ${
+                className={`text-sm block text-start ${
                   activeSection === "upload-audio-video"
                     ? "text-[#0F431F] font-bold"
                     : "text-[#696E6A]"
@@ -315,7 +315,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               <input
                 type="text"
                 placeholder="Enter title here"
-                className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 {...register("title")}
               />
               {errors.title && (

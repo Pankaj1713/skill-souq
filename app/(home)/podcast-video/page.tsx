@@ -19,7 +19,7 @@ const page = () => {
       <div className="relative">
         <div className="grid grid-cols-2 gap-4 absolute top-0 right-0 left-0 custom-bg py-4 sm:py-8 px-4 sm:px-10">
           <a href="javascript://" className="inline-flex gap-5 items-center">
-             <Image src={backArrowIcon} alt="Back Arrow Icon" />
+             <Image className="rtl:rotate-180" src={backArrowIcon} alt="Back Arrow Icon" />
             <span className="text-[16px] sm:text-[20px] text-white whitespace-nowrap">Podcast name</span>
           </a>
           <div className="flex justify-end">

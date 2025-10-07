@@ -426,7 +426,7 @@ const StepFive = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -440,7 +440,7 @@ const StepFive = ({ setStep }: any) => {
             <h4 className="text-sm text-[#696E6A] font-semibold">
               Course Planning
             </h4>
-            <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+            <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
                 className={linkStyle("film-and-edit")}
                 onClick={() =>
@@ -676,7 +676,7 @@ const StepFive = ({ setStep }: any) => {
                     <i>
                       <Image src={plusIcon} alt="+" />
                     </i>
-                    <span className="pl-1">Lecture</span>
+                    <span className="ps-1">Lecture</span>
                   </button>
                   {errors.sections?.[si]?.parts && (
                     <p className="text-xs text-red-500 mt-1">
@@ -696,7 +696,7 @@ const StepFive = ({ setStep }: any) => {
                 <i>
                   <Image src={plusIcon} alt="+" />
                 </i>
-                <span className="pl-1">Section</span>
+                <span className="ps-1">Section</span>
               </button>
               {errors.sections && (
                 <p className="text-xs text-red-500 mt-1">

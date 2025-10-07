@@ -21,7 +21,7 @@ const Footer = () => {
                 <br />
                 <div className="flex items-center">
                   Here (and It's Fun)
-                  <span className="ml-2 bg-green-700 text-[#D3F98B] font-bold text-sm rounded-full w-6 h-6 rounded-full flex justify-center items-center">
+                  <span className="ms-2 bg-green-700 text-[#D3F98B] font-bold text-sm rounded-full w-6 h-6 rounded-full flex justify-center items-center">
                     S
                   </span>
                 </div>

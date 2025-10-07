@@ -84,7 +84,7 @@ function MessageScrollList({
                     key={i}
                   >
                     {/* Left avatar spacer (always reserves space) */}
-                    <div className="mr-2 self-start w-8 flex-shrink-0">
+                    <div className="me-2 self-start w-8 flex-shrink-0">
                       {shouldShowLeftAvatar ? (
                         senderImage ? (
                           <img src={senderImage} alt={senderName} className="w-8 h-8 rounded-full object-cover" />
@@ -101,7 +101,7 @@ function MessageScrollList({
                     <div className="max-w-[85%] md:max-w-[65%] lg:max-w-[45%]">
                       {isFirstInBlock && senderName && (
                         <div
-                          className={`text-[14px] font-semibold mb-1 ${isMyMessage ? 'text-right' : 'text-left'}`}
+                          className={`text-[14px] font-semibold mb-1 ${isMyMessage ? 'text-end' : 'text-start'}`}
                           style={{ color: isMyMessage ? '#5E5E5E' : getNameColorById(item?.send_by?._id) }}
                         >
                           {senderName}
@@ -123,12 +123,12 @@ function MessageScrollList({
                           className={`rounded-xl px-4 py-3 text-sm md:text-base break-words whitespace-pre-line min-w-[120px] inline-block max-w-full
                           ${
                             isMyMessage
-                              ? `bg-primary text-white ${isFirstInBlock ? 'rounded-tr-none' : ''}`
-                              : `bg-[#F2F2F2] text-black ${isFirstInBlock ? 'rounded-tl-none' : ''}`
+                              ? `bg-primary text-white ${isFirstInBlock ? 'rounded-te-none' : ''}`
+                              : `bg-[#F2F2F2] text-black ${isFirstInBlock ? 'rounded-ts-none' : ''}`
                           }`}
                         >
                           <div dangerouslySetInnerHTML={{ __html: item.message }} />
-                          <div className={`mt-1 w-full text-right text-[10px] ${isMyMessage ? "text-white/80" : "text-[#5E5E5E]"}`}>
+                          <div className={`mt-1 w-full text-end text-[10px] ${isMyMessage ? "text-white/80" : "text-[#5E5E5E]"}`}>
                             {moment(item?.createdAt).format("hh:mm A")}
                           </div>
                         </div>
@@ -136,7 +136,7 @@ function MessageScrollList({
                     </div>
 
                     {/* Right avatar spacer (always reserves space) */}
-                    <div className="ml-2 self-start w-8 flex-shrink-0">
+                    <div className="ms-2 self-start w-8 flex-shrink-0">
                       {shouldShowRightAvatar ? (
                         senderImage ? (
                           <img src={senderImage} alt={senderName} className="w-8 h-8 rounded-full object-cover" />

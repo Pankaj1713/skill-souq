@@ -34,7 +34,7 @@ const page = () => {
           </div>
           <div className="bg-[#ECF0ED] p-5 rounded-[5px] border border-[#0F431F] mt-4 block" >
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="text-center md:text-left">
+              <div className="text-center md:text-start">
                 <h5 className="text-[18px] text-[#111111] font-medium">Introduction to TCP/IP</h5>
                 <p className="text-sm text-[#696E6A] mt-1">Video (7 minutes)</p>
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -8,12 +8,30 @@ import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getPodcasts } from "@/api/instructor/ApiService";
 import MyPodcast from "@/components/podcast/MyPodcast";
+import { DirectionProvider } from "@radix-ui/react-direction"; // ✅ add Radix direction provider
 
-const page = () => {
+const Page = () => {
   const router = useRouter();
-  const [loading, setLoading] = React.useState(true);
-  const [courses, setCourses] = React.useState([]);
-  const [activeTab, setActiveTab] = React.useState("active");
+  const [loading, setLoading] = useState(true);
+  const [courses, setCourses] = useState<any[]>([]);
+  const [activeTab, setActiveTab] = useState("active");
+  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+
+  // ✅ Sync with <body dir>
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      const currentDir = (document.body.getAttribute("dir") as "ltr" | "rtl") || "ltr";
+      setDir(currentDir);
+
+      const observer = new MutationObserver(() => {
+        const updatedDir = (document.body.getAttribute("dir") as "ltr" | "rtl") || "ltr";
+        setDir(updatedDir);
+      });
+
+      observer.observe(document.body, { attributes: true, attributeFilter: ["dir"] });
+      return () => observer.disconnect();
+    }
+  }, []);
 
   const coursesHandler = async () => {
     try {
@@ -45,41 +63,31 @@ const page = () => {
         </h4>
       </div>
       <div>
-        {/* tabs section start */}
-        <div>
-          <Tabs defaultValue="active" className="w-full">
+        {/* ✅ Wrap Tabs in DirectionProvider */}
+        <DirectionProvider dir={dir}>
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="flex justify-between flex-col lg:flex-row gap-3">
               <div>
                 <TabsList className="justify-start overflow-x-auto">
-                  <div className="w-full md:w-auto space-x-3 flex bg-[#0F431F] md:bg-transparent rounded-md">
+                  <div className="w-full md:w-auto space-x-3  rtl:space-x-reverse flex bg-[#0F431F] md:bg-transparent rounded-md">
                     <TabsTrigger
                       value="active"
-                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
-                      onClick={() => setActiveTab("active")}
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                     >
                       Active
                     </TabsTrigger>
                     <TabsTrigger
                       value="inactive"
-                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
-                      onClick={() => setActiveTab("inactive")}
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px]  text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                     >
                       Inactive
                     </TabsTrigger>
                     <TabsTrigger
                       value="inreview"
-                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
-                      onClick={() => setActiveTab("pending")}
+                      className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                     >
                       In Review
                     </TabsTrigger>
-                    {/* <TabsTrigger
-                      value="draft"
-                      className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white"
-                      onClick={() => setActiveTab("draft")}
-                    >
-                      Draft(1)
-                    </TabsTrigger> */}
                   </div>
                 </TabsList>
               </div>
@@ -93,18 +101,18 @@ const page = () => {
               </div>
             </div>
 
-            <div className="mb-7 mt-4 flex  gap-3">
+            <div className="mb-7 mt-4 flex gap-3">
               <div className="flex-1">
                 <input
                   type="text"
                   placeholder="Search a course by name..."
-                  className="search-icon w-full h-[50px] px-10 py-2 text-sm  rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
+                  className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
                 />
               </div>
               <div>
                 <a
                   className="text-sm text-[#0F431F] font-bold rounded-[5px] gap-2 border border-[#0F431F] py-[14px] px-[20px] min-w-fit md:min-w-[120px] inline-flex items-center duration-300 transition-colors hover:border-[#000000] hover:text-[#000000]"
-                  href="javascript://"
+                  href="#"
                 >
                   <i>
                     <Image src={filterIcon} alt="Filter Icon" />
@@ -114,29 +122,23 @@ const page = () => {
               </div>
             </div>
 
-            <>
-              <TabsContent value="active">
-                <MyPodcast data={courses} loading={loading} />
-              </TabsContent>
-
-              <TabsContent value="inactive">
-                <MyPodcast data={courses} loading={loading} />
-              </TabsContent>
-
-              <TabsContent value="inreview">
-                <MyPodcast data={courses} loading={loading} />
-              </TabsContent>
-
-              <TabsContent value="draft">
-                <MyPodcast data={courses} loading={loading} />
-              </TabsContent>
-            </>
+            <TabsContent value="active">
+              <MyPodcast data={courses} loading={loading} />
+            </TabsContent>
+            <TabsContent value="inactive">
+              <MyPodcast data={courses} loading={loading} />
+            </TabsContent>
+            <TabsContent value="inreview">
+              <MyPodcast data={courses} loading={loading} />
+            </TabsContent>
+            <TabsContent value="draft">
+              <MyPodcast data={courses} loading={loading} />
+            </TabsContent>
           </Tabs>
-        </div>
-        {/* tabs section end */}
+        </DirectionProvider>
       </div>
     </div>
   );
 };
 
-export default page;
+export default Page;

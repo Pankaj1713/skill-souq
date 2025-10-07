@@ -184,7 +184,7 @@ export default function Page() {
           </TabsList>
 
           {/* Right Content */}
-          <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+          <div className="flex-1 px-4 md:px-6 xl:ps-8 xl:pe-0 mb-20">
             <TabsContent value="details">
               <PodcastDetails formData={formData} setFormData={setFormData} />
             </TabsContent>

@@ -525,29 +525,29 @@ const PodcastDetailPage = ({ data, token }: any) => {
 
         <div className="flex justify-between mt-4">
           <div>
-            <div className="space-x-6">
-              <div className="inline-flex space-x-2 items-center">
+            <div>
+              <div className="inline-flex items-center">
                 <span>
                   <Image src={likeIcon} alt="Like Icon" />
                 </span>
-                <span className="text-[#111111] text-base">{data?.likes}</span>
+                <span className="text-[#111111] text-base ps-2">{data?.likes}</span>
               </div>
-              <div className="inline-flex space-x-2 items-center">
+              <div className="inline-flex items-center ps-6">
                 <span>
                   <Image src={chatIcon} alt="Chat Icon" />
                 </span>
-                <span className="text-[#111111] text-base">
+                <span className="text-[#111111] text-base ps-2">
                   {data?.totalComments}
                 </span>
               </div>
             </div>
           </div>
           <div>
-            <div className="inline-flex space-x-2 items-center">
+            <div className="inline-flex items-center">
               <span>
                 <Image src={shareIcon} alt="Share Icon" />
               </span>
-              <span className="text-[#111111] text-base">Share</span>
+              <span className="text-[#111111] text-base ps-2">Share</span>
             </div>
           </div>
         </div>
@@ -643,7 +643,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
               </button>
             </div>
           )}
-          <div className="flex space-x-2 pb-2 mt-8">
+          <div className="flex pb-2 mt-8">
             <input
               className="flex-1 border border-[#D6DCD8] rounded-[5px] p-4 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A] focus:outline-none focus:ring-2 focus:ring-primary"
               type="text"
@@ -656,7 +656,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             />
             <button
               onClick={onAddComment}
-              className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300"
+              className="ms-2 bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300"
             >
               <Image src={enterChatIcon} alt="Enter Chat Icon" />
             </button>
