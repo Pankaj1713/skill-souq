@@ -30,6 +30,8 @@ export const useLiveStreamSocket = ({
     if (!sessionId || hasEndedSession.current) return;
     
     hasEndedSession.current = true;
+
+    console.log("gfghffhfhgfghfghffhjf", sessionId);
     
     try {
       console.log('🛑 Ending live stream session:', sessionId);

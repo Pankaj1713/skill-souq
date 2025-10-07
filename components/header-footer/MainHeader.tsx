@@ -115,7 +115,8 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
         name: string;
         email: string;
         image: string;
-      }) || { name: "", email: "", image: "" };
+        id: string;
+      }) || { name: "", email: "", image: "", id: "" };
 
       setImage(userDetails?.image);
       setFullName(userDetails.name);
@@ -156,16 +157,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
     setWalletPopupOpen(!walletPopupOpen);
   };
 
-  useEffect(() => {
-    if (localIsLoggedIn) {
-      const token = localStorage.getItem("auth-token");
-      socketServices.initializeSocket(JSON.parse(token || ""));
-
-      return () => {
-        socketServices.disconnect();
-      };
-    }
-  }, [localIsLoggedIn]);
 
   // Close wallet popup when clicking outside
   useEffect(() => {

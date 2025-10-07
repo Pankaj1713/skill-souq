@@ -4,11 +4,15 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useLiveStreamSession } from "@/hooks/useLiveStreamSession";
 import { useLiveStreamSocket } from "@/hooks/useLiveStreamSocket";
+import { useLiveStreamChat } from "@/hooks/useLiveStreamChat";
+import LiveStreamChatInput from "@/components/live-streaming/LiveStreamChatInput";
+import LiveStreamChatMessages from "@/components/live-streaming/LiveStreamChatMessages";
+import LiveStreamQuiz from "@/components/live-streaming/LiveStreamQuiz";
+import LiveStreamPoll from "@/components/live-streaming/LiveStreamPoll";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AgoraVideoPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
 import { UserRole } from "@/lib/agoraConfig";
-import enterChatIcon from "../../../public/enter-chat-icon.svg";
 import ViewEyeIcon from "../../../public/view-eye-icon.svg";
 import ChatFillIcon from "../../../public/chat-fill-icon.svg";
 import ChatFillIcon2 from "../../../public/chat-fill-icon-2.svg";
@@ -16,6 +20,8 @@ import HelpFillIcon from "../../../public/help-fill-icon.svg";
 import HelpFillIcon2 from "../../../public/help-fill-icon-2.svg";
 import StatFillIcon from "../../../public/stat-fill-icon.svg";
 import StatFillIcon2 from "../../../public/stat-fill-icon-2.svg";
+import { useAppSelector } from "@/store/store";
+import { useLocalGetItem } from "@/lib/localStorage";
 
 // Type definitions
 interface QuizData {
@@ -25,6 +31,7 @@ interface QuizData {
   option3: string;
   option4: string;
   correctAnswer: string;
+  duration: number;
 }
 
 interface PollData {
@@ -40,6 +47,7 @@ interface QuizErrors {
   option3?: string;
   option4?: string;
   correctAnswer?: string;
+  duration?: string;
 }
 
 interface PollErrors {
@@ -49,8 +57,11 @@ interface PollErrors {
 }
 
 const page = () => {
-  const { liveStreamData, loading, error, isRestoring, endLiveStream } = useLiveStreamSession();
-  
+  const getItem = useLocalGetItem();
+  const [userId, setUserId] = useState<string>("");
+  const { liveStreamData, loading, error, isRestoring, endLiveStream } =
+    useLiveStreamSession();
+
   // Socket functionality for session management
   const { endSession } = useLiveStreamSocket({
     sessionId: liveStreamData?._id,
@@ -58,7 +69,50 @@ const page = () => {
     onSessionEnded: endLiveStream,
     onEndStream: () => setShouldEndStream(true),
   });
-  
+
+  // Chat functionality
+  const {
+    messages,
+    currentQuiz,
+    currentPoll,
+    isLoadingMessages,
+    sendMessage,
+    createQuiz,
+    createPoll,
+    submitQuizAnswer,
+    joinSession,
+    leaveSession,
+    clearCurrentQuiz,
+    clearCurrentPoll,
+  } = useLiveStreamChat({
+    sessionId: liveStreamData?._id,
+    userId: userId,
+    isLive: liveStreamData?.isLive,
+  });
+
+  useEffect(() => {
+    const userDetails = (getItem("userDetails") as {
+      id: string;
+    }) || { id: "" };
+    setUserId(userDetails.id);
+  }, []);
+
+  // Auto join session when component mounts
+  useEffect(() => {
+    if (liveStreamData?._id && liveStreamData?.isLive) {
+      joinSession();
+    }
+  }, [liveStreamData?._id, liveStreamData?.isLive, joinSession]);
+
+  // Auto leave session when component unmounts
+  useEffect(() => {
+    return () => {
+      if (liveStreamData?._id) {
+        leaveSession();
+      }
+    };
+  }, [liveStreamData?._id, leaveSession]);
+
   // Live stream state
   const [isLiveEnded, setIsLiveEnded] = useState(false);
   const [shouldEndStream, setShouldEndStream] = useState(false);
@@ -71,6 +125,7 @@ const page = () => {
     option3: "",
     option4: "",
     correctAnswer: "",
+    duration: 30, // Default to 30 seconds
   });
 
   // Poll state
@@ -86,7 +141,10 @@ const page = () => {
 
   // Quiz handlers
   const handleQuizChange = (field: keyof QuizData, value: string) => {
-    setQuizData((prev) => ({ ...prev, [field]: value }));
+    setQuizData((prev) => ({ 
+      ...prev, 
+      [field]: field === 'duration' ? parseInt(value) || 30 : value 
+    }));
     // Clear error when user starts typing
     if (quizErrors[field]) {
       setQuizErrors((prev) => ({ ...prev, [field]: "" }));
@@ -114,6 +172,9 @@ const page = () => {
     if (!quizData.correctAnswer) {
       errors.correctAnswer = "Please select the correct answer";
     }
+    if (!quizData.duration || quizData.duration <= 0) {
+      errors.duration = "Please select a valid duration";
+    }
 
     setQuizErrors(errors);
     return Object.keys(errors).length === 0;
@@ -121,8 +182,19 @@ const page = () => {
 
   const handleQuizSubmit = () => {
     if (validateQuiz()) {
-      // Here you would typically send the data to your API
-      alert("Quiz submitted successfully!");
+      const options = [
+        quizData.option1,
+        quizData.option2,
+        quizData.option3,
+        quizData.option4,
+      ];
+
+      // Convert correct answer string to index (option1 -> 0, option2 -> 1, etc.)
+      const correctOptionIndex = parseInt(quizData.correctAnswer.replace('option', '')) - 1;
+
+      // Create quiz via socket
+      createQuiz(quizData.question, options, quizData.duration, correctOptionIndex);
+
       // Reset form
       setQuizData({
         question: "",
@@ -131,6 +203,7 @@ const page = () => {
         option3: "",
         option4: "",
         correctAnswer: "",
+        duration: 30, // Reset to default
       });
     }
   };
@@ -163,8 +236,11 @@ const page = () => {
 
   const handlePollSubmit = () => {
     if (validatePoll()) {
-      // Here you would typically send the data to your API
-      alert("Poll submitted successfully!");
+      const options = [pollData.poll1, pollData.poll2];
+
+      // Create poll via socket
+      createPoll(pollData.question, options);
+
       // Reset form
       setPollData({
         question: "",
@@ -194,7 +270,9 @@ const page = () => {
               <div className="p-6 flex justify-end">
                 <div className="inline-flex items-center justify-center rounded-[4px] bg-[#FF4242] h-[24px] w-auto p-2">
                   <Image src={ViewEyeIcon} alt="View Eye Icon" />
-                  <span className="text-sm text-white pl-1">{liveStreamData?.users?.length || 0}</span>
+                  <span className="text-sm text-white pl-1">
+                    {liveStreamData?.users?.length || 0}
+                  </span>
                 </div>
               </div>
             </div>
@@ -209,11 +287,15 @@ const page = () => {
               />
             ) : isRestoring ? (
               <div className="flex items-center justify-center h-full">
-                <div className="text-white text-lg">Restoring live stream session...</div>
+                <div className="text-white text-lg">
+                  Restoring live stream session...
+                </div>
               </div>
             ) : loading ? (
               <div className="flex items-center justify-center h-full">
-                <div className="text-white text-lg">Starting live stream...</div>
+                <div className="text-white text-lg">
+                  Starting live stream...
+                </div>
               </div>
             ) : error ? (
               <div className="flex items-center justify-center h-full">
@@ -221,7 +303,9 @@ const page = () => {
               </div>
             ) : (
               <div className="flex items-center justify-center h-full">
-                <div className="text-white text-lg">No live stream data available</div>
+                <div className="text-white text-lg">
+                  No live stream data available
+                </div>
               </div>
             )}
           </div>
@@ -304,52 +388,27 @@ const page = () => {
 
                       {/* Chat Messages */}
                       <div className="space-y-4 mb-4">
-                        <div className="h-[80vh] overflow-y-auto border rounded-lg p-4 bg-gray-50">
-                          <div className="space-y-3">
-                            {[...Array(15)].map((_, i) => (
-                              <div key={i} className="flex space-x-3">
-                                <img
-                                  src="https://ui-avatars.com/api/?name=John+Doe&size=32"
-                                  className="w-8 h-8 rounded-full"
-                                />
-                                <div className="flex flex-col">
-                                  <span className="text-base font-semibold text-[#0F431F] pt-[2px] pb-1">
-                                    John Doe
-                                  </span>
-                                  <span className="text-sm font-medium text-[#111111]">
-                                    {i === 2
-                                      ? "Nice to meet you!"
-                                      : i === 3
-                                      ? "Can you help me?"
-                                      : "Hii!"}
-                                  </span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                        <LiveStreamChatMessages
+                          messages={messages}
+                          currentUserId="instructor"
+                          isLoading={isLoadingMessages}
+                        />
                       </div>
 
                       {/* Chat Input */}
-                      {/* <div className="space-y-3">
-                        <div className="flex space-x-2">
-                          <input
-                            className="flex-1 border border-[#D6DCD8] rounded-lg p-3 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A] focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent"
-                            type="text"
-                            placeholder="Write a comment..."
-                          />
-                          <button className="bg-[#0F431F] rounded-lg w-[50px] h-[50px] flex justify-center items-center hover:bg-[#0a2f15] transition-colors">
-                            <Image src={enterChatIcon} alt="Enter Chat Icon" />
-                          </button>
-                        </div>
-                      </div> */}
+                      <div className="space-y-3">
+                        <LiveStreamChatInput
+                          onSendMessage={sendMessage}
+                          disabled={!liveStreamData?.isLive}
+                        />
+                      </div>
 
                       {/* Action Buttons */}
                       <div className="space-y-3 pt-4">
                         {/* <button className="w-full bg-[#0F431F] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#0a2f15] transition-colors">
                           Send Message
                         </button> */}
-                        <button 
+                        <button
                           onClick={handleEndLive}
                           className="w-full bg-[#FF4242] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#e63939] transition-colors"
                         >
@@ -380,7 +439,7 @@ const page = () => {
                             placeholder="Enter here..."
                             className={`w-full p-3 border rounded-lg resize-none h-20 ${
                               quizErrors.question
-                                ? "border-red-500"
+                                ? ""
                                 : "border-gray-300"
                             } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                           />
@@ -414,7 +473,7 @@ const page = () => {
                                 placeholder={`Option ${index + 1}`}
                                 className={`w-full p-3 border rounded-lg ${
                                   quizErrors[option]
-                                    ? "border-red-500"
+                                    ? ""
                                     : "border-gray-300"
                                 } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                               />
@@ -439,7 +498,7 @@ const page = () => {
                             }
                             className={`w-full p-3 border rounded-lg ${
                               quizErrors.correctAnswer
-                                ? "border-red-500"
+                                ? ""
                                 : "border-gray-300"
                             } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                           >
@@ -456,6 +515,34 @@ const page = () => {
                           )}
                         </div>
 
+                        {/* Duration Dropdown */}
+                        <div>
+                          <label className="block text-sm font-medium text-[#111111] mb-2">
+                            Duration
+                          </label>
+                          <select
+                            value={quizData.duration}
+                            onChange={(e) =>
+                              handleQuizChange("duration", e.target.value)
+                            }
+                            className={`w-full p-3 border rounded-lg ${
+                              quizErrors.duration
+                                ? "border-red-500"
+                                : "border-gray-300"
+                            } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
+                          >
+                            <option value={30}>30 seconds</option>
+                            <option value={60}>1 minute</option>
+                            <option value={120}>2 minutes</option>
+                            <option value={300}>5 minutes</option>
+                          </select>
+                          {quizErrors.duration && (
+                            <p className="text-red-500 text-xs mt-1">
+                              {quizErrors.duration}
+                            </p>
+                          )}
+                        </div>
+
                         {/* Action Buttons */}
                         <div className="space-y-3 pt-4">
                           <button
@@ -464,12 +551,12 @@ const page = () => {
                           >
                             Submit Quiz
                           </button>
-                          <button 
+                          {/* <button
                             onClick={handleEndLive}
                             className="w-full bg-[#FF4242] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#e63939] transition-colors"
                           >
                             End Live
-                          </button>
+                          </button> */}
                         </div>
                       </div>
                     </div>
@@ -496,7 +583,7 @@ const page = () => {
                             placeholder="Enter here..."
                             className={`w-full p-3 border rounded-lg resize-none h-20 ${
                               pollErrors.question
-                                ? "border-red-500"
+                                ? ""
                                 : "border-gray-300"
                             } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                           />
@@ -522,7 +609,7 @@ const page = () => {
                               placeholder="Poll 1"
                               className={`w-full p-3 border rounded-lg ${
                                 pollErrors.poll1
-                                  ? "border-red-500"
+                                  ? ""
                                   : "border-gray-300"
                               } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                             />
@@ -546,7 +633,7 @@ const page = () => {
                               placeholder="Option 2"
                               className={`w-full p-3 border rounded-lg ${
                                 pollErrors.poll2
-                                  ? "border-red-500"
+                                  ? ""
                                   : "border-gray-300"
                               } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                             />
@@ -566,12 +653,12 @@ const page = () => {
                           >
                             Submit Quiz
                           </button>
-                          <button 
+                          {/* <button
                             onClick={handleEndLive}
                             className="w-full bg-[#FF4242] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#e63939] transition-colors"
                           >
                             End Live
-                          </button>
+                          </button> */}
                         </div>
                       </div>
                     </div>
@@ -583,6 +670,30 @@ const page = () => {
           </div>
         </div>
       </div>
+
+      {/* Quiz Modal */}
+      {currentQuiz && (
+        <LiveStreamQuiz
+          quiz={currentQuiz}
+          onClose={clearCurrentQuiz}
+          onAnswer={(optionIndex) => {
+            console.log("Quiz answered:", optionIndex);
+            submitQuizAnswer(currentQuiz.id, optionIndex);
+          }}
+        />
+      )}
+
+      {/* Poll Modal */}
+      {currentPoll && (
+        <LiveStreamPoll
+          poll={currentPoll}
+          onClose={clearCurrentPoll}
+          onVote={(optionIndex) => {
+            console.log("Poll voted:", optionIndex);
+            // Handle poll vote if needed
+          }}
+        />
+      )}
     </div>
   );
 };

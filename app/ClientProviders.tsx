@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 
 import { store } from "@/store/store";
 import Wrapper from "./Wrepper";
+import SocketProvider from "@/components/common/SocketProvider";
 
 export default function ClientProviders({
   children,
@@ -15,7 +16,9 @@ export default function ClientProviders({
     <>
       <Toaster position="top-center"/>
       <Provider store={store}>
-        <Wrapper>{children}</Wrapper>
+        <SocketProvider>
+          <Wrapper>{children}</Wrapper>
+        </SocketProvider>
       </Provider>
     </>
   );

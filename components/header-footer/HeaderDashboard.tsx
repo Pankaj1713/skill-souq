@@ -109,16 +109,6 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
     setSidebarOpen(!isSidebarOpen);
   };
 
-  useEffect(() => {
-    if (localIsLoggedIn) {
-      const token = localStorage.getItem("auth-token");
-      socketServices.initializeSocket(JSON.parse(token || ""));
-
-      return () => {
-        socketServices.disconnect();
-      };
-    }
-  }, [localIsLoggedIn]);
 
   return (
     <header

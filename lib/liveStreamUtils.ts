@@ -27,7 +27,7 @@ export const generateCustomChannelName = (prefix: string = 'live'): string => {
 /**
  * Default expire time for live streams (0 = no expiration)
  */
-export const DEFAULT_EXPIRE_TIME = 0;
+export const DEFAULT_EXPIRE_TIME = 3600;
 
 /**
  * Live stream parameters interface

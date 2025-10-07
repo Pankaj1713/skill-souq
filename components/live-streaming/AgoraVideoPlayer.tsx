@@ -15,7 +15,7 @@ interface AgoraVideoPlayerProps {
 }
 
 const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
-  channelName = 'skillsouq-live',
+  channelName,
   token,
   uid,
   role = UserRole.HOST,

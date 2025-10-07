@@ -48,8 +48,6 @@ const CreditAddons = ({ isOpen, onClose, customChannelName }: IProps) => {
       
       // Create live stream parameters with dynamic channel name
       const params = createDefaultLiveStreamParams(customChannelName);
-
-      console.log("params", params);
       
       await dispatch(goLiveAsync(params)).unwrap();
       toast.success("Live stream started successfully!");
