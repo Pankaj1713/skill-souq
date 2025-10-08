@@ -5,6 +5,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import CountUp from "react-countup";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import GoLive from "@/components/modal/GoLive";
 import ScheduleLive from "@/components/modal/ScheduleLive";
@@ -167,13 +168,12 @@ const page = () => {
             </h4>
           </div>
           <div className="gap-4 md:gap-2 flex flex-col md:flex-row w-full md:w-auto">
-            <a
+            <Link
+              href="/instructor/scheduled-live"
               className="primary-button w-full md:w-auto"
-              href="javascript://"
-              onClick={() => setAddonsCredit(true)}
             >
               View Scheduled Live
-            </a>
+            </Link>
             <button
               className="secondary-button"
               onClick={() => setModGoLive(true)}
@@ -371,7 +371,7 @@ const page = () => {
       )}
 
       {ModGoLive && (
-        <GoLive isOpen={ModGoLive} onClose={() => setModGoLive(false)} />
+        <GoLive isOpen={ModGoLive} onClose={() => setModGoLive(false)} setAddonsCredit={setAddonsCredit}/>
       )}
     </div>
   );

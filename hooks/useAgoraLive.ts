@@ -98,10 +98,17 @@ export const useAgoraLive = ({
         });
 
         client.on('user-published', async (user, mediaType) => {
+          console.log('📡 User published:', user.uid, mediaType);
           await client.subscribe(user, mediaType);
           
           if (mediaType === 'video') {
             const remoteVideoTrack = user.videoTrack;
+            console.log('🎥 Video track received:', {
+              uid: user.uid,
+              hasVideoTrack: !!remoteVideoTrack,
+              trackType: remoteVideoTrack?.trackMediaType
+            });
+            
             if (remoteVideoTrack) {
               // Update remote users state to trigger re-render
               setRemoteUsers(prev => {
@@ -132,7 +139,43 @@ export const useAgoraLive = ({
         });
 
         client.on('user-unpublished', (user, mediaType) => {
-          // Handle user unpublished
+          console.log('User unpublished:', user.uid, mediaType);
+          
+          if (mediaType === 'video') {
+            // Remove video track from remote users
+            setRemoteUsers(prev => {
+              const existingUser = prev.find(u => u.uid === user.uid);
+              if (existingUser) {
+                return prev.map(u => 
+                  u.uid === user.uid 
+                    ? { ...u, videoTrack: null } 
+                    : u
+                );
+              }
+              return prev;
+            });
+          }
+          
+          if (mediaType === 'audio') {
+            // Remove audio track from remote users
+            setRemoteUsers(prev => {
+              const existingUser = prev.find(u => u.uid === user.uid);
+              if (existingUser) {
+                return prev.map(u => 
+                  u.uid === user.uid 
+                    ? { ...u, audioTrack: null } 
+                    : u
+                );
+              }
+              return prev;
+            });
+          }
+        });
+
+        client.on('user-left', (user) => {
+          console.log('User left:', user.uid);
+          // Remove user from remote users list
+          setRemoteUsers(prev => prev.filter(u => u.uid !== user.uid));
         });
 
         client.on('exception', (event) => {
@@ -155,8 +198,8 @@ export const useAgoraLive = ({
     };
   }, [isClient, role]);
 
-  // Join channel
-  const joinChannel = useCallback(async () => {
+  // Join channel with retry mechanism
+  const joinChannel = useCallback(async (retryCount = 0) => {
     if (!clientRef.current || !isClient) {
       setError('Agora client not initialized');
       return;
@@ -164,9 +207,22 @@ export const useAgoraLive = ({
 
     try {
       setError(null);
+      console.log(`🚪 Attempting to join channel (attempt ${retryCount + 1}):`, { 
+        channelName, 
+        uid, 
+        hasToken: !!token,
+        appId: AGORA_CONFIG.APP_ID 
+      });
       
+      // Validate App ID format
+      const appIdPattern = /^[a-f0-9]{32}$/i;
+      if (!appIdPattern.test(AGORA_CONFIG.APP_ID)) {
+        throw new Error(`Invalid App ID format: ${AGORA_CONFIG.APP_ID}`);
+      }
+
       // Join the channel
-      if (!token) {
+      if (!token || token.trim() === '') {
+        console.log('🔓 Joining without token (testing mode)');
         await clientRef.current.join(
           AGORA_CONFIG.APP_ID,
           channelName,
@@ -174,6 +230,7 @@ export const useAgoraLive = ({
           uid || null
         );
       } else {
+        console.log('🔐 Joining with token');
         try {
           await clientRef.current.join(
             AGORA_CONFIG.APP_ID,
@@ -182,6 +239,8 @@ export const useAgoraLive = ({
             uid || null
           );
         } catch (tokenError) {
+          console.warn('⚠️ Token join failed, trying without token:', tokenError);
+          // Try without token as fallback
           await clientRef.current.join(
             AGORA_CONFIG.APP_ID,
             channelName,
@@ -191,11 +250,34 @@ export const useAgoraLive = ({
         }
       }
 
+      console.log('✅ Successfully joined channel');
       setIsJoined(true);
 
     } catch (err) {
-      console.error('Failed to join channel:', err);
-      setError('Failed to join channel');
+      console.error('❌ Failed to join channel:', err);
+      const errorMessage = err instanceof Error ? err.message : 'Failed to join channel';
+      
+      // Handle specific Agora errors with retry logic
+      if (errorMessage.includes('CAN_NOT_GET_GATEWAY_SERVER')) {
+        if (retryCount < 3) {
+          const delay = Math.pow(2, retryCount) * 1000; // Exponential backoff: 1s, 2s, 4s
+          console.log(`🔄 CAN_NOT_GET_GATEWAY_SERVER error, retrying in ${delay}ms (attempt ${retryCount + 1}/3)...`);
+          setError(`Connection failed, retrying... (${retryCount + 1}/3)`);
+          
+          setTimeout(() => {
+            joinChannel(retryCount + 1);
+          }, delay);
+        } else {
+          console.error('❌ Max retries reached for CAN_NOT_GET_GATEWAY_SERVER');
+          setError('Connection failed after multiple attempts. Please refresh the page to get a new token.');
+        }
+      } else if (errorMessage.includes('INVALID_TOKEN')) {
+        setError('Invalid token. Please refresh the page to get a new token.');
+      } else if (errorMessage.includes('TOKEN_EXPIRED')) {
+        setError('Token expired. Please refresh the page to get a new token.');
+      } else {
+        setError(`Failed to join channel: ${errorMessage}`);
+      }
     }
   }, [channelName, token, uid, isClient]);
 

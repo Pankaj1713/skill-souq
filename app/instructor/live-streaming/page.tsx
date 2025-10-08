@@ -11,8 +11,7 @@ import LiveStreamQuiz from "@/components/live-streaming/LiveStreamQuiz";
 import LiveStreamPoll from "@/components/live-streaming/LiveStreamPoll";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import AgoraVideoPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
-import { UserRole } from "@/lib/agoraConfig";
+import InstructorAgoraPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
 import ViewEyeIcon from "../../../public/view-eye-icon.svg";
 import ChatFillIcon from "../../../public/chat-fill-icon.svg";
 import ChatFillIcon2 from "../../../public/chat-fill-icon-2.svg";
@@ -104,13 +103,13 @@ const page = () => {
     }
   }, [liveStreamData?._id, liveStreamData?.isLive, joinSession]);
 
-  useEffect(() => {
-    return () => {
-      if (liveStreamData?._id) {
-        leaveSession();
-      }
-    };
-  }, [liveStreamData?._id, leaveSession]);
+  // useEffect(() => {
+  //   return () => {
+  //     if (liveStreamData?._id) {
+  //       leaveSession();
+  //     }
+  //   };
+  // }, [liveStreamData?._id, leaveSession]);
 
   // Live stream state
   const [isLiveEnded, setIsLiveEnded] = useState(false);
@@ -253,8 +252,6 @@ const page = () => {
   const handleEndLive = () => {
     setIsLiveEnded(true);
     setShouldEndStream(true);
-    // // Use socket to end session (will handle redirect to dashboard)
-    leaveSession();
     endSession();
   };
 
@@ -277,11 +274,10 @@ const page = () => {
               </div>
             </div>
             {liveStreamData ? (
-              <AgoraVideoPlayerWrapper
+              <InstructorAgoraPlayerWrapper
                 channelName={liveStreamData.channelName}
                 token={liveStreamData.rtcToken}
                 uid={liveStreamData.uid}
-                role={UserRole.HOST}
                 onEndLive={handleEndLive}
                 shouldEndStream={shouldEndStream}
               />

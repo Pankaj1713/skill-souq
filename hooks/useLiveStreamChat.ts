@@ -238,9 +238,13 @@ export const useLiveStreamChat = ({
     };
 
     // Listen for leave session response
-    const handleLeaveSessionResponse = (data: any) => {
-      console.log("Received leave session response:");
-    };
+      const handleLeaveSessionResponse = (data: any) => {
+        console.log("Received leave session response:");
+      };
+
+      const handleEndSessionResponse = (data: any) => {
+        console.log("Received end session response:");
+      };
 
     // Set up listeners
     socketServices.on("new_message", handleNewMessage);
@@ -249,6 +253,7 @@ export const useLiveStreamChat = ({
     socketServices.on("new_poll", handleNewPoll);
     socketServices.on("join_session_response", handleJoinSessionResponse);
     socketServices.on("leave_session_response", handleLeaveSessionResponse);
+    socketServices.on("end_session_response", handleEndSessionResponse);
 
     // Load initial messages
     getMessages(0, 50);
@@ -261,6 +266,7 @@ export const useLiveStreamChat = ({
       socketServices.removeListener("new_poll");
       socketServices.removeListener("join_session_response");
       socketServices.removeListener("leave_session_response");
+      socketServices.removeListener("end_session_response");
     };
   }, [isLive, sessionId, getMessages]);
 

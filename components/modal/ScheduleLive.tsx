@@ -3,46 +3,197 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
 
 import { modalVariants } from "@/lib/utils";
-
+import { scheduleLive } from "@/api/instructor/ApiService";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const CreditAddons = ({ isOpen, onClose }: IProps) => {
+const ScheduleLive = ({ isOpen, onClose }: IProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [step, setStep] = useState(1);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedTime, setSelectedTime] = useState("");
+  const [formData, setFormData] = useState({
+    channelName: "",
+    description: "",
+    startTime: ""
+  });
 
-  const handleApply = async () => {
-    if (message.trim() === "") {
-      toast.error("Please enter a message", {
-        description: "Please enter a message to apply for the job",
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleNext = () => {
+    if (formData.channelName.trim() === "") {
+      toast.error("Please enter a channel name", {
+        description: "Channel name is required",
       });
       return;
     }
+    if (formData.description.trim() === "") {
+      toast.error("Please enter a description", {
+        description: "Description is required",
+      });
+      return;
+    }
+    setStep(2);
+  };
+
+  const handleBack = () => {
+    setStep(1);
+  };
+
+  const handleScheduleLive = async () => {
+    if (!selectedDate) {
+      toast.error("Please select a date", {
+        description: "Date is required",
+      });
+      return;
+    }
+    if (selectedTime === "") {
+      toast.error("Please select a time", {
+        description: "Time is required",
+      });
+      return;
+    }
+
+    // Combine date and time
+    const [hours, minutes] = selectedTime.split(':');
+    const combinedDateTime = new Date(selectedDate);
+    combinedDateTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+    
+    // Check if the combined date and time is in the past
+    const now = new Date();
+    if (combinedDateTime <= now) {
+      toast.error("Please select a future date and time", {
+        description: "The selected date and time must be in the future",
+      });
+      return;
+    }
+
     try {
       setIsLoading(true);
-      toast.success("Job applied successfully!");
+      
+      await scheduleLive({
+        channelName: formData.channelName,
+        startTime: combinedDateTime.toISOString(),
+        description: formData.description
+      });
+      toast.success("Live session scheduled successfully!");
       onClose();
-      setIsLoading(false);
+      // Reset form
+      setFormData({ channelName: "", description: "", startTime: "" });
+      setSelectedDate(null);
+      setSelectedTime("");
+      setStep(1);
     } catch (error: any) {
       console.log(error);
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Failed to schedule live session");
+    } finally {
       setIsLoading(false);
     }
   };
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
-          onClick={onClose}
-        >
+    <>
+      <style jsx global>{`
+        .react-calendar {
+          width: 100%;
+          max-width: 400px;
+          background: white;
+          border: 1px solid #D6DCD8;
+          border-radius: 8px;
+          font-family: inherit;
+        }
+        .react-calendar__navigation {
+          display: flex;
+          height: 44px;
+          margin-bottom: 1em;
+        }
+        .react-calendar__navigation button {
+          min-width: 44px;
+          background: none;
+          border: none;
+          font-size: 16px;
+          font-weight: 500;
+        }
+        .react-calendar__navigation button:enabled:hover,
+        .react-calendar__navigation button:enabled:focus {
+          background-color: #f0f0f0;
+        }
+        .react-calendar__month-view__weekdays {
+          text-align: center;
+          text-transform: uppercase;
+          font-weight: bold;
+          font-size: 0.75em;
+          color: #666;
+        }
+        .react-calendar__month-view__weekdays__weekday {
+          padding: 0.5em;
+        }
+        .react-calendar__tile {
+          max-width: 100%;
+          padding: 10px 6.6667px;
+          background: none;
+          text-align: center;
+          line-height: 16px;
+          font-size: 0.833em;
+          border-radius: 6px;
+        }
+        .react-calendar__tile:enabled:hover,
+        .react-calendar__tile:enabled:focus {
+          background-color: #e6e6e6;
+        }
+        .react-calendar__tile--now {
+          background: #0F431F;
+          color: white;
+        }
+        .react-calendar__tile--now:enabled:hover,
+        .react-calendar__tile--now:enabled:focus {
+          background: #0F431F;
+        }
+        .react-calendar__tile--active {
+          background: #0F431F;
+          color: white;
+        }
+        .react-calendar__tile--active:enabled:hover,
+        .react-calendar__tile--active:enabled:focus {
+          background: #0F431F;
+        }
+        .react-calendar__tile--disabled {
+          background-color: #f0f0f0;
+          color: #ababab;
+          cursor: not-allowed;
+        }
+        .react-calendar__tile--disabled:hover {
+          background-color: #f0f0f0 !important;
+          color: #ababab !important;
+        }
+      `}</style>
+      <AnimatePresence>
+        {isOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
+            onClick={onClose}
+          >
           <motion.div
-            className="bg-white rounded-2xl shadow-lg w-[90%] max-w-[595px] p-8 space-y-6"
+            className="bg-white rounded-2xl shadow-lg w-[90%] max-w-[450px] p-8 space-y-6"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -50,36 +201,112 @@ const CreditAddons = ({ isOpen, onClose }: IProps) => {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
-              Schedule Live
+              {step === 1 ? "Schedule Live" : "Select time"}
             </h2>
-          <div className="mt-4">
-              <div>
-                <label className="block text-sm text-secondary mb-1">Title</label>
+
+            {step === 1 ? (
+              <div className="mt-4">
                 <div>
-                  <input
-                    type="text"
-                    placeholder="Title"
-                    className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
-                  />
+                  <label className="block text-sm text-secondary mb-1">Title</label>
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={formData.channelName}
+                      onChange={(e) => handleInputChange("channelName", e.target.value)}
+                      className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]"
+                    />
+                  </div>
+                </div>
+                <div className="mt-2">
+                  <label className="block text-sm text-secondary mb-1">Description</label>
+                  <div>
+                    <textarea 
+                      placeholder="Write a description" 
+                      value={formData.description}
+                      onChange={(e) => handleInputChange("description", e.target.value)}
+                      className="w-full h-[140px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]"
+                    />
+                  </div>
                 </div>
               </div>
-               <div className="mt-2">
-                <label className="block text-sm text-secondary mb-1">Description</label>
+            ) : (
+              <div className="mt-4 space-y-6">
+                {/* Calendar Section */}
                 <div>
-                  <textarea placeholder="Write a description" className="w-full h-[140px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"></textarea>
+                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">Select date</h3>
+                  <div className="flex justify-center">
+                    <Calendar
+                      onChange={(value) => {
+                        if (value instanceof Date) {
+                          setSelectedDate(value);
+                        }
+                      }}
+                      value={selectedDate}
+                      minDate={new Date()}
+                      className="border border-[#D6DCD8] rounded-lg p-4"
+                      tileClassName="hover:bg-green-100 rounded-md"
+                      tileDisabled={({ date, view }) => {
+                        if (view === 'month') {
+                          const today = new Date();
+                          today.setHours(0, 0, 0, 0);
+                          return date < today;
+                        }
+                        return false;
+                      }}
+                      maxDetail="month"
+                      showNeighboringMonth={false}
+                    />
+                  </div>
+                </div>
+
+                {/* Time Selection */}
+                <div>
+                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">Select time</h3>
+                  <Select value={selectedTime} onValueChange={setSelectedTime}>
+                    <SelectTrigger className="w-full h-[50px] border border-[#D6DCD8] rounded-[5px]">
+                      <SelectValue placeholder="Select time" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Array.from({ length: 48 }, (_, i) => {
+                        const hour = Math.floor(i / 2).toString().padStart(2, '0');
+                        const minute = (i % 2) * 30;
+                        const timeString = `${hour}:${minute.toString().padStart(2, '0')}`;
+                        return (
+                          <SelectItem key={timeString} value={timeString}>
+                            {timeString}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
-            </div>
-            <div className="mt-6">
-              <button className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded">
-               Next
+            )}
+
+            <div className="mt-6 flex gap-3">
+              {step === 2 && (
+                <button 
+                  onClick={handleBack}
+                  className="flex-1 bg-gray-500 hover:bg-gray-600 transition-colors text-sm text-white font-bold p-3 rounded"
+                >
+                  Back
+                </button>
+              )}
+              <button 
+                onClick={step === 1 ? handleNext : handleScheduleLive}
+                disabled={isLoading}
+                className="flex-1 bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-50"
+              >
+                {isLoading ? "Scheduling..." : step === 1 ? "Next" : "Schedule Live"}
               </button>
             </div>
           </motion.div>
         </div>
       )}
     </AnimatePresence>
+    </>
   );
 };
 
-export default CreditAddons;
+export default ScheduleLive;

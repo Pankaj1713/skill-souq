@@ -15,9 +15,10 @@ interface IProps {
   isOpen: boolean;
   onClose: () => void;
   customChannelName?: string; // Optional custom channel name
+  setAddonsCredit: (value: boolean) => void;
 }
 
-const CreditAddons = ({ isOpen, onClose, customChannelName }: IProps) => {
+const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: IProps) => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -92,7 +93,7 @@ const CreditAddons = ({ isOpen, onClose, customChannelName }: IProps) => {
               >
                 {isLoading ? "Starting..." : "Start Now"}
               </button>
-              <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded">
+              <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded" onClick={() => {setAddonsCredit(true);onClose()}}>
                 Schedule for Later
               </button>
             </div>

@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image';
-import deleteIcon from "../../../public/delete-white-icon.svg"
+import deleteIcon from "../../../../../public/delete-white-icon.svg"
 function MyComponent() {
   <>
     <Image src={deleteIcon} alt="Delete Icon" />

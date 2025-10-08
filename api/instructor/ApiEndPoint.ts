@@ -35,3 +35,7 @@ export const UPDATE_COURSE_DETAILS = "instructor/updateCourse";
 export const UPDATE_PODCAST_DETAILS = "instructor/updatePodcast";
 
 export const GO_LIVE = "instructor/goLive";
+
+export const INSTRUCTOR_SUBSCRIBER = "instructor/subscriber";
+
+export const SCHEDULE_LIVE = "instructor/scheduleLive";
