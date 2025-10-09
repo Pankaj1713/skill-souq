@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter, usePathname } from "next/navigation";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 
@@ -19,9 +20,12 @@ import {
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
+  onScheduleSuccess?: () => void; // Callback for when scheduling is successful
 }
 
-const ScheduleLive = ({ isOpen, onClose }: IProps) => {
+const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -95,7 +99,22 @@ const ScheduleLive = ({ isOpen, onClose }: IProps) => {
         startTime: combinedDateTime.toISOString(),
         description: formData.description
       });
+      
       toast.success("Live session scheduled successfully!");
+      
+      // Check if we're on the scheduled-live page
+      const isOnScheduledLivePage = pathname.includes('/scheduled-live');
+      
+      if (isOnScheduledLivePage) {
+        // If on the same page, call the refresh callback
+        if (onScheduleSuccess) {
+          onScheduleSuccess();
+        }
+      } else {
+        // If on a different page, navigate to scheduled-live page
+        router.push('/instructor/scheduled-live');
+      }
+      
       onClose();
       // Reset form
       setFormData({ channelName: "", description: "", startTime: "" });

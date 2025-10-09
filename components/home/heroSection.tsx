@@ -10,12 +10,14 @@ import HeaderImage from "../../app/assets/images/login-home.svg";
 import { useLocalGetItem } from "@/lib/localStorage";
 import { useAppSelector } from "@/store/store";
 import GroupImage from "../../app/assets/images/hero-section-group.svg";
+import useTranslation from "@/hooks/useTranslation";
 
 const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
   const [token, setToken] = useState(tokenValue);
   const getItem = useLocalGetItem();
   const [userName, setUserName] = useState(null);
   const { isLoggedInValue } = useAppSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (tokenValue) {
@@ -42,7 +44,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
             <div className="flex-1 text-center lg:text-start mt-6 sm:mt-8 lg:mt-0 lg:pb-0 pb-12">
               <div className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl dark:text-white mb-6 leading-tight">
                 <div className="flex justify-center lg:justify-start items-center gap-2 flex-wrap text-3xl sm:text-3xl xl:text-5xl font-adieu text-[#111111] text-start">
-                  Master New Skills
+                  {t('hero.masterNewSkills')}
                   <span className="hidden md:block">
                     <Image
                       src={GroupImage}  
@@ -52,7 +54,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                   </span>
                 </div>
                 <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl text-start">
-                  Advance Your <div className="relative inline-block mt-2 text-start">
+                  {t('hero.advanceYourCareer')} <div className="relative inline-block mt-2 text-start">
                   <span className="absolute inset-0 bg-[#D3F98B] dark:bg-[#A2D25F] -skew-y-6 rounded-sm" />
                   <span className="relative text-primary px-4">Career</span>
                 </div>
@@ -61,7 +63,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
               </div>
 
               <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed text-start">
-                Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
+                {t('hero.joinThousands')}
               </p>
              <div className="text-start">
               <Link href="/login">
@@ -70,7 +72,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                   variant="primary"
                   size="lg"
                 >
-                  Start Learning Today
+                  {t('hero.startLearningToday')}
                 </Button>
               </Link>
               </div>
@@ -106,13 +108,13 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
           <div className="w-full lg:w-1/2 flex flex-col justify-center items-center lg:items-start px-6 sm:px-12 lg:pl-12 py-32 md:py-16 text-center lg:text-start">
             <div className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal text-white dark:text-white my-6 leading-tight">
               <div className="flex justify-center lg:justify-start items-center font-adieu gap-2 flex-wrap text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-normal">
-                Welcome Back,
+                {t('hero.welcomeBack')}
                 <span className="flex -space-x-3 text-[#5AC485] text-2xl sm:text-3xl md:text-4xl lg:text-6xl">
                   {userName}
                 </span>
               </div>
               <div className="flex justify-center lg:justify-start flex-wrap">
-                <div className="font-adieu mt-2">Advance Your&nbsp;</div>
+                <div className="font-adieu mt-2">{t('hero.advanceYourCareer')}&nbsp;</div>
                 <div className="relative inline-block mt-2">
                   <span className="absolute inset-0 bg-[#D3F98B] dark:bg-[#A2D25F] -skew-y-6 rounded-sm" />
                   <span className="relative text-primary px-4">Career</span>
@@ -120,7 +122,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
               </div>
             </div>
             <p className="mt-4 text-white dark:text-gray-300 text-sm sm:text-base max-w-md sm:max-w-lg leading-relaxed text-start">
-              Join thousands leveling up their skills at SkillSouq. First lesson's on us. Whether it's a passion project or a career pivot—SkillSouq is your space to grow.
+              {t('hero.joinThousands')}
             </p>
 
             <Link href="/courses">
@@ -129,7 +131,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                 variant="primary"
                 size="lg"
               >
-                Start Learning Today
+                {t('hero.startLearningToday')}
               </Button>
             </Link>
           </div>

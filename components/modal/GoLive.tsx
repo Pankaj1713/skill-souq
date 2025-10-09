@@ -10,7 +10,6 @@ import { createDefaultLiveStreamParams } from "@/lib/liveStreamUtils";
 
 import { modalVariants } from "@/lib/utils";
 
-
 interface IProps {
   isOpen: boolean;
   onClose: () => void;
@@ -24,25 +23,6 @@ const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: I
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  const handleApply = async () => {
-    if (message.trim() === "") {
-      toast.error("Please enter a message", {
-        description: "Please enter a message to apply for the job",
-      });
-      return;
-    }
-    try {
-      setIsLoading(true);
-      toast.success("Job applied successfully!");
-      onClose();
-      setIsLoading(false);
-    } catch (error: any) {
-      console.log(error);
-      toast.error(error.response.data.message);
-      setIsLoading(false);
-    }
-  };
-
   const goLiveHandler = async () => {
     try {
       setIsLoading(true);
@@ -52,13 +32,10 @@ const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: I
       
       await dispatch(goLiveAsync(params)).unwrap();
       toast.success("Live stream started successfully!");
-      onClose();
-      // Navigate to live streaming page - data will be persisted in localStorage
       router.push("/instructor/live-streaming");
     } catch (error: any) {
       console.error("Failed to start live stream:", error);
       toast.error(error || "Failed to start live stream");
-    } finally {
       setIsLoading(false);
     }
   };

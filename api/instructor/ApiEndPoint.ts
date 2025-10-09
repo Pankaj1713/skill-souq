@@ -39,3 +39,7 @@ export const GO_LIVE = "instructor/goLive";
 export const INSTRUCTOR_SUBSCRIBER = "instructor/subscriber";
 
 export const SCHEDULE_LIVE = "instructor/scheduleLive";
+
+export const GET_SCHEDULES = "instructor/schedules";
+
+export const DELETE_LIVE = "instructor/deleteLive";

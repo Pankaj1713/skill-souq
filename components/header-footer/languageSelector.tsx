@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogClose,
 } from "@/components/ui/dialog";
+import useTranslation from "@/hooks/useTranslation";
 
 const languages = [
   { lang: "English", country: "United Kingdom" },
@@ -34,31 +35,50 @@ const currencyMap: Record<
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  onLanguageChange?: (language: string) => void;
 }
 
-const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
+const LanguageSelectorModal = ({ isOpen, onClose, onLanguageChange }: Props) => {
   const [activeTab, setActiveTab] = useState<"language" | "currency">(
     "language"
   );
   const [selectedLang, setSelectedLang] = useState<Language>("English");
   const [selectedCurrency, setSelectedCurrency] = useState<string | null>("USD");
+  const { t, changeLanguage } = useTranslation();
 
   // Load saved language + set dir on first render
   useEffect(() => {
     const savedLang = localStorage.getItem("lang") as Language | null;
     if (savedLang) {
       setSelectedLang(savedLang);
+      // Don't call changeLanguage here as it's already handled by useTranslation hook
+      // Just ensure the direction is set
       document.body.setAttribute("dir", savedLang === "Arabic" ? "rtl" : "ltr");
     } else {
       document.body.setAttribute("dir", "ltr"); // default
     }
   }, []);
 
-  // Whenever language changes, update body dir + save
-  useEffect(() => {
-    document.body.setAttribute("dir", selectedLang === "Arabic" ? "rtl" : "ltr");
-    localStorage.setItem("lang", selectedLang);
-  }, [selectedLang]);
+  // Handle language selection
+  const handleLanguageSelect = (lang: Language) => {
+    setSelectedLang(lang);
+    
+    // Only save the language preference to localStorage
+    localStorage.setItem('lang', lang);
+    
+    // Notify parent component about language change
+    if (onLanguageChange) {
+      const langCode = lang === "Arabic" ? "ar" : "en";
+      onLanguageChange(langCode);
+    }
+    
+    // Close the modal and refresh the page after language selection
+    setTimeout(() => {
+      onClose();
+      // Refresh the page to ensure all components update properly
+      window.location.reload();
+    }, 100);
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -78,7 +98,7 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
             }`}
             onClick={() => setActiveTab("language")}
           >
-            Language & Region
+            {t('common.language')} & Region
           </button>
           <button
             className={`px-4 py-2 rounded ${
@@ -88,7 +108,7 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
             }`}
             onClick={() => setActiveTab("currency")}
           >
-            Currency
+            {t('common.currency')}
           </button>
         </div>
 
@@ -100,7 +120,7 @@ const LanguageSelectorModal = ({ isOpen, onClose }: Props) => {
               return (
                 <div
                   key={index}
-                  onClick={() => setSelectedLang(item.lang as Language)}
+                  onClick={() => handleLanguageSelect(item.lang as Language)}
                   className={`flex-1 cursor-pointer border rounded-lg p-4 transition ${
                     isSelected ? "bg-black text-white" : "hover:bg-gray-100"
                   }`}
