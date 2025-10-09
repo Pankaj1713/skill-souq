@@ -42,6 +42,7 @@ interface UseAgoraSubscriberReturn {
   toggleVideo: () => Promise<void>;
   toggleAudio: () => Promise<void>;
   retryConnection: () => void;
+  handleTokenError: () => void;
 }
 
 export const useAgoraSubscriber = ({
@@ -54,12 +55,19 @@ export const useAgoraSubscriber = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Generate a unique UID for this viewer to prevent conflicts
+  const generateUniqueUID = useCallback(() => {
+    // Generate a random UID between 10000-99999 to avoid conflicts with server-assigned UIDs
+    return Math.floor(Math.random() * 90000) + 10000;
+  }, []);
+
   // Use the Agora hook with subscriber data
   const agoraHook = useAgoraLive({
     channelName: subscriberData?.channelName,
     token: subscriberData?.token,
-    uid: subscriberData?.uidNum,
-    role: role
+    uid: subscriberData?.uidNum, // Use server UID if available
+    role: role,
+    generateUID: true // Enable automatic UID generation for viewers
   });
 
   // Fetch subscriber data from API
@@ -129,11 +137,28 @@ export const useAgoraSubscriber = ({
     fetchSubscriberData();
   }, [fetchSubscriberData]);
 
+  // Handle token-related errors by refreshing subscriber data
+  const handleTokenError = useCallback(() => {
+    console.log('🔄 Token error detected, refreshing subscriber data...');
+    setSubscriberData(null); // Clear current data
+    fetchSubscriberData(); // Fetch fresh data
+  }, [fetchSubscriberData]);
+
   // Auto-join channel when subscriber data is available
   useEffect(() => {
     if (subscriberData && autoJoin && !agoraHook.isJoined) {
-      console.log('🚀 Auto-joining channel with subscriber data');
-      agoraHook.joinChannel();
+      console.log('🚀 Auto-joining channel with subscriber data:', {
+        channelName: subscriberData.channelName,
+        hasToken: !!subscriberData.token,
+        uid: subscriberData.uidNum
+      });
+      
+      // Add a small delay to ensure everything is ready
+      const timer = setTimeout(() => {
+        agoraHook.joinChannel();
+      }, 500);
+      
+      return () => clearTimeout(timer);
     }
   }, [subscriberData, autoJoin, agoraHook.isJoined, agoraHook.joinChannel]);
 
@@ -169,5 +194,6 @@ export const useAgoraSubscriber = ({
     toggleVideo: agoraHook.toggleVideo,
     toggleAudio: agoraHook.toggleAudio,
     retryConnection,
+    handleTokenError,
   };
 };

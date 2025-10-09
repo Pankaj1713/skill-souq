@@ -16,6 +16,7 @@ import { useLocalSetItem } from "@/lib/localStorage";
 import { useAppDispatch } from "@/store/store";
 import { setLoginModal } from "@/store/slice/authSlice";
 import { signInWithGoogle } from "@/lib/firebaseAuth";
+import { initializeSocketConnection } from "@/lib/socketUtils";
 import closeEye from "@/app/assets/images/closeEye.svg";
 import openEye from "@/app/assets/images/openEye.svg";
 
@@ -36,6 +37,7 @@ export default function LoginPage() {
     formState: { errors },
   } = useForm<FormData>();
 
+
   const onSubmit = async (data: FormData) => {
     try {
       setIsLoading(true);
@@ -44,13 +46,15 @@ export default function LoginPage() {
         password: data.password,
       });
 
-      setItem("userDetails", {
+      const userDetails = {
         id: response.data.data._id,
         name: response.data.data.name,
         email: response.data.data.email,
         image: response.data.data.image,
         profileComplete: response.data.data.profileComplete,
-      });
+      };
+
+      setItem("userDetails", userDetails);
 
       if (response.data.data.profileComplete) {
         router.push("/");
@@ -62,6 +66,10 @@ export default function LoginPage() {
         });
         setItem("auth-token", response.data.data.token);
         setItem("loggedIn", true);
+        
+        // Initialize socket after successful login
+        initializeSocketConnection(response.data.data.token, response.data.data?._id);
+        
         dispatch(setLoginModal(true));
       } else {
         setItem("token-form", response.data.data.token);
@@ -106,6 +114,10 @@ export default function LoginPage() {
         });
         setItem("auth-token", response.data.data.token);
         setItem("loggedIn", true);
+        
+        // Initialize socket after successful Google login
+        initializeSocketConnection(response.data.data.token, response.data.data?._id);
+        
         dispatch(setLoginModal(true));
       } else {
         setItem("token-form", response.data.data.token);

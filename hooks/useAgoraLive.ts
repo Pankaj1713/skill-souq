@@ -8,6 +8,7 @@ interface UseAgoraLiveProps {
   token?: string;
   uid?: string | number;
   role?: UserRole;
+  generateUID?: boolean; // Flag to enable automatic UID generation
 }
 
 interface UseAgoraLiveReturn {
@@ -36,7 +37,8 @@ export const useAgoraLive = ({
   channelName = AGORA_CONFIG.DEFAULT_CHANNEL,
   token,
   uid,
-  role = UserRole.HOST
+  role = UserRole.HOST,
+  generateUID = false
 }: UseAgoraLiveProps = {}): UseAgoraLiveReturn => {
   // State
   const [isJoined, setIsJoined] = useState(false);
@@ -48,12 +50,31 @@ export const useAgoraLive = ({
   const [localAudioTrack, setLocalAudioTrack] = useState<any | null>(null);
   const [remoteUsers, setRemoteUsers] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [currentUID, setCurrentUID] = useState<string | number | null>(uid || null);
 
   // Refs
   const clientRef = useRef<any>(null);
   const localVideoTrackRef = useRef<any>(null);
   const localAudioTrackRef = useRef<any>(null);
   const [isClient, setIsClient] = useState(false);
+
+  // Generate a unique UID
+  const generateUniqueUID = useCallback(() => {
+    return Math.floor(Math.random() * 90000) + 10000;
+  }, []);
+
+  // Validate token format (basic validation)
+  const isValidToken = useCallback((token: string) => {
+    if (!token || token.trim() === '') return false;
+    
+    // Basic token format validation - Agora tokens are typically base64 encoded
+    // and should be reasonably long
+    if (token.length < 10) return false;
+    
+    // Check if token contains only valid characters (base64 + some special chars)
+    const validTokenPattern = /^[A-Za-z0-9+/=_-]+$/;
+    return validTokenPattern.test(token);
+  }, []);
 
   // Check if we're on the client side
   useEffect(() => {
@@ -65,28 +86,49 @@ export const useAgoraLive = ({
     if (!isClient) return;
 
     const initClient = async () => {
-      // Add a small delay to ensure everything is ready
-      await new Promise(resolve => setTimeout(resolve, 500));
       try {
+        console.log('🚀 Initializing Agora client...');
+        setConnectionState('CONNECTING');
+        
         // Dynamic import to avoid SSR issues
         const AgoraRTC = (await import('agora-rtc-sdk-ng')).default;
         
         // Validate App ID format
         const appIdPattern = /^[a-f0-9]{32}$/i;
         if (!appIdPattern.test(AGORA_CONFIG.APP_ID)) {
-          setError('Invalid App ID format');
+          const errorMsg = 'Invalid App ID format';
+          console.error('❌', errorMsg);
+          setError(errorMsg);
+          setConnectionState('DISCONNECTED');
           return;
         }
         
+        console.log('✅ Creating Agora client with config:', CLIENT_CONFIG);
         const client = AgoraRTC.createClient(CLIENT_CONFIG);
         clientRef.current = client;
 
         // Set client role
+        console.log('🔧 Setting client role:', role === UserRole.HOST ? 'host' : 'audience');
         await client.setClientRole(role === UserRole.HOST ? 'host' : 'audience');
 
         // Event listeners
         client.on('connection-state-change', (curState, revState) => {
+          console.log('🔄 Connection state changed:', { from: revState, to: curState });
           setConnectionState(curState);
+          
+          // Handle specific connection states
+          if (curState === 'CONNECTED') {
+            console.log('✅ Successfully connected to Agora');
+            setError(null);
+          } else if (curState === 'DISCONNECTED') {
+            console.log('❌ Disconnected from Agora');
+            if (revState === 'CONNECTING') {
+              setError('Failed to connect to Agora. Please check your internet connection and try again.');
+            }
+          } else if (curState === 'CONNECTING') {
+            console.log('🔄 Connecting to Agora...');
+            setError(null);
+          }
         });
 
         client.on('user-joined', (user) => {
@@ -201,17 +243,28 @@ export const useAgoraLive = ({
   // Join channel with retry mechanism
   const joinChannel = useCallback(async (retryCount = 0) => {
     if (!clientRef.current || !isClient) {
-      setError('Agora client not initialized');
+      const errorMsg = 'Agora client not initialized. Please wait for initialization to complete.';
+      console.error('❌', errorMsg);
+      setError(errorMsg);
+      return;
+    }
+
+    if (!channelName) {
+      const errorMsg = 'Channel name is required to join';
+      console.error('❌', errorMsg);
+      setError(errorMsg);
       return;
     }
 
     try {
       setError(null);
+      setConnectionState('CONNECTING');
       console.log(`🚪 Attempting to join channel (attempt ${retryCount + 1}):`, { 
         channelName, 
         uid, 
         hasToken: !!token,
-        appId: AGORA_CONFIG.APP_ID 
+        appId: AGORA_CONFIG.APP_ID,
+        clientReady: !!clientRef.current
       });
       
       // Validate App ID format
@@ -220,14 +273,20 @@ export const useAgoraLive = ({
         throw new Error(`Invalid App ID format: ${AGORA_CONFIG.APP_ID}`);
       }
 
-      // Join the channel
-      if (!token || token.trim() === '') {
-        console.log('🔓 Joining without token (testing mode)');
+      // Wait a bit to ensure client is fully ready
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Determine the UID to use
+      const uidToUse = currentUID || (generateUID ? generateUniqueUID() : null);
+      
+      // Join the channel with improved token handling
+      if (!token || token.trim() === '' || !isValidToken(token)) {
+        console.log('🔓 Joining without token (no token provided or invalid format)');
         await clientRef.current.join(
           AGORA_CONFIG.APP_ID,
           channelName,
           null,
-          uid || null
+          uidToUse
         );
       } else {
         console.log('🔐 Joining with token');
@@ -236,17 +295,33 @@ export const useAgoraLive = ({
             AGORA_CONFIG.APP_ID,
             channelName,
             token,
-            uid || null
+            uidToUse
           );
         } catch (tokenError) {
-          console.warn('⚠️ Token join failed, trying without token:', tokenError);
-          // Try without token as fallback
-          await clientRef.current.join(
-            AGORA_CONFIG.APP_ID,
-            channelName,
-            null,
-            uid || null
-          );
+          console.warn('⚠️ Token join failed:', tokenError);
+          
+          // Check if it's a token-related error
+          const errorMessage = tokenError instanceof Error ? tokenError.message : String(tokenError);
+          
+          if (errorMessage.includes('CAN_NOT_GET_GATEWAY_SERVER') || 
+              errorMessage.includes('invalid token') || 
+              errorMessage.includes('authorized failed') ||
+              errorMessage.includes('INVALID_TOKEN') ||
+              errorMessage.includes('TOKEN_EXPIRED')) {
+            
+            console.log('🔄 Token appears to be invalid/expired, trying without token as fallback...');
+            
+            // Try without token as fallback
+            await clientRef.current.join(
+              AGORA_CONFIG.APP_ID,
+              channelName,
+              null,
+              uidToUse
+            );
+          } else {
+            // Re-throw non-token related errors
+            throw tokenError;
+          }
         }
       }
 
@@ -256,30 +331,58 @@ export const useAgoraLive = ({
     } catch (err) {
       console.error('❌ Failed to join channel:', err);
       const errorMessage = err instanceof Error ? err.message : 'Failed to join channel';
+      setConnectionState('DISCONNECTED');
       
       // Handle specific Agora errors with retry logic
-      if (errorMessage.includes('CAN_NOT_GET_GATEWAY_SERVER')) {
+      if (errorMessage.includes('CAN_NOT_GET_GATEWAY_SERVER') || 
+          errorMessage.includes('NETWORK_ERROR') ||
+          errorMessage.includes('TIMEOUT')) {
         if (retryCount < 3) {
           const delay = Math.pow(2, retryCount) * 1000; // Exponential backoff: 1s, 2s, 4s
-          console.log(`🔄 CAN_NOT_GET_GATEWAY_SERVER error, retrying in ${delay}ms (attempt ${retryCount + 1}/3)...`);
+          console.log(`🔄 Network error, retrying in ${delay}ms (attempt ${retryCount + 1}/3)...`);
           setError(`Connection failed, retrying... (${retryCount + 1}/3)`);
           
           setTimeout(() => {
             joinChannel(retryCount + 1);
           }, delay);
         } else {
-          console.error('❌ Max retries reached for CAN_NOT_GET_GATEWAY_SERVER');
-          setError('Connection failed after multiple attempts. Please refresh the page to get a new token.');
+          console.error('❌ Max retries reached for network error');
+          setError('Connection failed after multiple attempts. Please check your internet connection and refresh the page.');
         }
-      } else if (errorMessage.includes('INVALID_TOKEN')) {
-        setError('Invalid token. Please refresh the page to get a new token.');
+      } else if (errorMessage.includes('INVALID_TOKEN') || 
+                 errorMessage.includes('CAN_NOT_GET_GATEWAY_SERVER') ||
+                 errorMessage.includes('invalid token') ||
+                 errorMessage.includes('authorized failed')) {
+        setError('Token authentication failed. The system will try to connect without authentication.');
       } else if (errorMessage.includes('TOKEN_EXPIRED')) {
-        setError('Token expired. Please refresh the page to get a new token.');
+        setError('Token expired. The system will try to connect without authentication.');
+      } else if (errorMessage.includes('INVALID_CHANNEL_NAME')) {
+        setError('Invalid channel name. Please check the channel name and try again.');
+      } else if (errorMessage.includes('ALREADY_IN_USE')) {
+        setError('Channel is already in use. Please try a different channel name.');
+      } else if (errorMessage.includes('UID_CONFLICT')) {
+        // Handle UID conflict by generating a new UID and retrying
+        if (retryCount < 3) {
+          const newUID = generateUniqueUID();
+          console.log(`🔄 UID conflict detected, retrying with new UID: ${newUID} (attempt ${retryCount + 1}/3)...`);
+          setError(`UID conflict, retrying with new UID... (${retryCount + 1}/3)`);
+          
+          // Update the current UID
+          setCurrentUID(newUID);
+          
+          setTimeout(() => {
+            // Retry with a new UID
+            joinChannel(retryCount + 1);
+          }, 1000);
+        } else {
+          console.error('❌ Max retries reached for UID conflict');
+          setError('Unable to join channel due to UID conflicts. Please refresh the page to try again.');
+        }
       } else {
         setError(`Failed to join channel: ${errorMessage}`);
       }
     }
-  }, [channelName, token, uid, isClient]);
+  }, [channelName, token, currentUID, isClient, generateUID, generateUniqueUID, isValidToken]);
 
   // Leave channel
   const leaveChannel = useCallback(async () => {

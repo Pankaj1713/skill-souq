@@ -28,7 +28,6 @@ import {
 import { getProfileApi } from "@/api/user/ApiService";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
-import socketServices from "@/lib/services/SocketServices";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
   const pathname = usePathname();

@@ -62,6 +62,7 @@ const LiveStreamChatMessagesView: React.FC<LiveStreamChatMessagesProps> = ({
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F] mx-auto mb-2"></div>
           <p className="text-sm text-gray-600">Loading messages...</p>
+          <p className="text-xs text-gray-500 mt-1">Connecting to chat...</p>
         </div>
       </div>
     );

@@ -163,15 +163,16 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
 
   // Auto-join channel when component mounts and client is ready
   useEffect(() => {
-    if (isClient && !isJoined) {
+    if (isClient && !isJoined && channelName) {
+      console.log('🎯 Auto-joining channel:', { channelName, hasToken: !!token, role });
       // Add a small delay to ensure client is fully initialized
       const timer = setTimeout(() => {
         joinChannel();
-      }, 1000);
+      }, 1500); // Increased delay to ensure proper initialization
 
       return () => clearTimeout(timer);
     }
-  }, [isClient, isJoined, joinChannel]);
+  }, [isClient, isJoined, channelName, token, role, joinChannel]);
 
   // Auto-start streaming when joined with valid token (for hosts)
   useEffect(() => {
@@ -273,7 +274,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
       )}
 
       {/* Connection Status */}
-      <div className="absolute top-4 left-4 bg-black bg-opacity-50 text-white p-2 rounded-lg z-10">
+      <div className="absolute top-4 left-4 bg-black bg-opacity-50 text-white p-3 rounded-lg z-10">
         <div className="flex items-center space-x-2">
           <div
             className={`w-2 h-2 rounded-full ${
@@ -292,11 +293,11 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
               : "Disconnected"}
           </span>
         </div>
-        {/* {isJoined && (
-          <div className="text-xs mt-1">
-            Channel: {channelName} | Role: {role}
+        {error && (
+          <div className="text-xs mt-2 text-red-300">
+            Error: {error}
           </div>
-        )} */}
+        )}
       </div>
 
       {/* Main Video Display */}

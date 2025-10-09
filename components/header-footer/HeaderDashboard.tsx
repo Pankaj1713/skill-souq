@@ -16,7 +16,6 @@ import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
-import socketServices from "@/lib/services/SocketServices";
 
 const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const getItem = useLocalGetItem();

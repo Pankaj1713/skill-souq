@@ -179,6 +179,10 @@ const page = () => {
           <p className="text-gray-600">
             {subscriberLoading ? 'Connecting to live stream...' : 'Loading live stream...'}
           </p>
+          <div className="mt-4 text-sm text-gray-500">
+            <p>Channel: {channelName}</p>
+            <p>Status: {subscriberLoading ? 'Fetching data...' : 'Initializing...'}</p>
+          </div>
         </div>
       </div>
     );
@@ -237,7 +241,7 @@ const page = () => {
             <AgoraVideoPlayerWrapper
               channelName={subscriberData?.channelName || channelName}
               token={subscriberData?.token}
-              uid={subscriberData?.uidNum || 2001}
+              uid={subscriberData?.uidNum}
               role={UserRole.AUDIENCE}
               onEndLive={handleEndLive}
                 />
