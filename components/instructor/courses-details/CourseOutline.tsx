@@ -65,11 +65,8 @@ export default function CourseOutline({ formData, setFormData }: any) {
   };
 
   const handleFileUpload = async (sIndex: number, lIndex: number, e: any) => {
-    console.log("handleFileUpload", e);
     const file = e.target.files[0];
     if (!file) return;
-
-    console.log("file", file);
 
     // Reset progress
     setUploadProgress((prev) => ({

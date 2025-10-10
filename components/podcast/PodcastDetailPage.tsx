@@ -62,10 +62,6 @@ const PodcastDetailPage = ({ data, token }: any) => {
   const poster: string | undefined = data?.banner?.url || data?.thumbnail || undefined;
   const startAtSeconds: number = Number(data?.lastTimeStamp) || 0;
 
-  useEffect(() => {
-    console.log(data, "ghjkl");
-  }, [data]);
-
   // Helper: compute isComplete window
   const isCompleteWindow = (mediaEl: HTMLMediaElement | null, time: number) => {
     if (!mediaEl) return false;

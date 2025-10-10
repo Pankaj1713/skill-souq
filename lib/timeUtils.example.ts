@@ -21,7 +21,7 @@ export const basicExamples = () => {
   ];
 
   examples.forEach(example => {
-    console.log(`${example.description}: ${formatRelativeTime(example.time)}`);
+    // Example: formatRelativeTime(example.time)
   });
 };
 
@@ -37,7 +37,7 @@ export const contextExamples = () => {
   ];
 
   contexts.forEach(({ context, result }) => {
-    console.log(`${context}: ${formatTimestampForContext(timestamp, context)}`);
+    // Example: formatTimestampForContext(timestamp, context)
   });
 };
 
@@ -53,7 +53,7 @@ export const customPrefixExamples = () => {
   ];
 
   prefixes.forEach(prefix => {
-    console.log(`${prefix}: ${formatRelativeTimeWithPrefix(timestamp, prefix)}`);
+    // Example: formatRelativeTimeWithPrefix(timestamp, prefix)
   });
 };
 
@@ -61,19 +61,19 @@ export const customPrefixExamples = () => {
 export const realWorldExamples = () => {
   // User profile last updated
   const profileUpdated = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000);
-  console.log(`Profile: ${formatTimestampForContext(profileUpdated, "profile")}`);
+  // Example: formatTimestampForContext(profileUpdated, "profile")
   
   // Course last accessed
   const courseAccessed = new Date(Date.now() - 2 * 60 * 60 * 1000);
-  console.log(`Course: ${formatTimestampForContext(courseAccessed, "course")}`);
+  // Example: formatTimestampForContext(courseAccessed, "course")
   
   // Chat message timestamp
   const messageTime = new Date(Date.now() - 30 * 60 * 1000);
-  console.log(`Message: ${formatTimestampForContext(messageTime, "message")}`);
+  // Example: formatTimestampForContext(messageTime, "message")
   
   // Generic update
   const genericUpdate = new Date(Date.now() - 1 * 24 * 60 * 60 * 1000);
-  console.log(`Generic: ${formatTimestampForContext(genericUpdate, "general")}`);
+  // Example: formatTimestampForContext(genericUpdate, "general")
 };
 
 // Example 5: Handling different timestamp formats
@@ -82,9 +82,9 @@ export const timestampFormatExamples = () => {
   const timestamp2 = new Date(); // Date object
   const timestamp3 = Date.now() - 3600000; // Unix timestamp (1 hour ago)
   
-  console.log(`ISO String: ${formatRelativeTime(timestamp1)}`);
-  console.log(`Date Object: ${formatRelativeTime(timestamp2)}`);
-  console.log(`Unix Timestamp: ${formatRelativeTime(timestamp3)}`);
+  // Example: formatRelativeTime(timestamp1)
+  // Example: formatRelativeTime(timestamp2)
+  // Example: formatRelativeTime(timestamp3)
 };
 
 // Run examples (uncomment to test)

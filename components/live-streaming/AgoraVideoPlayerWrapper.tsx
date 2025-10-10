@@ -26,6 +26,7 @@ interface AgoraVideoPlayerWrapperProps {
   role?: UserRole;
   onEndLive?: () => void;
   shouldEndStream?: boolean;
+  count?: number;
 }
 
 const AgoraVideoPlayerWrapper: React.FC<AgoraVideoPlayerWrapperProps> = (props) => {

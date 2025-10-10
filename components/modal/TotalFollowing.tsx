@@ -60,7 +60,6 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
     try {
       setUnfollowingId(followRecord._id);
       const response = await followUser(targetId);
-        console.log("gfhjkghjk");
         const isCurrentlyFollowing = followRecord.isFollowing;
         
         // Toggle the following state

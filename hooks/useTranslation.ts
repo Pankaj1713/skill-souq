@@ -29,10 +29,7 @@ const useTranslation = () => {
     try {
       const data = lang === 'en' ? enTranslations : arTranslations;
       setTranslations(data);
-      console.log(`Loaded translations for ${lang}:`, data);
     } catch (error) {
-      console.error('Error loading translations:', error);
-      // Fallback to empty object if loading fails
       setTranslations({});
     }
   };
@@ -59,8 +56,7 @@ const useTranslation = () => {
       if (value && typeof value === 'object' && k in value) {
         value = value[k];
       } else {
-        console.log(`Translation not found for key: ${key}, current language: ${language}`);
-        return key; // Return key if translation not found
+        return key;
       }
     }
     

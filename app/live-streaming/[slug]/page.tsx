@@ -4,11 +4,11 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 
-import AgoraVideoPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
 import { UserRole } from "@/lib/agoraConfig";
 import { useLocalGetItem } from "@/lib/localStorage";
 import { useAgoraSubscriber } from "@/hooks/useAgoraSubscriber";
 import { useViewerLiveStreamChat } from "@/hooks/useViewerLiveStreamChat";
+import socketServices from "@/lib/services/SocketServices";
 import LiveStreamChatInput from "@/components/live-streaming/LiveStreamChatInput";
 import LiveStreamQuiz from "@/components/live-streaming/LiveStreamQuiz";
 import LiveStreamPoll from "@/components/live-streaming/LiveStreamPoll";
@@ -22,6 +22,7 @@ import HelpFillIcon2 from "../../../public/help-fill-icon-2.svg";
 import StatFillIcon from "../../../public/stat-fill-icon.svg";
 import StatFillIcon2 from "../../../public/stat-fill-icon-2.svg";
 import LiveStreamChatMessagesView from "@/components/live-streaming/LiveStreamChatMessagesView";
+import AgoraVideoPlayerWrapperView from "@/components/live-streaming/AgoraVideoPlayerWrapperView";
 
 // Type definitions for viewer-only functionality
 interface ChatMessage {
@@ -89,6 +90,7 @@ const page = () => {
   // Chat functionality
   const {
     messages,
+    count,
     currentQuiz,
     currentPoll,
     isLoadingMessages,
@@ -133,8 +135,22 @@ const page = () => {
   // Handle end live stream
   const handleEndLive = () => {
     setIsLiveEnded(true);
-    // You can add navigation or other logic here
-    console.log("Live stream ended by instructor");
+  };
+
+  // Handle leave session
+  const handleLeaveSession = () => {
+    if (sessionId) {
+      socketServices.emit("leave_session", { sessionId });
+    }
+    
+    // Leave the chat session
+    leaveSession();
+    
+    // Leave the Agora channel
+    leaveChannel();
+    
+    // Navigate back to home
+    router.push("/");
   };
 
   // Update stream data when subscriber data is available
@@ -165,9 +181,6 @@ const page = () => {
       });
     }
   }, [subscriberData, remoteUsers]);
-
-  console.log(subscriberData, "subscriberData");
-  console.log({ sessionId, userId }, "Session and User IDs");
 
 
   // Show loading state while subscriber data is being loaded
@@ -229,7 +242,13 @@ const page = () => {
           <div className="left-section relative">
             <div className="grid grid-cols-2 gap-4 absolute top-0 right-0 left-0">
               <div className="p-4">
-                <button className="text-[30px] text-white">&times;</button>
+                <button 
+                  onClick={handleLeaveSession}
+                  className="text-[30px] text-white hover:text-gray-300 transition-colors cursor-pointer bg-black bg-opacity-30 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-50"
+                  title="Leave Session"
+                >
+                  &times;
+                </button>
               </div>
               <div className="p-6 flex justify-end">
                 <div className="inline-flex items-center justify-center rounded-[4px] bg-[#FF4242] h-[24px] w-auto p-2">
@@ -238,12 +257,13 @@ const page = () => {
                 </div>
               </div>
             </div>
-            <AgoraVideoPlayerWrapper
+            <AgoraVideoPlayerWrapperView
               channelName={subscriberData?.channelName || channelName}
               token={subscriberData?.token}
               uid={subscriberData?.uidNum}
               role={UserRole.AUDIENCE}
               onEndLive={handleEndLive}
+              count={count}
                 />
           </div>
           <div className="right-section h-screen flex flex-col">

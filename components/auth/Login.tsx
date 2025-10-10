@@ -124,7 +124,6 @@ export default function LoginPage() {
         router.push("/onboarding");
       }
     } catch (error) {
-      console.log("Login failed", error);
       setIsLoading(false);
     }
   };

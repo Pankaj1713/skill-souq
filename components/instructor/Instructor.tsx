@@ -115,7 +115,6 @@ const Instructor = () => {
   const courseDetailHandler = async () => {
     const coureseId: any = localStorage.getItem("course-id");
     const response = await getCoursesDetail(coureseId);
-    console.log(response.data.data.objective1,response.data.data.objective2,response.data.data.requiredSkills);
     const updatedData = {
       stepThree: {
         learningObjective1: response.data.data.objective1,

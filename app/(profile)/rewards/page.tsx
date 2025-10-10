@@ -33,11 +33,9 @@ const overview = () => {
       setLoading(true);
       setRefreshing(true);
       const response = await getRewardsApi({ page: 1, limit: 20 });
-      console.log("Fetched rewards:", response.data);
       setRewards(response.data.data || []);
     } catch (err) {
       setError("Failed to fetch rewards");
-      console.error("Error fetching rewards:", err);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -48,8 +46,6 @@ const overview = () => {
     try {
       setClaimingReward(rewardId);
       const response = await claimRewardApi(rewardId);
-
-      console.log("Claim reward response:", response.data);
 
       // Check for success in different possible response structures
       const isSuccess =
@@ -62,7 +58,6 @@ const overview = () => {
         const updatedRewards = prevRewards.map((reward) =>
           reward._id === rewardId ? { ...reward, claimed: true } : reward
         );
-        console.log("Updated rewards:", updatedRewards);
         return updatedRewards;
       });
 

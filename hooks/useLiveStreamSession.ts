@@ -16,8 +16,6 @@ export const useLiveStreamSession = () => {
   useEffect(() => {
     // Only run on client side
     if (typeof window === 'undefined') return;
-
-    console.log('🔄 Initializing live stream session...');
     setIsRestoring(true);
     
     // First, try to restore existing live stream data from localStorage
@@ -34,7 +32,6 @@ export const useLiveStreamSession = () => {
   // Reset sessionEnded flag when new session data is available
   useEffect(() => {
     if (liveStreamData && sessionEnded) {
-      console.log('🔄 New session created, resetting sessionEnded flag');
       setSessionEnded(false);
     }
   }, [liveStreamData, sessionEnded]);
@@ -45,28 +42,17 @@ export const useLiveStreamSession = () => {
 
     // Create new live stream if no data exists after restoration AND session hasn't been ended
     if (!loading && !liveStreamData && !error && !sessionEnded) {
-      console.log('🆕 No existing session found, creating new live stream...');
       const params = createDefaultLiveStreamParams();
       dispatch(goLiveAsync(params));
-    } else if (liveStreamData) {
-      console.log('✅ Restored existing live stream session:', {
-        channelName: liveStreamData.channelName,
-        isLive: liveStreamData.isLive,
-        expireAt: liveStreamData.expireAt
-      });
-    } else if (sessionEnded) {
-      console.log('🛑 Session was ended, not creating new session');
     }
   }, [dispatch, loading, liveStreamData, error, sessionEnded]);
 
   const endLiveStream = () => {
-    console.log('🛑 Ending live stream session...');
-    setSessionEnded(true); // Mark session as ended
+    setSessionEnded(true);
     dispatch(clearLiveStreamData());
   };
 
   const resetSession = () => {
-    console.log('🔄 Resetting session state...');
     setSessionEnded(false);
     setIsRestoring(false);
   };

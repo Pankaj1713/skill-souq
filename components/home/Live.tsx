@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import socketServices from "@/lib/services/SocketServices";
 import Cookies from "js-cookie";
 import { useLocalSetItem } from "@/lib/localStorage";
+import { getLivesApi } from "@/api/user/ApiService";
 
 interface LiveStreamData {
   _id: string;
@@ -45,27 +46,31 @@ const Live = () => {
       return;
     }
 
-    // Initialize socket connection
-    socketServices.initializeSocket(
-      token,
-      () => {
-        console.log("Socket connected for live streams");
+    // Fetch live streams from API first
+    const fetchLiveStreams = async () => {
+      try {
+        const response = await getLivesApi();
+        const apiData = response.data?.data || [];
+        setLiveStreams(apiData);
+        setError(null);
         setLoading(false);
-      },
-      () => {
-        console.log("Socket disconnected");
-        setError("Connection lost");
+      } catch (err) {
+        console.error("❌ Error fetching live streams:", err);
+        setError("Failed to load live streams");
+        setLoading(false);
       }
-    );
+    };
 
-    // Listen for live stream data
+    // Listen for live stream data from socket
     socketServices.on("live", (data: { data: LiveStreamData[] }) => {
-      console.log("Received live streams:", data);
-      console.log("Number of streams:", data.data?.length || 0);
-      setLiveStreams(data.data || []);
-      setLoading(false);
+      const socketData = data.data || [];
+      setLiveStreams(socketData);
       setError(null);
+      setLoading(false);
     });
+
+    // Initial API call
+    fetchLiveStreams();
 
     // Cleanup on unmount
     return () => {
@@ -93,21 +98,23 @@ const Live = () => {
     return `https://ui-avatars.com/api/?name=${initials}&background=random&color=fff&size=100`;
   };
 
-  if (loading) {
-    return (
-      <div className="bg-backgroundColor mb-12 py-12">
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
-          </h2>
-          <div className="flex items-center justify-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-            <span className="ml-2 text-gray-600">Loading live streams...</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="bg-backgroundColor mb-12 py-12">
+  //       <div className="container mx-auto px-4 md:px-6 xl:px-0">
+  //         <h2 className="text-2xl font-bold text-gray-900 mb-6">
+  //           Live Streaming
+  //         </h2>
+  //         <div className="flex items-center justify-center py-8">
+  //           <div className="text-center">
+  //             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+  //             <p className="text-gray-600">Loading live streams...</p>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   if (error) {
     return (
@@ -128,21 +135,7 @@ const Live = () => {
   }
 
   if (liveStreams.length === 0) {
-    return (
-      <div className="bg-backgroundColor mb-12 py-12">
-        <div className="container mx-auto px-4 md:px-6 xl:px-0 ">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
-          </h2>
-          <div className="flex items-center justify-center py-8">
-            <div className="text-gray-500 text-center">
-              <p className="text-lg font-medium">No live streams available</p>
-              <p className="text-sm mt-1">Check back later for live content</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (
@@ -177,15 +170,6 @@ const Live = () => {
                          }}
                        />
                      </div>
-                     
-                     {/* Viewers Count (if available) */}
-                     {stream.users && stream.users.length > 0 && (
-                       <div className="absolute -top-1 -right-1">
-                         <div className="bg-black bg-opacity-75 text-white px-2 py-1 rounded-full text-xs">
-                           {stream.users.length}
-                         </div>
-                       </div>
-                     )}
                    </div>
 
                    {/* Live Badge */}

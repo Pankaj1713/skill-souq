@@ -83,7 +83,6 @@ export default function SignupPage() {
     try {
       setIsLoading(true);
       const user = await signInWithGoogle();
-      console.log("User Info:", user);
       const payload = {
         email: user.email,
         type: "google",
@@ -115,7 +114,6 @@ export default function SignupPage() {
         setItem("token-form", response.data.data.token);
       }
     } catch (error) {
-      console.log("Login failed", error);
       setIsLoading(false);
     }
   };

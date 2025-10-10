@@ -12,6 +12,7 @@ interface AgoraVideoPlayerProps {
   role?: UserRole;
   onEndLive?: () => void;
   shouldEndStream?: boolean; // New prop to trigger stream end
+  count?: number;
 }
 
 const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
@@ -21,6 +22,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
   role = UserRole.HOST,
   onEndLive,
   shouldEndStream = false,
+  count,
 }) => {
   const localVideoRef = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
@@ -65,20 +67,11 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
         const videoElement = remoteVideoRefs.current.get(videoKey);
 
         if (videoElement) {
-          console.log("🎥 Attempting to play instructor video:", {
-            uid: instructor.uid,
-            hasVideoTrack: !!instructor.videoTrack,
-            hasVideoElement: !!videoElement,
-            alreadyPlayed: videoPlayedRef.current.has(videoKey),
-          });
-
           const playVideo = () => {
             try {
               instructor.videoTrack.play(videoElement);
               videoPlayedRef.current.add(videoKey);
-              console.log("✅ Successfully started instructor video playback");
             } catch (error) {
-              console.error("❌ Failed to play remote video:", error);
               return false;
             }
             return true;
@@ -96,14 +89,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
               }
             }, 1000);
           }
-        } else {
-          console.log(
-            "⚠️ Video element not found for instructor:",
-            instructor.uid
-          );
         }
-      } else {
-        console.log("⚠️ No instructor with video track found");
       }
     }
   }, [remoteUsers, role, isClient]);
@@ -125,9 +111,6 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
               videoElement.querySelector("canvas");
 
             if (!hasVideoContent) {
-              console.log(
-                "🔍 Video health check: No content detected, retrying..."
-              );
               videoPlayedRef.current.delete(videoKey);
               // Force re-render to trigger video playback
               setAudioEnabled((prev) => prev);
@@ -164,8 +147,6 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
   // Auto-join channel when component mounts and client is ready
   useEffect(() => {
     if (isClient && !isJoined && channelName) {
-      console.log('🎯 Auto-joining channel:', { channelName, hasToken: !!token, role });
-      // Add a small delay to ensure client is fully initialized
       const timer = setTimeout(() => {
         joinChannel();
       }, 1500); // Increased delay to ensure proper initialization
@@ -248,7 +229,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
         onEndLive();
       }
     } catch (error) {
-      console.error("❌ AgoraVideoPlayer: Error ending live stream:", error);
+      console.error("Error ending live stream:", error);
     }
   };
 
@@ -266,15 +247,8 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
 
   return (
     <div className="relative w-full h-screen bg-black">
-      {/* Error Display */}
-      {error && (
-        <div className="absolute top-4 left-4 right-4 bg-red-600 text-white p-3 rounded-lg z-10">
-          <p className="text-sm">{error}</p>
-        </div>
-      )}
-
       {/* Connection Status */}
-      <div className="absolute top-4 left-4 bg-black bg-opacity-50 text-white p-3 rounded-lg z-10">
+      <div className="absolute top-4 left-4 bg-black bg-opacity-50 text-white px-3 py-2 rounded-lg z-10">
         <div className="flex items-center space-x-2">
           <div
             className={`w-2 h-2 rounded-full ${
@@ -293,11 +267,28 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
               : "Disconnected"}
           </span>
         </div>
-        {error && (
-          <div className="text-xs mt-2 text-red-300">
-            Error: {error}
-          </div>
-        )}
+      </div>
+
+      <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
+        <button
+          onClick={() => setAudioEnabled(true)}
+          className="bg-[#FF4242] hover:bg-red-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 transition-colors"
+        >
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 19 19"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0.935547 9.5C1.68012 5.44648 5.23151 2.375 9.50032 2.375C13.7691 2.375 17.3205 5.44648 18.065 9.5C17.3205 13.5535 13.7691 16.625 9.50032 16.625C5.23151 16.625 1.68012 13.5535 0.935547 9.5ZM9.50032 13.4583C11.6864 13.4583 13.4587 11.6861 13.4587 9.5C13.4587 7.31388 11.6864 5.54167 9.50032 5.54167C7.31416 5.54167 5.54195 7.31388 5.54195 9.5C5.54195 11.6861 7.31416 13.4583 9.50032 13.4583ZM9.50032 11.875C8.18861 11.875 7.12529 10.8117 7.12529 9.5C7.12529 8.18829 8.18861 7.125 9.50032 7.125C10.812 7.125 11.8753 8.18829 11.8753 9.5C11.8753 10.8117 10.812 11.875 9.50032 11.875Z"
+              fill="white"
+            />
+          </svg>
+
+          <span className="text-sm">{count}</span>
+        </button>
       </div>
 
       {/* Main Video Display */}
@@ -366,10 +357,6 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                         remoteVideoRefs.current.set(
                           `video-${instructorWithVideo.uid}`,
                           el
-                        );
-                        console.log(
-                          "📺 Video element ref set for instructor:",
-                          instructorWithVideo.uid
                         );
                       }
                     }}

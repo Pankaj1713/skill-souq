@@ -129,7 +129,6 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
   };
 
   useEffect(() => {
-    console.log(param,'fghjkghjdfgdsgsdfgsdfg')
     CouponHandler();
   }, []);
 

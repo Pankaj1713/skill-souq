@@ -65,3 +65,5 @@ export const GET_PROFILE = "user/profile";
 export const GET_FAQS = "home/faqs";
 
 export const CHANGE_PASSWORD = "user/changePassword";
+
+export const GET_LIVES = "home/lives";

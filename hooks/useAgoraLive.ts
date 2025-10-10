@@ -87,7 +87,6 @@ export const useAgoraLive = ({
 
     const initClient = async () => {
       try {
-        console.log('🚀 Initializing Agora client...');
         setConnectionState('CONNECTING');
         
         // Dynamic import to avoid SSR issues
@@ -97,36 +96,29 @@ export const useAgoraLive = ({
         const appIdPattern = /^[a-f0-9]{32}$/i;
         if (!appIdPattern.test(AGORA_CONFIG.APP_ID)) {
           const errorMsg = 'Invalid App ID format';
-          console.error('❌', errorMsg);
           setError(errorMsg);
           setConnectionState('DISCONNECTED');
           return;
         }
         
-        console.log('✅ Creating Agora client with config:', CLIENT_CONFIG);
         const client = AgoraRTC.createClient(CLIENT_CONFIG);
         clientRef.current = client;
 
         // Set client role
-        console.log('🔧 Setting client role:', role === UserRole.HOST ? 'host' : 'audience');
         await client.setClientRole(role === UserRole.HOST ? 'host' : 'audience');
 
         // Event listeners
         client.on('connection-state-change', (curState, revState) => {
-          console.log('🔄 Connection state changed:', { from: revState, to: curState });
           setConnectionState(curState);
           
           // Handle specific connection states
           if (curState === 'CONNECTED') {
-            console.log('✅ Successfully connected to Agora');
             setError(null);
           } else if (curState === 'DISCONNECTED') {
-            console.log('❌ Disconnected from Agora');
             if (revState === 'CONNECTING') {
               setError('Failed to connect to Agora. Please check your internet connection and try again.');
             }
           } else if (curState === 'CONNECTING') {
-            console.log('🔄 Connecting to Agora...');
             setError(null);
           }
         });
@@ -140,16 +132,10 @@ export const useAgoraLive = ({
         });
 
         client.on('user-published', async (user, mediaType) => {
-          console.log('📡 User published:', user.uid, mediaType);
           await client.subscribe(user, mediaType);
           
           if (mediaType === 'video') {
             const remoteVideoTrack = user.videoTrack;
-            console.log('🎥 Video track received:', {
-              uid: user.uid,
-              hasVideoTrack: !!remoteVideoTrack,
-              trackType: remoteVideoTrack?.trackMediaType
-            });
             
             if (remoteVideoTrack) {
               // Update remote users state to trigger re-render
@@ -181,7 +167,6 @@ export const useAgoraLive = ({
         });
 
         client.on('user-unpublished', (user, mediaType) => {
-          console.log('User unpublished:', user.uid, mediaType);
           
           if (mediaType === 'video') {
             // Remove video track from remote users
@@ -215,7 +200,6 @@ export const useAgoraLive = ({
         });
 
         client.on('user-left', (user) => {
-          console.log('User left:', user.uid);
           // Remove user from remote users list
           setRemoteUsers(prev => prev.filter(u => u.uid !== user.uid));
         });
@@ -244,14 +228,12 @@ export const useAgoraLive = ({
   const joinChannel = useCallback(async (retryCount = 0) => {
     if (!clientRef.current || !isClient) {
       const errorMsg = 'Agora client not initialized. Please wait for initialization to complete.';
-      console.error('❌', errorMsg);
       setError(errorMsg);
       return;
     }
 
     if (!channelName) {
       const errorMsg = 'Channel name is required to join';
-      console.error('❌', errorMsg);
       setError(errorMsg);
       return;
     }
@@ -259,13 +241,6 @@ export const useAgoraLive = ({
     try {
       setError(null);
       setConnectionState('CONNECTING');
-      console.log(`🚪 Attempting to join channel (attempt ${retryCount + 1}):`, { 
-        channelName, 
-        uid, 
-        hasToken: !!token,
-        appId: AGORA_CONFIG.APP_ID,
-        clientReady: !!clientRef.current
-      });
       
       // Validate App ID format
       const appIdPattern = /^[a-f0-9]{32}$/i;
@@ -281,15 +256,13 @@ export const useAgoraLive = ({
       
       // Join the channel with improved token handling
       if (!token || token.trim() === '' || !isValidToken(token)) {
-        console.log('🔓 Joining without token (no token provided or invalid format)');
         await clientRef.current.join(
           AGORA_CONFIG.APP_ID,
           channelName,
           null,
           uidToUse
         );
-      } else {
-        console.log('🔐 Joining with token');
+      } else {    
         try {
           await clientRef.current.join(
             AGORA_CONFIG.APP_ID,
@@ -309,7 +282,6 @@ export const useAgoraLive = ({
               errorMessage.includes('INVALID_TOKEN') ||
               errorMessage.includes('TOKEN_EXPIRED')) {
             
-            console.log('🔄 Token appears to be invalid/expired, trying without token as fallback...');
             
             // Try without token as fallback
             await clientRef.current.join(
@@ -325,7 +297,6 @@ export const useAgoraLive = ({
         }
       }
 
-      console.log('✅ Successfully joined channel');
       setIsJoined(true);
 
     } catch (err) {
@@ -339,7 +310,6 @@ export const useAgoraLive = ({
           errorMessage.includes('TIMEOUT')) {
         if (retryCount < 3) {
           const delay = Math.pow(2, retryCount) * 1000; // Exponential backoff: 1s, 2s, 4s
-          console.log(`🔄 Network error, retrying in ${delay}ms (attempt ${retryCount + 1}/3)...`);
           setError(`Connection failed, retrying... (${retryCount + 1}/3)`);
           
           setTimeout(() => {
@@ -364,7 +334,6 @@ export const useAgoraLive = ({
         // Handle UID conflict by generating a new UID and retrying
         if (retryCount < 3) {
           const newUID = generateUniqueUID();
-          console.log(`🔄 UID conflict detected, retrying with new UID: ${newUID} (attempt ${retryCount + 1}/3)...`);
           setError(`UID conflict, retrying with new UID... (${retryCount + 1}/3)`);
           
           // Update the current UID
@@ -375,7 +344,6 @@ export const useAgoraLive = ({
             joinChannel(retryCount + 1);
           }, 1000);
         } else {
-          console.error('❌ Max retries reached for UID conflict');
           setError('Unable to join channel due to UID conflicts. Please refresh the page to try again.');
         }
       } else {

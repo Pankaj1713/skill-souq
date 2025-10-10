@@ -19,9 +19,7 @@ axiosInstance.interceptors.request.use(
         config.headers["Timezone"] = timeZone;
         config.headers["deviceType"] = "web";
 
-        if (config.headers["Content-Type"] === "multipart/form-data") {
-          console.log("Processing multipart/form-data");
-        } else if (!config.headers["Content-Type"]) {
+        if (!config.headers["Content-Type"]) {
           config.headers["Content-Type"] = "application/json";
         }
       }

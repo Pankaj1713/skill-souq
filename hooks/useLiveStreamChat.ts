@@ -50,6 +50,7 @@ export const useLiveStreamChat = ({
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [currentQuiz, setCurrentQuiz] = useState<Quiz | null>(null);
   const [currentPoll, setCurrentPoll] = useState<Poll | null>(null);
+  const [count, setCount] = useState<number>(1);
 
   // Send a message
   const sendMessage = useCallback(
@@ -232,28 +233,19 @@ export const useLiveStreamChat = ({
       toast.info("New poll available!");
     };
 
-    // Listen for join session response
-    const handleJoinSessionResponse = (data: any) => {
-      console.log("Received join session response:");
+    const handleGetCount = (data: any) => {
+      setCount(data.count);
     };
-
-    // Listen for leave session response
-      const handleLeaveSessionResponse = (data: any) => {
-        console.log("Received leave session response:");
-      };
-
-      const handleEndSessionResponse = (data: any) => {
-        console.log("Received end session response:");
-      };
 
     // Set up listeners
     socketServices.on("new_message", handleNewMessage);
     socketServices.on("get_messages_response", handleGetMessagesResponse);
     socketServices.on("new_quiz", handleNewQuiz);
     socketServices.on("new_poll", handleNewPoll);
-    socketServices.on("join_session_response", handleJoinSessionResponse);
-    socketServices.on("leave_session_response", handleLeaveSessionResponse);
-    socketServices.on("end_session_response", handleEndSessionResponse);
+    socketServices.on("get_count", handleGetCount);
+    socketServices.on("join_session_response", {});
+    socketServices.on("leave_session_response", {});
+    socketServices.on("end_session_response", {});
 
     // Load initial messages
     getMessages(0, 50);
@@ -267,6 +259,7 @@ export const useLiveStreamChat = ({
       socketServices.removeListener("join_session_response");
       socketServices.removeListener("leave_session_response");
       socketServices.removeListener("end_session_response");
+      socketServices.removeListener("get_count");
     };
   }, [isLive, sessionId, getMessages]);
 
@@ -285,6 +278,7 @@ export const useLiveStreamChat = ({
   return {
     // State
     messages,
+    count,
     quizzes,
     polls,
     currentQuiz,

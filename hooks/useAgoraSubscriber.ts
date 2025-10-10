@@ -81,14 +81,11 @@ export const useAgoraSubscriber = ({
     setError(null);
 
     try {
-      console.log('🔄 Fetching subscriber data for channel:', channelName);
       
       const response = await makeSubscriberRequest({
         channelName,
         expireTime
       });
-
-      console.log('✅ Subscriber data received:', response.data);
       
       const data = response.data.data;
       
@@ -108,11 +105,9 @@ export const useAgoraSubscriber = ({
 
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch subscriber data';
-      console.error('❌ Error fetching subscriber data:', errorMessage);
       
       // Retry up to 3 times for network errors
       if (retryCount < 3 && (errorMessage.includes('network') || errorMessage.includes('timeout'))) {
-        console.log(`🔄 Retrying subscriber data fetch (${retryCount + 1}/3)...`);
         setTimeout(() => {
           fetchSubscriberData(retryCount + 1);
         }, 1000 * (retryCount + 1));
@@ -133,13 +128,11 @@ export const useAgoraSubscriber = ({
 
   // Retry mechanism for connection failures
   const retryConnection = useCallback(() => {
-    console.log('🔄 Retrying connection with fresh token...');
     fetchSubscriberData();
   }, [fetchSubscriberData]);
 
   // Handle token-related errors by refreshing subscriber data
   const handleTokenError = useCallback(() => {
-    console.log('🔄 Token error detected, refreshing subscriber data...');
     setSubscriberData(null); // Clear current data
     fetchSubscriberData(); // Fetch fresh data
   }, [fetchSubscriberData]);
@@ -147,12 +140,6 @@ export const useAgoraSubscriber = ({
   // Auto-join channel when subscriber data is available
   useEffect(() => {
     if (subscriberData && autoJoin && !agoraHook.isJoined) {
-      console.log('🚀 Auto-joining channel with subscriber data:', {
-        channelName: subscriberData.channelName,
-        hasToken: !!subscriberData.token,
-        uid: subscriberData.uidNum
-      });
-      
       // Add a small delay to ensure everything is ready
       const timer = setTimeout(() => {
         agoraHook.joinChannel();

@@ -19,7 +19,6 @@ import HelpFillIcon from "../../../public/help-fill-icon.svg";
 import HelpFillIcon2 from "../../../public/help-fill-icon-2.svg";
 import StatFillIcon from "../../../public/stat-fill-icon.svg";
 import StatFillIcon2 from "../../../public/stat-fill-icon-2.svg";
-import { useAppSelector } from "@/store/store";
 import { useLocalGetItem } from "@/lib/localStorage";
 
 // Type definitions
@@ -72,6 +71,7 @@ const page = () => {
   // Chat functionality
   const {
     messages,
+    count,
     currentQuiz,
     currentPoll,
     isLoadingMessages,
@@ -280,6 +280,7 @@ const page = () => {
                 uid={liveStreamData.uid}
                 onEndLive={handleEndLive}
                 shouldEndStream={shouldEndStream}
+                count={count}
               />
             ) : isRestoring ? (
               <div className="flex items-center justify-center h-full">

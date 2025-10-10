@@ -30,12 +30,8 @@ export const useLiveStreamSocket = ({
     if (!sessionId || hasEndedSession.current) return;
     
     hasEndedSession.current = true;
-
-    console.log("gfghffhfhgfghfghffhjf", sessionId);
     
     try {
-      console.log('🛑 Ending live stream session:', sessionId);
-      
       // Show loading toast
       toast.loading('Ending live stream session...', {
         id: 'end-session',
@@ -64,14 +60,6 @@ export const useLiveStreamSocket = ({
       }, 1000);
       
     } catch (error) {
-      console.error('Failed to end session:', error);
-      
-      // Show error toast
-      toast.error('Failed to end session. Redirecting...', {
-        id: 'end-session',
-      });
-      
-      // Still redirect even if socket fails
       setTimeout(() => {
         router.push('/instructor/dashboard');
       }, 1000);
@@ -83,11 +71,8 @@ export const useLiveStreamSocket = ({
     if (!isLive || !sessionId) return;
 
     const handleEndSessionResponse = (data: any) => {
-      console.log('📨 Received end_session_response:', data);
-      
       // Handle the response if needed
       if (data.sessionId === sessionId) {
-        console.log('✅ Session ended successfully');
         toast.success('Session ended successfully!', {
           id: 'end-session-response',
         });

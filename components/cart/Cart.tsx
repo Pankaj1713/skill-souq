@@ -233,7 +233,6 @@ const ShoppingCart = ({ data }: any) => {
           overrideCoins !== undefined ? overrideCoins : coinsToUse;
         const coinsParam =
           typeof coinsParamRaw === "number" ? coinsParamRaw : 0;
-        console.log("apply discount =>", coinsParam, couponToUse);
         const response = await getCheckoutApi({
           coins: coinsParam,
           couponCode: couponToUse,

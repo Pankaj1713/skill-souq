@@ -8,17 +8,11 @@ import socketServices from './services/SocketServices';
  */
 export const initializeSocketConnection = (token: string, userId: string) => {
   try {
-    console.log('🚀 Manually initializing socket connection for user:', userId);
-    
     socketServices.initializeSocket(token, () => {
-      // Emit online_user event after socket connects
       socketServices.emit("online_user", { userId });
-      console.log("✅ Socket connected and online_user emitted for user:", userId);
     });
-    
     return true;
   } catch (error) {
-    console.error('❌ Error manually initializing socket connection:', error);
     return false;
   }
 };

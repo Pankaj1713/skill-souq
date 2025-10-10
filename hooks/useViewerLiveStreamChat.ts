@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { toast } from "sonner";
+
 import socketServices from "@/lib/services/SocketServices";
 import { useRouter } from "next/navigation";
 
@@ -52,6 +53,7 @@ export const useViewerLiveStreamChat = ({
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [currentQuiz, setCurrentQuiz] = useState<Quiz | null>(null);
   const [currentPoll, setCurrentPoll] = useState<Poll | null>(null);
+  const [count, setCount] = useState<number>(1);
 
   // Send message
   const sendMessage = useCallback(
@@ -162,7 +164,7 @@ export const useViewerLiveStreamChat = ({
 
   // Socket event handlers
   const handleNewMessage = useCallback((data: any) => {
-    setMessages(prev => [...prev, data]);
+    setMessages((prev) => [...prev, data]);
   }, []);
 
   const handleGetMessagesResponse = useCallback((data: any) => {
@@ -180,24 +182,18 @@ export const useViewerLiveStreamChat = ({
     toast.info("New poll available!");
   }, []);
 
-  const handleJoinSessionResponse = useCallback((data: any) => {
-    if (data.success) {
-      toast.success("Joined live session successfully!");
-      // Load initial messages
-      getMessages(0, 50);
-    } else {
-      toast.error(data.message || "Failed to join session");
-    }
-  }, [getMessages]);
-
-  const handleLeaveSessionResponse = useCallback((data: any) => {
-    if (data.success) {
-      toast.success("Left live session");
-      router.push("/");
-    } else {
-      toast.error(data.message || "Failed to leave session");
-    }
-  }, []);
+  const handleJoinSessionResponse = useCallback(
+    (data: any) => {
+      if (data.success) {
+        toast.success("Joined live session successfully!");
+        // Load initial messages
+        getMessages(0, 50);
+      } else {
+        toast.error(data.message || "Failed to join session");
+      }
+    },
+    [getMessages]
+  );
 
   const handleQuizAnswerSubmitted = useCallback((data: any) => {
     if (data.success) {
@@ -215,6 +211,16 @@ export const useViewerLiveStreamChat = ({
     }
   }, []);
 
+  const handleEndSessionResponse = useCallback((data: any) => {
+    toast.success("Live session ended successfully!");
+    router.push("/");
+  }, []);
+
+  const handleGetCount = (data: any) => {
+    console.log("handleGetCount", data);
+    setCount(data.count);
+  };
+
   // Set up socket listeners
   useEffect(() => {
     if (!isLive) return;
@@ -225,9 +231,10 @@ export const useViewerLiveStreamChat = ({
     socketServices.on("new_quiz", handleNewQuiz);
     socketServices.on("new_poll", handleNewPoll);
     socketServices.on("join_session_response", handleJoinSessionResponse);
-    socketServices.on("leave_session_response", handleLeaveSessionResponse);
     socketServices.on("quiz_answer_submitted", handleQuizAnswerSubmitted);
     socketServices.on("poll_updated", handlePollUpdated);
+    socketServices.on("end_session_response", handleEndSessionResponse);
+    socketServices.on("get_count", handleGetCount);
 
     // Load initial messages
     getMessages(0, 50);
@@ -239,9 +246,9 @@ export const useViewerLiveStreamChat = ({
       socketServices.removeListener("new_quiz");
       socketServices.removeListener("new_poll");
       socketServices.removeListener("join_session_response");
-      socketServices.removeListener("leave_session_response");
       socketServices.removeListener("quiz_answer_submitted");
       socketServices.removeListener("poll_updated");
+      socketServices.removeListener("get_count");
     };
   }, [
     isLive,
@@ -250,7 +257,6 @@ export const useViewerLiveStreamChat = ({
     handleNewQuiz,
     handleNewPoll,
     handleJoinSessionResponse,
-    handleLeaveSessionResponse,
     handleQuizAnswerSubmitted,
     handlePollUpdated,
     getMessages,
@@ -259,6 +265,7 @@ export const useViewerLiveStreamChat = ({
   return {
     // State
     messages,
+    count,
     quizzes,
     polls,
     currentQuiz,

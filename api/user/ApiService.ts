@@ -34,6 +34,7 @@ import {
   GET_PROFILE,
   GET_FAQS,
   CHANGE_PASSWORD,
+  GET_LIVES,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -252,4 +253,8 @@ export function changePasswordApi(payload: {
   newPassword: string;
 }) {
   return axiosInstance.put(CHANGE_PASSWORD, payload);
+}
+
+export function getLivesApi() {
+  return axiosInstance.get(GET_LIVES);
 }

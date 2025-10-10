@@ -57,7 +57,6 @@ function ConversationList() {
     socketServices.emit("conversations", payload);
 
     socketServices.on("conversations_response", (msg: any) => {
-      console.log("msg", msg);
       const list = msg?.data || [];
       setData(list);
       setChatList(list);
@@ -90,11 +89,8 @@ function ConversationList() {
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current as any);
-      // listeners are auto-removed in WSService.on via removeListener before re-on
     };
   }, []);
-
-  console.log(chatList,"fdghjkghj")
 
   return (
     <div className="conversationList relative overflow-hidden w-full lg:w-[380px] lg:flex-shrink-0 lg:border-r border-[#E5E5E5] pb-24 sm:pb-[130px] mt-16 border-t border-[#E5E5E5] bg-[#ffffff]">

@@ -11,8 +11,6 @@ export default function SocketProvider({ children }: { children: React.ReactNode
   useEffect(() => {
     const loggedIn = getItem("loggedIn") || false;
     
-    console.log('🔌 SocketProvider: Checking login status:', { loggedIn, isSocketInitialized });
-    
     if (loggedIn && !isSocketInitialized) {
       const token = localStorage.getItem("auth-token");
       const userDetails = (getItem("userDetails") as {
@@ -20,31 +18,25 @@ export default function SocketProvider({ children }: { children: React.ReactNode
       }) || { id: "" };
       
       if (token && userDetails.id) {
-        console.log('🚀 SocketProvider: Initializing socket for user:', userDetails.id);
         
         try {
           const parsedToken = JSON.parse(token);
           socketServices.initializeSocket(parsedToken, () => {
             // Emit online_user event after socket connects
             socketServices.emit("online_user", { userId: userDetails.id });
-            console.log("✅ Socket connected and online_user emitted for user:", userDetails.id);
             setIsSocketInitialized(true);
           });
         } catch (error) {
-          console.error('❌ SocketProvider: Error parsing token:', error);
+          console.error('error');
         }
-      } else {
-        console.log('⚠️ SocketProvider: Missing token or user details');
       }
     } else if (!loggedIn && isSocketInitialized) {
-      console.log('🔌 SocketProvider: User logged out, disconnecting socket');
       socketServices.disconnect();
       setIsSocketInitialized(false);
     }
 
     // Only disconnect on page unload (refresh/close)
     const handleBeforeUnload = () => {
-      console.log('🔌 SocketProvider: Page unloading, disconnecting socket');
       socketServices.disconnect();
     };
 

@@ -902,8 +902,6 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
           isOpen={langMenuOpen}
           onClose={() => setLangMenuOpen(false)}
           onLanguageChange={(language) => {
-            console.log('Language changed to:', language);
-            // Force a re-render of the header
             setLangMenuOpen(false);
           }}
         />
