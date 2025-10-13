@@ -458,7 +458,7 @@ const AgoraVideoPlayerView: React.FC<AgoraVideoPlayerProps> = ({
 
                     {/* Enable Audio Button */}
                     {!audioEnabled && (
-                      <div className="absolute top-4 right-4">
+                      <div className="absolute top-4 right-20">
                         <button
                           onClick={() => setAudioEnabled(true)}
                           className="bg-primary hover:bg-red-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 transition-colors"

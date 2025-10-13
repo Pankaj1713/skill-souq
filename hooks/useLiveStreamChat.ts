@@ -237,13 +237,18 @@ export const useLiveStreamChat = ({
       setCount(data.count);
     };
 
+    const handleJoinSessionResponse = (data: any) => {
+      setCount(data.data.users)
+      getMessages(0, 50);
+    };
+
     // Set up listeners
     socketServices.on("new_message", handleNewMessage);
     socketServices.on("get_messages_response", handleGetMessagesResponse);
     socketServices.on("new_quiz", handleNewQuiz);
     socketServices.on("new_poll", handleNewPoll);
     socketServices.on("get_count", handleGetCount);
-    socketServices.on("join_session_response", {});
+    socketServices.on("join_session_response", handleJoinSessionResponse);
     socketServices.on("leave_session_response", {});
     socketServices.on("end_session_response", {});
 

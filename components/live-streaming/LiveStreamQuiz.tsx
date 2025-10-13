@@ -10,6 +10,10 @@ interface Quiz {
   options: string[];
   duration: number;
   createdAt: string;
+  correctAnswer?: number;
+  userAnswer?: number;
+  isAnswered?: boolean;
+  showResults?: boolean;
 }
 
 interface LiveStreamQuizProps {
@@ -23,9 +27,9 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
   onClose,
   onAnswer,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [selectedOption, setSelectedOption] = useState<number | null>(quiz.userAnswer || null);
   const [timeLeft, setTimeLeft] = useState(quiz.duration);
-  const [hasAnswered, setHasAnswered] = useState(false);
+  const [hasAnswered, setHasAnswered] = useState(quiz.isAnswered || false);
 
   // Countdown timer
   useEffect(() => {
@@ -42,11 +46,32 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
   }, [timeLeft, onClose]);
 
   const handleAnswer = (optionIndex: number) => {
-    if (hasAnswered) return;
+    if (hasAnswered || quiz.showResults) return;
     
     setSelectedOption(optionIndex);
     setHasAnswered(true);
     onAnswer?.(optionIndex);
+  };
+
+  // Get option styling based on results
+  const getOptionStyle = (optionIndex: number) => {
+    const showResults = quiz.showResults || hasAnswered;
+    const isSelected = selectedOption === optionIndex;
+    const isCorrect = quiz.correctAnswer === optionIndex;
+    
+    if (!showResults) {
+      return 'bg-white text-[#111111] border-gray-300 hover:border-[#0F431F] hover:bg-gray-50';
+    }
+    
+    if (isCorrect) {
+      return 'bg-green-500 text-white border-green-500';
+    }
+    
+    if (isSelected && !isCorrect) {
+      return 'bg-red-500 text-white border-red-500';
+    }
+    
+    return 'bg-gray-100 text-gray-500 border-gray-200';
   };
 
   const formatTime = (seconds: number) => {
@@ -78,23 +103,63 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
 
         {/* Options */}
         <div className="space-y-3 mb-6">
-          {quiz.options.map((option, index) => (
-            <button
-              key={index}
-              onClick={() => handleAnswer(index)}
-              disabled={hasAnswered}
-              className={`w-full p-3 text-left rounded-lg border transition-colors ${
-                hasAnswered
-                  ? selectedOption === index
-                    ? 'bg-[#0F431F] text-white border-[#0F431F]'
-                    : 'bg-gray-100 text-gray-500 border-gray-200'
-                  : 'bg-white text-[#111111] border-gray-300 hover:border-[#0F431F] hover:bg-gray-50'
-              }`}
-            >
-              <span className="font-medium">{String.fromCharCode(65 + index)}.</span> {option}
-            </button>
-          ))}
+          {quiz.options.map((option, index) => {
+            const showResults = quiz.showResults || hasAnswered;
+            const isCorrect = quiz.correctAnswer === index;
+            const isSelected = selectedOption === index;
+            
+            return (
+              <div key={index} className="relative">
+                <button
+                  onClick={() => handleAnswer(index)}
+                  disabled={hasAnswered || quiz.showResults}
+                  className={`w-full p-3 text-left rounded-lg border transition-colors relative ${
+                    getOptionStyle(index)
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <span className="font-medium">{String.fromCharCode(65 + index)}.</span> {option}
+                    </div>
+                    {showResults && (
+                      <div className="ml-2">
+                        {isCorrect && (
+                          <span className="text-green-200 text-lg">✓</span>
+                        )}
+                        {isSelected && !isCorrect && (
+                          <span className="text-red-200 text-lg">✗</span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </div>
+            );
+          })}
         </div>
+
+        {/* Result Summary */}
+        {hasAnswered && quiz.correctAnswer !== undefined && (
+          <div className="mb-6 p-4 rounded-lg border">
+            <div className="flex items-center justify-center">
+              {selectedOption === quiz.correctAnswer ? (
+                <div className="text-center">
+                  <div className="text-green-500 text-2xl mb-2">🎉</div>
+                  <p className="text-green-600 font-semibold">Correct Answer!</p>
+                  <p className="text-sm text-gray-600">Well done!</p>
+                </div>
+              ) : (
+                <div className="text-center">
+                  <div className="text-red-500 text-2xl mb-2">😔</div>
+                  <p className="text-red-600 font-semibold">Incorrect Answer</p>
+                  <p className="text-sm text-gray-600">
+                    The correct answer was: <span className="font-medium">{String.fromCharCode(65 + quiz.correctAnswer)}</span>
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Actions */}
         <div className="flex justify-end space-x-3">

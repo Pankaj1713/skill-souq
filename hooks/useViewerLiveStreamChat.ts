@@ -14,21 +14,38 @@ interface Message {
 }
 
 interface Quiz {
-  id: string;
+  _id: string;
   sessionId: string;
   instructorId: string;
   question: string;
   options: string[];
   duration: number;
   createdAt: string;
+  correctOption: number;
+  responses: any[];
+  startedAt: string;
+  updatedAt: string;
+  live: boolean;
+  __v: number;
+  userAnswer?: number;
+  isAnswered?: boolean;
+  showResults?: boolean;
 }
 
 interface Poll {
-  id: string;
+  _id: string;
   sessionId: string;
   question: string;
   options: string[];
   createdAt: string;
+  startedAt: string;
+  updatedAt: string;
+  votes: any[];
+  __v: number;
+  results: string[]; // Array of percentage strings like ["0.00", "100.00"]
+  userVote?: number;
+  hasVoted?: boolean;
+  showResults?: boolean;
 }
 
 interface UseViewerLiveStreamChatProps {
@@ -93,37 +110,79 @@ export const useViewerLiveStreamChat = ({
   // Submit quiz answer
   const submitQuizAnswer = useCallback(
     (quizId: string, optionIndex: number) => {
-      if (!sessionId || !userId) return;
+      if (!userId) return;
 
       const payload = {
-        sessionId,
-        userId,
         quizId,
-        selectedOption: optionIndex,
-        timestamp: new Date().toISOString(),
+        userId,
+        answer: optionIndex,
       };
 
       socketServices.emit("submit_quiz_answer", payload);
-      toast.success("Quiz answer submitted!");
+      
+      // Update the current quiz with user's answer
+      setCurrentQuiz(prev => prev ? {
+        ...prev,
+        userAnswer: optionIndex,
+        isAnswered: true
+      } : null);
     },
-    [sessionId, userId]
+    [userId]
   );
 
   // Vote on poll
   const votePoll = useCallback(
     (pollId: string, optionIndex: number) => {
+      if (!userId) return;
+
+      const payload = {
+        pollId,
+        userId,
+        selectedOption: optionIndex,
+      };
+
+      socketServices.emit("vote_poll", payload);
+      
+      // Update the current poll with user's vote
+      setCurrentPoll(prev => {
+        return prev ? {
+          ...prev,
+          userVote: optionIndex,
+          hasVoted: true
+        } : null;
+      });
+    },
+    [userId]
+  );
+
+  // Get poll data
+  const getPoll = useCallback(
+    (pollId: string) => {
       if (!sessionId || !userId) return;
 
       const payload = {
         sessionId,
         userId,
         pollId,
-        selectedOption: optionIndex,
-        timestamp: new Date().toISOString(),
       };
 
-      socketServices.emit("vote_poll", payload);
-      toast.success("Vote submitted!");
+      socketServices.emit("get_poll", payload);
+    },
+    [sessionId, userId]
+  );
+
+  // Get quiz data
+  const getQuiz = useCallback(
+    (quizId: string) => {
+      if (!sessionId || !userId) return;
+
+      const payload = {
+        sessionId,
+        userId,
+        quizId,
+      };
+
+      socketServices.emit("get_quiz", payload);
     },
     [sessionId, userId]
   );
@@ -185,29 +244,29 @@ export const useViewerLiveStreamChat = ({
   const handleJoinSessionResponse = useCallback(
     (data: any) => {
       if (data.success) {
-        toast.success("Joined live session successfully!");
-        // Load initial messages
+        setCount(data.data.users)
         getMessages(0, 50);
-      } else {
-        toast.error(data.message || "Failed to join session");
       }
     },
     [getMessages]
   );
 
   const handleQuizAnswerSubmitted = useCallback((data: any) => {
-    if (data.success) {
-      toast.success("Quiz answer submitted successfully!");
-    } else {
-      toast.error(data.message || "Failed to submit quiz answer");
-    }
+    // do nothing
   }, []);
 
   const handlePollUpdated = useCallback((data: any) => {
-    if (data.success) {
-      toast.success("Vote recorded successfully!");
-    } else {
-      toast.error(data.message || "Failed to record vote");
+    if (data.results) {
+      // Update only the results field
+      setCurrentPoll(prev => prev ? {
+        ...prev,
+        results: data.results
+      } : null);
+    } else if (data.poll) {
+      setCurrentPoll(data.poll);
+    } else if (data) {
+      // If the data itself is the poll object
+      setCurrentPoll(data);
     }
   }, []);
 
@@ -217,9 +276,17 @@ export const useViewerLiveStreamChat = ({
   }, []);
 
   const handleGetCount = (data: any) => {
-    console.log("handleGetCount", data);
     setCount(data.count);
   };
+
+  const handleGetPollResponse = useCallback((data: any) => {
+      setCurrentPoll(data.poll);
+  }, []);
+
+  const handleGetQuizResponse = useCallback((data: any) => {
+      console.log("handleGetQuizResponse", data);
+      setCurrentQuiz(data.quiz);
+  }, []);
 
   // Set up socket listeners
   useEffect(() => {
@@ -235,6 +302,8 @@ export const useViewerLiveStreamChat = ({
     socketServices.on("poll_updated", handlePollUpdated);
     socketServices.on("end_session_response", handleEndSessionResponse);
     socketServices.on("get_count", handleGetCount);
+    socketServices.on("get_poll_response", handleGetPollResponse);
+    socketServices.on("get_quiz_response", handleGetQuizResponse);
 
     // Load initial messages
     getMessages(0, 50);
@@ -249,6 +318,8 @@ export const useViewerLiveStreamChat = ({
       socketServices.removeListener("quiz_answer_submitted");
       socketServices.removeListener("poll_updated");
       socketServices.removeListener("get_count");
+      socketServices.removeListener("get_poll_response");
+      socketServices.removeListener("get_quiz_response");
     };
   }, [
     isLive,
@@ -259,6 +330,8 @@ export const useViewerLiveStreamChat = ({
     handleJoinSessionResponse,
     handleQuizAnswerSubmitted,
     handlePollUpdated,
+    handleGetPollResponse,
+    handleGetQuizResponse,
     getMessages,
   ]);
 
@@ -277,6 +350,8 @@ export const useViewerLiveStreamChat = ({
     getMessages,
     submitQuizAnswer,
     votePoll,
+    getPoll,
+    getQuiz,
     joinSession,
     leaveSession,
     clearCurrentQuiz,
