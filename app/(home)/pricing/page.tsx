@@ -8,12 +8,16 @@ import checkIcon from "../../../public/check-icon.svg"
 import checkIcon2 from "../../../public/check-icon-2.svg"
 import crossIcon from "../../../public/cross-icon.svg"
 import CreditAddons from '@/components/modal/CreditAddones';
+import useTranslation from "@/hooks/useTranslation";
+
 
 const chooseplan = () => {
+    const { t } = useTranslation();
+
   const [AddonsCredit, setAddonsCredit] = useState(false);
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20 mt-[130px]">
-      <h2 className="capitalize text-[#1E242C] text-[40px] text-center font-medium mb-4 font-pepi">Choose your plan</h2>
+      <h2 className="capitalize text-[#1E242C] text-[40px] text-center font-medium mb-4 font-pepi">{t('UPDATE.PRICING_PAGE.CHOOSE_YOUR_PLAN')}</h2>
 
       {/* tabs start */}
       <div className="pt-4">
@@ -24,13 +28,13 @@ const chooseplan = () => {
                 value="Monthly"
                 className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
               >
-                Monthly
+                {t('UPDATE.PRICING_PAGE.MONTHLY')}
               </TabsTrigger>
               <TabsTrigger
                 value="Annual"
                 className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
               >
-                Annual
+                {t('UPDATE.PRICING_PAGE.ANNUAL')}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -42,14 +46,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">FREE TIER</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Free</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.FREE_TIER')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.FREE')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
@@ -57,7 +61,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
@@ -66,7 +70,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button onClick={() => setAddonsCredit(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Get Started
+                        {t('UPDATE.PRICING_PAGE.GET_STARTED')}
                       </button>
                     </div>
                   </div>
@@ -74,14 +78,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">ESSENTIAL</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Rs 10/month</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.ESSENTIAL')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_10_MONTH')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
@@ -89,7 +93,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
@@ -98,7 +102,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Proceed to Payment
+                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
                       </button>
                     </div>
                   </div>
@@ -106,14 +110,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">Credit Add-ons</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Rs 15/month</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.CREDIT_ADD_ONS')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_15_MONTH')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon2} alt="Check Icon" />
                             </span>
@@ -121,7 +125,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={checkIcon2} alt="Cross Icon" />
                             </span>
@@ -130,7 +134,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Proceed to Payment
+                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
                       </button>
                     </div>
                   </div>
@@ -142,14 +146,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">FREE TIER</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Free</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.FREE_TIER')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.FREE')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
@@ -157,7 +161,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
@@ -166,7 +170,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button onClick={() => setAddonsCredit(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Get Started
+                        {t('UPDATE.PRICING_PAGE.GET_STARTED')}
                       </button>
                     </div>
                   </div>
@@ -174,14 +178,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">ESSENTIAL</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Rs 100/annual</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.ESSENTIAL')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_100_ANNUAL')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
@@ -189,7 +193,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
@@ -198,7 +202,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Proceed to Payment
+                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
                       </button>
                     </div>
                   </div>
@@ -206,14 +210,14 @@ const chooseplan = () => {
                   <div className="flex-1">
                     <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
                       <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">Credit Add-ons</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">Rs 155/annual</p>
+                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.CREDIT_ADD_ONS')}</h2>
+                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_155_ANNUAL')}</p>
                       </div>
 
                       <ul className="w-full space-y-4">
                         {[...Array(4)].map((_, i) => (
                           <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon2} alt="Check Icon" />
                             </span>
@@ -221,7 +225,7 @@ const chooseplan = () => {
                         ))}
                         {[...Array(5)].map((_, i) => (
                           <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>Quisque Posuere</span>
+                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-red-600 text-xl">
                               <Image src={checkIcon2} alt="Cross Icon" />
                             </span>
@@ -230,7 +234,7 @@ const chooseplan = () => {
                       </ul>
 
                       <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        Proceed to Payment
+                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
                       </button>
                     </div>
                   </div>

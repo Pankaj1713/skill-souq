@@ -5,6 +5,8 @@ import Image from 'next/image';
 import backArrow from "../../../public/back-arrow-dark-icon.svg";
 import ovHero from "../../../public/ov-hero-img.png";
 import BackButtton from '@/components/auth/BackButtton';
+import useTranslation from "@/hooks/useTranslation";
+
 function MyComponent() {
   <> 
     <Image src={backArrow} alt="Back Arrow" />
@@ -13,9 +15,11 @@ function MyComponent() {
 
 
 const page = () => {
+  const { t } = useTranslation();
+
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Downloaded Courses</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">{t('UPDATE.PROFILE_DOWNLOADED_COURSES_PAGE.DOWNLOADED_COURSES')}</h2>
       <BackButtton title="Downloaded Courses"/>
 
       <div className="space-y-2">
@@ -39,8 +43,8 @@ const page = () => {
                 <p className="text-sm text-[#696E6A] mt-1">Video (7 minutes)</p>
               </div>
               <div className="flex gap-4 md:gap-2 flex-col md:flex-row w-full md:w-auto">
-              <button className="primary-button w-full md:w-auto">Continue Video</button>
-              <button className="secondary-button w-full md:w-auto">Remove</button>
+              <button className="primary-button w-full md:w-auto">{t('UPDATE.PROFILE_DOWNLOADED_COURSES_PAGE.CONTINUE_VIDEO')}</button>
+              <button className="secondary-button w-full md:w-auto">{t('UPDATE.PROFILE_DOWNLOADED_COURSES_PAGE.REMOVE')}</button>
               </div>
             </div>
           </div>

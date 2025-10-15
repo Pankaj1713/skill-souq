@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import useTranslation from "@/hooks/useTranslation";
 
 import closeEye from "@/app/assets/images/closeEye.svg";
 import openEye from "@/app/assets/images/openEye.svg";
@@ -18,6 +19,8 @@ type FormData = {
 };
 
 const page = () => {
+  const { t } = useTranslation();
+
   const router = useRouter();
   const [showOldPassword, setShowOldPassword] = useState(true);
   const [showNewPassword, setShowNewPassword] = useState(true);
@@ -40,10 +43,10 @@ const page = () => {
         oldPassword: data.oldPassword,
         newPassword: data.newPassword,
       });
-      toast.success("Password updated successfully!");
+      toast.success(t("UPDATE.UPDATE_PASSWORD_PAGE.PASSWORD_UPDATED_SUCCESSFULLY"));
       router.push("/edit-profile");
     } catch (error: any) {
-      const message = error?.response?.data?.message || "Failed to update password";
+      const message = error?.response?.data?.message || t("UPDATE.UPDATE_PASSWORD_PAGE.FAILED_TO_UPDATE");
       toast.error(message);
       setIsLoading(false);
     }
@@ -51,24 +54,24 @@ const page = () => {
 
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Update Password</h2>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">{t('UPDATE.UPDATE_PASSWORD_PAGE.UPDATE_PASSWORD')}</h2>
       <BackButtton title="Update Password" />
       <form className="space-y-4 lg:max-w-[660px]" onSubmit={handleSubmit(onSubmit)}>
 
         {/* Old Password */}
         <div>
           <label className="block text-sm text-[#111111] mb-1">
-            Old Password
+            {t('UPDATE.UPDATE_PASSWORD_PAGE.OLD_PASSWORD')}
           </label>
           <div className="relative">
             <input
               type={showOldPassword ? "password" : "text"}
-              placeholder="Old Password"
+              placeholder={t('UPDATE.UPDATE_PASSWORD_PAGE.OLD_PASSWORD')}
               className={`w-full h-[50px] px-5 py-2 pr-16 text-sm border ${
                 errors.oldPassword ? "border-red-500" : "border-[#D6DCD8]"
               } rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]`}
               {...register("oldPassword", {
-                required: "Old password is required",
+                required: t('UPDATE.UPDATE_PASSWORD_PAGE.OLD_PASSWORD_VALIDATION'),
               })}
             />
             <button
@@ -101,14 +104,14 @@ const page = () => {
                 errors.newPassword ? "border-red-500" : "border-[#D6DCD8]"
               } rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]`}
               {...register("newPassword", {
-                required: "New password is required",
+                required: t('UPDATE.UPDATE_PASSWORD_PAGE.NEW_PASSWORD_VALIDATION'),
                 minLength: {
                   value: 8,
-                  message: "Password must be at least 8 characters",
+                  message: t('UPDATE.UPDATE_PASSWORD_PAGE.NEW_PASSWORD_CHARACTER_VALIDATION'),
                 },
                 pattern: {
                   value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
-                  message: "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                  message: t('UPDATE.UPDATE_PASSWORD_PAGE.NEW_PASSWORD_UNIQUE_VALIDATION'),
                 },
               })}
             />
@@ -132,7 +135,7 @@ const page = () => {
         {/* Confirm Password */}
         <div className="relative">
           <label className="block text-sm text-[#111111] mb-1">
-            Confirm Password
+            {t('UPDATE.UPDATE_PASSWORD_PAGE.CONFIRM_PASSWORD')}
           </label>
           <div className="relative">
             <input
@@ -142,9 +145,9 @@ const page = () => {
                 errors.confirmPassword ? "border-red-500" : "border-[#D6DCD8]"
               } rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]`}
               {...register("confirmPassword", {
-                required: "Please confirm your password",
+                required: t('UPDATE.UPDATE_PASSWORD_PAGE.PLEASE_CONFIRM_PASSWORD'),
                 validate: (value) =>
-                  value === newPassword || "Passwords do not match",
+                  value === newPassword || t('UPDATE.UPDATE_PASSWORD_PAGE.PASSWORD_DO_NOT_MATCH'),
               })}
             />
             <button
@@ -170,7 +173,7 @@ const page = () => {
             disabled={isLoading}
             className="primary-button w-full disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? "Updating..." : "Update Password"}
+            {isLoading ? t('UPDATE.UPDATE_PASSWORD_PAGE.UPDATING') : t('UPDATE.UPDATE_PASSWORD_PAGE.UPDATE_PASSWORD')}
           </button>
         </div>
       </form>

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { DirectionProvider } from "@radix-ui/react-direction";
+import useTranslation from "@/hooks/useTranslation";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,6 +13,8 @@ import { getCourses } from "@/api/instructor/ApiService";
 import { Button } from "@/components/ui/button";
 
 const Page = () => {
+    const { t } = useTranslation();
+  
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState([]);
@@ -86,7 +89,7 @@ const Page = () => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0 pt-12 pb-12">
         <div className="mt-12 mb-4">
           <h4 className="text-[24px] font-medium font-pepi text-[#111111]">
-            My Courses
+            {t('UPDATE.COURSES_PAGE.MY_COURSES')}
           </h4>
         </div>
 
@@ -104,7 +107,7 @@ const Page = () => {
                       md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F]
                       transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                   >
-                    Active
+                    {t('UPDATE.COURSES_PAGE.ACTIVE')}
                   </TabsTrigger>
 
                   <TabsTrigger
@@ -115,7 +118,7 @@ const Page = () => {
                       md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F]
                       transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                   >
-                    Inactive
+                    {t('UPDATE.COURSES_PAGE.INACTIVE')}
                   </TabsTrigger>
 
                   <TabsTrigger
@@ -126,7 +129,7 @@ const Page = () => {
                       md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F]
                       transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                   >
-                    In Review
+                    {t('UPDATE.COURSES_PAGE.IN_REVIEW')}
                   </TabsTrigger>
 
                   <TabsTrigger
@@ -137,7 +140,7 @@ const Page = () => {
                       md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F]
                       transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                   >
-                    Draft
+                    {t('UPDATE.COURSES_PAGE.DRAFT')}
                   </TabsTrigger>
                 </div>
               </TabsList>
@@ -149,7 +152,7 @@ const Page = () => {
                 className="w-full px-12 py-6"
                 onClick={createHandler}
               >
-                Add New Course
+                {t('UPDATE.COURSES_PAGE.ADD_NEW_COURSE')}
               </Button>
             </div>
           </div>
@@ -159,7 +162,7 @@ const Page = () => {
             <div className="flex-1">
               <input
                 type="text"
-                placeholder="Search a course by name..."
+                placeholder={t('UPDATE.COURSES_PAGE.SEARCH_A_COURSE_BY_NAME')}
                 className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px]
                   transition-colors duration-300 focus:outline-none focus:border focus:border-primary
                   text-[#111111] bg-[#F7F6F4]"
@@ -175,7 +178,7 @@ const Page = () => {
                 <i>
                   <Image src={filterIcon} alt="Filter Icon" />
                 </i>
-                <span className="hidden sm:block">Filter</span>
+                <span className="hidden sm:block">{t('UPDATE.COURSES_PAGE.FILTER')}</span>
               </a>
             </div>
           </div>

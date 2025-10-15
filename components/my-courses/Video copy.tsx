@@ -3,6 +3,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import Hls from "hls.js";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
+
 import Plyr from "plyr";
 import "plyr/dist/plyr.css";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -14,6 +16,8 @@ import likeIcon from "../../public/like-icon.svg";
 import downloadIcon from "../../public/download-icon.svg";
 
 const Video = ({ data }: any) => {
+  const { t } = useTranslation();
+
   const [videoData, setVideoData] = useState(data);
 
   useEffect(() => {
@@ -163,7 +167,7 @@ const Video = ({ data }: any) => {
             </div>{" "}
             &gt;{" "}
             <div className="text-[#0F431F] underline">
-              Module {videoData?.module}
+              {t('UPDATE.MY_COURSES_VEDIO_COPY.MODULE')} {videoData?.module}
             </div>{" "}
             &gt;
             {videoData.title}
@@ -217,13 +221,13 @@ const Video = ({ data }: any) => {
           <a className="flex gap-2 items-center" href="javascript://">
             <Image src={likeIcon} alt="Like Icon" />
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
-              Like
+              {t('UPDATE.MY_COURSES_VEDIO_COPY.LIKE')}
             </span>
           </a>
           <a className="flex gap-2 items-center" href="javascript://">
             <Image src={shareIcon} alt="Share Icon" />
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
-              Share
+              {t('UPDATE.MY_COURSES_VEDIO_COPY.SHARE')}
             </span>
           </a>
         </div>
@@ -232,7 +236,7 @@ const Video = ({ data }: any) => {
           <a href="javascript://" className="flex items-center gap-2">
             <Image src={downloadIcon} alt="download Icon" />
             <span className="text-sm hidden sm:block text-[#111111] underline hover:text-[#0F431F] transition-colors">
-              Download
+              {t('UPDATE.MY_COURSES_VEDIO_COPY.DOWNLOAD')}
             </span>
           </a>
         </div>
@@ -246,7 +250,7 @@ const Video = ({ data }: any) => {
             dangerouslySetInnerHTML={{ __html: videoData.description }}
           />
         ) : (
-          <p className="text-[#696E6A] italic">No section description.</p>
+          <p className="text-[#696E6A] italic">{t('UPDATE.MY_COURSES_VEDIO_COPY_2.NO_SECTION_DESCRIPTION')}</p>
         )}
       </div>
     </div>

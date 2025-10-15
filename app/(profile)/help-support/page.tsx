@@ -3,8 +3,12 @@
 import React, { useState } from "react";
 import BackButtton from "@/components/auth/BackButtton";
 import DynamicFAQ from "@/components/faq/DynamicFAQ";
+import useTranslation from "@/hooks/useTranslation";
+
 
 export default function HelpSupport() {
+  const { t } = useTranslation();
+
 // ✅ Renamed from 'page' to 'AccordionItem'
 // const AccordionItem = ({ title, content, isOpen, onToggle }: any) => {
 //   return (
@@ -54,14 +58,14 @@ export default function HelpSupport() {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111] font-medium font-pep mb-6 mt-4">
-        Help & Support
+        {t('UPDATE.HELP_SUPPORT_PAGE.HELP_AND_SUPPORT')}
       </h2>
       <BackButtton title="Help & Support" />
       
       <div className="mb-10">
         <div className="mb-3">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi flex items-center">
-            How may we help you?
+            {t('UPDATE.HELP_SUPPORT_PAGE.HOW_MAY_WE_HELP_YOU')}
           </h2>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-
+import useTranslation from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import {
   addToCart,
@@ -15,6 +15,7 @@ import { WishlistWithBg } from "@/app/assets/svg";
 import { useLocalGetItem, useLocalSetItem } from "@/lib/localStorage";
 
 const HeroSection = ({ data, token }: any) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const [buyLoading, setBuyLoading] = useState(false);
   const [addCartLoading, setAddCartLoading] = useState(false);
@@ -135,8 +136,8 @@ const HeroSection = ({ data, token }: any) => {
                     onClick={() => buyHandler()}
                   >
                     {buyLoading
-                      ? "Buying..."
-                      : `Buy at ${data?.currency} ${data?.price}`}
+                      ? t('UPDATE.HERO_SECTION.BUYING')
+                      : `${t('UPDATE.HERO_SECTION.BUY_AT')} ${data?.currency} ${data?.price}`}
                   </Button>
                 )}
                 {!data?.isTaken && data?.price > 0 && (
@@ -146,7 +147,7 @@ const HeroSection = ({ data, token }: any) => {
                     size="lg"
                     onClick={() => cartHandler()}
                   >
-                    {addCartLoading ? "Adding to Cart..." : "Add to Cart"}
+                    {addCartLoading ? t('UPDATE.HERO_SECTION.ADDING') : t('UPDATE.HERO_SECTION.ADD_TO_CART')}
                   </Button>
                 )}
                 {!data?.isTaken && data?.price == 0 && (
@@ -157,8 +158,8 @@ const HeroSection = ({ data, token }: any) => {
                     onClick={() => cartHandler()}
                   >
                     {addCartLoading
-                      ? "Adding to my course..."
-                      : "Add to my course"}
+                      ? t('UPDATE.HERO_SECTION.ADDING_COURSE')
+                      : t('UPDATE.HERO_SECTION.ADD_TO_COURSE')}
                   </Button>
                 )}
                 {data?.isTaken && (
@@ -168,7 +169,7 @@ const HeroSection = ({ data, token }: any) => {
                     size="lg"
                     onClick={() => router.push(`/my-course/${data?._id}`)}
                   >
-                    View Course
+                    {t('UPDATE.HERO_SECTION.VIEW_COURSE')}
                   </Button>
                 )}
                 <span onClick={wishlistHandler} className="cursor-pointer hidden md:block">
@@ -178,7 +179,7 @@ const HeroSection = ({ data, token }: any) => {
 
               <div className="grid grid-cols-2 gap-8 mt-20">
                 <div className="flex flex-col items-start">
-                  <span className="text-[#696E6A]">Course Price</span>
+                  <span className="text-[#696E6A]">{t('UPDATE.HERO_SECTION.COURSE_PRICE')}</span>
                   <span>
                     {data?.price > 0
                       ? data?.currency + " " + data?.price
@@ -186,16 +187,16 @@ const HeroSection = ({ data, token }: any) => {
                   </span>
                 </div>
                 <div className="flex flex-col items-start">
-                  <span className="text-[#696E6A]">Weekly Study</span>
-                  <span>{data?.weeklyStudy} Hours</span>
+                  <span className="text-[#696E6A]">{t('UPDATE.HERO_SECTION.WEEKLY_STUDY')}</span>
+                  <span>{data?.weeklyStudy} {t('UPDATE.HERO_SECTION.HOURS')}</span>
                 </div>
                 <div className="flex flex-col items-start">
-                  <span className="text-[#696E6A]">Students Enrolled</span>
+                  <span className="text-[#696E6A]">{t('UPDATE.HERO_SECTION.STUDENTS_ENROLLED')}</span>
                   <span>{data?.enrolledStudent}</span>
                 </div>
                 <div className="flex flex-col items-start">
-                  <span className="text-[#696E6A]">Duration</span>
-                  <span>{data?.courseDuration} Weeks</span>
+                  <span className="text-[#696E6A]">{t('UPDATE.HERO_SECTION.DURATION')}</span>
+                  <span>{data?.courseDuration} {t('UPDATE.HERO_SECTION.WEEKS')}</span>
                 </div>
               </div>
             </div>

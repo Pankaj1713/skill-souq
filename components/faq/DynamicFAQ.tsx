@@ -3,12 +3,16 @@
 import { useState, useEffect, useCallback } from "react";
 import { getFaqsApi } from "@/api/user/ApiService";
 import { FAQ, FAQsResponse } from "@/types/common.types";
+import useTranslation from "@/hooks/useTranslation";
+
 
 interface DynamicFAQProps {
   className?: string;
 }
 
 const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
+    const { t } = useTranslation();
+
   const [faqs, setFaqs] = useState<FAQ[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -119,7 +123,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
           disabled={currentPage === 1}
           className="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-primary hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          Previous
+          {t('UPDATE.DYNAMIC_FAQ.PREVIOUS')}
         </button>
         {pages}
         <button
@@ -127,7 +131,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
           disabled={currentPage === totalPages}
           className="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-primary hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          Next
+          {t('UPDATE.DYNAMIC_FAQ.NEXT')}
         </button>
       </div>
     );
@@ -149,7 +153,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
           onClick={() => fetchFAQs(currentPage, searchTerm, selectedType)}
           className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
         >
-          Try Again
+          {t('UPDATE.DYNAMIC_FAQ.TRY_AGAIN')}
         </button>
       </div>
     );
@@ -163,7 +167,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
         <div className="relative">
           <input
             type="text"
-            placeholder="Search for solution..."
+            placeholder={t('UPDATE.DYNAMIC_FAQ.SEARCH_FOR_SOLUTION')}
             onChange={handleSearchChange}
             className="w-full h-[50px] px-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border-primary text-[#111111]"
           />
@@ -195,7 +199,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
                   : "bg-gray-100 text-gray-700 hover:bg-primary hover:text-white"
               }`}
             >
-              All Types
+              {t('UPDATE.DYNAMIC_FAQ.ALL_TYPES')}
             </button>
             {/* {availableTypes.map((type) => (
               <button
@@ -218,9 +222,9 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
       <div className="space-y-3">
         {faqs.length === 0 ? (
           <div className="text-center py-12">
-            <div className="text-gray-500 text-lg">No FAQs found</div>
+            <div className="text-gray-500 text-lg">{t('UPDATE.DYNAMIC_FAQ.NO_FAQS')}</div>
             <div className="text-gray-400 text-sm mt-2">
-              Try adjusting your search or filter criteria
+              {t('UPDATE.DYNAMIC_FAQ.TRY_ADJUSTING')}
             </div>
           </div>
         ) : (

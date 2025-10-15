@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 import ReviewImage from "../../app/assets/images/login-image.svg";
 import { getInstructorReviews } from "@/api/user/ApiService";
 
 const Review = ({ data, totalsReviews }: any) => {
+    const { t } = useTranslation();
+
   const [instuctorReviewData, setInstuctorReviewData] = useState<any>({});
 
   const instructorHandler = async () => {
@@ -26,12 +29,12 @@ const Review = ({ data, totalsReviews }: any) => {
     <section>
       <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">Review</h2>
       <p className="text-sm text-paragraph mb-6">
-        {totalsReviews} Ratings in Total
+        {totalsReviews} {t('UPDATE.COURSE_DETAILS_REVIEW.RATINGS_IN_TOTAL')}
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {instuctorReviewData.length === 0 ? (
-          <div>No reviews found</div>
+          <div>{t('UPDATE.COURSE_DETAILS_REVIEW.NO_REVIEWS_FOUND')}</div>
         ) : (
           [1, 2, 3, 4].map((item) => (
             <div
@@ -71,7 +74,7 @@ const Review = ({ data, totalsReviews }: any) => {
                   className="w-12 h-12 object-cover rounded-full"
                 />
                 <p className="font-semibold text-[#1D1E1C]">
-                  Sara Graptek, Dubai
+                  {t('UPDATE.COURSE_DETAILS_REVIEW.SARA_GRAPTEK')}
                 </p>
               </div>
             </div>

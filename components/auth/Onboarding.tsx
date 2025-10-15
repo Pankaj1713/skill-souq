@@ -9,6 +9,7 @@ import "react-phone-input-2/lib/style.css";
 import axios from "axios";
 import { toast } from "sonner";
 import Cookies from "js-cookie";
+import useTranslation from "@/hooks/useTranslation";
 
 import SmileEmoji from "../../app/assets/images/smile-emoji.svg";
 import Helix from "../../app/assets/images/helix.svg";
@@ -27,6 +28,8 @@ import {
 import { Button } from "../ui/button";
 
 export default function OnboardingStep1() {
+    const { t } = useTranslation();
+
   const [step, setStep] = useState(1);
   const router = useRouter();
   const setItem = useLocalSetItem();
@@ -145,10 +148,10 @@ export default function OnboardingStep1() {
       userData.name = data.fullName;
       userData.profileComplete = true;
       setItem("userDetails", userData);
-      toast.success("Onboarding completed successfully");
+      toast.success(t('UPDATE.ON_BOARDING_STEP_ONE.TOAST_SUCCESS'));
       router.push("/");
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Something went wrong");
+      toast.error(err?.response?.data?.message || t('UPDATE.ON_BOARDING_STEP_ONE.TOAST_ERROR'));
     } finally {
       setLoading(false);
     }
@@ -169,7 +172,7 @@ export default function OnboardingStep1() {
               <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
             </div>
             <div className="text-sm text-gray-500 flex items-center gap-2">
-              Step {step} of 2
+              {t('UPDATE.ON_BOARDING_STEP_ONE.STEP')} {step} {t('UPDATE.ON_BOARDING_STEP_ONE.OF')} 2
             </div>
           </div>
 
@@ -197,22 +200,21 @@ export default function OnboardingStep1() {
             {step === 1 && (
               <>
                 <h2 className="capitalize text-3xl mb-2 mt-2 lg:mt-8 font-medium text-secondary text-center">
-                  Hey, Like To Know Little Bit About You
+                  {t('UPDATE.ON_BOARDING_STEP_ONE.HEADING')}
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">
-                  Giving these information would help us provide a more
-                  customised experience for you.
+                  {t('UPDATE.ON_BOARDING_STEP_ONE.SUB_HEADING')}
                 </p>
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Full Name
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.FULL_NAME')}
                   </label>
                   <input
                     {...register("fullName", {
-                      required: "Full name is required",
+                      required: t('UPDATE.ON_BOARDING_STEP_ONE.FULL_NAME_VALIDATION'),
                     })}
-                    placeholder="Full Name"
+                    placeholder={t('UPDATE.ON_BOARDING_STEP_ONE.FULL_NAME_PLACEHOLDER')}
                     className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {errors.fullName && (
@@ -224,15 +226,15 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Email Address
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.EMAIL')}
                   </label>
                   <input
                     {...register("email", {
-                      required: "Email is required",
+                      required: t('UPDATE.ON_BOARDING_STEP_ONE.EMAIL_VALIDATION'),
                       pattern: {
                         value:
                           /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                        message: "Email is invalid",
+                        message: t('UPDATE.ON_BOARDING_STEP_ONE.EMAIL_INVALID_VAIDATION'),
                       },
                     })}
                     placeholder="Email Address"
@@ -248,12 +250,12 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Phone Number
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.PHONE_NUMBER')}
                   </label>
                   <Controller
                     name="number"
                     control={control}
-                    rules={{ required: "Phone number is required" }}
+                    rules={{ required: t('UPDATE.ON_BOARDING_STEP_ONE.PHONE_NUMBER_VALIDATION') }}
                     render={({ field }) => (
                       <PhoneInput
                         country={getValues("countryCode") || "us"}
@@ -283,10 +285,10 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Gender
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.GENDER')}
                   </label>
                   <div className="flex gap-4">
-                    {[{ value: "male", label: "Male" }, { value: "female", label: "Female" }].map((g) => (
+                    {[{ value: "male", label: t('UPDATE.ON_BOARDING_STEP_ONE.MALE') }, { value: "female", label: t('UPDATE.ON_BOARDING_STEP_ONE.FEMALE') }].map((g) => (
                       <button
                         key={g.value}
                         type="button"
@@ -308,15 +310,15 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Preferred Language
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.PREFERRED_LANGUAGE')}
                   </label>
                   <div className="relative">
                     <select
                       {...register("language")}
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option>English</option>
-                      <option>Arabic</option>
+                      <option>{t('UPDATE.ON_BOARDING_STEP_ONE.ENGLISH')}</option>
+                      <option>{t('UPDATE.ON_BOARDING_STEP_ONE.ARABIC')}</option>
                     </select>
                     <ChevronDown
                       className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -330,7 +332,7 @@ export default function OnboardingStep1() {
                     type="submit"
                     className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                   >
-                    Next
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.NEXT')}
                   </button>
                 </div>
               </>
@@ -340,22 +342,21 @@ export default function OnboardingStep1() {
             {step === 2 && (
               <>
                 <h2 className="capitalize text-3xl mb-2 mt-8 font-medium text-secondary text-center">
-                  Thanks, Now We Need To Know Your Profession
+                  {t('UPDATE.ON_BOARDING_STEP_ONE.THANKS')}
                 </h2>
                 <p className="text-blacks text-md max-w-xl text-center mx-auto mb-10">
-                  Giving these information would help us provide a more
-                  customised experience for you.
+                  {t('UPDATE.ON_BOARDING_STEP_ONE.GIVING')}
                 </p>
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Current Job Title / Role
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.CURRENT_JOB_TITLE')}
                   </label>
                   <input
                     {...register("jobTitle", {
-                      required: "Job title is required",
+                      required: t('UPDATE.ON_BOARDING_STEP_ONE.JOB_TITLE_VALIDATION'),
                     })}
-                    placeholder="Current Job Title / Role"
+                    placeholder={t('UPDATE.ON_BOARDING_STEP_ONE.JOB_TITLE_PLACEHOLDER')}
                     className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {errors.jobTitle && (
@@ -367,16 +368,16 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Industry / Sector
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.INDUSTRY')}
                   </label>
                   <div className="relative">
                     <select
                       {...register("industry", {
-                        required: "Industry is required",
+                        required: t('UPDATE.ON_BOARDING_STEP_ONE.INDUSTRY_VALIDATION'),
                       })}
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option value="">Select Industry</option>
+                      <option value="">{t('UPDATE.ON_BOARDING_STEP_ONE.SELECT_INDUSTRY')}</option>
                       {INDUSTRY_OPTIONS.map((option: any) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
@@ -397,16 +398,16 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Years Of Work Experience
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.YEAR_OF_WORK_EXPERIENCE')}
                   </label>
                   <div className="relative">
                     <select
                       {...register("experience", {
-                        required: "Experience is required",
+                        required: t('UPDATE.ON_BOARDING_STEP_ONE.EXPERIENCE_VALIDATION'),
                       })}
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option value="">Select Experience</option>
+                      <option value="">{t('UPDATE.ON_BOARDING_STEP_ONE.SELECT_EXPERIENCE')}</option>
                       {WORK_EXPERIENCE_OPTIONS.map((option: any) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
@@ -427,7 +428,7 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Skills Area You Want To Improve
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.SKILLS_AREA_YOU_WANT_TO_IMPROVE')}
                   </label>
                   <div className="relative">
                     <select
@@ -440,7 +441,7 @@ export default function OnboardingStep1() {
                       }}
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] mb-1 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option value="">Select Skills</option>
+                      <option value="">{t('UPDATE.ON_BOARDING_STEP_ONE.SELECT_SKILLS')}</option>
                       {SKILLS_IMPROVEMENT_OPTIONS.map((option: any) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
@@ -458,7 +459,7 @@ export default function OnboardingStep1() {
                     type="hidden"
                     {...register("skills", {
                       validate: (value) =>
-                        value.length > 0 || "Please select at least one skill",
+                        value.length > 0 || t('UPDATE.ON_BOARDING_STEP_ONE.REGISTER_VALIDATION'),
                     })}
                   />
 
@@ -495,7 +496,7 @@ export default function OnboardingStep1() {
 
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Professional Goal In The Next 6 Months
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.PROFESSEIONAL_GOALS')}
                   </label>
                   <div className="relative">
                     <select
@@ -527,14 +528,14 @@ export default function OnboardingStep1() {
                     className="px-8 py-3 border-[1px] border-primary rounded text-primary bg-white font-bold hover:bg-primary hover:text-white w-full md:w-auto"
                     onClick={() => setStep(1)}
                   >
-                    Back
+                    {t('UPDATE.ON_BOARDING_STEP_ONE.BACK')}
                   </Button>
                   <Button
                     type="submit"
                     className="px-8 py-3 bg-primary text-white rounded font-bold w-full md:w-auto"
                     disabled={loading}
                   >
-                    {loading ? "Submitting..." : "Finish"}
+                    {loading ? t('UPDATE.ON_BOARDING_STEP_ONE.SYBMITTING') : t('UPDATE.ON_BOARDING_STEP_ONE.FINISH')}
                   </Button>
                 </div>
               </>

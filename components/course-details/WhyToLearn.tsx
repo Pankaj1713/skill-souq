@@ -1,11 +1,15 @@
 import Image from "next/image";
 import React from "react";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const WhyToLearn = () => {
+    const { t } = useTranslation();
+
   return (
     <div>
       <h3 className="font-pepi text-2xl font-medium mb-5 text-center md:text-start">
-      Why To Learn Via Skillsouq
+        {t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.WHY_TO_LEARN_VIA_SKILLSOUQ')}
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="text-center md:text-start">
@@ -18,10 +22,9 @@ const WhyToLearn = () => {
               className="p-4 bg-[#F7F6F4] rounded-full"
             />
           </div>
-          <h4 className="font-semibold text-lg mb-2">Learn What Matters</h4>
+          <h4 className="font-semibold text-lg mb-2">{t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.LEARN_WHAT_MATTERS')}</h4>
           <p className="text-sm text-gray-600">
-            We cut the fluff. Our courses focus on real-world skills you can
-            actually use—no filler, just value.
+            {t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.WE_CUT_FLUFF')}
           </p>
         </div>
 
@@ -36,11 +39,10 @@ const WhyToLearn = () => {
             />
           </div>
           <h4 className="font-semibold text-lg mb-2">
-            Flexible and Self-Paced
+            {t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.FLEXIBLE_AND_SELF_PACED')}
           </h4>
           <p className="text-sm text-gray-600">
-            Learn anytime, anywhere, on your own terms. Whether it’s midnight or
-            your lunch break, we fit your schedule.
+            {t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.LEARN_ANYTIME_ANYWHERE')}
           </p>
         </div>
 
@@ -54,10 +56,9 @@ const WhyToLearn = () => {
               className="p-4 bg-[#F7F6F4] rounded-full"
             />
           </div>
-          <h4 className="font-semibold text-lg mb-2">Taught by Real Experts</h4>
+          <h4 className="font-semibold text-lg mb-2">{t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.TAUGHT_BY_REAL_EXPERTS')}</h4>
           <p className="text-sm text-gray-600">
-            Our instructors are pros in their fields—think less theory, more
-            action. You'll learn from people who do, not just teach.
+            {t('UPDATE.COURSE_DETAILS_WHY_TO_LEARN.OUR_INSTRUCTORS')}
           </p>
         </div>
       </div>

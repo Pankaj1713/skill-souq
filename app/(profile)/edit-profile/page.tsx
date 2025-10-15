@@ -7,6 +7,7 @@ import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { ChevronDown, X } from "lucide-react";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
 
 import { useLocalGetItem, useLocalSetItem } from "@/lib/localStorage";
 import { getProfile, updateProfile } from "@/api/auth/ApiService";
@@ -23,6 +24,8 @@ const VALID_FILE_TYPES = ["image/png", "image/jpeg", "image/jpg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 const page = () => {
+  const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
@@ -148,11 +151,11 @@ const page = () => {
       });
       dispatch(setProfileUpdate(true));
       dispatch(setEditProfileUpdate(true));
-      toast.success("Profile updated successfully!");
+      toast.success(t("UPDATE.EDIT_PROFILE_PAGE.PROFILE_UPDATED_SUCCESSFULLY"));
       setLoading(false);
     } catch (error) {
       console.log(error);
-      toast.error("Failed to update profile. Please try again.");
+      toast.error(t("UPDATE.EDIT_PROFILE_PAGE.FAILED_TO_UPDATE"));
       setLoading(false);
     }
   };
@@ -163,8 +166,8 @@ const page = () => {
 
     // ✅ validate type
     if (!VALID_FILE_TYPES.includes(file.type)) {
-      toast.error("Invalid file type", {
-        description: "Only PNG, JPG, and JPEG are allowed.",
+      toast.error(t("UPDATE.EDIT_PROFILE_PAGE.INVALID_FILE_TYPE"), {
+        description: t("UPDATE.EDIT_PROFILE_PAGE.ONLY_PNG_JPG_JPEG_ALLOWED"),
       });
       e.target.value = ""; // reset input
       return;
@@ -172,8 +175,8 @@ const page = () => {
 
     // ✅ validate size
     if (file.size > MAX_FILE_SIZE) {
-      toast.error("File too large", {
-        description: "File size must not exceed 10MB.",
+      toast.error(t("UPDATE.EDIT_PROFILE_PAGE.FILE_TOO_LARGE"), {
+        description: t("UPDATE.EDIT_PROFILE_PAGE.FILE_MUST_NOT"),
       });
       e.target.value = ""; // reset input
       return;
@@ -184,7 +187,7 @@ const page = () => {
       const response: any = await addFileToS3Bucket(file, "skillsouq");
       setImage(response.imageUrl);
     } catch (err) {
-      toast.error("Upload failed", { description: "Could not upload file." });
+      toast.error(t("UPDATE.EDIT_PROFILE_PAGE.UPLOAD_FAILED"), { description: t("UPDATE.EDIT_PROFILE_PAGE.COULD_NOT_UPLOAD_FILE") });
       console.error(err);
     } finally {
       setImageLoading(false);
@@ -196,7 +199,7 @@ const page = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-        Edit Profile
+        {t("UPDATE.EDIT_PROFILE_PAGE.EDIT_PROFILE")}
       </h2>
       <BackButtton title="Edit Profile" />
 
@@ -218,7 +221,7 @@ const page = () => {
             </div>
             <label className="mt-6 cursor-pointer">
               <div className="w-full sm:w-48 border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block hover:border-black hover:text-black transition-colors duration-300">
-                {imageLoading ? "Uploading..." : "Update Profile Picture"}
+                {imageLoading ? t("UPDATE.EDIT_PROFILE_PAGE.ULOADING") : t("UPDATE.EDIT_PROFILE_PAGE.UPDATE_PROFILE_PICTURE")}
               </div>
               <input
                 type="file"
@@ -238,11 +241,11 @@ const page = () => {
             >
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  Full Name
+                  {t("UPDATE.EDIT_PROFILE_PAGE.FULL_NAME")}
                 </label>
                 <input
                   {...register("fullName", {
-                    required: "Full name is required",
+                    required: t("UPDATE.EDIT_PROFILE_PAGE.FULL_NAME_REQUIRED"),
                   })}
                   placeholder="Full Name"
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
@@ -255,17 +258,17 @@ const page = () => {
               </div>
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  Email Address
+                  {t("UPDATE.EDIT_PROFILE_PAGE.EMAIL")}
                 </label>
                 <input
                   {...register("email", {
-                    required: "Email is required",
+                    required: t("UPDATE.EDIT_PROFILE_PAGE.EMAIL_VALIDATION"),
                     pattern: {
                       value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                      message: "Email is invalid",
+                      message: t("UPDATE.EDIT_PROFILE_PAGE.EMAIL_INVALID_VAIDATION"),
                     },
                   })}
-                  placeholder="Email Address"
+                  placeholder={t("UPDATE.EDIT_PROFILE_PAGE.EMAIL_PLACEHOLDER")}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   readOnly
                 />
@@ -275,7 +278,7 @@ const page = () => {
               </div>
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  Phone Number
+                  {t("UPDATE.EDIT_PROFILE_PAGE.PHONE_NUMBER")}
                 </label>
                 
                 <Controller 
@@ -309,7 +312,7 @@ const page = () => {
               </div>
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  Gender
+                  {t("UPDATE.EDIT_PROFILE_PAGE.GENDER")}
                 </label>
                 <div className="flex gap-4">
                   {[
@@ -336,7 +339,7 @@ const page = () => {
               </div>
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  Preferred Language
+                  {t("UPDATE.EDIT_PROFILE_PAGE.PREFERRED_LANGUAGE")}
                 </label>
 
                 <div className="relative">
@@ -344,8 +347,8 @@ const page = () => {
                     {...register("language")}
                     className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                   >
-                    <option>English</option>
-                    <option>Arabic</option>
+                    <option>{t("UPDATE.EDIT_PROFILE_PAGE.ENGLISH")}</option>
+                    <option>{t("UPDATE.EDIT_PROFILE_PAGE.ARABIC")}</option>
                   </select>
                   <ChevronDown
                     className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"
@@ -355,12 +358,12 @@ const page = () => {
               </div>
               <div>
                 <label className="block text-sm text-[#111111] mb-1">
-                  About
+                  {t("UPDATE.EDIT_PROFILE_PAGE.ABOUT")}
                   <textarea
                     {...register("bio", {
-                      required: "About is required",
+                      required: t("UPDATE.EDIT_PROFILE_PAGE.ABOUT_IS_REQUIRED"),
                     })}
-                    placeholder="Write a brief description about yourself here"
+                    placeholder={t("UPDATE.EDIT_PROFILE_PAGE.ABOUT_PLACEHOLDER")}
                     className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111]"
                   ></textarea>
                   {errors.bio && (
@@ -373,7 +376,7 @@ const page = () => {
 
               <div className="pt-6">
                 <button type="submit" className="primary-button w-full">
-                  {loading ? "Submitting..." : "Save Changes"}
+                  {loading ? t("UPDATE.EDIT_PROFILE_PAGE.SUBMITTING") : t("UPDATE.EDIT_PROFILE_PAGE.SAVE_CHANGES")}
                 </button>
               </div>
             </form>
@@ -384,7 +387,7 @@ const page = () => {
           >
             <div className="flex justify-between items-center mb-1 cursor-pointer">
               <h5 className="text-[18px] text-[#111111] font-medium">
-                Update Password
+                {t("UPDATE.EDIT_PROFILE_PAGE.UPDATE_PASSWORD")}
               </h5>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -409,7 +412,7 @@ const page = () => {
                 updateInterval={60000} // Update every minute
               />
             ) : (
-              <p className="text-sm text-[#696E6A]">Learn updated recently</p>
+              <p className="text-sm text-[#696E6A]">{t("UPDATE.EDIT_PROFILE_PAGE.LEARN_UPDATED_RECENTLY")}</p>
             )}
           </Link>
         </div>

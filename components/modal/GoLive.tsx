@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/store";
 import { goLiveAsync } from "@/store/slice/liveStreamSlice";
 import { createDefaultLiveStreamParams } from "@/lib/liveStreamUtils";
+import useTranslation from "@/hooks/useTranslation";
 
 import { modalVariants } from "@/lib/utils";
 
@@ -18,6 +19,8 @@ interface IProps {
 }
 
 const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: IProps) => {
+    const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -31,11 +34,11 @@ const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: I
       const params = createDefaultLiveStreamParams(customChannelName);
       
       await dispatch(goLiveAsync(params)).unwrap();
-      toast.success("Live stream started successfully!");
+      toast.success(t('UPDATE.GO_LIVE.LIVE_STREAM_STARTED_SUCCESSFULLY'));
       router.push("/instructor/live-streaming");
     } catch (error: any) {
       console.error("Failed to start live stream:", error);
-      toast.error(error || "Failed to start live stream");
+      toast.error(error || t('UPDATE.GO_LIVE.FAILED_TO_START_LIVE_STREAM'));
       setIsLoading(false);
     }
   };
@@ -56,10 +59,10 @@ const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: I
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
-              Go Live
+              {t('UPDATE.GO_LIVE.GO_LIVE')}
             </h2>
             <p className="text-base font-medium text-[#696E6A] text-center">
-              Add credit add-on plan in just <strong>$2</strong> and get <strong>20 credits / month</strong>
+              {t('UPDATE.GO_LIVE.ADD_CREDIT_ADD_ONS_PLAN_IN')} <strong>$2</strong> {t('UPDATE.GO_LIVE.AND_GET')} <strong>20 {t('UPDATE.GO_LIVE.CREDITS_MONTH')}</strong>
             </p>
 
             <div className="space-y-2">
@@ -68,10 +71,10 @@ const CreditAddons = ({ isOpen, onClose, customChannelName, setAddonsCredit }: I
                 onClick={goLiveHandler}
                 disabled={isLoading}
               >
-                {isLoading ? "Starting..." : "Start Now"}
+                {isLoading ? t('UPDATE.GO_LIVE.STARTING') : t('UPDATE.GO_LIVE.START_NOW')}
               </button>
               <button className="w-full border border-[#0F431F]  hover:border-black hover:text-black transition-colors duration-300 text-sm  text-[#0F431F] font-bold p-[11px] rounded" onClick={() => {setAddonsCredit(true);onClose()}}>
-                Schedule for Later
+                {t('UPDATE.GO_LIVE.SCHEDULE_FOR_LATER')}
               </button>
             </div>
           </motion.div>

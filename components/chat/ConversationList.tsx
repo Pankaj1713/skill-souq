@@ -1,11 +1,17 @@
+"use client";
+
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { debounce } from "lodash";
 import ConversationCard from "./ConversationCard";
 import socketServices from "@/lib/services/SocketServices";
 import { useLocalGetItem } from "@/lib/localStorage";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
+import useTranslation from "@/hooks/useTranslation";
+
 
 function ConversationList() {
+  const { t } = useTranslation();
+
   const scrollContainerRef = useRef<any>();
 
   const bottomRef = useRef<any>(null);
@@ -122,7 +128,7 @@ function ConversationList() {
                 id="default-search"
                 value={searchText}
                 className="block w-full p-3 ps-10 text-sm text-[#5E5E5E] border-0 rounded-lg focus:outline-0 placeholder:text-[#5E5E5E]"
-                placeholder="Search here..."
+                placeholder={t('UPDATE.CHAT_CONVERSATION_LIST.SEARCH_PLACEHOLDER')}
                 onChange={(e) => setSearchText(e.target.value)}
               ></input>
             </div>
@@ -140,7 +146,7 @@ function ConversationList() {
 
         {(!chatList || chatList.length == 0) && !isLoading && (
           <h5 className="text-center text-primary font-semibold text-[20px]">
-            No chats found
+            {t('UPDATE.CHAT_CONVERSATION_LIST.NO_CHATS_FOUND')}
           </h5>
         )}
 

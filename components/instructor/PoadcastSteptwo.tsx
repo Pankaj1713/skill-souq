@@ -9,6 +9,8 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import Hls from "hls.js";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
@@ -20,24 +22,28 @@ import {
   uploadWithProgress,
 } from "@/api/instructor/ApiService";
 
-const STORAGE_KEY = "podcast-step-two";
+
+
+const PoadcastSteptwo = ({ setStep }: any) => {
+    const { t } = useTranslation();
+    const STORAGE_KEY = "podcast-step-two";
 
 const stripHtmlToText = (html: string) =>
   html.replace(/<(.|\n)*?>/g, "").trim();
 
 const schema = yup.object({
-  title: yup.string().trim().required("Title is required"),
+  title: yup.string().trim().required(t('PODCAST_STEP_TWO.TITLE_IS_REQUIRED')),
   description: yup
     .string()
     .transform((value) => stripHtmlToText(value || ""))
-    .test("not-empty", "Description is required", (value) => {
+    .test(t('PODCAST_STEP_TWO.NON_EMPTY'), t('PODCAST_STEP_TWO.DESCRIPTION_IS_REQUIRED'), (value) => {
       return typeof value === "string" && value.trim().length > 0;
     }),
   thumbnail: yup.string().optional(),
   videoId: yup.string().optional(),
   file: yup
     .object({
-      url: yup.string().trim().required("Please upload audio/video"),
+      url: yup.string().trim().required(t('PODCAST_STEP_TWO.PLEASE_UPLOAD_AUDIO_VIDEO')),
       type: yup.string().oneOf(["video", "audio"]).required(),
     })
     .required(),
@@ -45,7 +51,6 @@ const schema = yup.object({
 
 type PodcastFormValues = yup.InferType<typeof schema>;
 
-const PoadcastSteptwo = ({ setStep }: any) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formReady, setFormReady] = useState(false);
@@ -129,7 +134,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       router.push("/instructor/podcasts");
     } catch (error: any) {
       console.log(error);
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('PODCAST_STEP_TWO.SOMETHING_WENT_WRONG'));
       setLoading(false);
     }
   });
@@ -183,7 +188,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       setValue("videoId", videoId, { shouldDirty: true });
       setValue("thumbnail", readyThumbnail, { shouldDirty: true });
 
-      toast.success("File uploaded successfully!");
+      toast.success(t('PODCAST_STEP_TWO.FILE_UPLPOADED_SUCCESSFULLY'));
       // Attempt autoplay for audio immediately after successful upload
       if (!file.type.startsWith("video/") && audioRef.current) {
         // Give the audio element a moment to receive the new src
@@ -193,7 +198,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
       }
     } catch (error) {
       console.error("Upload failed:", error);
-      toast.error("Upload failed. Please try again.");
+      toast.error(t('PODCAST_STEP_TWO.UPLOAD_FAILED'));
     } finally {
       e.target.value = "";
       setUploading(false);
@@ -260,7 +265,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
         <div>
           <div className="hidden md:block">
             <h4 className="text-sm text-[#696E6A] font-semibold">
-              Publish Podcast
+              {t('PODCAST_STEP_TWO.PUBLISH_PODCAST')}
             </h4>
             <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
@@ -271,7 +276,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 }`}
                 onClick={() => scrollToSection("podcast-title")}
               >
-                Podcast Title
+                {t('PODCAST_STEP_TWO.PODCAST_TITLE')}
               </button>
               <button
                 className={`text-sm block text-start ${
@@ -281,7 +286,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 }`}
                 onClick={() => scrollToSection("podcast-description")}
               >
-                Podcast Description
+                {t('PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
               </button>
               <button
                 className={`text-sm block text-start ${
@@ -291,7 +296,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
                 }`}
                 onClick={() => scrollToSection("upload-audio-video")}
               >
-                Upload Audio/Video
+                {t('PODCAST_STEP_TWO.UPLOAD_AUDIO')}
               </button>
             </div>
           </div>
@@ -302,7 +307,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
           <section id="podcast-header">
             <div className="mb-6">
               <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                Add New Podcast
+                {t('PODCAST_STEP_TWO.ADD_NEW_PODCAST')}
               </h3>
             </div>
           </section>
@@ -310,11 +315,11 @@ const PoadcastSteptwo = ({ setStep }: any) => {
           <section id="podcast-title">
             <div>
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                Podcast Title
+                {t('PODCAST_STEP_TWO.PODCAST_TITLE')}
               </label>
               <input
                 type="text"
-                placeholder="Enter title here"
+                placeholder={t('PODCAST_STEP_TWO.ENTER_TITLE_HERE')}
                 className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 {...register("title")}
               />
@@ -329,7 +334,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
           <section id="podcast-description">
             <div className="mt-5">
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                Podcast Description
+                {t('PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
               </label>
               {formReady && (
                 <ReactQuill
@@ -355,7 +360,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
           <section id="upload-audio-video">
             <div className="mt-5">
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                Podcast Audio/Video
+                {t('PODCAST_STEP_TWO.PODCAST_AUDIO_VIDEO')}
               </label>
               <div
                 className="bg-[#F7F6F4] rounded-[10px] p-4 min-h-[200px] flex flex-col items-center justify-center mt-1"
@@ -369,7 +374,7 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               >
                 <Image src={videoBtn2} alt="Upload Btn" />
                 <label className="outline-secondary-button bg-white cursor-pointer px-4 py-2 rounded-md mt-3">
-                  {uploading ? "Uploading..." : "Upload Video/Audio"}
+                  {uploading ? t('PODCAST_STEP_TWO.UPLOADING') : t('PODCAST_STEP_TWO.UPLOAD_AUDIO')}
                   <input
                     type="file"
                     accept="video/*,audio/*"
@@ -408,14 +413,14 @@ const PoadcastSteptwo = ({ setStep }: any) => {
               className="outline-secondary-button"
               onClick={handleBack}
             >
-              Back
+              {t('PODCAST_STEP_TWO.BACK')}
             </button>
             <button
               type="button"
               className="primary-button"
               onClick={handleSaveAndGo}
             >
-              {loading ? "Loading..." : "Done"}
+              {loading ? t('PODCAST_STEP_TWO.LOADING') : t('PODCAST_STEP_TWO.DONE')}
             </button>
           </div>
         </div>

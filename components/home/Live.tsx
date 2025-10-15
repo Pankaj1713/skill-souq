@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import socketServices from "@/lib/services/SocketServices";
 import Cookies from "js-cookie";
 import { useLocalSetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 interface LiveStreamData {
   _id: string;
@@ -31,6 +33,8 @@ interface LiveStreamData {
 }
 
 const Live = () => {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const setLocalItem = useLocalSetItem();
   const [liveStreams, setLiveStreams] = useState<LiveStreamData[]>([]);
@@ -98,11 +102,11 @@ const Live = () => {
       <div className="bg-backgroundColor mb-12 py-12">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
+            {t('UPDATE.LIVE.TITLE')}
           </h2>
           <div className="flex items-center justify-center py-8">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-            <span className="ml-2 text-gray-600">Loading live streams...</span>
+            <span className="ml-2 text-gray-600">{t('UPDATE.LIVE.LOADING')}</span>
           </div>
         </div>
       </div>
@@ -114,11 +118,11 @@ const Live = () => {
       <div className="bg-backgroundColor mb-12 py-12">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
+            {t('UPDATE.LIVE.TITLE')}
           </h2>
           <div className="flex items-center justify-center py-8">
             <div className="text-red-600 text-center">
-              <p className="text-lg font-medium">Error loading live streams</p>
+              <p className="text-lg font-medium">{t('UPDATE.LIVE.ERROR')}</p>
               <p className="text-sm text-gray-500 mt-1">{error}</p>
             </div>
           </div>
@@ -132,12 +136,12 @@ const Live = () => {
       <div className="bg-backgroundColor mb-12 py-12">
         <div className="container mx-auto px-4 md:px-6 xl:px-0 ">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
+            {t('UPDATE.LIVE.TITLE')}
           </h2>
           <div className="flex items-center justify-center py-8">
             <div className="text-gray-500 text-center">
-              <p className="text-lg font-medium">No live streams available</p>
-              <p className="text-sm mt-1">Check back later for live content</p>
+              <p className="text-lg font-medium">{t('UPDATE.LIVE.NO_LIVE')}</p>
+              <p className="text-sm mt-1">{t('UPDATE.LIVE.CHECK_BACK')}</p>
             </div>
           </div>
         </div>
@@ -149,7 +153,7 @@ const Live = () => {
     <div className="bg-backgroundColor mb-12 py-12">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Live Streaming
+          {t('UPDATE.LIVE.TITLE')}
         </h2>
 
         <div className="relative">
@@ -191,7 +195,7 @@ const Live = () => {
                    {/* Live Badge */}
                    <div className="mb-3 -mt-7 z-10">
                      <div className="bg-[#FF4242] text-white px-1 py-1 rounded-lg text-sm font-bold shadow-lg">
-                       LIVE
+                       {t('UPDATE.LIVE.LIVE')}
                      </div>
                    </div>
 
@@ -206,7 +210,7 @@ const Live = () => {
                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-200 rounded-lg flex items-center justify-center">
                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                        <div className="bg-white text-gray-900 px-4 py-2 rounded-full text-sm font-medium shadow-lg">
-                         Join Stream
+                         {t('UPDATE.LIVE.JOIN')}
                        </div>
                      </div>
                    </div>

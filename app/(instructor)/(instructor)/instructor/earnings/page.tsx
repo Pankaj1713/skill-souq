@@ -3,19 +3,22 @@ import Image from "next/image";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import coinIcon from "../../../../../public/coin-icon.svg";
+import useTranslation from "@/hooks/useTranslation";
 
 const page = () => {
+    const { t } = useTranslation();
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
       <div className="flex mb-5">
         <div className="flex-1">
           <h3 className="text-4xl text-[#111111] font-medium font-pepi">
-            Earnings
+            {t('UPDATE.EARNINGS_PAGE.EARNINGS')}
           </h3>
         </div>
         <div>
           <a className="primary-button" href="javascript://">
-            Withdraw Money
+            {t('UPDATE.EARNINGS_PAGE.WITHDRAW_MONEY')}
           </a>
         </div>
       </div>
@@ -27,7 +30,7 @@ const page = () => {
                 30
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Total Earning
+                {t('UPDATE.EARNINGS_PAGE.TOTAL_EARNING')}
               </p>
             </div>
           </div>
@@ -37,7 +40,7 @@ const page = () => {
                 Rs. 20,000
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Finance Courses Earning
+                {t('UPDATE.EARNINGS_PAGE.FINANCE_COURSES_EARNING')}
               </p>
             </div>
           </div>
@@ -47,7 +50,7 @@ const page = () => {
                 Rs. 10,000
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Academic Courses Earning
+                {t('UPDATE.EARNINGS_PAGE.ACADEMIC_COURSES_EARNING')}
               </p>
             </div>
           </div>
@@ -56,13 +59,13 @@ const page = () => {
 
       <div className="mt-8">
         <h4 className="text-[24px] text-[#111111] font-medium mb-3">
-          Users enrolled in the course (100)
+          {t('UPDATE.EARNINGS_PAGE.USERS_ENROLLED')} (100)
         </h4>
         <div className="mb-6 mt-4 flex  gap-3">
           <div className="flex-1">
             <input
               type="text"
-              placeholder="Search a course by name..."
+              placeholder={t('UPDATE.EARNINGS_PAGE.SEARCH_A_COURSE_BY_NAME')}
               className="search-icon w-full h-[50px] px-10 py-2 text-sm  rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
             />
           </div>
@@ -74,7 +77,7 @@ const page = () => {
               <i>
                 <Image src={filterIcon} alt="Filter Icon" />
               </i>
-              <span className="hidden sm:block">Filter</span>
+              <span className="hidden sm:block">{t('UPDATE.EARNINGS_PAGE.FILTER')}</span>
             </a>
           </div>
         </div>
@@ -87,23 +90,23 @@ const page = () => {
             <thead>
               <tr>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Sr. no.
+                  {t('UPDATE.EARNINGS_PAGE.SR_NO')}
                 </th>
 
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Course Name
+                  {t('UPDATE.EARNINGS_PAGE.COURSE_NAME')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Category
+                  {t('UPDATE.EARNINGS_PAGE.CATEGORY')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Student’s Enrolled
+                  {t('UPDATE.EARNINGS_PAGE.STUDENTS_ENROLLED')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Total Earning
+                  {t('UPDATE.EARNINGS_PAGE.TOTAL_EARNING')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium peAdd New Podcast-4 text-start whitespace-nowrap">
-                  Action
+                  {t('UPDATE.EARNINGS_PAGE.ACTION')}
                 </th>
               </tr>
             </thead>

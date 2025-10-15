@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
-
+import useTranslation from "@/hooks/useTranslation";
 import viewEyeIcon from "../../../../../../public/view-eye-green-icon.svg";
 import CourseDetails from "@/components/instructor/courses-details/CourseDetails";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import { useElapsedTime } from "@/lib/useElapsedTime";
 
 export default function Page() {
+  const { t } = useTranslation();
   const param: any = useParams();
   const router = useRouter();
   const [courseDetails, setCourseDetails] = useState<any>({});
@@ -225,7 +226,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("inactive")}
                   >
-                    Mark as Inactive
+                    {t('UPDATE.COURSE_DETAILS.MARK_AS_INACTIVE')}
                   </Button>
                 )}
 
@@ -234,7 +235,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("active")}
                   >
-                    Mark as Active
+                    {t('UPDATE.COURSE_DETAILS.MARK_AS_ACTIVE')}
                   </Button>
                 )}
 
@@ -243,7 +244,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("draft")}
                   >
-                    Takedown Course
+                    {t('UPDATE.COURSE_DETAILS.TAKEDOWN_COURSE')}
                   </Button>
                 )}
 
@@ -262,13 +263,13 @@ export default function Page() {
                       ].forEach((key) => localStorage.removeItem(key));
                     }}
                   >
-                    Edit Course
+                    {t('UPDATE.COURSE_DETAILS.EDIT_COURSE')}
                   </Link>
                 )}
 
                 {courseDetails?.status !== "draft" && (
                   <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white">
-                    Preview Listing
+                    {t('UPDATE.COURSE_DETAILS.PREVIEW_LISTING')}
                   </Button>
                 )}
 
@@ -277,7 +278,7 @@ export default function Page() {
                     className="outline-secondary-button alert-btn w-full sm:w-auto hover:bg-red-100 hover:text-white"
                     onClick={deleteCourse}
                   >
-                    Delete Course
+                    {t('UPDATE.COURSE_DETAILS.DELETE_COURSE')}
                   </Button>
                 )}
               </div>
@@ -302,7 +303,7 @@ export default function Page() {
                   value="details"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  Course Details
+                  {t('UPDATE.COURSE_DETAILS.COURSE_DETAILS')}
                 </TabsTrigger>
 
                 {courseDetails.section.length > 0 && (
@@ -310,7 +311,7 @@ export default function Page() {
                     value="outline"
                     className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                   >
-                    Course Outline
+                    {t('UPDATE.COURSE_DETAILS.COURSE_OUTLINE')}
                   </TabsTrigger>
                 )}
 
@@ -318,14 +319,14 @@ export default function Page() {
                   value="requirements"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  Requirements
+                  {t('UPDATE.COURSE_DETAILS.REQUIREMENTS')}
                 </TabsTrigger>
 
                 <TabsTrigger
                   value="price"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  Price
+                  {t('UPDATE.COURSE_DETAILS.PRICE')}
                 </TabsTrigger>
 
                 {(courseDetails.status === "active" ||
@@ -335,14 +336,14 @@ export default function Page() {
                       value="reviews"
                       className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                     >
-                      Reviews
+                      {t('UPDATE.COURSE_DETAILS.REVIEWS')}
                     </TabsTrigger>
 
                     <TabsTrigger
                       value="earning"
                       className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                     >
-                      Earning
+                      {t('UPDATE.COURSE_DETAILS.EARNING')}
                     </TabsTrigger>
                   </>
                 )}

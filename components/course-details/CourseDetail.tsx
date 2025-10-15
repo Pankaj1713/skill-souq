@@ -1,14 +1,17 @@
 import React, { useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 export default function CourseDetail({ data }: any) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);  
+    const { t } = useTranslation();
+
 
   return (
     <div className="pt-12">
       {/* Course Details */}
       <section>
         <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">
-          Course Details
+          {t('UPDATE.COURSE_DETAILS_PAGE.COURSE_DETAILS')}
         </h2>
 
         <div
@@ -22,7 +25,7 @@ export default function CourseDetail({ data }: any) {
           onClick={() => setExpanded(!expanded)}
           className="text-primary font-semibold mt-3 text-sm"
         >
-          {expanded ? "Show Less" : "Show More"}
+          {expanded ? t('UPDATE.COURSE_DETAILS_PAGE.SHOW_LESS') : t('UPDATE.COURSE_DETAILS_PAGE.SHOW_MORE')}
         </button>
       </section>
     </div>

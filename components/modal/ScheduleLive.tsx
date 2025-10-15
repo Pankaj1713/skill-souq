@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, usePathname } from "next/navigation";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import { modalVariants } from "@/lib/utils";
 import { scheduleLive } from "@/api/instructor/ApiService";
@@ -24,6 +26,8 @@ interface IProps {
 }
 
 const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
@@ -45,14 +49,14 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
 
   const handleNext = () => {
     if (formData.channelName.trim() === "") {
-      toast.error("Please enter a channel name", {
-        description: "Channel name is required",
+      toast.error(t('UPDATE.SCHEDULE_LIVE.ENTER_A_CHANNEL_NAME'), {
+        description: t('UPDATE.SCHEDULE_LIVE.CHANNEL_NAME_IS_REQUIRED'),
       });
       return;
     }
     if (formData.description.trim() === "") {
-      toast.error("Please enter a description", {
-        description: "Description is required",
+      toast.error(t('UPDATE.SCHEDULE_LIVE.ENTER_DESCRIPTION'), {
+        description: t('UPDATE.SCHEDULE_LIVE.DESCRIPTION_IS_REQUIRED'),
       });
       return;
     }
@@ -65,14 +69,14 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
 
   const handleScheduleLive = async () => {
     if (!selectedDate) {
-      toast.error("Please select a date", {
-        description: "Date is required",
+      toast.error(t('UPDATE.SCHEDULE_LIVE.ENTER_A_DATE'), {
+        description: t('UPDATE.SCHEDULE_LIVE.DATE_IS_REQUIRED'),
       });
       return;
     }
     if (selectedTime === "") {
-      toast.error("Please select a time", {
-        description: "Time is required",
+      toast.error(t('UPDATE.SCHEDULE_LIVE.SELECT_A_TIME'), {
+        description: t('UPDATE.SCHEDULE_LIVE.TIME_IS_REQUIRED'),
       });
       return;
     }
@@ -85,8 +89,8 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
     // Check if the combined date and time is in the past
     const now = new Date();
     if (combinedDateTime <= now) {
-      toast.error("Please select a future date and time", {
-        description: "The selected date and time must be in the future",
+      toast.error(t('UPDATE.SCHEDULE_LIVE.SELECT_A_FUTURE_DATE_AND_TIME'), {
+        description: t('UPDATE.SCHEDULE_LIVE.SELECTED_DATE_AND_TIME_MUST_BE_IN_THE_FUTURE'),
       });
       return;
     }
@@ -100,7 +104,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
         description: formData.description
       });
       
-      toast.success("Live session scheduled successfully!");
+      toast.success(t('UPDATE.SCHEDULE_LIVE.LIVE_SESSION_SCHEDULED_SUCCESSFULLY'));
       
       // Check if we're on the scheduled-live page
       const isOnScheduledLivePage = pathname.includes('/scheduled-live');
@@ -123,7 +127,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
       setStep(1);
     } catch (error: any) {
       console.log(error);
-      toast.error(error.response?.data?.message || "Failed to schedule live session");
+      toast.error(error.response?.data?.message || t('UPDATE.SCHEDULE_LIVE.FAILED_TO_SCHEDULE_LIVE_SESSION'));
     } finally {
       setIsLoading(false);
     }
@@ -220,17 +224,17 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
-              {step === 1 ? "Schedule Live" : "Select time"}
+              {step === 1 ? t('UPDATE.SCHEDULE_LIVE.SCHEDULE_LIVE') : t('UPDATE.SCHEDULE_LIVE.SELECT_TIME')}
             </h2>
 
             {step === 1 ? (
               <div className="mt-4">
                 <div>
-                  <label className="block text-sm text-secondary mb-1">Title</label>
+                  <label className="block text-sm text-secondary mb-1">{t('UPDATE.SCHEDULE_LIVE.TITLE')}</label>
                   <div>
                     <input
                       type="text"
-                      placeholder="Title"
+                      placeholder={t('UPDATE.SCHEDULE_LIVE.TITLE')}
                       value={formData.channelName}
                       onChange={(e) => handleInputChange("channelName", e.target.value)}
                       className="w-full h-[50px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]"
@@ -238,10 +242,10 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <label className="block text-sm text-secondary mb-1">Description</label>
+                  <label className="block text-sm text-secondary mb-1">{t('UPDATE.SCHEDULE_LIVE.DESCRIPTION')}</label>
                   <div>
                     <textarea 
-                      placeholder="Write a description" 
+                      placeholder={t('UPDATE.SCHEDULE_LIVE.WRITE_A_DESCRIPTION')}
                       value={formData.description}
                       onChange={(e) => handleInputChange("description", e.target.value)}
                       className="w-full h-[140px] px-5 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111]"
@@ -253,7 +257,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
               <div className="mt-4 space-y-6">
                 {/* Calendar Section */}
                 <div>
-                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">Select date</h3>
+                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">{t('UPDATE.SCHEDULE_LIVE.SELECT_DATE')}</h3>
                   <div className="flex justify-center">
                     <Calendar
                       onChange={(value) => {
@@ -281,7 +285,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
 
                 {/* Time Selection */}
                 <div>
-                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">Select time</h3>
+                  <h3 className="text-lg font-medium text-[#1E242C] mb-3">{t('UPDATE.SCHEDULE_LIVE.SELECT_TIME')}</h3>
                   <Select value={selectedTime} onValueChange={setSelectedTime}>
                     <SelectTrigger className="w-full h-[50px] border border-[#D6DCD8] rounded-[5px]">
                       <SelectValue placeholder="Select time" />
@@ -309,7 +313,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
                   onClick={handleBack}
                   className="flex-1 bg-gray-500 hover:bg-gray-600 transition-colors text-sm text-white font-bold p-3 rounded"
                 >
-                  Back
+                  {t('UPDATE.SCHEDULE_LIVE.BACK')}
                 </button>
               )}
               <button 
@@ -317,7 +321,7 @@ const ScheduleLive = ({ isOpen, onClose, onScheduleSuccess }: IProps) => {
                 disabled={isLoading}
                 className="flex-1 bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-50"
               >
-                {isLoading ? "Scheduling..." : step === 1 ? "Next" : "Schedule Live"}
+                {isLoading ? t('UPDATE.SCHEDULE_LIVE.SCHEDULING') : step === 1 ? t('UPDATE.SCHEDULE_LIVE.NEXT') : t('UPDATE.SCHEDULE_LIVE.SCHEDULE_LIVE')}
               </button>
             </div>
           </motion.div>

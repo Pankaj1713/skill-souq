@@ -1,13 +1,18 @@
+"use client";
+
 import { selectConversationForChat } from "@/store/slice/chat.slice";
 import { useAppDispatch } from "@/store/store";
 import Link from "next/link";
 import React, { useState } from "react";
 import { IoChevronBackOutline } from "react-icons/io5";
 import TotalFollowing from "../modal/TotalFollowing";
+import useTranslation from "@/hooks/useTranslation";
 
 function ChatHeader({ selectedConversation, goBackInMobile }: any) {
   const [isOpen, setIsOpen] = useState(false);
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
+
 
   return (
     <>
@@ -51,7 +56,7 @@ function ChatHeader({ selectedConversation, goBackInMobile }: any) {
                   </div>
                   <div className="flex items-center gap-2" onClick={() => setIsOpen(true)}>
                     <h5 className="mb-0 truncate text-[14px] lato-bold ltr:block rtl:hidden cursor-pointer underline">
-                        Click here for members info
+                        {t('UPDATE.CHAT_HEADER.CLICK_HERE_FOR_MEMBER_INFO')}
                     </h5>
                   </div>
                 </div>

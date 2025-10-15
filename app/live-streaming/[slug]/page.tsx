@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
 
 import AgoraVideoPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
 import { UserRole } from "@/lib/agoraConfig";
@@ -56,6 +57,8 @@ interface LiveStreamData {
 }
 
 const page = () => {
+    const { t } = useTranslation();
+  
   const router = useRouter();
   const params = useParams();
   const getLocalItem = useLocalGetItem();
@@ -189,28 +192,28 @@ const page = () => {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center max-w-md mx-auto p-6">
-          <div className="text-red-500 text-xl mb-4">❌ Connection Error</div>
+          <div className="text-red-500 text-xl mb-4">❌ {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.CONNECTION_ERROR')}</div>
           <p className="text-lg mb-4 text-gray-600">{subscriberError}</p>
           <div className="space-y-3">
             <button 
               onClick={() => window.location.reload()} 
               className="w-full px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
-              🔄 Refresh Page
+              🔄 {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.REFRESH_PAGE')}
             </button>
             <button 
               onClick={() => router.back()} 
               className="w-full px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
             >
-              ← Go Back
+              ← {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.GO_BACK')}
             </button>
           </div>
           <div className="mt-4 text-sm text-gray-500">
-            <p>If the problem persists:</p>
+            <p>{t('UPDATE.LIVE_STREAMING_PAGE_PAGE.IF_THE_PROBLEM_PERSISTS')}</p>
             <ul className="text-left mt-2 space-y-1">
-              <li>• Check your internet connection</li>
-              <li>• Try refreshing the page</li>
-              <li>• Contact support if issue continues</li>
+              <li>• {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.CHECK_YOUR_INTERNET_CONNECTION')}</li>
+              <li>• {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.TRY_REFRESHING_THE_PAGE')}</li>
+              <li>• {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.CONTACT_SUPPORT')}</li>
             </ul>
           </div>
         </div>
@@ -303,7 +306,7 @@ const page = () => {
                   <TabsContent value="chat" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Chat
+                        {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.CHAT')}
                       </h4>
 
                       {/* Chat Messages */}
@@ -328,10 +331,10 @@ const page = () => {
                   <TabsContent value="quiz" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Quiz
+                        {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.QUIZ')}
                       </h4>
                       <div className="text-center text-gray-500">
-                        <p>Quizzes will appear here when the instructor creates them</p>
+                        <p>{t('UPDATE.LIVE_STREAMING_PAGE_PAGE.QUIZZES_WILL_APPEAR_HERE')}</p>
                       </div>
                     </div>
                   </TabsContent>
@@ -339,10 +342,10 @@ const page = () => {
                   <TabsContent value="poll" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Poll
+                        {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.POLL')}
                       </h4>
                       <div className="text-center text-gray-500">
-                        <p>Polls will appear here when the instructor creates them</p>
+                        <p>{t('UPDATE.LIVE_STREAMING_PAGE_PAGE.POLLS_WILL_APPEAR')}</p>
                       </div>
                     </div>
                   </TabsContent>

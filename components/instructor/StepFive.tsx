@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
+
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
@@ -89,6 +91,8 @@ const schema: yup.ObjectSchema<StepFiveForm> = yup
   .required();
 
 const StepFive = ({ setStep }: any) => {
+    const { t } = useTranslation();
+
   const [activeId, setActiveId] = useState("film-and-edit");
   const [formReady, setFormReady] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -438,7 +442,7 @@ const StepFive = ({ setStep }: any) => {
         <div>
           <div className="hidden md:block sticky top-36">
             <h4 className="text-sm text-[#696E6A] font-semibold">
-              Course Planning
+              {t('UPDATE.STEP_FIVE.COURSE_PLANNING')}
             </h4>
             <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
@@ -449,7 +453,7 @@ const StepFive = ({ setStep }: any) => {
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Film And Edit
+                {t('UPDATE.STEP_FIVE.FILM_AND_EDIT')}
               </button>
               <button
                 className={linkStyle("syllabus")}
@@ -459,7 +463,7 @@ const StepFive = ({ setStep }: any) => {
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Syllabus
+                {t('UPDATE.STEP_FIVE.SYLLABUS')}
               </button>
             </div>
           </div>
@@ -474,19 +478,18 @@ const StepFive = ({ setStep }: any) => {
                   <Image src={filledCircleIcon04} alt="" />
                 </i>
                 <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  Syllabus
+                  {t('UPDATE.STEP_FIVE.SYLLABUS')}
                 </h3>
               </div>
               <p className="text-sm text-[#111111]">
-                Start putting together your course by creating sections,
-                lectures and practice activities...
+                {t('UPDATE.STEP_FIVE.START_PUTTING_TOGETHER')}
               </p>
             </div>
 
             {/* Sections */}
             {!dataLoaded ? (
               <div className="text-center py-8">
-                <p>Loading form data...</p>
+                <p>{t('UPDATE.STEP_FIVE.LOADING_FROM_DATA')}</p>
               </div>
             ) : (
               watch("sections")?.map((section, si) => (
@@ -505,7 +508,7 @@ const StepFive = ({ setStep }: any) => {
                   <div className="mb-4">
                     <div className="flex flex-col xl:flex-row justify-between items-start gap-2">
                       <h3 className="w-full xl:w-[10%] font-bold">
-                        Section {si + 1} :
+                        {t('UPDATE.STEP_FIVE.SECTION')} {si + 1} :
                       </h3>
                       <div className="w-full xl:w-[90%] mb-12">
                         <Controller
@@ -676,7 +679,7 @@ const StepFive = ({ setStep }: any) => {
                     <i>
                       <Image src={plusIcon} alt="+" />
                     </i>
-                    <span className="ps-1">Lecture</span>
+                    <span className="ps-1">{t('UPDATE.STEP_FIVE.LECTURE')}</span>
                   </button>
                   {errors.sections?.[si]?.parts && (
                     <p className="text-xs text-red-500 mt-1">
@@ -696,7 +699,7 @@ const StepFive = ({ setStep }: any) => {
                 <i>
                   <Image src={plusIcon} alt="+" />
                 </i>
-                <span className="ps-1">Section</span>
+                <span className="ps-1">{t('UPDATE.STEP_FIVE.SECTION')}</span>
               </button>
               {errors.sections && (
                 <p className="text-xs text-red-500 mt-1">
@@ -714,16 +717,13 @@ const StepFive = ({ setStep }: any) => {
                   <Image src={filledCircleIcon05} alt="Filled Circle Icon" />
                 </i>
                 <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  You Are Ready To Share Your Knowledge
+                  {t('UPDATE.STEP_FIVE.YOU_ARE_READY_TO_SHARE')}
                 </h3>
               </div>
             </div>
             <div>
               <p className="text-sm text-[#111111] leading-[1.4]">
-                This is your moment! If you’ve structured your course and used
-                our guides, you're well prepared for the actual shoot. Pace
-                yourself, take time to make it just right, and fine-tune when
-                you edit.
+                {t('UPDATE.STEP_FIVE.THIS_IS_YOUR_MOMENT')}
               </p>
             </div>
             <div className="flex gap-5 items-start sm:items-center flex-col sm:flex-row mt-8">
@@ -741,78 +741,66 @@ const StepFive = ({ setStep }: any) => {
               </div>
               <div>
                 <h6 className="text-sm font-bold text-[#111111]">
-                  You Are In Good Company
+                  {t('UPDATE.STEP_FIVE.YOU_ARE_IN_GOOD_COMPANY')}
                 </h6>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  Chat and get production help with other SkillSouq instructor.
+                  {t('UPDATE.STEP_FIVE.CHAT_AND_GET_PRODUCTION_HELP')}
                 </p>
               </div>
             </div>
             <div className="mt-8">
               <div>
                 <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  Tips For The Best Video Experience
+                  {t('UPDATE.STEP_FIVE.TIPS_FOR_THE_BEST_VIDEO_EXPERIENCE')}
                 </h4>
               </div>
               <div className="space-y-5">
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Take breaks and review frequently.
+                    {t('UPDATE.STEP_FIVE.TAKE_BREAKS_AND_REVIEW_FREQUENTLY')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    Check often for any changes such as new noises. Be aware of
-                    your own energy levels--filming can tire you out and that
-                    translates to the screen.
+                    {t('UPDATE.STEP_FIVE.NEW_NOISES')}
                   </p>
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Build rapport.
+                    {t('UPDATE.STEP_FIVE.BUILD_RAPPORT')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    Students want to know who’s teaching them. Even for a course
-                    that is mostly screencasts, film yourself for your
-                    introduction. Or go the extra mile and film yourself
-                    introducing each section!
+                    {t('UPDATE.STEP_FIVE.STUDENTS_WANT_TO_KNOW_WHOS_TEACHING')}
                   </p>
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Being on camera takes practice.
+                    {t('UPDATE.STEP_FIVE.BEING_ON_CAMERA_TAKES_PRACTICE')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    Make eye contact with the camera and speak clearly. Do as
-                    many retakes as you need to get it right.
+                    {t('UPDATE.STEP_FIVE.MAKE_EYE_CONTACT')}
                   </p>
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Set yourself up for editing success.
+                    {t('UPDATE.STEP_FIVE.SET_YOURSELF_UP')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    You can edit out long pauses, mistakes, and ums or ahs. Film
-                    a few extra activities or images that you can add in later
-                    to cover those cuts.
+                    {t('UPDATE.STEP_FIVE.YOU_CAN_EDIT_OUT')}
                   </p>
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Create audio marks.
+                    {t('UPDATE.STEP_FIVE.CREATE_AUDIO_MARKS')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    Clap when you start each take to easily locate the audio
-                    spike during editing. Use our guides to manage your
-                    recording day efficiently.
+                    {t('UPDATE.STEP_FIVE.CLAP_WHEN_YOU_START')}
                   </p>
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    For screencasts, clean up.
+                    {t('UPDATE.STEP_FIVE.FOR_SCREENCASTS')}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    Move unrelated files and folders off your desktop and open
-                    any tabs in advance. Make on-screen text at least 24pt and
-                    use zooming to highlight.
+                    {t('UPDATE.STEP_FIVE.MOVE_UNRELATED_FILES_AND_FOLDERS')}
                   </p>
                 </div>
               </div>
@@ -823,7 +811,7 @@ const StepFive = ({ setStep }: any) => {
                 className="outline-secondary-button flex-1 md:flex-none"
                 onClick={handleBack}
               >
-                Back
+                {t('UPDATE.STEP_FIVE.BACK')}
               </button>
               <button
                 type="button"
@@ -831,7 +819,7 @@ const StepFive = ({ setStep }: any) => {
                 onClick={handleNext}
                 disabled={loading}
               >
-                {loading ? "Loading..." : "Next"}
+                {loading ? t('UPDATE.STEP_FIVE.LOADING') : t('UPDATE.STEP_FIVE.NEXT')}
               </button>
             </div>
           </section>

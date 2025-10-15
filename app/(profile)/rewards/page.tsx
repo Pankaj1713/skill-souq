@@ -7,6 +7,8 @@ import rewardsIcon from "../../../public/rewards.svg";
 import BackButtton from "@/components/auth/BackButtton";
 import { getRewardsApi, claimRewardApi } from "@/api/user/ApiService";
 import { Reward } from "@/types/common.types";
+import useTranslation from "@/hooks/useTranslation";
+
 import { useAppDispatch, useAppSelector } from "@/store/store";
 import {
   updateWalletBalance,
@@ -15,6 +17,8 @@ import {
 } from "@/store/slice/profileSlice";
 
 const overview = () => {
+  const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const { profile } = useAppSelector((state) => state.profile);
   const [rewards, setRewards] = useState<Reward[]>([]);
@@ -106,12 +110,12 @@ const overview = () => {
     return (
       <div>
         <h2 className="hidden sm:block capitalize text-2xl text-[#111111] font-medium font-pep mb-6 mt-4">
-          Rewards
+          {t('UPDATE.PROFILE_REWARDS_PAGE.REWARDS')}
         </h2>
         <BackButtton title="Rewards" />
         <div className="flex justify-center items-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
-          <span className="ml-2 text-[#696E6A]">Loading rewards...</span>
+          <span className="ml-2 text-[#696E6A]">{t('UPDATE.PROFILE_REWARDS_PAGE.LOADING_REWARDS')}</span>
         </div>
       </div>
     );
@@ -120,7 +124,7 @@ const overview = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-      Rewards
+      {t('UPDATE.PROFILE_REWARDS_PAGE.REWARDS')}
       </h2>
       <BackButtton title="Rewards" />
 
@@ -134,24 +138,20 @@ const overview = () => {
         {/* Instructions Section */}
         <div className="mb-6 p-4 bg-primary border border-primary/20 rounded-lg">
           <h3 className="text-lg font-semibold text-white mb-2">
-            How to Claim Your Rewards
+            {t('UPDATE.PROFILE_REWARDS_PAGE.HOW_TO_CLAIM_YOUR_REWARDS')}
           </h3>
           <div className="text-sm text-white/70 space-y-1">
             <p>
-              • <strong>Available Rewards:</strong> Click on any unclaimed
-              reward card below
+              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.AVAILABLE_REWARDS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.CLICK_ON_ANY')}
             </p>
             <p>
-              • <strong>Claim Process:</strong> The reward will be automatically
-              added to your account
+              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.CLIAM_PROCESS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.THE_REWARD_WILL_BE')}
             </p>
             <p>
-              • <strong>Coins:</strong> Earned coins can be used for course
-              purchases and other benefits
+              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.COINS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.EARNED_COINS')}
             </p>
             <p>
-              • <strong>Expiration:</strong> Some rewards may have expiration
-              dates - claim them early!
+              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.EXPIRATION')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.SOME_REWARDS_MAY_HAVE')}
             </p>
           </div>
         </div>
@@ -168,10 +168,10 @@ const overview = () => {
               />
             </div>
             <p className="text-gray-500 text-lg">
-              No rewards available at the moment.
+              {t('UPDATE.PROFILE_REWARDS_PAGE.NO_REWARDS_AVAILABLE')}
             </p>
             <p className="text-gray-400 text-sm mt-2">
-              Complete courses and activities to earn rewards!
+              {t('UPDATE.PROFILE_REWARDS_PAGE.COMPLETE_COURSES')}
             </p>
           </div>
         ) : (
@@ -244,7 +244,7 @@ const overview = () => {
                   {reward.course && (
                     <div className="mt-2 p-2 bg-blue-50 rounded-lg">
                       <p className="text-xs text-secondary font-medium">
-                        Course: {reward.course.title}
+                        {t('UPDATE.PROFILE_REWARDS_PAGE.COURSE')}: {reward.course.title}
                       </p>
                     </div>
                   )}
@@ -267,31 +267,31 @@ const overview = () => {
                             ✓
                           </span>
                           <span className="text-green-600 font-semibold">
-                            Claimed
+                            {t('UPDATE.PROFILE_REWARDS_PAGE.CLAIMED')}
                           </span>
                         </div>
                       ) : claimingReward === reward._id ? (
                         <div className="flex items-center space-x-1">
                           <div className="w-3 h-3 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
                           <span className="text-blue-600 font-medium">
-                            Claiming...
+                            {t('UPDATE.PROFILE_REWARDS_PAGE.CLAIMING')}
                           </span>
                         </div>
                       ) : (
                         <span className="text-blue-600 font-medium hover:text-blue-800 cursor-pointer">
-                          Click to Claim →
+                          {t('UPDATE.PROFILE_REWARDS_PAGE.CLICK_TO_CLAIM')}
                         </span>
                       )}
                     </div>
                   </div>
                   {reward.expiresAt && !reward.claimed && (
                     <div className="mt-2 text-xs text-orange-600">
-                      Expires: {new Date(reward.expiresAt).toLocaleDateString()}
+                      {t('UPDATE.PROFILE_REWARDS_PAGE.EXPIRES')} {new Date(reward.expiresAt).toLocaleDateString()}
                     </div>
                   )}
                   {reward.claimed && (
                     <div className="mt-2 text-xs text-green-600 font-medium">
-                      🎉 Successfully claimed and added to your account!
+                      🎉 {t('UPDATE.PROFILE_REWARDS_PAGE.SUCCESSFULLY_CLAIMED')}
                     </div>
                   )}
                 </div>

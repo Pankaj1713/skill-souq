@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import chevronArrow from "../../public/chevron-down-arrow.svg";
 import shareIcon from "../../public/share-icon.svg";
@@ -22,6 +23,8 @@ const Video = ({
   currentTime,
   setCurrentTime,
 }: any) => {
+  const { t } = useTranslation();
+
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<any>(null);
@@ -299,13 +302,13 @@ const Video = ({
           <a className="flex gap-2 items-center" href="javascript://">
             <Image src={likeIcon} alt="Like Icon" />
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
-              Like
+              {t('UPDATE.MY_COURSES_VEDIO_COPY_2.LIKE')}
             </span>
           </a>
           <a className="flex gap-2 items-center" href="javascript://">
             <Image src={shareIcon} alt="Share Icon" />
             <span className="text-[#111111] text-sm hidden sm:block hover:text-[#0F431F] transition-colors">
-              Share
+              {t('UPDATE.MY_COURSES_VEDIO_COPY_2.SHARE')}
             </span>
           </a>
         </div>
@@ -314,7 +317,7 @@ const Video = ({
           <a href="javascript://" className="flex items-center gap-2">
             <Image src={downloadIcon} alt="download Icon" />
             <span className="text-sm hidden sm:block text-[#111111] underline hover:text-[#0F431F] transition-colors">
-              Download
+              {t('UPDATE.MY_COURSES_VEDIO_COPY_2.DOWNLOAD')}
             </span>
           </a>
         </div>
@@ -323,7 +326,7 @@ const Video = ({
       {/* Description */}
       <div className="mt-7">
         <h5 className="text-lg text-[#111111] font-semibold mb-3">
-          Description
+          {t('UPDATE.MY_COURSES_VEDIO_COPY_2.DESCRIPTION')}
         </h5>
         {videoData.description ? (
           <div
@@ -331,7 +334,7 @@ const Video = ({
             dangerouslySetInnerHTML={{ __html: videoData.description }}
           />
         ) : (
-          <p className="text-[#696E6A] italic">No section description.</p>
+          <p className="text-[#696E6A] italic">{t('UPDATE.MY_COURSES_VEDIO_COPY_2.NO_SECTION_DESCRIPTION')}</p>
         )}
       </div>
     </div>

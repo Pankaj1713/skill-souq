@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 
@@ -7,8 +9,12 @@ import { selectConversationForChat } from "@/store/slice/chat.slice";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
 import socketServices from "@/lib/services/SocketServices";
 import { useLocalGetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
+  const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const getItem = useLocalGetItem();
 
@@ -136,7 +142,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
           })}
       </ul>
       {(!chatList || chatList.length == 0) && !isLoading && (
-        <h5 className="text-center text-white">No chats found</h5>
+        <h5 className="text-center text-white">{t('UPDATE.CHAT_CONVERSATION_CARD.NO_CHATS_FOUND')}</h5>
       )}
       {isLoading && (
         <div className="flex items-center justify-center w-full ">

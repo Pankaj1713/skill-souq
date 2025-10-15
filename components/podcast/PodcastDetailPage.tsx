@@ -11,6 +11,8 @@ import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import enterChatIcon from "../../public/enter-chat-icon.svg";
 import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
+import useTranslation from "@/hooks/useTranslation";
+
 import {
   getComments as getCommentsApi,
   addComment as addCommentApi,
@@ -25,6 +27,8 @@ import Hls from "hls.js";
 import { usePathname } from "next/navigation";
 
 const PodcastDetailPage = ({ data, token }: any) => {
+  const { t } = useTranslation();
+
   const pathname = usePathname();
   const [comments, setComments] = useState<any[]>([]);
   const [commentsLoading, setCommentsLoading] = useState<boolean>(false);
@@ -460,7 +464,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
                 href="javascript://"
                 className="text-[#111111] text-base block underline transition-colors duration-300 hover:text-[#0F431F]"
               >
-                Report an issue
+                {t("UPDATE.PODCAST_DETAIL_PAGE.REPORT_AN_ISSUE")}
               </a>
             </div>
           </div>
@@ -560,7 +564,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Educator section start */}
         <div className="mt-10">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">
-            Educator
+            {t("UPDATE.PODCAST_DETAIL_PAGE.EDUCATOR")}
           </h2>
 
           <Educator data={data} detail={false} setTotalsReviews={setTotalsReviews}/>
@@ -571,7 +575,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Comment section start */}
         <div className="mt-10">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">
-            Comments ({data?.totalComments})
+            {t("UPDATE.PODCAST_DETAIL_PAGE.COMMENTS")} ({data?.totalComments})
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -596,7 +600,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             )}
             {!commentsLoading && comments.length === 0 && (
               <div className="text-center text-sm text-[#696E6A] col-span-2">
-                No comments yet.
+                {t("UPDATE.PODCAST_DETAIL_PAGE.NO_COMMENTS")}
               </div>
             )}
             {!commentsLoading &&
@@ -639,7 +643,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
                 }
                 className="px-4 py-2 border border-[#D6DCD8] rounded-md text-sm hover:bg-gray-50"
               >
-                See more
+                {t("UPDATE.PODCAST_DETAIL_PAGE.SEE_MORE")}
               </button>
             </div>
           )}
@@ -647,7 +651,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             <input
               className="flex-1 border border-[#D6DCD8] rounded-[5px] p-4 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A] focus:outline-none focus:ring-2 focus:ring-primary"
               type="text"
-              placeholder="Write a comment..."
+              placeholder={t("UPDATE.PODCAST_DETAIL_PAGE.COMMENT_PLACEHOLDER")}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               onKeyDown={(e) => {

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import useTranslation from "@/hooks/useTranslation";
 
 const sectionIcons = ["🟩", "🔷", "⚪", "🟫", "🔶", "🟥", "🟪", "🟦"];
 const sectionColors = [
@@ -17,6 +18,8 @@ const sectionColors = [
 ];
 
 export default function CourseOutline({ data }: any) {
+    const { t } = useTranslation();
+
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   const toggleSection = (index: number) => {
@@ -64,11 +67,11 @@ export default function CourseOutline({ data }: any) {
   return (
     <div>
       <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">
-        Course Outline
+        {t('UPDATE.COURSE_OUTLINE_PAGE.COURSE_OUTLINE')}
       </h2>
       <p className="text-sm text-paragraph mb-6">
-        {data?.section?.length} Sections | {totals?.lectures} Lectures |{" "}
-        {minutesRounded} Minutes
+        {data?.section?.length} {t('UPDATE.COURSE_OUTLINE_PAGE.SECTIONS')} | {totals?.lectures} {t('UPDATE.COURSE_OUTLINE_PAGE.LECTURES')} |{" "}
+        {minutesRounded} {t('UPDATE.COURSE_OUTLINE_PAGE.MINUTES')}
       </p>
 
       {data?.section?.map((section: any, index: any) => {
@@ -102,12 +105,12 @@ export default function CourseOutline({ data }: any) {
                     {section.title}
                   </h3>
                   <p className="text-xs text-paragraph">
-                    {section.syllabus.length} Lectures
+                    {section.syllabus.length} {t('UPDATE.COURSE_OUTLINE_PAGE.LECTURES')}
                   </p>
                 </div>
               </div>
               <div className="text-primary text-sm font-bold flex items-center gap-1">
-                Course Details
+                {t('UPDATE.COURSE_OUTLINE_PAGE.COURSE_DETAILS')}
                 {isExpanded ? (
                   <ChevronUp className="h-4 w-4" />
                 ) : (
@@ -137,20 +140,20 @@ export default function CourseOutline({ data }: any) {
 
                     <div>
                       <p className="font-semibold text-secondary">
-                        What’s included:-
+                        {t('UPDATE.COURSE_OUTLINE_PAGE.WHATS_INCLUDED')}
                       </p>
                       <p className="text-sm text-paragraph">
-                        {section.syllabus.length} videos &nbsp;|&nbsp;{" "}
-                        {section.syllabus.length} Lectures &nbsp;|&nbsp;{" "}
-                        {totalMinutes} Minutes
+                        {section.syllabus.length} {t('UPDATE.COURSE_OUTLINE_PAGE.VIDEOS')} &nbsp;|&nbsp;{" "}
+                        {section.syllabus.length} {t('UPDATE.COURSE_OUTLINE_PAGE.LECTURES')} &nbsp;|&nbsp;{" "}
+                        {totalMinutes} {t('UPDATE.COURSE_OUTLINE_PAGE.MINUTES')}
                         {/* {section.includes.assignments} assignments */}
                       </p>
                     </div>
 
                     <div>
                       <p className="font-semibold text-gray-800 mb-1">
-                        {section.syllabus.length} videos • Total {totalMinutes}{" "}
-                        Minutes
+                        {section.syllabus.length} {t('UPDATE.COURSE_OUTLINE_PAGE.VIDEOS')} • {t('UPDATE.COURSE_OUTLINE_PAGE.TOTAL')} {totalMinutes}{" "}
+                        {t('UPDATE.COURSE_OUTLINE_PAGE.MINUTES')}
                       </p>
                       <ul className="space-y-1">
                         {section.syllabus.map((video: any, i: any) => {
@@ -162,7 +165,7 @@ export default function CourseOutline({ data }: any) {
                               className="text-sm text-gray-600 flex gap-2"
                             >
                               <span>{video?.title}</span>
-                              <span>• {totalMinutes > 1 ? totalMinutes + " Minutes" : video.duration + " Seconds"}</span>
+                              <span>• {totalMinutes > 1 ? totalMinutes + " " + t('UPDATE.COURSE_OUTLINE_PAGE.MINUTES') : video.duration + " " + t('UPDATE.COURSE_OUTLINE_PAGE.SECONDS')}</span>
                               {/* {video.preview && (
                                 <span className="text-primary font-medium">
                                   • Preview module

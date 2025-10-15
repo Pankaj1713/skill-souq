@@ -1,12 +1,17 @@
+"use client";
+
 import React from 'react'
 import Image from 'next/image';
+import useTranslation from "@/hooks/useTranslation";
 
 import educatorThumb from "../../public/educator-thumb-img.png"
 
 const PodcastComment = () => {
+    const { t } = useTranslation();
+
   return (
     <div>
-      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Comments</h4>
+      <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">{t('UPDATE.PODCAST_COMMENT.COMMENTS')}</h4>
       <div className="flex flex-col gap-[10px]">
         {/* Comments card start */}
         <div className="flex border border-[#D6DCD8] p-5 rounded-[10px] gap-[12px]">

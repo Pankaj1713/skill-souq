@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import {
   Pagination,
@@ -24,6 +25,7 @@ export default function CourseSectionDetail({
   category,
   callApi,
 }: any) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [call, setCall] = useState(callApi);
   const [courseData, setCourseData] = useState(data);
@@ -91,13 +93,13 @@ export default function CourseSectionDetail({
           <aside className="space-y-6">
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Courses Category
+              {t('UPDATE.COURSES_SECTION.COURSES_CATEGORY')}
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {[
                 {
                   _id: "",
-                  name: "All",
+                  name: t('UPDATE.COURSES_SECTION.ALL'),
                   logo: "",
                   isDeleted: false,
                   order: 0,
@@ -128,7 +130,7 @@ export default function CourseSectionDetail({
 
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Ratings
+              {t('UPDATE.COURSES_SECTION.RATINGS')}
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {["All", "4.5 and above", "4.0 and above", "3.5 and above"].map(
@@ -149,10 +151,10 @@ export default function CourseSectionDetail({
 
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Pricing
+              {t('UPDATE.COURSES_SECTION.PRICING')}
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
-              {["All", "Paid", "Free"].map((price) => (
+              {[t('UPDATE.COURSES_SECTION.ALL'), t('UPDATE.COURSES_SECTION.PAID'), t('UPDATE.COURSES_SECTION.FREE')].map((price) => (
                 <li
                   key={price}
                   className={`cursor-pointer hover:underline ${
@@ -173,7 +175,7 @@ export default function CourseSectionDetail({
             <div>
               <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
                 <h2 className="capitalize text-2xl md:text-4xl font-medium">
-                  {selectedCategory} Courses ({totalCountValue})
+                  {selectedCategory} {t('UPDATE.COURSES_SECTION.COURSES')} ({totalCountValue})
                 </h2>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -196,7 +198,7 @@ export default function CourseSectionDetail({
             <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">
               <Image src={emptyImage} alt="empty" width={164} height={160} />
               <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-                No Data Found
+                {t('UPDATE.COURSES_SECTION.NO_DATA_FOUND')}
               </h1>
             </div>
           )}

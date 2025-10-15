@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js"
+import useTranslation from "@/hooks/useTranslation";
 
 import SingleCart from "@/components/cart/SingleCart";
 import { getCheckoutApi, getMyLocalCart } from "@/api/user/ApiService";
@@ -14,6 +15,8 @@ import ShoppingCartSingleSkeleton from "@/components/loader/ShopingSingleLoader"
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const Page = () => {
+    const { t } = useTranslation();
+
   const params = useParams();
   const courseId = (params?.slug as string) || "";
 
@@ -62,8 +65,8 @@ const Page = () => {
       {!!error &&    <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Data Found
-          </h1>
+            {t('UPDATE.CART_PAGE.NO_DATA_FOUND')}
+            </h1>
         </div>}
         </Elements>
     </div>

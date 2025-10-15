@@ -9,8 +9,12 @@ import { RootState, useAppSelector } from "@/store/store";
 import socketServices from "@/lib/services/SocketServices";
 import NoMessageScreen from "./NoMessageScreen";
 import { useLocalGetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const Chat = () => {
+  const { t } = useTranslation();
+
   const [userId, setUserId] = useState<any>(null);
   const [messageList, setMessageList] = useState<any>([]);
   const selectedConversation = useAppSelector(

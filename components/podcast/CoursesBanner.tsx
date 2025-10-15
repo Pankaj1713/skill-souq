@@ -1,7 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import React from "react";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const PodcastBanner = () => {
+    const { t } = useTranslation();
+
   return (
      <section className="bg-[#FAF9F7] dark:bg-gray-900 pt-16 md:pt-20 md:pb-0">
            <div className="container mx-auto px-4 md:px-6 xl:px-0">
@@ -9,11 +15,10 @@ const PodcastBanner = () => {
              {/* Left Text */}
              <div className="max-w-[500px]">
                <h2 className="capitalize text-sm md:text-3xl lg:text-4xl font-medium mb-2">
-                Listen. Learn. Repeat.
+                 {t('UPDATE.PODCAST_BANNER.HEADING')}
                </h2>
                <p className="text-xs md:text-lg">
-            Choose from a variety of available courses and get the best
-            professional experience and learn new things everyday
+                 {t('UPDATE.PODCAST_BANNER.CHOOSE_FROM_A_VARIETY')}
           </p>
              </div>
            {/* right Text */}

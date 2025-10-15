@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { modalVariants } from "@/lib/utils";
 import { followUser } from "@/api/user/ApiService";
+import useTranslation from "@/hooks/useTranslation";
+
 
 
 interface IProps {
@@ -35,6 +37,8 @@ interface Follower {
 
 const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate, followingData }: IProps) => {
   const [followingList, setFollowingList] = useState<Follower[]>([]);
+  const { t } = useTranslation();
+
   const [unfollowingId, setUnfollowingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,7 +57,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
     const targetId = followRecord.instructor?._id || followRecord.userId?._id;
     
     if (!targetId) {
-      toast.error("Invalid user data");
+      toast.error(t("UPDATE.TOTAL_FOLLOWING.INVALID_USER_DATA"));
       return;
     }
 
@@ -72,7 +76,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
           )
         );
         
-        toast.success(isCurrentlyFollowing ? "Unfollowed successfully!" : "Followed successfully!");
+        toast.success(isCurrentlyFollowing ? t("UPDATE.TOTAL_FOLLOWING.UNFOLLOWED_SUCCESSFULLY") : t("UPDATE.TOTAL_FOLLOWING.FOLLOWED_SUCCESSFULLY"));
         
         // Call the callback to refresh dashboard data
         if (onFollowUpdate) {
@@ -80,7 +84,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
         }
     } catch (error: any) {
       console.error("Error toggling follow status:", error);
-      toast.error(error?.response?.data?.message || "Failed to update follow status");
+      toast.error(error?.response?.data?.message || t("UPDATE.TOTAL_FOLLOWING.FAILED_TO_UPDATE"));
     } finally {
       setUnfollowingId(null);
     }
@@ -96,7 +100,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
       };
     }
     return {
-      name: followRecord.userId?.name || "Unknown User",
+      name: followRecord.userId?.name || t("UPDATE.TOTAL_FOLLOWING.UNKNOWN_USER"),
       image: followRecord.userId?.profileImage,
       id: followRecord.userId?._id
     };
@@ -118,12 +122,12 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[32px] font-medium text-[#1E242C] text-center font-pepi">
-              Total Following - {followingData?.totalRecords || 0}
+              {t("UPDATE.TOTAL_FOLLOWING.TOTAL_FOLLOWING")} {followingData?.totalRecords || 0}
             </h2>
 
             {followingList.length === 0 ? (
               <div className="mt-6 text-center py-8">
-                <p className="text-[#696E6A]">You are not following anyone yet</p>
+                <p className="text-[#696E6A]">{t("UPDATE.TOTAL_FOLLOWING.YOU_ARE_NOT_FOLLOWING")}</p>
               </div>
             ) : (
               <div className="mt-6 space-y-4 overflow-y-auto pr-2">
@@ -163,7 +167,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
                             disabled={isProcessing}
                             className="border border-[#0F431F] inline-flex items-center min-h-[35px] py-[6px] px-[20px] text-sm text-[#0F431F] font-bold rounded-[5px] hover:border-black hover:text-black transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
-                            {isProcessing ? "Unfollowing..." : "Unfollow"}
+                            {isProcessing ? t("UPDATE.TOTAL_FOLLOWING.UNFOLLOWING") : t("UPDATE.TOTAL_FOLLOWING.UNFOLLOW")}
                           </button>
                         ) : (
                           <button
@@ -171,7 +175,7 @@ const TotalFollowing = ({ isOpen, onClose, selectedConversation, onFollowUpdate,
                             disabled={isProcessing}
                             className="bg-[#0F431F] inline-flex items-center min-h-[35px] py-[6px] px-[20px] text-sm text-white font-bold rounded-[5px] hover:bg-black transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
-                            {isProcessing ? "Following..." : "Follow"}
+                            {isProcessing ? t("UPDATE.TOTAL_FOLLOWING.FOLLWOING") : t("UPDATE.TOTAL_FOLLOWING.FOLLOW")}
                           </button>
                         )}
                       </div>

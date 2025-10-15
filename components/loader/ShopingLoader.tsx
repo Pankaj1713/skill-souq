@@ -1,11 +1,16 @@
+"use client";
+
 import React from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 export default function ShoppingCartSkeleton() {
+    const { t } = useTranslation();
+
   return (
     <div className="">
       <div className="mx-auto">
         <h1 className="mb-6 text-2xl font-semibold text-gray-800">
-          Shopping Cart
+          {t('UPDATE.SHOPPING_CART.SHOPPING_CART')}
         </h1>
 
         <div className="flex flex-col lg:flex-row gap-8">

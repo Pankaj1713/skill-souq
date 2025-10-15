@@ -1,8 +1,11 @@
 import React from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 import Chat from "../../app/assets/images/unselected-chat.svg";
 
 function NoMessageScreen() {
+  const { t } = useTranslation();
+
   const NoSelectedChatJSX = (
     <div className="simplebar-content hidden md:block">
       <div className=" flex items-center justify-center flex-col h-full text-center">
@@ -11,7 +14,7 @@ function NoMessageScreen() {
         </div>
         <div className="">
           <p className=" text-[#1D1E1C] font-semibold text-base lato-500 m-0">
-            No conversations yet
+            {t('UPDATE.CHAT_NO_MESSAGE_SCREEN.NO_CONVERSATION_YET')}
           </p>
         </div>
       </div>

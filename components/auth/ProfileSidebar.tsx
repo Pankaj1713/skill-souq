@@ -2,21 +2,25 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ProfileSidebar = () => {
+  const { t } = useTranslation();
+
   const pathname = usePathname();
 
   const links = [
-    { href: "/profile", label: "Overview" },
-    { href: "/my-courses", label: "My Courses" },
-    { href: "/orders", label: "Orders" },
-    { href: "/watched-history", label: "Watched History" },
-    { href: "/buy-gift-card", label: "Buy a Gift Card" },
-    { href: "/wallet", label: "Wallet" },
-    { href: "/referral", label: "Referral" },
-    { href: "/rewards", label: "Rewards" },
-    { href: "/downloaded-courses", label: "Downloaded Courses" },
-    { href: "/help-support", label: "Help & Support" },
+    { href: "/profile", label: t('UPDATE.PROFILE_SIDEBAR.OVERVIEW') },
+    { href: "/my-courses", label: t('UPDATE.PROFILE_SIDEBAR.MY_COURSES') },
+    { href: "/orders", label: t('UPDATE.PROFILE_SIDEBAR.ORDERS') },
+    { href: "/watched-history", label: t('UPDATE.PROFILE_SIDEBAR.WATCHED_HISTORY') },
+    { href: "/buy-gift-card", label: t('UPDATE.PROFILE_SIDEBAR.BUY_A_GIFT_CARD') },
+    { href: "/wallet", label: t('UPDATE.PROFILE_SIDEBAR.WALLET') },
+    { href: "/referral", label: t('UPDATE.PROFILE_SIDEBAR.REFERRAL') },
+    { href: "/rewards", label: t('UPDATE.PROFILE_SIDEBAR.REWARDS') },
+    { href: "/downloaded-courses", label: t('UPDATE.PROFILE_SIDEBAR.DOWNLOADED_COURSES') },
+    { href: "/help-support", label: t('UPDATE.PROFILE_SIDEBAR.HELP_AND_SUPPORT') },
   ];
 
   return (
@@ -29,7 +33,7 @@ const ProfileSidebar = () => {
             className={`links-trigger-custom ${
               pathname === href ? "text-primary font-semibold" : ""
             }`}
-            data-state={pathname === href ? "active" : "inactive"}
+            data-state={pathname === href ? t('UPDATE.PROFILE_SIDEBAR.ACTIVE') : t('UPDATE.PROFILE_SIDEBAR.INACTIVE')}
           >
             {label}
           </Link>
