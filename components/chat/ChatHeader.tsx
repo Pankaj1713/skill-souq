@@ -5,7 +5,8 @@ import { useAppDispatch } from "@/store/store";
 import Link from "next/link";
 import React, { useState } from "react";
 import { IoChevronBackOutline } from "react-icons/io5";
-import TotalFollowing from "../modal/TotalFollowing";
+import useTranslation from "@/hooks/useTranslation";
+import TotalMember from "../modal/TotalMember";
 
 function ChatHeader({ selectedConversation, goBackInMobile }: any) {
   const [isOpen, setIsOpen] = useState(false);

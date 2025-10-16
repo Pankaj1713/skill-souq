@@ -28,7 +28,7 @@ import {
 import { getProfileApi } from "@/api/user/ApiService";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
-import socketServices from "@/lib/services/SocketServices";
+import useTranslation from "@/hooks/useTranslation";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
   const { t } = useTranslation();

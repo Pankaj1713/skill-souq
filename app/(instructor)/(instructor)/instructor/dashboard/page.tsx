@@ -24,7 +24,6 @@ const page = () => {
 
   const router = useRouter();
   const getItem = useLocalGetItem();
-  const [loading, setLoading] = useState(true);
   const [ModGoLive, setModGoLive] = useState(false);
   const [AddonsCredit, setAddonsCredit] = useState(false);
   const [name, setName] = useState("");
@@ -32,11 +31,18 @@ const page = () => {
   const [academicsWidth, setAcademicsWidth] = useState("0%");
   const [financeWidth, setFinanceWidth] = useState("0%");
   const [courseData, setCourseData] = useState<any>([]);
+  const [rejectedCourses, setRejectedCourses] = useState<any[]>([]);
 
   const dashboardHandler = async () => {
     try {
       const response = await getDashboard();
       setDashboardData(response.data.data);
+      
+      // Set rejected courses data if available
+      if (response.data.data.rejectedCourses) {
+        setRejectedCourses(response.data.data.rejectedCourses);
+        setCourseData(response.data.data.hotSellingCourses);
+      }
 
       const total =
         response.data.data.studentsEnrollmentAcademics +
@@ -70,26 +76,11 @@ const page = () => {
     },
   ];
 
-  const coursesHandler = async (id: any) => {
-    try {
-      setLoading(true);
-      const response = await getCoursesInstructor({
-        instructorId: id,
-      });
-      setCourseData(response.data.data);
-      setLoading(false);
-    } catch (error) {
-      console.log(error);
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
     const userDetails = (getItem("userDetails") as {
       id: string;
       name: string;
     }) || { id: "", name: "" };
-    coursesHandler(userDetails?.id);
     setName(userDetails?.name);
   }, []);
 
@@ -187,53 +178,60 @@ const page = () => {
         </div>
       </div>
 
-      <div className="mt-8">
-        <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-          {t('UPDATE.DASHBOARD_PAGE.REJECTED_COURSES')}
-        </h4>
+      {rejectedCourses && rejectedCourses.length > 0 && (
+        <div className="mt-8">
+          <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
+            {t('UPDATE.DASHBOARD_PAGE.REJECTED_COURSES')}
+          </h4>
 
-        <div className="border border-[#FF4242] rounded-[20px] p-5 bg-[#FFF7F7]">
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div>
-              <Image
-                className="w-full h-[200px] sm:w-[87px] sm:h-[87px] object-cover rounded-[10px]"
-                src={ovHero}
-                alt="OV Hero Img"
-              />
-            </div>
-            <div className="sm:flex-1">
-              <div>
-                <h5 className="text-[18px] text-[#111111] font-semibold">
-                  Artificial Intelligence in Project Management
-                </h5>
-                <p className="text-sm text-[#696E6A] mt-2">Daniel Bourke</p>
+          {rejectedCourses.map((course, index) => (
+            <div key={course._id || index} className="border border-[#FF4242] rounded-[20px] p-5 bg-[#FFF7F7] mb-4">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <div>
+                  <img
+                    className="w-full h-[200px] sm:w-[87px] sm:h-[87px] object-cover rounded-[10px]"
+                    src={course.courseImages && course.courseImages.length > 0 ? course.courseImages[0] : ovHero}
+                    alt={course.title || "Course Image"}
+                    width={87}
+                    height={87}
+                  />
+                </div>
+                <div className="sm:flex-1">
+                  <div>
+                    <h5 className="text-[18px] text-[#111111] font-semibold">
+                      {course.title || "Untitled Course"}
+                    </h5>
+                    <p className="text-sm text-[#696E6A] mt-2">
+                      {t('UPDATE.DASHBOARD_PAGE.PRICE')}: ₹{course.price || 0}
+                    </p>
+                  </div>
+                  <p className="text-sm text-[#FF4242] mt-3">
+                    {t('UPDATE.DASHBOARD_PAGE.STATUS')} Rejected
+                  </p>
+                </div>
               </div>
-              <p className="text-sm text-[#FF4242] mt-3">
-                {t('UPDATE.DASHBOARD_PAGE.STATUS')} Not Submitted
-              </p>
-            </div>
-          </div>
-          <div className="p-5 rounded-[10px] border border-[#D6DCD8] mt-4 block">
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-              <div className="text-center sm:text-start">
-                <h5 className="text-sm text-[#696E6A]">{t('UPDATE.DASHBOARD_PAGE.REASON')}</h5>
-                <p className=" text-base text-[#111111] font-medium">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Aenean nisl sapien, tristique vitae enim quis.
-                </p>
-              </div>
-              <div className="flex gap-2 flex-col sm:flex-row w-full md:w-auto">
-                <a
-                  href="javascript://"
-                  className="primary-button whitespace-nowrap w-full md:w-auto"
-                >
-                  {t('UPDATE.DASHBOARD_PAGE.VIEW_COURSE')}
-                </a>
+              <div className="p-5 rounded-[10px] border border-[#D6DCD8] mt-4 block">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+                  <div className="text-center sm:text-start">
+                    <h5 className="text-sm text-[#696E6A]">{t('UPDATE.DASHBOARD_PAGE.REASON')}</h5>
+                    <p className="text-base text-[#111111] font-medium">
+                      {course.reason || "No reason provided"}
+                    </p>
+                  </div>
+                  <div className="flex gap-2 flex-col sm:flex-row w-full md:w-auto">
+                    <Link
+                      href={`/instructor/course/${course._id}`}
+                      className="primary-button whitespace-nowrap w-full md:w-auto"
+                    >
+                      {t('UPDATE.DASHBOARD_PAGE.VIEW_COURSE')}
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      )}
 
       <div className="mt-8 flex flex-col lg:flex-row gap-5">
         <div className="border border-[#D6DCD8] rounded-[10px] px-5 sm:px-6  py-8 flex-1">
@@ -361,7 +359,7 @@ const page = () => {
           </div>
         </div>
         <div className="pt-2">
-          <MyCourseInstructor data={courseData} loading={loading} />
+          <MyCourseInstructor data={courseData} loading={false} />
         </div>
       </div>
       {/* You might also like section end */}

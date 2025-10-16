@@ -74,8 +74,8 @@ const Instructor = () => {
       : "100%";
 
   const handleNext = () => {
-    if (!subCategory && step === 1) {
-      toast.error("Please select Sub-Category");
+    if (!category && step === 1) {
+      toast.error("Please select category");
       return;
     }
     setStep((prev) => prev + 1);

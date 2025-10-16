@@ -1,18 +1,11 @@
+"use client";
+
 import React from 'react'
 import Image from 'next/image';
 import dollerIcon from "../../../public/dollar-icon.svg"
 import greenLeafIcon from "../../../public/green-leaf.svg"
 import leadershipImg from "../../../public/lm.png"
 import useTranslation from "@/hooks/useTranslation";
-
-function MyComponent() {
-  <>
-    <Image src={dollerIcon} alt="Business Essentials" />
-    <Image src={greenLeafIcon} alt="Green Leaf" />
-    <Image src={leadershipImg} alt="Leadership Manage" />
-
-  </>
-}
 
 const page = () => {
   const { t } = useTranslation();

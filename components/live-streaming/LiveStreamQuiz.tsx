@@ -28,6 +28,7 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
   onClose,
   onAnswer,
 }) => {
+  const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState(quiz.duration);
   const [hasAnswered, setHasAnswered] = useState(quiz.isAnswered || false);

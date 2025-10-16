@@ -141,8 +141,6 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
       courseDescription: "",
       language: "",
       level: "",
-      // category: "",
-      // subCategory: "",
       currency: "",
       price: "",
       welcomeMessage: "",
@@ -222,6 +220,11 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
         weeklyStudy: stepFive?.weeklyStudy || "",
         courseDuration: stepFive?.courseDuration || "",
       };
+      if (stepOne?.subCategory){
+        payload.subCategory = stepOne?.subCategory;
+      }else{
+        delete payload.subCategory;
+      }
       setLoading(true);
       const coureseId = localStorage.getItem("course-id");
       if (coureseId) {

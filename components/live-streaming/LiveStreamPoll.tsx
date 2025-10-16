@@ -30,6 +30,7 @@ const LiveStreamPoll: React.FC<LiveStreamPollProps> = ({
   onClose,
   onVote,
 }) => {
+  const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [hasVoted, setHasVoted] = useState(false);
 

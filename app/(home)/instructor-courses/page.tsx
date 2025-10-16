@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import COURSES from "@/components/common/common";
 import CourseCard from "@/components/card/CourseCard";

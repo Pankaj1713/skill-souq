@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 
 import Image from 'next/image';
@@ -5,14 +7,6 @@ import videoImg from "../../../public/video-img.png"
 import backArrowIcon from "../../../public/back-arrow-icon.svg"
 import logoLight from "../../../public/logo-light.svg"
 import useTranslation from "@/hooks/useTranslation";
-
-function MyComponent() {
-  <>
-  <Image src={videoImg} alt="Video Img" />
-  <Image src={backArrowIcon} alt="Back Arrow Icon" />
-  <Image src={logoLight} alt="Logo Light" />
-  </>
-}
 
 const page = () => {
     const { t } = useTranslation();

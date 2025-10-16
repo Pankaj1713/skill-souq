@@ -2,6 +2,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
+import { Filter, X, Search } from "lucide-react";
 
 import {
   Pagination,

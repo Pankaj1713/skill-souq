@@ -158,6 +158,7 @@ export default function Page() {
       if (value === "active") toast.success("Course activated successfully");
       else if (value === "inactive") toast.success("Course inactivated successfully");
       else if (value === "draft") toast.success("Course taken down successfully");
+      else if (value === "pending") toast.success("Course pending for review successfully");
     } catch (error) {
       console.error(error);
       setLoading(false);
@@ -236,6 +237,15 @@ export default function Page() {
                     onClick={() => activeInactive("active")}
                   >
                     {t('UPDATE.COURSE_DETAILS.MARK_AS_ACTIVE')}
+                  </Button>
+                )}
+
+                {courseDetails?.status === "rejected" && (
+                  <Button
+                    className="primary-button w-full sm:w-auto"
+                    onClick={() => activeInactive("pending")}
+                  >
+                    {t('UPDATE.COURSE_DETAILS.PENDING_REVIEW')}
                   </Button>
                 )}
 

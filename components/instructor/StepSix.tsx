@@ -355,6 +355,11 @@ const schema: yup.ObjectSchema<StepSixForm> = yup
           marks: q.marks || 1,
         })),
     };
+    if (stepOne?.subCategory){
+      payload.subCategory = stepOne?.subCategory;
+    }else{
+      delete payload.subCategory;
+    }
     const coureseId = localStorage.getItem("course-id");
     if (coureseId) {
       try {
