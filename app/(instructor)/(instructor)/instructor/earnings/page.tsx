@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 
@@ -273,7 +275,7 @@ const page = () => {
               </tr>
               <tr className="bg-[#ECF0ED] hover:bg-gray-100">
                 <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                  Academic
+                  8
                 </td>
 
                 <td className="p-4 text-[#111111] text-[16px] font-semibold">

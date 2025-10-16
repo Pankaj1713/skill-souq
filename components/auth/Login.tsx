@@ -243,7 +243,7 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full bg-primary text-white py-3 px-8 rounded-md hover:bg-green-950 transition text-lg"
             >
-              {isLoading ? t('UPDATE.LOGIN.LOGGING_IN') : t('UPDATE.LOGIN.LOG_IN')}
+              {isLoading ? t('UPDATE.LOGIN.LOGGING_IN') : t('UPDATE.LOGIN.LOGIN')}
             </button>
           </form>
 

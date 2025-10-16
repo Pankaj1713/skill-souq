@@ -122,6 +122,7 @@
         "DELETE_COURSE":"Delete Course"
     },
     "HERO_SECTION":{
+        "COURSE_PRICE":"Course Price",
         "VIEW_COURSE":"View Course",
         "WEEKLY_STUDY":"Weekly Study",
         "STUDENTS_ENROLLED":"Students Enrolled",
