@@ -18,6 +18,8 @@ import CardLoader from "../loader/CardLoader";
 import emptyImage from "@/app/assets/images/empty.svg";
 import PodcastCardPage from "../card/PodcastCardPage";
 import CardLoaderpage from "../loader/CardLoaderPage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 export default function ExploreAllPodcastsSection({
   data,
@@ -27,6 +29,8 @@ export default function ExploreAllPodcastsSection({
   callApi,
 }: any) {
   const router = useRouter();
+    const { t } = useTranslation();
+
   const [call, setCall] = useState(callApi);
   const [courseData, setCourseData] = useState(data);
   const [loading, setLoading] = useState(false);
@@ -173,7 +177,7 @@ export default function ExploreAllPodcastsSection({
         <aside className="hidden md:block space-y-6">
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Podcast Category
+              {t('UPDATE.EXPLORE_ALL_PODCASTS_SECTION.TITLE')}
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {[
@@ -210,7 +214,7 @@ export default function ExploreAllPodcastsSection({
 
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Duration
+              Ratings
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {[
@@ -234,7 +238,7 @@ export default function ExploreAllPodcastsSection({
 
           <div>
             <h3 className="text-xl font-semibold mb-4 text-[#696E6A] dark:text-white">
-              Type
+              Pricing
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
               {[
@@ -261,7 +265,7 @@ export default function ExploreAllPodcastsSection({
             <div>
               <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
                 <h2 className="capitalize text-2xl md:text-4xl font-medium">
-                  {selectedCategory} Podcasts ({totalCountValue})
+                  {selectedCategory} {t('UPDATE.EXPLORE_ALL_PODCASTS_SECTION.PODCASTS')} ({totalCountValue})
                 </h2>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -280,7 +284,7 @@ export default function ExploreAllPodcastsSection({
             <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">
               <Image src={emptyImage} alt="empty" width={164} height={160} />
               <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-                No Data Found
+                {t('UPDATE.EXPLORE_ALL_PODCASTS_SECTION.NO_DATA_FOUND')}
               </h1>
             </div>
           )}

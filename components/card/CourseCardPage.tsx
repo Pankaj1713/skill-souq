@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { FaStar } from "react-icons/fa";
 import { FaEye } from "react-icons/fa6";
+import useTranslation from "@/hooks/useTranslation";
 
 import { Button } from "../ui/button";
 
@@ -13,6 +14,8 @@ interface CourseCardProps {
 }
 
 const CourseCardPage = ({ course, link }: CourseCardProps) => {
+    const { t } = useTranslation();
+
   return (
     <Link
       href={link}
@@ -32,7 +35,7 @@ const CourseCardPage = ({ course, link }: CourseCardProps) => {
         <div className="flex justify-between">
           <div className="flex items-center text-sm text-gray-700 gap-1">
             <FaStar className="text-primary" />
-            {course?.avgRating} Rating ({course?.reviews} Reviews)
+            {course?.avgRating} {t('UPDATE.COURSE_CARD_PAGE.RATING')} ({course?.reviews} {t('UPDATE.COURSE_CARD_PAGE.REVIEWS')})
           </div>
           <div className="flex items-center gap-1 text-sm mt-1 text-white">
             <Button>

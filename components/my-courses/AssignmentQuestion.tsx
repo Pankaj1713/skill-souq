@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
 
 import { submitAssessment } from "@/api/user/ApiService";
 import backArrow from "../../public/back-arrow-dark-icon.svg";
@@ -43,6 +44,8 @@ const AssignmentQuestion = ({
   data: any;
   courseId: string;
 }) => {
+  const { t } = useTranslation();
+
   const router = useRouter();
   const durationMinutes = Number(data?.assementDuration || 0); // minutes
   const durationMs = useMemo(
@@ -148,9 +151,9 @@ const AssignmentQuestion = ({
       } catch {}
 
       if (auto) {
-        toast.success("Time’s up! Assessment auto-submitted.");
+        toast.success(t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.TIMES_UP'));
       } else {
-        toast.success("Assessment submitted successfully!");
+        toast.success(t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.ASSESSMENT_SUBMITTED_SUCCESSFULLY'));
       }
       if (res?.data?.data?.isCompleted) {
         router.push(`/congratulations`);
@@ -160,10 +163,10 @@ const AssignmentQuestion = ({
     } catch (error: any) {
       // If auto-submit failed, keep data so the user can retry
       if (auto) {
-        toast.error("Auto-submit failed. Please tap Submit to try again.");
+        toast.error(t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.AUTO_SUBMIT_FAILED'));
         autoSubmittedRef.current = false; // allow manual try
       } else {
-        toast.error(error?.message || "Failed to submit assessment");
+        toast.error(error?.message || t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.FAILED_TO_SUBMIT_ASSESSMENT'));
       }
       setSubmitting(false);
     }
@@ -186,7 +189,7 @@ const AssignmentQuestion = ({
                   {data?.title}
                 </h3>
                 <p className="text-sm text-[#696E6A]">
-                  Graded assignment: {data?.assementDuration} mins
+                  {t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.GRADED_ASSIGNMENT')} {data?.assementDuration} {t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.MINS')}
                 </p>
               </div>
             </div>
@@ -265,7 +268,7 @@ const AssignmentQuestion = ({
             onClick={() => handleSubmit(false)}
             disabled={submitting || remainingMs <= 0}
           >
-            {submitting ? "Submitting..." : "Submit"}
+            {submitting ? t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.SUBMITTING') : t('UPDATE.MY_COURSES_ASSIGNMENT_QUESTION.SUBMIT')}
           </button>
         </div>
       </div>

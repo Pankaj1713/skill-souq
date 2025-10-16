@@ -4,10 +4,13 @@ import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
 import { toast } from "sonner"; // optional for notifications
 import { updateCourseDetails } from "@/api/instructor/ApiService";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
 const CourseDetails = ({ formData, setFormData }: any) => {
+  const { t } = useTranslation();
   const [isTitleEditing, setIsTitleEditing] = useState(false);
   const [isDescriptionEditing, setIsDescriptionEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -64,7 +67,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-        Course Details
+        {t('UPDATE.COURSE_DETAILS.HEADING')}
       </h4>
 
       {/* ==== Course Title Card ==== */}
@@ -75,7 +78,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsTitleEditing(!isTitleEditing)}
           >
-            {isTitleEditing ? "Cancel" : "Edit"}
+            {isTitleEditing ? t('UPDATE.COURSE_DETAILS.CANCEL') : t('UPDATE.COURSE_DETAILS.EDIT')}
           </button>
         </div>
 
@@ -87,7 +90,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
           <div className="mt-3">
             <input
               type="text"
-              placeholder="Course Title"
+              placeholder={t('UPDATE.COURSE_DETAILS.COURSE_TITLE_PLACEHOLDER')}
               value={formData.title}
               onChange={(e) =>
                 setFormData((prev: any) => ({ ...prev, title: e.target.value }))
@@ -100,7 +103,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
                 onClick={handleSave}
                 disabled={isSaving}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t('UPDATE.COURSE_DETAILS.SAVING') : t('UPDATE.COURSE_DETAILS.SAVE')}
               </button>
             </div>
           </div>
@@ -111,13 +114,13 @@ const CourseDetails = ({ formData, setFormData }: any) => {
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
           <h5 className="text-lg text-[#111111] font-semibold">
-            Course Description
+            {t('UPDATE.COURSE_DETAILS.DESCRIPTION')}
           </h5>
           <button
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsDescriptionEditing(!isDescriptionEditing)}
           >
-            {isDescriptionEditing ? "Cancel" : "Edit"}
+            {isDescriptionEditing ? t('UPDATE.COURSE_DETAILS.CANCEL') : t('UPDATE.COURSE_DETAILS.EDIT')}
           </button>
         </div>
 
@@ -142,7 +145,7 @@ const CourseDetails = ({ formData, setFormData }: any) => {
                 onClick={handleSave}
                 disabled={isSaving}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t('UPDATE.COURSE_DETAILS.SAVING') : t('UPDATE.COURSE_DETAILS.SAVE')}
               </button>
             </div>
           </div>

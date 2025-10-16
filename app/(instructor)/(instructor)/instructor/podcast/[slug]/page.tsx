@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import viewEyeIcon from "../../../../../../public/view-eye-green-icon.svg";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -21,6 +23,8 @@ import { useElapsedTime } from "@/lib/useElapsedTime";
 import { Button } from "@/components/ui/button";
 
 export default function Page() {
+    const { t } = useTranslation();
+  
   const param: any = useParams();
   const router = useRouter();
   const [courseDetails, setCourseDetails] = useState<any>({});
@@ -130,7 +134,7 @@ export default function Page() {
                 className="primary-button w-full sm:w-auto"
                 onClick={() => activeInactive("inactive")}
               >
-                Mark as Inactive
+                {t('UPDATE.PODCAST_PAGE.MARK_AS_INACTIVE')}
               </Button>
             )}
             {courseDetails?.status == "inactive" && (
@@ -138,17 +142,17 @@ export default function Page() {
                 className="primary-button w-full sm:w-auto"
                 onClick={() => activeInactive("active")}
               >
-                Mark as Active
+                {t('UPDATE.PODCAST_PAGE.MARK_AS_ACTIVE')}
               </Button>
             )}
             <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white">
-              Preview Listing
+              {t('UPDATE.PODCAST_PAGE.PREVIEW_LISTING')}
             </Button>
             <Button
               className="outline-secondary-button alert-btn w-full sm:w-auto hover:bg-red-100 hover:text-white"
               onClick={() => deletePodcast()}
             >
-              Delete Podcast
+              {t('UPDATE.PODCAST_PAGE.DELETE_PODCAST')}
             </Button>
           </div>
         </div>
@@ -165,21 +169,21 @@ export default function Page() {
               value="details"
               className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
             >
-              Podcast Details
+              {t('UPDATE.PODCAST_PAGE.PODCAST_DETAILS')}
             </TabsTrigger>
 
             <TabsTrigger
               value="outline"
               className="links-trigger-custom w-full justify-start data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
             >
-              Podcast Outline
+              {t('UPDATE.PODCAST_PAGE.PODCAST_OUTLINE')}
             </TabsTrigger>
 
             <TabsTrigger
               value="comments"
               className="links-trigger-custom w-full justify-start data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
             >
-              Comments
+              {t('UPDATE.PODCAST_PAGE.COMMENTS')}
             </TabsTrigger>
           </TabsList>
 

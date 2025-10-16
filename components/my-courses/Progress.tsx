@@ -5,12 +5,16 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import moment from "moment";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import { getMyCourses } from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
 import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
 
 const Progress = ({ value }: any) => {
+  const { t } = useTranslation();
+
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState([]);
@@ -24,7 +28,7 @@ const Progress = ({ value }: any) => {
       setCourses(response.data.meta);
       setLoading(false);
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.MY_COURSES_PROGRESS.SOMETHING_WENT_WRONG'));
     }
   };
 
@@ -150,7 +154,7 @@ const Progress = ({ value }: any) => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Data Found
+            {t('UPDATE.MY_COURSES_PROGRESS.NO_DATA_FOUND')}
           </h1>
         </div>
       )}

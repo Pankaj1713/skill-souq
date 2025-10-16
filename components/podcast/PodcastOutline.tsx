@@ -4,6 +4,8 @@ import Image from "next/image";
 import Hls from "hls.js";
 import { toast } from "sonner";
 import videoBtn2 from "../../public/video-btn-2.svg";
+import useTranslation from "@/hooks/useTranslation";
+
 import {
   createVideo,
   uploadWithProgress,
@@ -16,6 +18,8 @@ type PodcastOutlineProps = {
 };
 
 const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
+  const { t } = useTranslation();
+
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [isEditingMedia, setIsEditingMedia] = useState(false);
@@ -61,10 +65,10 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
         },
       }));
 
-      toast.success("File uploaded successfully!");
+      toast.success(t("UPDATE.PODCAST_OUTLINE.FILE_UPLPOADED_SUCCESSFULLY"));
     } catch (err) {
       console.error(err);
-      toast.error("Upload failed. Please try again.");
+      toast.error(t("UPDATE.PODCAST_OUTLINE.FAILED_UPLOAD"));
     } finally {
       e.target.value = "";
       setUploading(false);
@@ -106,21 +110,21 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
 
   const handleSave = async () => {
     if (!formData?.podcastId) {
-      toast.error("Missing podcast id");
+      toast.error(t("UPDATE.PODCAST_OUTLINE.MISSING_PODCAST_ID"));
       return;
     }
     if (!formData?.file?.url || !formData?.file?.type) {
-      toast.error("Please upload audio/video first");
+      toast.error(t("UPDATE.PODCAST_OUTLINE.PLEASE_UPLOAD_AUDIO_VIDEO_FIRST"));
       return;
     }
     try {
       setSaving(true);
       await updatePodcastDetails(formData);
-      toast.success("Podcast media updated");
+      toast.success(t("UPDATE.PODCAST_OUTLINE.PODCAST_MEDIA_UPDATED"));
       setIsEditingMedia(false);
     } catch (err) {
       console.error(err);
-      toast.error("Failed to save. Try again.");
+      toast.error(t("UPDATE.PODCAST_OUTLINE.FAILED_TO_SAVE"));
     } finally {
       setSaving(false);
     }
@@ -129,14 +133,14 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-        Podcast Outline
+        {t("UPDATE.PODCAST_OUTLINE.PODCAST_OUTLINE")}
       </h4>
 
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
           <div>
             <h5 className="text-lg text-[#111111] font-semibold">
-              Podcast video
+              {t("UPDATE.PODCAST_OUTLINE.PODCAST_VEDIO")}
             </h5>
           </div>
           <div>
@@ -146,14 +150,14 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
               onClick={() => setIsEditingMedia((prev) => !prev)}
               disabled={uploading || saving}
             >
-              {isEditingMedia ? "Cancel" : "Edit"}
+              {isEditingMedia ? t("UPDATE.PODCAST_OUTLINE.CANCEL") : t("UPDATE.PODCAST_OUTLINE.EDIT")}
             </button>
           </div>
         </div>
 
         <div className="mt-5">
           <label className="text-sm font-bold text-[#111111] mb-2 block">
-            Podcast Audio/Video
+            {t("UPDATE.PODCAST_OUTLINE.PODCAST_AUDIO_VIDEO")}
           </label>
           <div
             className="bg-[#F7F6F4] rounded-[10px] p-4 min-h-[200px] flex flex-col items-center justify-center mt-1"
@@ -168,7 +172,7 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
             {isEditingMedia && <Image src={videoBtn2} alt="Upload Btn" />}
             {isEditingMedia && (
               <label className="outline-secondary-button bg-white cursor-pointer px-4 py-2 rounded-md mt-3">
-                {uploading ? "Uploading..." : "Upload Video/Audio"}
+                {uploading ? t("UPDATE.PODCAST_OUTLINE.UPLOADING") : t("UPDATE.PODCAST_OUTLINE.UPLOAD_VEDIO_AUDIO")}
                 <input
                   type="file"
                   accept="video/*,audio/*"
@@ -198,7 +202,7 @@ const PodcastOutline = ({ formData, setFormData }: PodcastOutlineProps) => {
                 onClick={handleSave}
                 disabled={saving}
               >
-                {saving ? "Saving..." : "Save"}
+                {saving ? t("UPDATE.PODCAST_OUTLINE.SAVING") : t("UPDATE.PODCAST_OUTLINE.SAVE")}
               </button>
             </div>
           )}

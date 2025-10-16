@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useStripe, useElements, CardElement } from "@stripe/react-stripe-js";
+import useTranslation from "@/hooks/useTranslation";
 
 import CartLoader from "../loader/CartLoader";
 import {
@@ -19,6 +20,8 @@ import {
 import emptyImage from "@/app/assets/images/empty.svg";
 
 const SingleCart = ({ data, courseId }: any) => {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const [cartLoading, setCartLoading] = useState(false);
   const [cartData, setCartData] = useState(data || []);
@@ -43,7 +46,7 @@ const SingleCart = ({ data, courseId }: any) => {
 
       if (token) {
         await removeFromCart(id);
-        toast.success("Course removed from cart successfully!");
+        toast.success(t('UPDATE.CART_CART_PAGE.COURSES_REMOVED'));
         await cartHandler();
       } else {
         // Guest: remove from local guest_cart and refresh
@@ -53,11 +56,11 @@ const SingleCart = ({ data, courseId }: any) => {
           ? parsedGuest.filter((item: any) => item?.id !== id)
           : [];
         localStorage.setItem("guest_cart", JSON.stringify(updated));
-        toast.success("Course removed from cart successfully!");
+        toast.success(t('UPDATE.CART_CART_PAGE.COURSES_REMOVED'));
         await cartHandler();
       }
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.CART_CART_PAGE.SOMETHING_WENT_WRONG'));
       setCartLoading(false);
     }
   };
@@ -113,7 +116,7 @@ const SingleCart = ({ data, courseId }: any) => {
 
     const parsed = Math.max(0, Math.floor(Number(raw)) || 0);
     if (parsed > availableCoins) {
-      toast.error(`You only have ${availableCoins} coins`);
+      toast.error(`t('UPDATE.CART_CART_PAGE.YOU_ONLY_HAVE')${availableCoins} t('UPDATE.CART_CART_PAGE.COINS')`);
       setCoinsToUse(availableCoins);
       if (discountDebounceRef.current)
         clearTimeout(discountDebounceRef.current);
@@ -154,7 +157,7 @@ const SingleCart = ({ data, courseId }: any) => {
         response.data?.data?.data?.paymentIntent;
 
       if (!paymentIntent) {
-        toast.error("Failed to initialize payment");
+        toast.error(t('UPDATE.CART_CART_PAGE.FAILED_TO_INITIATE_PAYMENT'));
         setLoading(false);
         return;
       }
@@ -164,7 +167,7 @@ const SingleCart = ({ data, courseId }: any) => {
       setShowCardElement(true);
       setLoading(false);
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.CART_CART_PAGE.SOMETHING_WENT_WRONG'));
       setLoading(false);
     }
   };
@@ -174,7 +177,7 @@ const SingleCart = ({ data, courseId }: any) => {
       setLoading(true);
 
       if (!stripe || !elements) {
-        throw new Error("Stripe has not loaded yet");
+        throw new Error(t('UPDATE.CART_CART_PAGE.STRIPE_HAS_NOT_LOADED_YET'));
       }
 
       const cardElement = elements.getElement(CardElement);
@@ -192,14 +195,14 @@ const SingleCart = ({ data, courseId }: any) => {
         });
 
       if (error) {
-        toast.error(error.message || "Payment failed");
+        toast.error(error.message || t('UPDATE.CART_CART_PAGE.PAYMENT_FAILED'));
         setLoading(false);
       } else if (confirmedPaymentIntent?.status === "succeeded") {
-        toast.success("Checkout successful!");
+        toast.success(t('UPDATE.CART_CART_PAGE.CHECKOUT_SUCCESSFULLY'));
         router.push("/my-courses");
       }
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.CART_CART_PAGE.SOMETHING_WENT_WRONG'));
       setLoading(false);
     }
   };
@@ -250,7 +253,7 @@ const SingleCart = ({ data, courseId }: any) => {
         }
       }
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.CART_CART_PAGE.SOMETHING_WENT_WRONG'));
     }
   };
 
@@ -259,17 +262,17 @@ const SingleCart = ({ data, courseId }: any) => {
       setCartLoading(true);
       let response;
       response = await addToWishlist(id);
-      toast.success("Course added to wishlist successfully!");
+      toast.success(t('UPDATE.CART_CART_PAGE.COURSES_ADDED_TO'));
       cartHandler();
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.CART_CART_PAGE.SOMETHING_WENT_WRONG'));
       setCartLoading(false);
     }
   };
 
   return (
     <div className="my-24  container mx-auto px-4 md:px-6 xl:px-0">
-      <h1 className="capitalize text-2xl font-semibold mb-6">Shopping Cart</h1>
+      <h1 className="capitalize text-2xl font-semibold mb-6">{t('UPDATE.CART_CART_PAGE.SHOPPING_CART')}</h1>
 
       {showCardElement && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -286,25 +289,25 @@ const SingleCart = ({ data, courseId }: any) => {
             {/* Modal Header */}
             <div className="mb-6">
               <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                Complete Payment
+                {t('UPDATE.CART_CART_PAGE.COMPLETE_PAYMENT')}
               </h3>
               <p className="text-gray-600 text-sm">
-                Secure payment powered by Stripe
+                {t('UPDATE.CART_CART_PAGE.SECURE_PAYMENT')}
               </p>
             </div>
 
             {/* Payment Amount */}
             <div className="bg-primary/10 rounded-lg p-4 mb-6">
-              <p className="text-sm text-gray-600 mb-1">Total Amount</p>
+              <p className="text-sm text-gray-600 mb-1">{t('UPDATE.CART_CART_PAGE.TOTAL_AMOUNT')}</p>
               <p className="text-3xl font-bold text-primary">
-                Rs {cartData?.payable}
+                {t('UPDATE.CART_CART_PAGE.RS')} {cartData?.payable}
               </p>
             </div>
 
             {/* Card Element */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Card Details
+                {t('UPDATE.CART_CART_PAGE.CARD_DETAILS')}
               </label>
               <div className="border-2 border-gray-300 rounded-lg p-4 focus-within:border-primary transition-colors">
                 <CardElement
@@ -357,7 +360,7 @@ const SingleCart = ({ data, courseId }: any) => {
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       ></path>
                     </svg>
-                    Processing...
+                    {t('UPDATE.CART_CART_PAGE.PROCESSING')}
                   </>
                 ) : (
                   `Pay Rs ${cartData?.payable}`
@@ -368,7 +371,7 @@ const SingleCart = ({ data, courseId }: any) => {
                 disabled={loading}
                 className="w-full bg-gray-100 text-gray-700 font-medium py-3 px-4 rounded-lg hover:bg-gray-200 transition-all disabled:opacity-50"
               >
-                Cancel
+                {t('UPDATE.CART_CART_PAGE.CANCEL')}
               </button>
             </div>
 
@@ -381,7 +384,7 @@ const SingleCart = ({ data, courseId }: any) => {
                   clipRule="evenodd"
                 />
               </svg>
-              <span>Secured by Stripe</span>
+              <span>{t('UPDATE.CART_CART_PAGE.SECURED_BY_STRIPE')}</span>
             </div>
           </div>
         </div>
@@ -421,7 +424,7 @@ const SingleCart = ({ data, courseId }: any) => {
                           className="text-primary underline"
                           onClick={() => removeHandler(item.course._id)}
                         >
-                          Remove
+                          {t('UPDATE.CART_CART_PAGE.REMOVE')}
                         </button>
                         {typeof window !== "undefined" &&
                           localStorage.getItem("auth-token") && (
@@ -429,7 +432,7 @@ const SingleCart = ({ data, courseId }: any) => {
                               className="text-primary underline"
                               onClick={() => wishlistHandler(item.course._id)}
                             >
-                              Add to wishlist
+                              {t('UPDATE.CART_CART_PAGE.ADD_TO_WISHLIST')}
                             </button>
                           )}
                       </div>
@@ -443,7 +446,7 @@ const SingleCart = ({ data, courseId }: any) => {
             {/* Total Section */}
             <p className="text-sm mb-2">Total</p>
             <p className="text-2xl font-semibold mb-4">
-              Rs {data?.total?.toLocaleString()}
+              {t('UPDATE.CART_CART_PAGE.RS')} {data?.total?.toLocaleString()}
             </p>
 
             {/* Coins Checkbox */}
@@ -475,7 +478,7 @@ const SingleCart = ({ data, courseId }: any) => {
                   }
                 }}
               />
-              <span>Use coins for discount</span>
+              <span>{t('UPDATE.CART_CART_PAGE.USE_COINS_FOR_DISCOUNT')}</span>
             </label>
 
             {/* Coin Input */}
@@ -504,13 +507,13 @@ const SingleCart = ({ data, courseId }: any) => {
             <div className="flex items-center gap-2 text-sm mb-4">
               <FaWallet className="text-white text-base" />
               <span>
-                Available balance: <strong>{cartData?.usersCoins} coins</strong>
+                {t('UPDATE.CART_CART_PAGE.AVAILABLE_BALANCE')}: <strong>{cartData?.usersCoins} {t('UPDATE.CART_CART_PAGE.COINS')}</strong>
               </span>
             </div>
 
             {/* Final Payable */}
             <p className="text-lg font-semibold mb-6">
-              Final Payable: Rs {cartData?.payable}
+              {t('UPDATE.CART_CART_PAGE.FINAL_PAYABLE')} {cartData?.payable}
             </p>
 
             {/* Checkout Button */}
@@ -518,19 +521,19 @@ const SingleCart = ({ data, courseId }: any) => {
               className="w-full bg-white text-green-900 font-semibold py-3 rounded-lg hover:bg-gray-100 transition mb-6"
               onClick={handleCheckout}
             >
-              {loading ? "Loading..." : "Proceed to Checkout →"}
+              {loading ? t('UPDATE.CART_CART_PAGE.LOADING') : t('UPDATE.CART_CART_PAGE.PROCEED_TO_CHECKOUT')}
             </button>
 
             <hr className="border-white/20 mb-6" />
 
             {/* Promotions */}
             <h3 className="text-lg font-semibold mb-2 text-center">
-              Promotions
+              {t('UPDATE.CART_CART_PAGE.PROMOTIONS')}
             </h3>
             <div className="flex items-center bg-green-800 rounded-md overflow-hidden">
               <input
                 type="text"
-                placeholder="Enter coupon"
+                placeholder={t('UPDATE.CART_CART_PAGE.ENTER_COUPON')}
                 value={couponCode}
                 className={`flex-1 px-4 py-2 bg-transparent text-white placeholder:text-green-200 outline-none ${
                   isCouponApplied ? "opacity-60 cursor-not-allowed" : ""
@@ -548,7 +551,7 @@ const SingleCart = ({ data, courseId }: any) => {
                   disabled={!couponCode?.trim()}
                   onClick={() => handleDiscount()}
                 >
-                  Apply
+                  {t('UPDATE.CART_CART_PAGE.APPLY')}
                 </button>
               ) : (
                 <button
@@ -561,7 +564,7 @@ const SingleCart = ({ data, courseId }: any) => {
                     handleDiscount(coinsParam, "");
                   }}
                 >
-                  Remove
+                  {t('UPDATE.CART_CART_PAGE.REMOVE')}
                 </button>
               )}
             </div>
@@ -572,7 +575,7 @@ const SingleCart = ({ data, courseId }: any) => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Data Found
+            {t('UPDATE.CART_CART_PAGE.NO_DATA_FOUND')}
           </h1>
         </div>
       )}

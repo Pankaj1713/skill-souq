@@ -5,102 +5,20 @@ import Image from "next/image";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import coinIcon from "../../../../../public/coin-icon.svg";
-import { getEarningsList, withdrawMoney } from "../../../../../api/instructor/ApiService";
-import { EarningsData, EarningsResponse } from "../../../../../types/common.types";
-import WithdrawModal from "../../../../../components/modal/WithdrawModal";
 
 const page = () => {
-  const [earningsData, setEarningsData] = useState<EarningsData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-  const [isSearching, setIsSearching] = useState(false);
-  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
-
-  useEffect(() => {
-    const fetchEarnings = async () => {
-      try {
-        setLoading(true);
-        const response = await getEarningsList();
-        setEarningsData(response.data.data);
-      } catch (error) {
-        console.error("Error fetching earnings:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchEarnings();
-  }, []);
-
-  // Debounce search term
-  useEffect(() => {
-    setIsSearching(true);
-    const timer = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm);
-      setIsSearching(false);
-    }, 300); // 300ms delay
-
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
-
-  // Calculate totals
-  const totalEarnings = earningsData.reduce((sum, item) => sum + item.totalEarning, 0);
-  const totalStudents = earningsData.reduce((sum, item) => sum + item.studentsEnrolled, 0);
-  
-  // Calculate earnings by category
-  const financeEarnings = earningsData
-    .filter(item => item._id.category === "Finance")
-    .reduce((sum, item) => sum + item.totalEarning, 0);
-  
-  const academicEarnings = earningsData
-    .filter(item => item._id.category === "Academics")
-    .reduce((sum, item) => sum + item.totalEarning, 0);
-
-  // Filter data based on debounced search term
-  const filteredData = earningsData.filter(item =>
-    item._id.courseName.toLowerCase().includes(debouncedSearchTerm.toLowerCase())
-  );
-
-  // Handle withdraw money
-  const handleWithdraw = async (amount: number) => {
-    try {
-      await withdrawMoney(amount);
-      // Optionally refresh earnings data after successful withdrawal
-      const response = await getEarningsList();
-      setEarningsData(response.data.data);
-      alert(`Successfully requested withdrawal of Rs. ${amount.toLocaleString()}`);
-    } catch (error) {
-      console.error("Withdrawal error:", error);
-      throw error;
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-lg">Loading earnings data...</div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
       <div className="flex mb-5">
         <div className="flex-1">
           <h3 className="text-4xl text-[#111111] font-medium font-pepi">
-            Earnings
+            {t('UPDATE.EARNINGS_PAGE.EARNINGS')}
           </h3>
         </div>
         <div>
-          <button 
-            className="primary-button"
-            onClick={() => setIsWithdrawModalOpen(true)}
-          >
+          <a className="primary-button" href="javascript://">
             Withdraw Money
-          </button>
+          </a>
         </div>
       </div>
       <div>
@@ -111,7 +29,7 @@ const page = () => {
                 {totalStudents}
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Total Students
+                Total Earning
               </p>
             </div>
           </div>
@@ -121,7 +39,7 @@ const page = () => {
                 Rs. {financeEarnings.toLocaleString()}
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Finance Courses Earning
+                {t('UPDATE.EARNINGS_PAGE.FINANCE_COURSES_EARNING')}
               </p>
             </div>
           </div>
@@ -131,7 +49,7 @@ const page = () => {
                 Rs. {academicEarnings.toLocaleString()}
               </h3>
               <p className="text-[20px] font-medium text-[#111111] mt-3">
-                Academic Courses Earning
+                {t('UPDATE.EARNINGS_PAGE.ACADEMIC_COURSES_EARNING')}
               </p>
             </div>
           </div>
@@ -140,36 +58,15 @@ const page = () => {
 
       <div className="mt-8">
         <h4 className="text-[24px] text-[#111111] font-medium mb-3">
-          Users enrolled in the course ({totalStudents})
-          {debouncedSearchTerm && (
-            <span className="text-sm text-gray-600 ml-2">
-              - Showing {filteredData.length} of {earningsData.length} courses
-            </span>
-          )}
+          Users enrolled in the course (100)
         </h4>
         <div className="mb-6 mt-4 flex  gap-3">
           <div className="flex-1">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                placeholder="Search a course by name..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
-              />
-              {isSearching ? (
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-[#0F431F]"></div>
-                </div>
-              ) : searchTerm ? (
-                <button
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  ✕
-                </button>
-              ) : null}
-            </div>
+            <input
+              type="text"
+              placeholder="Search a course by name..."
+              className="search-icon w-full h-[50px] px-10 py-2 text-sm  rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
+            />
           </div>
           {/* <div>
             <button
@@ -179,8 +76,8 @@ const page = () => {
                 <Image src={filterIcon} alt="Filter Icon" />
               </i>
               <span className="hidden sm:block">Filter</span>
-            </button>
-          </div> */}
+            </a>
+          </div>
         </div>
       </div>
 
@@ -191,23 +88,23 @@ const page = () => {
             <thead>
               <tr>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Sr. no.
+                  {t('UPDATE.EARNINGS_PAGE.SR_NO')}
                 </th>
 
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Course Name
+                  {t('UPDATE.EARNINGS_PAGE.COURSE_NAME')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Category
+                  {t('UPDATE.EARNINGS_PAGE.CATEGORY')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Student’s Enrolled
+                  {t('UPDATE.EARNINGS_PAGE.STUDENTS_ENROLLED')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Total Earning
+                  {t('UPDATE.EARNINGS_PAGE.TOTAL_EARNING')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium peAdd New Podcast-4 text-start whitespace-nowrap">
-                  Action
+                  {t('UPDATE.EARNINGS_PAGE.ACTION')}
                 </th>
               </tr>
             </thead>

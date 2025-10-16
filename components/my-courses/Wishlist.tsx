@@ -2,6 +2,8 @@
 import { toast } from "sonner";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import {
   addToCart,
@@ -12,6 +14,8 @@ import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
 import emptyImage from "@/app/assets/images/empty.svg";
 
 const Wishlist = () => {
+  const { t } = useTranslation();
+
   const [loading, setLoading] = useState(false);
   const [wishListData, setWishList] = useState([]);
 
@@ -90,7 +94,7 @@ const Wishlist = () => {
                       className="font-bold text-[#0F431F] underline"
                       onClick={() => wishlistHandlerRemove(course.courseId._id)}
                     >
-                      Remove
+                      {t('UPDATE.MY_COURSES_WISHLIST.REMOVE')}
                     </button>
                   </div>
                   <div>
@@ -98,7 +102,7 @@ const Wishlist = () => {
                       className="font-bold text-[#0F431F] underline"
                       onClick={() => cartHandler(course.courseId._id)}
                     >
-                      Add to cart
+                      {t('UPDATE.MY_COURSES_WISHLIST.ADD_TO_CART')}
                     </button>
                   </div>
                 </div>
@@ -109,7 +113,7 @@ const Wishlist = () => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Data Found
+            {t('UPDATE.MY_COURSES_WISHLIST.NO_DATA_FOUND')}
           </h1>
         </div>
       )}

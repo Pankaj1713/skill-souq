@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import ovHero from "../../../public/ov-hero-img.png";
 import bell from "../../../public/bell-img.svg";
@@ -13,6 +14,8 @@ import {
 } from "@/api/user/ApiService";
 
 const overview = () => {
+    const { t } = useTranslation();
+
   const [FollowingTotal, setFollowingTotal] = useState(false);
   const [dashboardData, setDashboardData] = useState<any>({});
   const [followingData, setFollowingData] = useState<any>({
@@ -48,22 +51,21 @@ const overview = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-        Overview
+        {t('UPDATE.PAGE_AFTER_LOGIN.OVERVIEW')}
       </h2>
       <BackButtton title="Overview" />
       {/* Choose From A Variety Of Courses section start */}
       <div className="bg-[#F7F6F4] rounded-[10px] flex lg:flex-row overflow-hidden flex-col-reverse">
         <div className="p-5 sm:p-8 flex-1">
           <h5 className="text-lg text-[#111111] font-medium">
-            Choose From A Variety Of Courses
+            {t('UPDATE.PAGE_AFTER_LOGIN.CHOOSE_FROM_A')}
           </h5>
           <p className="text-sm text-[#696E6A] mt-2">
-            Start learning new subjects and land your dream job in a very short
-            amount of time
+            {t('UPDATE.PAGE_AFTER_LOGIN.STARTING')}
           </p>
           <div className="mt-4">
             <button className="primary-button w-full md:w-auto">
-              Explore Courses
+              {t('UPDATE.PAGE_AFTER_LOGIN.EXPLORE_COURSES')}
             </button>
           </div>
         </div>
@@ -89,26 +91,25 @@ const overview = () => {
               </div>
               <div className="max-w-[322px]">
                 <h4 className="text-[18px] text-[#111111] font-medium mb-4">
-                  Track And Grow Your Achievements
+                  {t('UPDATE.PAGE_AFTER_LOGIN.TRACK_AND_GROW')}
                 </h4>
                 <p className="text-sm text-[#111111] font-medium mb-1">
-                  Set A Study Reminder
+                  {t('UPDATE.PAGE_AFTER_LOGIN.SET_A_STUDY_REMINDER')}
                 </p>
                 <p className="text-sm text-[#696E6A]">
-                  We will help you focus more on the course upload part and make
-                  the most out of it. Keep tuned
+                  {t('UPDATE.PAGE_AFTER_LOGIN.WE_WILL_HELP_YOU')}
                 </p>
               </div>
             </div>
             <div className="space-y-1 w-full lg:w-auto">
               <span className="text-sm text-[#696E6A] bg-[#F7F6F4] py-[13px] px-[32px] rounded-[5px] block text-center">
-                Learn 7 days a week
+                {t('UPDATE.PAGE_AFTER_LOGIN.LEARN_7_DAYS')}
               </span>
               <span className="text-sm text-[#696E6A] bg-[#F7F6F4] py-[13px] px-[32px] rounded-[5px] block text-center">
-                Learn 5 days a week
+                {t('UPDATE.PAGE_AFTER_LOGIN.LEARN_5_DAYS')}
               </span>
               <span className="text-sm text-[#696E6A] bg-[#F7F6F4] py-[13px] px-[32px] rounded-[5px] block text-center">
-                Learn 1 day a week
+                {t('UPDATE.PAGE_AFTER_LOGIN.LEARN_1_DAY')}
               </span>
             </div>
           </div>
@@ -121,7 +122,7 @@ const overview = () => {
             <h5 className="text-[24px] text-[#111111] font-semibold">
               {followingData.totalRecords}
             </h5>
-            <p className="text-[#696E6A] text-sm">Total Following</p>
+            <p className="text-[#696E6A] text-sm">{t('UPDATE.PAGE_AFTER_LOGIN.TOTAL_FOLLOWING')}</p>
           </div>
         </div>
       </div>
@@ -131,12 +132,12 @@ const overview = () => {
       {/* Learning Statistics section start */}
       <div className="mt-7">
         <h4 className="text-[18px] text-[#111111] font-medium">
-          Learning Statistics
+          {t('UPDATE.PAGE_AFTER_LOGIN.LEARNING_STATISTICS')}
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
           <div className="border border-[#D6DCD8] rounded-[10px] px-5 sm:px-6  py-8">
             <h4 className="text-[18px] text-[#111111] font-medium ">
-              Courses Progress
+              {t('UPDATE.PAGE_AFTER_LOGIN.COURSES_PROGRESS')}
             </h4>
             <div className="space-y-5 mt-6">
               {dashboardData?.categoryWiseCompletion?.length > 0 ? (
@@ -169,18 +170,18 @@ const overview = () => {
                 )
               ) : (
                 <p className="text-sm text-[#696E6A]">
-                  No course progress data available
+                  {t('UPDATE.PAGE_AFTER_LOGIN.NO_COURSE')}
                 </p>
               )}
             </div>
           </div>
           <div className="border border-[#D6DCD8] rounded-[10px] px-5 sm:px-6 py-8">
             <h4 className="text-[18px] text-[#111111] font-medium ">
-              Learning Progress
+              {t('UPDATE.PAGE_AFTER_LOGIN.LEARNING_PROGRESS')}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-6">
               <div className="pe-0 xl:pe-8">
-                <h6 className="text-[#696E6A] text-sm">Total Learning Time</h6>
+                <h6 className="text-[#696E6A] text-sm">{t('UPDATE.PAGE_AFTER_LOGIN.TOTAL_LEARNING')}</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.totalLearningTime || 0} Mins
                 </p>
@@ -193,7 +194,7 @@ const overview = () => {
               </div>
 
               <div className="pe-0 xl:pe-8">
-                <h6 className="text-[#696E6A] text-sm">Courses Completed</h6>
+                <h6 className="text-[#696E6A] text-sm">{t('UPDATE.PAGE_AFTER_LOGIN.COURSES_COMPLETED')}</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.coursesCompleted || 0}
                 </p>
@@ -210,7 +211,7 @@ const overview = () => {
               </div>
 
               <div className="pe-0 xl:pe-8">
-                <h6 className="text-[#696E6A] text-sm">Course Completion</h6>
+                <h6 className="text-[#696E6A] text-sm">{t('UPDATE.PAGE_AFTER_LOGIN.COURSE_COMPLETION')}</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.overallCompletionPercentage || 0} %
                 </p>
@@ -227,7 +228,7 @@ const overview = () => {
               </div>
 
               <div className="pe-0 xl:pe-8">
-                <h6 className="text-[#696E6A] text-sm">Courses In Progress</h6>
+                <h6 className="text-[#696E6A] text-sm">{t('UPDATE.PAGE_AFTER_LOGIN.COURSE_IN_PROGRESS')}</h6>
                 <p className="text-sm text-black mt-1">
                   {dashboardData?.overallInProgressPercentage || 0} %
                 </p>

@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import useTranslation from "@/hooks/useTranslation";
 
 const HappyCreatorsSection = () => {
+  const { t } = useTranslation();
   return (
     <section className="bg-white dark:bg-gray-900 py-12">
       <div className="bg-primary text-white">
@@ -19,19 +21,17 @@ const HappyCreatorsSection = () => {
             </div>
             <div className="text-center flex flex-col items-center md:text-start md:items-end">
               <h2 className="capitalize font-pepi text-xl font-medium md:text-4xl lg:text-4xl">
-                Learn Skills. Level Up
+                {t('UPDATE.HAPPY_CREATORS_SECTION.HEADING')}
               </h2>
               <p className="text-md mt-2 max-w-sm md:max-w-md text-end">
-                Bite-sized online courses taught by real experts. Flexible. Fun.
-                Future-ready. From design to digital marketing, explore
-                hand-picked courses made for modern learners.
+                {t('UPDATE.HAPPY_CREATORS_SECTION.SUB_HEADING')}
               </p>
               <div className="w-full flex justify-center mt-4 md:justify-end md:mt-4">
                 <Link
                   className="bg-black text-white font-bold px-5 py-3 rounded-md hover:opacity-90"
                   href={"/courses?paid=free"}
                 >
-                  Try a Free Lesson
+                  {t('UPDATE.HAPPY_CREATORS_SECTION.BUTTON')}
                 </Link>
               </div>
             </div>
@@ -68,8 +68,8 @@ const HappyCreatorsSection = () => {
 
           <div className="text:2xl md:text-3xl font-semibold bg-[#D2F98B] rounded-lg p-6 flex items-center">
             <div className="flex flex-col justify-start items-start">
-              <p>How To Become A</p>
-              <p>Content Creator</p>
+              <p>{t('UPDATE.HAPPY_CREATORS_SECTION.HOW_TO_BECOME_A')}</p>
+              <p>{t('UPDATE.HAPPY_CREATORS_SECTION.CONTENT_CREATOR')}</p>
               <div className="mt-4 text-xl text-start">
                 <svg
                   width="56"
@@ -89,8 +89,8 @@ const HappyCreatorsSection = () => {
 
           <div className="text-white text:2xl md:text-3xl bg-primary font-pepi font-medium rounded-lg p-6 flex items-center ">
             <div className="flex flex-col justify-start items-start">
-              <p>Start Your Own</p>
-              <p>Creator Journey</p>
+              <p>{t('UPDATE.HAPPY_CREATORS_SECTION.START_YOUR_OWN')}</p>
+              <p>{t('UPDATE.HAPPY_CREATORS_SECTION.CREATOR_JOURNEY')}</p>
               <div className="mt-4 text-xl text-start">
                 <svg
                   width="56"
@@ -123,8 +123,8 @@ const HappyCreatorsSection = () => {
           <p>Creators</p>
         </div> */}
           <div className="font-pepi flex flex-col items-center justify-center text-3xl md:text-6xl font-medium">
-            <p>Happy</p>
-            <p>Creators</p>
+            <p>{t('UPDATE.HAPPY_CREATORS_SECTION.HAPPY')}</p>
+            <p>{t('UPDATE.HAPPY_CREATORS_SECTION.CREATORS')}</p>
           </div>
 
           <div className="rounded-lg overflow-hidden">

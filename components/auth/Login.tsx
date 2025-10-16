@@ -9,6 +9,8 @@ import { FcGoogle } from "react-icons/fc";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import LoginImage from "../../app/assets/images/login-image.svg";
 import { login, socialLogin } from "@/api/auth/ApiService";
@@ -26,6 +28,8 @@ type FormData = {
 };
 
 export default function LoginPage() {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(true);
   const setItem = useLocalSetItem();
@@ -76,9 +80,9 @@ export default function LoginPage() {
         router.push("/onboarding");
       }
 
-      toast.success("Logged in successfully!");
+      toast.success(t('UPDATE.LOGIN.TOAST_SUCCESS'));
     } catch (error: any) {
-      const message = error?.response?.data?.message || "Login failed!";
+      const message = error?.response?.data?.message || t('UPDATE.LOGIN.TOAST_ERROR');
       toast.error(message);
       setIsLoading(false);
     }
@@ -136,7 +140,7 @@ export default function LoginPage() {
           <div className="md:flex items-center gap-2 hidden">
             <Image src="/logo.svg" alt="Logo" width={50} height={50} />
             <span className="text-2xl lg:text-6xl font-bold text-black">
-              SkillSouq
+              {t('UPDATE.LOGIN.SKILLSOUQ')}
             </span>
           </div>
         </div>
@@ -151,7 +155,7 @@ export default function LoginPage() {
       <div className="w-full lg:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12">
         <div className="w-full max-w-xl">
           <h2 className="capitalize text-2xl md:text-3xl lg:text-4xl mb-8 leading-snug text-center font-pepi">
-            Hey, Welcome back <br /> to the SkillSouq
+            {t('UPDATE.LOGIN.HEADING_ONE')} <br /> {t('UPDATE.LOGIN.HEADING_TWO')}
           </h2>
 
           <form
@@ -164,19 +168,19 @@ export default function LoginPage() {
                 htmlFor="email"
                 className="block text-sm text-secondary mb-1"
               >
-                Email
+                {t('UPDATE.LOGIN.EMAIL')}
               </label>
               <input
                 type="email"
-                placeholder="Example@gmail.com"
+                placeholder={t('UPDATE.LOGIN.EMAIL_PLACEHOLDER')}
                 className={`w-full border ${
                   errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                 } text-[#696E6A] rounded-md px-4 py-3 mb-1`}
                 {...register("email", {
-                  required: "Email is required",
+                  required: t('UPDATE.LOGIN.EMAIL_VALIDATION'),
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "Email is invalid",
+                    message: t('UPDATE.LOGIN.EMAIL_INVALID_VAIDATION'),
                   },
                 })}
               />
@@ -190,7 +194,7 @@ export default function LoginPage() {
                 htmlFor="password"
                 className="block text-sm text-secondary mb-1"
               >
-                Password
+                {t('UPDATE.LOGIN.PASSWORD')}
               </label>
               <div className="relative flex items-center">
                 <input
@@ -200,7 +204,7 @@ export default function LoginPage() {
                     errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
-                    required: "Password is required",
+                    required: t('UPDATE.LOGIN.PASSWORD_VALIDATION'),
                     // minLength: {
                     //   value: 8,
                     //   message: "Password must be at least 8 characters",
@@ -250,7 +254,7 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full bg-primary text-white py-3 px-8 rounded-md hover:bg-green-950 transition text-lg"
             >
-              {isLoading ? "Logging in..." : "Log In"}
+              {isLoading ? t('UPDATE.LOGIN.LOGGING_IN') : t('UPDATE.LOGIN.LOG_IN')}
             </button>
           </form>
 
@@ -273,17 +277,17 @@ export default function LoginPage() {
           </div>
 
           <p className="text-center text-base text-[#696E6A]">
-            Own an Account?{" "}
+            {t('UPDATE.LOGIN.OWN_AN_ACCOUNT')}{" "}
             <Link
               href="/signup"
               className="text-primary font-semibold hover:underline"
             >
-              Sign Up
+              {t('UPDATE.LOGIN.SIGN_UP')}
             </Link>
           </p>
 
           <p className="font-semibold text-base text-primary pt-8 text-center">
-            <Link href="/forgot-password">Forgot Password</Link>
+            <Link href="/forgot-password">{t('UPDATE.LOGIN.FORGOT_PASSWORD')}</Link>
           </p>
         </div>
       </div>

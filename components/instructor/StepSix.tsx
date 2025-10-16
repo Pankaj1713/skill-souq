@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -5,6 +7,7 @@ import moment from "moment";
 import { useForm, Controller, useFieldArray } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
+import useTranslation from "@/hooks/useTranslation";
 
 import filledCircleIcon07 from "../../public/filled-circle-icon-07.svg";
 import filledCircleIcon08 from "../../public/filled-circle-icon-08.svg";
@@ -18,7 +21,10 @@ import { toast } from "sonner";
 import AddNewCouponInstructor from "../modal/addNewCouponInstructor";
 import { createPortal } from "react-dom";
 
-function DropdownMenu({ children, anchorEl, onClose }: any) {
+
+const StepSix = ({ setStep }: any) => {
+    const { t } = useTranslation();
+    function DropdownMenu({ children, anchorEl, onClose }: any) {
   const menuRef: any = useRef(null);
 
   useEffect(() => {
@@ -79,20 +85,20 @@ type StepSixForm = {
 };
 
 const optionSchema = yup.object({
-  text: yup.string().trim().required("Option text is required"),
+  text: yup.string().trim().required(t('UPDATE.STEP_SIX.OPTION_TEXT_IS_REQUIRED')),
   isCorrect: yup.boolean().required(),
 });
 
 const questionSchema = yup.object({
-  question: yup.string().trim().required("Question is required"),
+  question: yup.string().trim().required(t('UPDATE.STEP_SIX.QUESTION_IS_REQUIRED')),
   options: yup
     .array()
     .of(optionSchema)
-    .min(4, "At least 4 options are required")
-    .required("Options are required")
+    .min(4, t('UPDATE.STEP_SIX.AT_LEAST_4_OPTIONS_REQUIRED'))
+    .required(t('UPDATE.STEP_SIX.OPTIONS_ARE_REQUIRED'))
     .test(
-      "one-correct",
-      "Exactly one option must be marked as correct",
+      t('UPDATE.STEP_SIX.ONE_CORRECT'),
+      t('UPDATE.STEP_SIX.EXACTLY_ONE_OPTION_MUST_BE_MARKED_AS_CORRECT'),
       function (options) {
         const correctCount =
           options?.filter((opt) => opt.isCorrect).length || 0;
@@ -101,9 +107,9 @@ const questionSchema = yup.object({
     ),
   marks: yup
     .number()
-    .min(1, "Marks must be at least 1")
-    .positive("Marks must be a positive number")
-    .required("Marks are required"),
+    .min(1, t('UPDATE.STEP_SIX.MARKS_MUST_BE_AT_LEAST_1'))
+    .positive(t('UPDATE.STEP_SIX.MARKS_MUST_BE_A_POSITIVE_NUMBER'))
+    .required(t('UPDATE.STEP_SIX.MARKS_ARE_REQUIRED')),
 });
 
 const schema: yup.ObjectSchema<StepSixForm> = yup
@@ -111,10 +117,10 @@ const schema: yup.ObjectSchema<StepSixForm> = yup
     assessmentDuration: yup
       .string()
       .trim()
-      .required("Assessment duration is required")
+      .required(t('UPDATE.STEP_SIX.ASSESSMENT_DURATION_IS_REQUIRED'))
       .test(
-        "is-positive-number",
-        "Assessment duration must be a positive number",
+        t('UPDATE.STEP_SIX.IS_POSITIVE_NUMBER'),
+        t('UPDATE.STEP_SIX.ASSESSMENT_DURATION_MUST_BE_POSITIVE_NUMBER'),
         (value) => {
           if (!value) return false;
           const num = parseFloat(value);
@@ -124,12 +130,12 @@ const schema: yup.ObjectSchema<StepSixForm> = yup
     questions: yup
       .array()
       .of(questionSchema)
-      .min(1, "At least one question is required")
+      .min(1, t('UPDATE.STEP_SIX.AT_LEAST_ONE_QUESTION_IS_REQUIRED'))
       .required(),
   })
   .required();
 
-const StepSix = ({ setStep }: any) => {
+
   const router = useRouter();
   const [deleteCouponLoading, setDeleteCouponLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -250,17 +256,17 @@ const StepSix = ({ setStep }: any) => {
     ).length;
 
     if (!lastQuestion.question.trim()) {
-      toast.error("Question text cannot be empty.");
+      toast.error(t('UPDATE.STEP_SIX.QUESTION_TEXT_CANNOT_BE_EMPTY'));
       return;
     }
 
     if (!allOptionsFilled) {
-      toast.error("All options must be filled.");
+      toast.error(t('UPDATE.STEP_SIX.ALL_OPTIONS_MUST_BE_FILLED'));
       return;
     }
 
     if (correctAnswersCount !== 1) {
-      toast.error("Please mark exactly one correct answer.");
+      toast.error(t('UPDATE.STEP_SIX.PLEASE_MARK_EXACTLY_ONE_CORRECT'));
       return;
     }
 
@@ -367,7 +373,7 @@ const StepSix = ({ setStep }: any) => {
         router.push("/instructor/courses");
       } catch (error: any) {
         console.log(error);
-        toast.error(error?.response?.data?.message || "Something went wrong");
+        toast.error(error?.response?.data?.message || t('UPDATE.STEP_SIX.SOMETHING_WENT_WRONG'));
         setLoading(false);
       }
     }
@@ -436,7 +442,7 @@ const StepSix = ({ setStep }: any) => {
         <div>
           <div className="hidden md:block sticky top-36">
             <h4 className="text-sm text-[#696E6A] font-semibold">
-              Publish Course
+              {t('UPDATE.STEP_SIX.PUBLISH_COURSE')}
             </h4>
             <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
@@ -447,7 +453,7 @@ const StepSix = ({ setStep }: any) => {
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Promotions &amp; Coupons
+                {t('UPDATE.STEP.SIX.PROMOTIONS')} &amp; {t('UPDATE.STEP.SIX.COUPONS')}
               </button>
 
               <button
@@ -458,7 +464,7 @@ const StepSix = ({ setStep }: any) => {
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Add MCQs
+                {t('UPDATE.STEP.SIX.ADD_MCQS')}
               </button>
             </div>
           </div>
@@ -472,7 +478,7 @@ const StepSix = ({ setStep }: any) => {
                 <Image src={filledCircleIcon09} alt="Filled Circle Icon" />
               </i>
               <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                Promotions & Coupons
+                {t('UPDATE.STEP.SIX.PROMOTION_AND_COUPONS')}
               </h3>
             </div>
             <div>
@@ -483,25 +489,25 @@ const StepSix = ({ setStep }: any) => {
                     <thead>
                       <tr className="bg-[#F4F4F4] text-sm font-medium">
                         <th className="text-sm text-[#696E6A] font-medium text-start ps-5 py-3">
-                          Sr. no.
+                          {t('UPDATE.STEP_SIX.SR_NO')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
-                          Coupon Code
+                          {t('UPDATE.STEP_SIX.COUPON_CODE')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
-                          Description
+                          {t('UPDATE.STEP_SIX.DESCRIPTION')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
-                          Type
+                          {t('UPDATE.STEP_SIX.TYPE')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
-                          Value
+                          {t('UPDATE.STEP_SIX.VALUE')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium text-start">
-                          Expiry
+                          {t('UPDATE.STEP_SIX.EXPIRY')}
                         </th>
                         <th className="text-sm text-[#696E6A] font-medium">
-                          Action
+                          {t('UPDATE.STEP_SIX.ACTION')}
                         </th>
                       </tr>
                     </thead>
@@ -524,24 +530,24 @@ const StepSix = ({ setStep }: any) => {
                       <tbody>
                         <tr>
                           <td className="ps-5 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
                           <td className="py-3 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
                           <td className="py-3 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
                           <td className="py-3 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
                           <td className="py-3 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
                           <td className="py-3 text-[#111111] text-base">
-                            Loading
+                            {t('UPDATE.STEP_SIX.LOADING')}
                           </td>
-                          <td className="text-center">Loading</td>
+                          <td className="text-center">{t('UPDATE.STEP_SIX.LOADING')}</td>
                         </tr>
                       </tbody>
                     )}
@@ -613,8 +619,8 @@ const StepSix = ({ setStep }: any) => {
                                     onClick={() => onDelete(coupon._id)}
                                   >
                                     {deleteCouponLoading
-                                      ? "Deleting..."
-                                      : "Delete"}
+                                      ? t('UPDATE.STEP_SIX.DELETING')
+                                      : t('UPDATE.STEP_SIX.DELETE')}
                                   </span>
                                 </div>
                               </DropdownMenu>
@@ -635,7 +641,7 @@ const StepSix = ({ setStep }: any) => {
                     setEditCouponData(null);
                   }}
                 >
-                  Add New Coupon
+                  {t('UPDATE.STEP_SIX.ADD_NEW_COUPON')}
                 </button>
               </div>
             </div>
@@ -651,15 +657,15 @@ const StepSix = ({ setStep }: any) => {
                   <Image src={filledCircleIcon07} alt="Filled Circle Icon" />
                 </i>
                 <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  Course Assessment (Optional)
+                  {t('UPDATE.STEP_SIX.COURSE_ASSESSMENT')}
                 </h3>
               </div>
               <p className="text-sm text-[#111111] leading-[1.4]">
-                You have to upload at least 10 MCQs for your students.
+                {t('UPDATE.STEP_SIX.YOU_HAVE_TO_UPLOAD_AT_LEAST_10_MCQS')}
               </p>
               <div className="mt-2">
                 <label className="block text-sm text-secondary mb-1">
-                  Assessment Duration
+                  {t('UPDATE.STEP_SIX.ASSESSMENT_DURATION')}
                 </label>
                 <div className="relative">
                   <Controller
@@ -670,14 +676,14 @@ const StepSix = ({ setStep }: any) => {
                         type="number"
                         min="0"
                         step="1"
-                        placeholder="Enter duration"
+                        placeholder={t('UPDATE.STEP_SIX.ENTER_DURATION')}
                         className="w-full h-[50px] px-5 py-2 text-sm border border-gray-300 text-[#696E6A] rounded-[5px]  focus:outline-none focus:ring-2 focus:ring-primary"
                         {...field}
                       />
                     )}
                   />
                   <div className="pointer-events-none absolute inset-y-0 end-8 flex items-center px-4 text-gray-700">
-                    Minutes
+                    {t('UPDATE.STEP_SIX.MINUTES')}
                   </div>
                 </div>
                 {errors.assessmentDuration && (
@@ -698,13 +704,13 @@ const StepSix = ({ setStep }: any) => {
                 <Image src={filledCircleIcon08} alt="Filled Circle Icon" />
               </i>
               <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                Add MCQs
+                {t('UPDATE.STEP_SIX.ADD_MCQS')}
               </h3>
             </div>
 
             {!dataLoaded ? (
               <div className="text-center py-8">
-                <p>Loading form data...</p>
+                <p>{t('UPDATE.STEP_SIX.LOADING_FROM_DATA')}</p>
               </div>
             ) : (
               watch("questions")?.map((q, qIndex) => (
@@ -724,7 +730,7 @@ const StepSix = ({ setStep }: any) => {
                   </button>
 
                   <label className="text-lg text-[#111111] font-bold">
-                    Question {qIndex + 1}
+                    {t('UPDATE.STEP_SIX.QUESTION')} {qIndex + 1}
                   </label>
                   <Controller
                     name={`questions.${qIndex}.question`}
@@ -744,7 +750,7 @@ const StepSix = ({ setStep }: any) => {
                   )}
 
                   <h6 className="mt-4 text-[#111111] text-sm font-bold">
-                    Options
+                    {t('UPDATE.STEP_SIX.OPTIONS')}
                   </h6>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     {q.options.map((opt, optIndex) => (
@@ -815,7 +821,7 @@ const StepSix = ({ setStep }: any) => {
                                     />
                                   </svg>
                                 </span>
-                                Correct
+                                {t('UPDATE.STEP_SIX.CORRECT')}
                               </>
                             )}
                           />
@@ -860,7 +866,7 @@ const StepSix = ({ setStep }: any) => {
                 className="outline-secondary-button"
                 onClick={addNewQuestion}
               >
-                Add New Question
+                {t('UPDATE.STEP_SIX.ADD_NEW_QUESTION')}
               </button>
             </div>
           </section>
@@ -871,14 +877,14 @@ const StepSix = ({ setStep }: any) => {
               className="outline-secondary-button flex-1 md:flex-none"
               onClick={handleBack}
             >
-              Back
+              {t('UPDATE.STEP_SIX.BACK')}
             </button>
             <button
               type="submit"
               className="primary-button flex-1 md:flex-none"
               onClick={onSubmit}
             >
-              {loading ? "Loading..." : "Done"}
+              {loading ? t('UPDATE.STEP_SIX.LOADING') : t('UPDATE.STEP_SIX.DONE')}
             </button>
           </div>
         </div>

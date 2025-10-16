@@ -9,29 +9,6 @@ import {
 } from "@/components/ui/dialog";
 import useTranslation from "@/hooks/useTranslation";
 
-const languages = [
-  { lang: "English", country: "United Kingdom" },
-  { lang: "Arabic", country: "United Arab Emirates" },
-];
-
-type Language = "English" | "Arabic";
-
-const currencyMap: Record<
-  Language,
-  { country: string; code: string; symbol: string }[]
-> = {
-  English: [
-    { country: "United States", code: "USD", symbol: "$" },
-    { country: "United Kingdom", code: "GBP", symbol: "£" },
-    { country: "India", code: "INR", symbol: "₹" },
-  ],
-  Arabic: [
-    { country: "United Arab Emirates", code: "AED", symbol: "د.إ" },
-    { country: "Saudi Arabia", code: "SAR", symbol: "ر.س" },
-    { country: "Egypt", code: "EGP", symbol: "£" },
-  ],
-};
-
 interface Props {
   isOpen: boolean;
   onClose: () => void;
@@ -80,6 +57,29 @@ const LanguageSelectorModal = ({ isOpen, onClose, onLanguageChange }: Props) => 
     }, 100);
   };
 
+  const languages = [
+  { lang: t('UPDATE.LANGUAGE_AND_CURRENCY.ENGLISH'), country: t('UPDATE.LANGUAGE_AND_CURRENCY.UNITED_STATES') },
+  { lang: t('UPDATE.LANGUAGE_AND_CURRENCY.ARABIC'), country: t('UPDATE.LANGUAGE_AND_CURRENCY.UNITED_KINGDOM') },
+];
+
+type Language = "English" | "Arabic";
+
+const currencyMap: Record<
+  Language,
+  { country: string; code: string; symbol: string }[]
+> = {
+  English: [
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.UNITED_STATES'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.USD'), symbol: "$" },
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.UNITED_KINGDOM'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.GBP'), symbol: "£" },
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.INDIA'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.INR'), symbol: "₹" },
+  ],
+  Arabic: [
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.UNITED_ARAB_EMIRATES'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.AED'), symbol: "د.إ" },
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.SAUDI_ARABIA'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.SAR'), symbol: "ر.س" },
+    { country: t('UPDATE.LANGUAGE_AND_CURRENCY.EGYPT'), code: t('UPDATE.LANGUAGE_AND_CURRENCY.EGP'), symbol: "£" },
+  ],
+};
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent>
@@ -98,7 +98,7 @@ const LanguageSelectorModal = ({ isOpen, onClose, onLanguageChange }: Props) => 
             }`}
             onClick={() => setActiveTab("language")}
           >
-            {t('common.language')} & Region
+            {t('UPDATE.LANGUAGE_AND_CURRENCY.LANGUAGE_AND_REGION')}
           </button>
           <button
             className={`px-4 py-2 rounded ${
@@ -108,7 +108,7 @@ const LanguageSelectorModal = ({ isOpen, onClose, onLanguageChange }: Props) => 
             }`}
             onClick={() => setActiveTab("currency")}
           >
-            {t('common.currency')}
+            {t('UPDATE.LANGUAGE_AND_CURRENCY.CURRENCY')}
           </button>
         </div>
 

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import moment from 'moment';
+import useTranslation from "@/hooks/useTranslation";
 
 interface Message {
   id: string;
@@ -23,6 +24,7 @@ const LiveStreamChatMessagesView: React.FC<LiveStreamChatMessagesProps> = ({
   currentUserId,
   isLoading = false,
 }) => {
+  const { t } = useTranslation();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -62,7 +64,6 @@ const LiveStreamChatMessagesView: React.FC<LiveStreamChatMessagesProps> = ({
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F] mx-auto mb-2"></div>
           <p className="text-sm text-gray-600">Loading messages...</p>
-          <p className="text-xs text-gray-500 mt-1">Connecting to chat...</p>
         </div>
       </div>
     );
@@ -72,7 +73,7 @@ const LiveStreamChatMessagesView: React.FC<LiveStreamChatMessagesProps> = ({
     return (
       <div className="h-[83vh] overflow-y-auto border rounded-lg p-4 bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500">No messages yet</p>
+          <p className="text-gray-500">{t('UPDATE.LIVE_STREAM_CHAT_INPUT.NO_MESSAGES_YET')}</p>
         </div>
       </div>
     );

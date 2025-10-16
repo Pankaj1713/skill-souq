@@ -28,8 +28,10 @@ import {
 import { getProfileApi } from "@/api/user/ApiService";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
+import socketServices from "@/lib/services/SocketServices";
 
 const Header = ({ tokenValue }: { tokenValue: string }) => {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const param = useParams();
   const router = useRouter();
@@ -204,7 +206,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     isScrolled ? "text-white" : "text-black"
                   }`}
                 >
-                  SkillSouq
+                  {t('UPDATE.HEADER.SKILLSOUQ')}
                 </span>
               </Link>
 
@@ -215,7 +217,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               >
                 <input
                   type="text"
-                  placeholder="What do you want to learn?"
+                  placeholder={t('UPDATE.HEADER.SEARCH_PLACEHOLDER')}
                   className={`font-semibold pl-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm dark:text-white dark:placeholder:text-gray-400 ${
                     isScrolled
                       ? "text-white placeholder:text-white"
@@ -301,7 +303,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     isScrolled ? "" : "text-gray-700"
                   }`}
                   >
-                    Switch to Instructor
+                    {t('UPDATE.HEADER.SWITCH_TO_INSTRUCTOR')}
                   </Link>
                 )}
 
@@ -372,7 +374,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 px-5 py-3 min-w-[180px] z-50">
                     <div className="">
                       <div className="text-[#696E6A] dark:text-[#696E6A] text-lg mb-1">
-                        Available coins
+                        {t('UPDATE.HEADER.AVAILABLE_COINS')}
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full flex items-center justify-center">
@@ -464,7 +466,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                       router.push("/login");
                     }}
                   >
-                    Get Started
+                    {t('UPDATE.HEADER.BUTTON')}
                   </Button>
                 )}
                 {token && (
@@ -549,14 +551,14 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   height={24}
                 />
                 <span className="font-circular font-bold text-white text-2xl">
-                  SkillSouq
+                  {t('UPDATE.HEADER.SKILLSOUQ')}
                 </span>
               </Link>
 
               <div className="relative hidden md:block bg-[#0C3B1B] rounded-sm">
                 <input
                   type="text"
-                  placeholder="What do you want to learn?"
+                  placeholder={t('UPDATE.HEADER.SEARCH_PLACEHOLDER')}
                   className="pl-10 pr-4 py-4 bg-transparent dark:bg-gray-800 rounded-full outline-none w-80 text-sm text-white dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-400"
                 />
                 <FiSearch className="absolute left-3 top-5 text-white dark:text-gray-400" />
@@ -584,7 +586,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     : ""
                 }`}
                 >
-                  Podcasts
+                  {t('UPDATE.HEADER.PODCASTS')}
                 </Link>
 
                 <Link
@@ -596,7 +598,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     : ""
                 }`}
                 >
-                  Courses
+                  {t('UPDATE.HEADER.COURSES')}
                 </Link>
 
                 <Link
@@ -608,7 +610,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                     : ""
                 }`}
                 >
-                  Pricing
+                  {t('UPDATE.HEADER.PRICING')}
                 </Link>
 
                 <Link
@@ -620,7 +622,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                       : ""
                   }`}
                 >
-                  Switch to Instructor
+                  {t('UPDATE.HEADER.SWITCH_TO_INSTRUCTOR')}
                 </Link>
               </nav>
 
@@ -672,7 +674,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                   <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 px-5 py-3 min-w-[180px] z-50">
                     <div className="">
                       <div className="text-[#696E6A] dark:text-[#696E6A] text-lg mb-1">
-                        Available coins
+                        {t('UPDATE.HEADER.AVAILABLE_COINS')}
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full flex items-center justify-center">
@@ -813,7 +815,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               {" "}
               <Image src="/logo.svg" alt="Logo" width={24} height={24} />
               <span className="font-circular font-bold text-black text-2xl">
-                SkillSouq
+                {t('UPDATE.HEADER.SKILLSOUQ')}
               </span>
             </Link>
             <button
@@ -830,7 +832,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Podcast</span>
+              <span>{t('UPDATE.HEADER.PODCASTS')}</span>
             </Link>
 
             <Link
@@ -838,14 +840,14 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Courses</span>
+              <span>{t('UPDATE.HEADER.COURSES')}</span>
             </Link>
             <Link
               href={"/pricing"}
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Pricing</span>
+              <span>{t('UPDATE.HEADER.PRICING')}</span>
             </Link>
             {token && (
               <Link
@@ -853,7 +855,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 onClick={handleLinkClick}
                 className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
               >
-                <span>Profile</span>
+                <span>{t('UPDATE.HEADER.PROFILE')}</span>
               </Link>
             )}
             {token && (
@@ -862,7 +864,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
                 onClick={handleLinkClick}
                 className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
               >
-                <span>Switch to Instructor</span>
+                <span>{t('UPDATE.HEADER.SWITCH_TO_INSTRUCTOR')}</span>
               </Link>
             )}
           </div>
@@ -892,7 +894,7 @@ const Header = ({ tokenValue }: { tokenValue: string }) => {
               className="md:hidden font-bold cursor-pointer text-white"
               onClick={() => router.push("/login")}
             >
-              Register/Login
+              {t('UPDATE.HEADER.REGISTER_AND_LOGIN')}
             </Button>
           )}
         </div>

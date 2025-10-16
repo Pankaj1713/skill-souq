@@ -1,4 +1,7 @@
+"use client";
+
 import React from 'react'
+import useTranslation from "@/hooks/useTranslation";
 
 import Image from 'next/image';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -7,6 +10,8 @@ import Link from 'next/link';
 
 
 const CourseEarning = ({ courseDetails }: any) => {
+    const { t } = useTranslation();
+
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">Earning</h4>
@@ -16,10 +21,10 @@ const CourseEarning = ({ courseDetails }: any) => {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Sr. no.</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Student Name</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Date & Time</th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">Total Earning</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">{t('UPDATE.COURSE_EARNINGS.SR_NO')}</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">{t('UPDATE.COURSE_EARNINGS.STUDENT_NAME')}</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">{t('UPDATE.COURSE_EARNINGS.DATE_AND_TIME')}</th>
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">{t('UPDATE.COURSE_EARNINGS.TOTAL_EARNING')}</th>
               </tr>
             </thead>
             <tbody>

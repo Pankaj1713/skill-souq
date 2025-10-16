@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
 
 import socketServices from "@/lib/services/SocketServices";
 import { useAppSelector } from "@/store/store";
@@ -10,6 +11,8 @@ import { addFileToS3Bucket } from "@/lib/Aws";
 const maxInputHeight = 100;
 
 function ChatInput({ userId }: any) {
+  const { t } = useTranslation();
+
   const [inputMessage, setInputMessage] = useState("");
   const [imageUploading, setImageUploading] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -95,7 +98,7 @@ function ChatInput({ userId }: any) {
             // ref={textareaRef}
             className="w-100 no-scroll chat-input-container_input bg-[##FFFFFF] shadow-md text-[#5E5E5E]  border border-[#E5E5E5] rounded-md py-2 ps-4 pe-12"
             value={inputMessage}
-            placeholder={"Write message here..."}
+            placeholder={t('UPDATE.CHAT_INPUT.WRITE_MESSAGE_PLACEHOLDER')}
             onChange={(e) => setInputMessage(e.target.value)}
             style={{
               maxHeight: `${maxInputHeight}px`,
@@ -166,7 +169,7 @@ function ChatInput({ userId }: any) {
               ✕
             </button>
 
-            <h2 className="text-lg font-semibold mb-4">Upload Image</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('UPDATE.CHAT_INPUT.UPLOAD_IMAGE')}</h2>
             {!url ? (
               <label
                 className="w-full h-60 rounded-lg flex items-center justify-center text-4xl text-gray-300 mb-6 cursor-pointer bg-[#F6F6F6]"
@@ -218,14 +221,14 @@ function ChatInput({ userId }: any) {
                       onClick={sendMessage}
                       className="bg-primary text-white px-4 py-2 rounded w-full"
                     >
-                      Send Image
+                      {t('UPDATE.CHAT_INPUT.SEND_IMAGE')}
                     </button>
 
                     <label
                       htmlFor="certificationsUpload"
                       className="text-center text-primary px-4 py-2 rounded w-full cursor-pointer border border-primary"
                     >
-                      Reupload Image
+                      {t('UPDATE.CHAT_INPUT.REUPLOAD_IMAGE')}
                     </label>
 
                     {/* Hidden File Input */}

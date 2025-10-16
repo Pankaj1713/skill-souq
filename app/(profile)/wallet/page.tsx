@@ -11,8 +11,11 @@ import { Transaction } from "@/types/common.types";
 import { useAppSelector, useAppDispatch } from "@/store/store";
 import { setProfile, updateWalletBalance } from "@/store/slice/profileSlice";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
 
 const overview = () => {
+  const { t } = useTranslation();
+
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -121,7 +124,7 @@ const overview = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-        Wallet
+        {t('UPDATE.PROFILE_WALLET_PAGE.WALLET')}
       </h2>
       <BackButtton title="Wallet" />
 
@@ -176,7 +179,7 @@ const overview = () => {
       {/* table start */}
       <div className="mt-8">
         <h4 className="text-lg text-[#111111] font-semibold mb-3">
-          Transaction History
+          {t('UPDATE.PROFILE_WALLET_PAGE.TRANSACTION_HISTORY')}
         </h4>
 
         <div className="bg-white rounded-3xl overflow-x-auto border border-[#D6DCD8]">
@@ -184,19 +187,19 @@ const overview = () => {
             <thead>
               <tr>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Sr. no.
+                  {t('UPDATE.PROFILE_WALLET_PAGE.SR_NO')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Date
+                  {t('UPDATE.PROFILE_WALLET_PAGE.DATE')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Status
+                  {t('UPDATE.PROFILE_WALLET_PAGE.STATUS')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Credited by/debited for
+                  {t('UPDATE.PROFILE_WALLET_PAGE.CREDITED_BY')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Coins
+                  {t('UPDATE.PROFILE_WALLET_PAGE.COINS')}
                 </th>
               </tr>
             </thead>
@@ -207,7 +210,7 @@ const overview = () => {
                     <div className="flex justify-center items-center">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
                       <span className="ml-2 text-[#696E6A]">
-                        Loading transactions...
+                        {t('UPDATE.PROFILE_WALLET_PAGE.LOADING_TRANSACTIONS')}
                       </span>
                     </div>
                   </td>
@@ -226,7 +229,7 @@ const overview = () => {
                       className="mx-auto text-center mb-4"
                     />
                     <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-                      No Data Found
+                      {t('UPDATE.PROFILE_WALLET_PAGE.NO_DATA_FOUND')}
                     </h1>
                   </td>
                 </tr>

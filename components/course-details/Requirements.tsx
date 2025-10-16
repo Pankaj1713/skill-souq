@@ -1,16 +1,22 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import Light from "../../app/assets/images/light.svg";
 
 const Requirements = ({ data }: any) => {
+    const { t } = useTranslation();
+
   return (
     <section className="flex flex-col md:flex-row gap-8 bg-white">
       {/* Left Content */}
       <div className="md:w-3/4">
         <h2 className="capitalize text-2xl font-semibold text-secondary mb-3">
-          Requirements
+          {t('UPDATE.REQUIREMENTS.REQUIREMENTS')}
         </h2>
 
         <div className="mb-6">
@@ -34,17 +40,16 @@ const Requirements = ({ data }: any) => {
         />
 
         <h3 className="text-lg font-semibold text-secondary mb-2">
-          Not Sure Where To Begin?
+          {t('UPDATE.REQUIREMENTS.HEADING')}
         </h3>
         <p className="text-sm text-paragraph mb-5 leading-relaxed">
-          Discover the career most suitable for you and get started in the field
-          with a step-by-step plan.
+          {t('UPDATE.REQUIREMENTS.SUB_HEADING')}
         </p>
         <Link
           href="/pricing"
           className="px-8 py-2 bg-secondary text-white rounded-md hover:bg-green-950 transition text-lg"
         >
-          Get Your Plan
+          {t('UPDATE.REQUIREMENTS.BUTTON')}
         </Link>
       </div>
     </section>

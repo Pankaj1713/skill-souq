@@ -3,14 +3,17 @@ import Image from 'next/image';
 
 import filterIcon from "../../../public/fitler-icon.svg"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import useTranslation from "@/hooks/useTranslation";
 
 const page = () => {
+    const { t } = useTranslation();
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
 
 
       <div className="mt-12 mb-4">
-        <h4 className="text-[24px] font-medium font-pepi text-[#111111]">Podcasts</h4>
+        <h4 className="text-[24px] font-medium font-pepi text-[#111111]">{t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.PODCASTS')}</h4>
       </div>
       <div>
 
@@ -23,28 +26,28 @@ const page = () => {
                   <div className="w-[510px] sm:w-full space-x-2 rtl:space-x-reverse flex ltr:flex-row rtl:flex-row-reverse">
                     <TabsTrigger value="active"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white">
-                      Active (10)
+                      {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.ACTIVE')} (10)
                     </TabsTrigger>
                     <TabsTrigger
                       value="inactive"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white" >
-                      Inactive(3)
+                      {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.INACTIVE')}(3)
                     </TabsTrigger>
                     <TabsTrigger
                       value="inreview"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white" >
-                      In Review(1)
+                      {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.IN_REVIEW')}(1)
                     </TabsTrigger>
                     <TabsTrigger
                       value="draft"
                       className="border border-[#D6DCD8] p-[10px] text-[#696E6A] text-sm bg-white font-bold rounded-[5px] min-w-[168px]  hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F]  data-[state=active]:text-white" >
-                      Draft(1)
+                      {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.DRAFT')}(1)
                     </TabsTrigger>
                   </div>
                 </TabsList>
               </div>
               <div>
-                <a className="primary-button w-full lg:w-auto" href="javascript://">Add New Course</a>
+                <a className="primary-button w-full lg:w-auto" href="javascript://">{t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.ADD_NEW_COURSE')}</a>
               </div>
             </div>
 
@@ -52,7 +55,7 @@ const page = () => {
               <div className="flex-1">
                 <input
                   type="text"
-                  placeholder="Search a course by name..."
+                  placeholder={t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.SEARCH_A_COURSE_BY_NAME')}
                   className="search-icon w-full h-[50px] px-10 py-2 text-sm  rounded-[5px] transition-colors duration-300 focus:outline-none  focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
                 />
               </div>
@@ -107,7 +110,7 @@ const page = () => {
                     <div className="flex justify-between items-center rtl:flex-row-reverse pt-2">
                       <div>
                         <h3 className="text-lg rtl:text-right font-semibold text-gray-800 dark:text-white">
-                          Podcast name first
+                          {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.PODCAST_NAME_FIRST')}
                         </h3>
                         <div className="flex ltr:flex-row rtl:flex-row-reverse items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
                           <svg
@@ -368,19 +371,19 @@ const page = () => {
 
               <TabsContent value="inactive">
                 <div className="rtl:text-right">
-                  Inactive content
+                  {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.INACTIVE_CONTENT')}
                 </div>
               </TabsContent>
 
               <TabsContent value="inreview">
                 <div className="rtl:text-right">
-                  In Review content
+                  {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.IN_REVIEW_CONTENT')}
                 </div>
               </TabsContent>
 
               <TabsContent value="draft">
                 <div className="rtl:text-right">
-                Draft content
+                {t('UPDATE.INSTRUCTOR_PODCASTS_PAGE.DRAFT_CONTENT')}
                 </div>
               </TabsContent>
             </>

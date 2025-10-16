@@ -9,6 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
@@ -26,6 +27,8 @@ const Video = ({
   onBack,
   setCourseData
 }: any) => {
+  const { t } = useTranslation();
+
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<any>(null);
@@ -358,7 +361,7 @@ const Video = ({
             </div>{" "}
             &gt;{" "}
             <div className="text-[#0F431F] underline">
-              Module {videoData?.sectionIndex}
+              {t('UPDATE.MY_COURSES_VEDIO.MODULE')} {videoData?.sectionIndex}
             </div>{" "}
             &gt; {videoData.title}
           </div>
@@ -494,7 +497,7 @@ const Video = ({
       {/* Description */}
       <div className="mt-7">
         <h5 className="text-lg text-[#111111] font-semibold mb-3">
-          Description
+          {t('UPDATE.MY_COURSES_VEDIO.DESCRIPTION')}
         </h5>
         {videoData.description ? (
           <div
@@ -502,7 +505,7 @@ const Video = ({
             dangerouslySetInnerHTML={{ __html: videoData.description }}
           />
         ) : (
-          <p className="text-[#696E6A] italic">No section description.</p>
+          <p className="text-[#696E6A] italic">{t('UPDATE.MY_COURSES_VEDIO.NO_SECTION_DESCRIPTION')}</p>
         )}
       </div>
     </div>

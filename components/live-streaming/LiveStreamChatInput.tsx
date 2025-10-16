@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import enterChatIcon from "../../public/enter-chat-icon.svg";
+import useTranslation from "@/hooks/useTranslation";
 
 interface LiveStreamChatInputProps {
   onSendMessage: (message: string, type: 'text' | 'image') => void;
@@ -13,6 +14,8 @@ const LiveStreamChatInput: React.FC<LiveStreamChatInputProps> = ({
   onSendMessage,
   disabled = false,
 }) => {
+    const { t } = useTranslation();
+
   const [message, setMessage] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -36,7 +39,7 @@ const LiveStreamChatInput: React.FC<LiveStreamChatInputProps> = ({
         <input
           className="flex-1 border border-[#D6DCD8] rounded-lg p-3 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A] focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
           type="text"
-          placeholder="Write a comment..."
+          placeholder={t('UPDATE.LIVE_STREAM_CHAT_INPUT.WRITE_A_COMMENT')}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}

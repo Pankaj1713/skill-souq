@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import coinIcon from "../../../public/coin-icon.svg";
 import emptyImage from "@/app/assets/images/empty.svg";
@@ -9,6 +10,8 @@ import BackButtton from "@/components/auth/BackButtton";
 import { getTransactionsApi } from "@/api/user/ApiService";
 
 const overview = () => {
+  const { t } = useTranslation();
+
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -37,7 +40,7 @@ const overview = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-        Orders
+        {t('UPDATE.PROFILE_ORDERS_PAGE.ORDERS')}
       </h2>
       <BackButtton title="Orders" />
 
@@ -48,25 +51,25 @@ const overview = () => {
             <thead>
               <tr>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Sr. no.
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.SR_NO')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Order id
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.ORDER_ID')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Date & Time
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.DATE_AND_TIME')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  No. of courses
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.NO_OF_COURSES')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Total amount
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.TOTAL_AMOUNT')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
-                  Coins used
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.COINS_USED')}
                 </th>
                 <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pe-4 text-start whitespace-nowrap">
-                  Action
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.ACTION')}
                 </th>
               </tr>
             </thead>
@@ -77,7 +80,7 @@ const overview = () => {
                     <div className="flex justify-center items-center">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
                       <span className="ml-2 text-[#696E6A]">
-                        Loading transactions...
+                        {t('UPDATE.PROFILE_ORDERS_PAGE.LOADING_TRANSACTIONS')}
                       </span>
                     </div>
                   </td>
@@ -96,7 +99,7 @@ const overview = () => {
                       className="mx-auto text-center mb-4"
                     />
                     <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-                      No Data Found
+                      {t('UPDATE.PROFILE_ORDERS_PAGE.NO_DATA_FOUND')}
                     </h1>
                   </td>
                 </tr>

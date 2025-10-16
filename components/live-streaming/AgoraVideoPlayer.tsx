@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useAgoraLive } from "@/hooks/useAgoraLive";
 import { UserRole } from "@/lib/agoraConfig";
 import VideoControls from "./VideoControls";
+import useTranslation from "@/hooks/useTranslation";
+
 
 interface AgoraVideoPlayerProps {
   channelName?: string;
@@ -16,6 +18,7 @@ interface AgoraVideoPlayerProps {
 }
 
 const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
+  
   channelName,
   token,
   uid,
@@ -24,6 +27,8 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
   shouldEndStream = false,
   count,
 }) => {
+    const { t } = useTranslation();
+
   const localVideoRef = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -239,7 +244,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
       <div className="w-full h-screen bg-black flex items-center justify-center">
         <div className="text-center text-white">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-          <p className="text-lg">Initializing video player...</p>
+          <p className="text-lg">{t('UPDATE.AGORA_VIDEO_PLAYER.INITIALIZING_VEDIO_PLAYER')}</p>
         </div>
       </div>
     );
@@ -331,9 +336,9 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                         </div>
                       </div>
                     </div>
-                    <p className="text-lg font-medium">Camera is off</p>
+                    <p className="text-lg font-medium">{t('UPDATE.AGORA_VIDEO_PLAYER.CAMERA_IS_OFF')}</p>
                     <p className="text-sm text-gray-400">
-                      Click the camera button to turn it on
+                      {t('UPDATE.AGORA_VIDEO_PLAYER.CLICK_CAMERA_ON')}
                     </p>
                   </>
                 )}
@@ -425,14 +430,14 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                       </div>
 
                       <h3 className="text-2xl font-semibold mb-2">
-                        Instructor Camera Off
+                        {t('UPDATE.AGORA_VIDEO_PLAYER.INSTRCTOR_CAMERA_OFF')}
                       </h3>
                       <p className="text-gray-300 mb-4">
-                        The instructor has turned off their camera
+                        {t('UPDATE.AGORA_VIDEO_PLAYER.INSTRUCTOR_OFF_CAMERA')}
                       </p>
                       <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
                         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                        <span>Instructor is online</span>
+                        <span>{t('UPDATE.AGORA_VIDEO_PLAYER.INSTUCTOR_IS_ONLINE')}</span>
                       </div>
                     </div>
 
@@ -454,7 +459,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                               clipRule="evenodd"
                             />
                           </svg>
-                          <span className="text-sm">Audio</span>
+                          <span className="text-sm">{t('UPDATE.AGORA_VIDEO_PLAYER.AUDIO')}</span>
                         </button>
                       </div>
                     )}
@@ -466,9 +471,9 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                   <div className="w-full h-full bg-gray-900 flex items-center justify-center">
                     <div className="text-center text-white">
                       <div className="text-6xl mb-4 animate-pulse">📹</div>
-                      <p className="text-xl mb-2">Waiting for instructor...</p>
+                      <p className="text-xl mb-2">{t('UPDATE.AGORA_VIDEO_PLAYER.WAITING_FOR_INSTRUCTOR')}</p>
                       <p className="text-gray-400">
-                        The live stream will start soon
+                        {t('UPDATE.AGORA_VIDEO_PLAYER.LIVE_STREAM_START_SOON')}
                       </p>
                     </div>
                   </div>
@@ -519,7 +524,7 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
         <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center z-20">
           <div className="text-center text-white">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p className="text-lg">Joining live stream...</p>
+            <p className="text-lg">{t('UPDATE.AGORA_VIDEO_PLAYER.JOINING_LIVE_STREAM')}</p>
           </div>
         </div>
       )}
@@ -541,12 +546,12 @@ const AgoraVideoPlayer: React.FC<AgoraVideoPlayerProps> = ({
                 />
               </svg>
             </div>
-            <p className="text-lg font-medium mb-4">Ready to start streaming</p>
+            <p className="text-lg font-medium mb-4">{t('UPDATE.AGORA_VIDEO_PLAYER.READY_TO_START_STREAMING')}</p>
             <button
               onClick={startStreaming}
               className="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-colors"
             >
-              Start Live Stream
+              {t('UPDATE.AGORA_VIDEO_PLAYER.START_LIVE_STREAM')}
             </button>
           </div>
         </div>

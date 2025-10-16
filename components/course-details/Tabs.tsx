@@ -8,12 +8,16 @@ import CourseDetail from "./CourseDetail";
 import Requirements from "./Requirements";
 import Educator from "./Educator";
 import Review from "./Review";
+import useTranslation from "@/hooks/useTranslation";
+
 import WhyToLearn from "./WhyToLearn";
 import CourseOutline from "./CourseOutline";
 import CourseRangeSection from "../courses/CoursesRange";
 import { getCoursesInstructor } from "@/api/user/ApiService";
 
 const CourseTabs = ({ data }: any) => {
+    const { t } = useTranslation();
+
   const [activeTab, setActiveTab] = useState("course-detail");
   const [totalsReviews, setTotalsReviews] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -143,35 +147,35 @@ const CourseTabs = ({ data }: any) => {
                   onClick={() => scrollToRef(detailRef)}
                   className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
                 >
-                  Course Details
+                  {t('UPDATE.COURSE_DETAILS_TABS.COURSE_DETAILS')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="outline"
                   onClick={() => scrollToRef(outlineRef)}
                   className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
                 >
-                  Course Outline
+                  {t('UPDATE.COURSE_DETAILS_TABS.COURSE_OUTLINE')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="requirements"
                   onClick={() => scrollToRef(requirementsRef)}
                   className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
                 >
-                  Requirements
+                  {t('UPDATE.COURSE_DETAILS_TABS.REQUIREMENTS')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="educator"
                   onClick={() => scrollToRef(educatorRef)}
                   className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
                 >
-                  Educator
+                  {t('UPDATE.COURSE_DETAILS_TABS.EDUCATOR')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="review"
                   onClick={() => scrollToRef(reviewRef)}
                   className="data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary  data-[state=active]:bg-white bg-white text-[#696E6A] rounded-none"
                 >
-                  Review
+                  {t('UPDATE.COURSE_DETAILS_TABS.REVIEW')}
                 </TabsTrigger>
               </TabsList>
             </div>

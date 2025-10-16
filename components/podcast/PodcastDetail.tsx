@@ -4,10 +4,14 @@ import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
 import { toast } from "sonner"; // optional for notifications
 import { updateCourseDetails, updatePodcastDetails } from "@/api/instructor/ApiService";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
 const PodcastDetails = ({ formData, setFormData }: any) => {
+    const { t } = useTranslation();
+
   const [isTitleEditing, setIsTitleEditing] = useState(false);
   const [isDescriptionEditing, setIsDescriptionEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -37,12 +41,12 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
     const descriptionText = getPlainTextFromHtml(formData?.description || "");
 
     if (!trimmedTitle) {
-      toast.error("Podcast title is required.");
+      toast.error(t("UPDATE.PODCAST_DETAILS.TITLE_TOAST_ERROR"));
       return;
     }
 
     if (!descriptionText) {
-      toast.error("Podcast description is required.");
+      toast.error(t("UPDATE.PODCAST_DETAILS.DESCRIPTION_TOAST_ERROR"));
       return;
     }
 
@@ -52,10 +56,10 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
       setIsTitleEditing(false);
       setIsDescriptionEditing(false);
 
-      toast.success("Podcast details saved successfully!");
+      toast.success(t("UPDATE.PODCAST_DETAILS.PODCAST_SAVED_SUCCESSFULLY"));
     } catch (err) {
       console.error(err);
-      toast.error("Failed to save podcast details. Please try again.");
+      toast.error(t("UPDATE.PODCAST_DETAILS.FAILED_TO_SAVE"));
     } finally {
       setIsSaving(false);
     }
@@ -64,18 +68,18 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-        Podcast Details
+        {t("UPDATE.PODCAST_DETAILS.TITLE")}
       </h4>
 
       {/* ==== Course Title Card ==== */}
       <div className="border border-[#0F431F] rounded-[12px] p-5">
         <div className="flex justify-between">
-          <h5 className="text-lg text-[#111111] font-semibold">Podcast Title</h5>
+          <h5 className="text-lg text-[#111111] font-semibold">{t("UPDATE.PODCAST_DETAILS.SUB_HEADING")}</h5>
           <button
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsTitleEditing(!isTitleEditing)}
           >
-            {isTitleEditing ? "Cancel" : "Edit"}
+            {isTitleEditing ? t("UPDATE.PODCAST_DETAILS.CANCEL") : t("UPDATE.PODCAST_DETAILS.EDIT")}
           </button>
         </div>
 
@@ -100,7 +104,7 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
                 onClick={handleSave}
                 disabled={isSaving}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t("UPDATE.PODCAST_DETAILS.SAVING") : t("UPDATE.PODCAST_DETAILS.SAVE")}
               </button>
             </div>
           </div>
@@ -111,13 +115,13 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
           <h5 className="text-lg text-[#111111] font-semibold">
-            Podcast Description
+            {t("UPDATE.PODCAST_DETAILS.PODCAST_DESCRIPTION")}
           </h5>
           <button
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsDescriptionEditing(!isDescriptionEditing)}
           >
-            {isDescriptionEditing ? "Cancel" : "Edit"}
+            {isDescriptionEditing ? t("UPDATE.PODCAST_DETAILS.CANCEL") : t("UPDATE.PODCAST_DETAILS.EDIT")}
           </button>
         </div>
 
@@ -142,7 +146,7 @@ const PodcastDetails = ({ formData, setFormData }: any) => {
                 onClick={handleSave}
                 disabled={isSaving}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t("UPDATE.PODCAST_DETAILS.SAVING") : t("UPDATE.PODCAST_DETAILS.SAVE")}
               </button>
             </div>
           </div>

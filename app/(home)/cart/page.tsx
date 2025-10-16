@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
+import useTranslation from "@/hooks/useTranslation";
 
 import emptyImage from "./../../assets/images/empty.svg";
 import Cart from "@/components/cart/Cart";
@@ -13,6 +14,8 @@ import ShoppingCartSkeleton from "@/components/loader/ShopingLoader";
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const Page = () => {
+    const { t } = useTranslation();
+
   const [cartData, setCartData] = React.useState<any>(null);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string>("");
@@ -82,7 +85,7 @@ const Page = () => {
       {!!error &&    <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Data Found
+            {t('UPDATE.CART_PAGE.NO_DATA_FOUND')}
           </h1>
         </div>}
         </Elements>

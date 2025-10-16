@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 interface Poll {
   id: string;
@@ -29,8 +30,8 @@ const LiveStreamPoll: React.FC<LiveStreamPollProps> = ({
   onClose,
   onVote,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<number | null>(poll.userVote || null);
-  const [hasVoted, setHasVoted] = useState(poll.hasVoted || false);
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [hasVoted, setHasVoted] = useState(false);
 
   const handleVote = (optionIndex: number) => {
     if (hasVoted || poll.showResults) return;
@@ -51,7 +52,7 @@ const LiveStreamPoll: React.FC<LiveStreamPollProps> = ({
       <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-[#0F431F]">Live Poll</h3>
+          <h3 className="text-lg font-semibold text-[#0F431F]">{t('UPDATE.LIVE_STREAM_CHAT_INPUT.LIVE_POLL')}</h3>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700 text-xl"
@@ -117,7 +118,7 @@ const LiveStreamPoll: React.FC<LiveStreamPollProps> = ({
               onClick={onClose}
               className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
             >
-              Close
+              {t('UPDATE.LIVE_STREAM_CHAT_INPUT.CLOSE')}
             </button>
           )}
         </div>

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-
+import useTranslation from "@/hooks/useTranslation";
 import PodcastCard from "../card/PodcastCard";
 import { getCategory, getPodcastById } from "@/api/user/ApiService";
 import CardLoader from "../loader/CardLoader";
 
 const PodcastSection = () => {
+  const { t } = useTranslation();
   const [categoryLoading, setCategoryLoading] = useState(true);
   const [categoryDataLoading, setCategoryDataLoading] = useState(true);
   const [categories, setCategories] = useState([]);
@@ -47,7 +48,7 @@ const PodcastSection = () => {
     <div className="py-4 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <h2 className="capitalize font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-start mb-6">
-          Voices that inspire, podcast that matter.
+          {t('UPDATE.PODCAST_SECTION.HEADING')}
         </h2>
 
         <div className="overflow-x-auto">
@@ -83,7 +84,7 @@ const PodcastSection = () => {
           <div className="flex justify-center items-center h-[20vh]">
             <div className="flex flex-col items-center justify-center">
               <h1 className="capitalize text-3xl font-bold text-center">
-                No Podcast Found
+                {t('UPDATE.PODCAST_SECTION.NO_PODCASTS')}
               </h1>
             </div>
           </div>

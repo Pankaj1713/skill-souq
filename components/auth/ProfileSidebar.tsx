@@ -2,8 +2,12 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ProfileSidebar = () => {
+  const { t } = useTranslation();
+
   const pathname = usePathname();
 
   const links = [
@@ -13,7 +17,6 @@ const ProfileSidebar = () => {
     { href: "/watched-history", label: "Watched History" },
     { href: "/buy-gift-card", label: "Buy a Gift Card" },
     { href: "/wallet", label: "Wallet" },
-    { href: "/my-gift-cards", label: "My Gift Cards" },
     { href: "/referral", label: "Referral" },
     { href: "/rewards", label: "Rewards" },
     { href: "/downloaded-courses", label: "Downloaded Courses" },
@@ -30,7 +33,7 @@ const ProfileSidebar = () => {
             className={`links-trigger-custom ${
               pathname === href ? "text-primary font-semibold" : ""
             }`}
-            data-state={pathname === href ? "active" : "inactive"}
+            data-state={pathname === href ? t('UPDATE.PROFILE_SIDEBAR.ACTIVE') : t('UPDATE.PROFILE_SIDEBAR.INACTIVE')}
           >
             {label}
           </Link>

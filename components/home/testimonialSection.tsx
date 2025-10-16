@@ -18,12 +18,12 @@ const TestimonialSection = () => {
           alt="Quotes Icon"
         />
         <h2 className="capitalize font-pepi text-3xl md:text-4xl font-medium">
-          {t('testimonial.whyPeopleLove')}
+          {t('UPDATE.TESTIMONIAL_SECTION.TITLE')}
         </h2>
       </div>
 
       <p className="text-sm text-gray-600 dark:text-gray-300 max-w-[48rem]">
-        {t('testimonial.readWhatLearnersSay')}
+        {t('UPDATE.TESTIMONIAL_SECTION.TEXT')}
       </p>
 
       {/* Testimonial 1 */}
@@ -39,9 +39,9 @@ const TestimonialSection = () => {
         </div>
         <div>
           <p className="text-lg md:text-2xl font-semibold mb-2 max-w-[48rem]">
-            {t('testimonial.testimonial1')}
+            {t('UPDATE.TESTIMONIAL_SECTION.SUB_HEADING_ONE')}
           </p>
-          <p className="text-primary">— Fatima R., Dubai</p>
+          <p className="text-primary">{t('UPDATE.TESTIMONIAL_SECTION.FATIMA_R_DUBAI')}</p>
         </div>
 
         <Image
@@ -57,9 +57,9 @@ const TestimonialSection = () => {
       <div className="flex flex-col md:flex-row items-center gap-6 relative">
         <div className="flex flex-col justify-end items-end ml-8">
           <p className="text-lg md:text-2xl font-semibold mb-2 text-end">
-            {t('testimonial.testimonial2')}
+            {t('UPDATE.TESTIMONIAL_SECTION.SUB_HEADING_TWO')}
           </p>
-          <p className="text-primary text-end">— Sara K., London</p>
+          <p className="text-primary text-end">{t('UPDATE.TESTIMONIAL_SECTION.SARA_K_LON')}</p>
         </div>
         <div className="w-24 md:w-32 shrink-0 order-1 md:order-2">
           <Image

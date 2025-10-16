@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 interface Quiz {
   id: string;
@@ -27,7 +28,7 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
   onClose,
   onAnswer,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<number | null>(quiz.userAnswer || null);
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState(quiz.duration);
   const [hasAnswered, setHasAnswered] = useState(quiz.isAnswered || false);
 
@@ -85,9 +86,9 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
       <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-[#0F431F]">Live Quiz</h3>
+          <h3 className="text-lg font-semibold text-[#0F431F]">{t('UPDATE.LIVE_STREAM_CHAT_INPUT_QUIZ')}</h3>
           <div className="flex items-center space-x-2">
-            <div className="text-sm text-gray-600">Time left:</div>
+            <div className="text-sm text-gray-600">{}</div>
             <div className={`text-lg font-bold ${timeLeft <= 10 ? 'text-red-500' : 'text-[#0F431F]'}`}>
               {formatTime(timeLeft)}
             </div>
@@ -168,7 +169,7 @@ const LiveStreamQuiz: React.FC<LiveStreamQuizProps> = ({
               onClick={onClose}
               className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
             >
-              Close
+              {t('UPDATE.LIVE_STREAM_CHAT_INPUT.CLOSE')}
             </button>
           )}
         </div>

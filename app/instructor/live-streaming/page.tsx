@@ -9,6 +9,7 @@ import LiveStreamChatInput from "@/components/live-streaming/LiveStreamChatInput
 import LiveStreamChatMessages from "@/components/live-streaming/LiveStreamChatMessages";
 import LiveStreamQuiz from "@/components/live-streaming/LiveStreamQuiz";
 import LiveStreamPoll from "@/components/live-streaming/LiveStreamPoll";
+import useTranslation from "@/hooks/useTranslation";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import InstructorAgoraPlayerWrapper from "@/components/live-streaming/AgoraVideoPlayerWrapper";
@@ -55,6 +56,8 @@ interface PollErrors {
 }
 
 const page = () => {
+    const { t } = useTranslation();
+  
   const getItem = useLocalGetItem();
   const [userId, setUserId] = useState<string>("");
   const { liveStreamData, loading, error, isRestoring, endLiveStream } =
@@ -285,23 +288,23 @@ const page = () => {
             ) : isRestoring ? (
               <div className="flex items-center justify-center h-full">
                 <div className="text-white text-lg">
-                  Restoring live stream session...
+                  {t('UPDATE.LIVE_STREAMING_PAGE.RESTORING_LIVE_STREAM')}
                 </div>
               </div>
             ) : loading ? (
               <div className="flex items-center justify-center h-full">
                 <div className="text-white text-lg">
-                  Starting live stream...
+                  {t('UPDATE.LIVE_STREAMING_PAGE.STARTING_LIVE_STREAM')}
                 </div>
               </div>
             ) : error ? (
               <div className="flex items-center justify-center h-full">
-                <div className="text-red-500 text-lg">Error: {error}</div>
+                <div className="text-red-500 text-lg">{t('UPDATE.LIVE_STREAMING_PAGE.ERROR')} {error}</div>
               </div>
             ) : (
               <div className="flex items-center justify-center h-full">
                 <div className="text-white text-lg">
-                  No live stream data available
+                  {t('UPDATE.LIVE_STREAMING_PAGE.NO_LIVE_STREAM_DATA')}
                 </div>
               </div>
             )}
@@ -380,7 +383,7 @@ const page = () => {
                   <TabsContent value="chat" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Chat
+                        {t('UPDATE.LIVE_STREAMING_PAGE.CHAT')}
                       </h4>
 
                       {/* Chat Messages */}
@@ -409,7 +412,7 @@ const page = () => {
                           onClick={handleEndLive}
                           className="w-full bg-[#FF4242] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#e63939] transition-colors"
                         >
-                          End Live
+                          {t('UPDATE.LIVE_STREAMING_PAGE.END_LIVE')}
                         </button>
                       </div>
                     </div>
@@ -418,7 +421,7 @@ const page = () => {
                   <TabsContent value="help" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Quiz
+                        {t('UPDATE.LIVE_STREAMING_PAGE.QUIZ')}
                       </h4>
 
                       {/* Quiz Form */}
@@ -426,7 +429,7 @@ const page = () => {
                         {/* Question Field */}
                         <div>
                           <label className="block text-sm font-medium text-[#111111] mb-2">
-                            Question
+                            {t('UPDATE.LIVE_STREAMING_PAGE.QUESTION')}
                           </label>
                           <textarea
                             value={quizData.question}
@@ -459,7 +462,7 @@ const page = () => {
                           ).map((option, index) => (
                             <div key={option}>
                               <label className="block text-sm font-medium text-[#111111] mb-2">
-                                Option {index + 1}
+                                {t('UPDATE.LIVE_STREAMING_PAGE.OPTION')} {index + 1}
                               </label>
                               <input
                                 type="text"
@@ -486,7 +489,7 @@ const page = () => {
                         {/* Correct Answer Dropdown */}
                         <div>
                           <label className="block text-sm font-medium text-[#111111] mb-2">
-                            Correct Answer
+                            {t('UPDATE.LIVE_STREAMING_PAGE.CORRECT_ANSWER')}
                           </label>
                           <select
                             value={quizData.correctAnswer}
@@ -499,11 +502,11 @@ const page = () => {
                                 : "border-gray-300"
                             } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                           >
-                            <option value="">Select correct answer</option>
-                            <option value="option1">Option 1</option>
-                            <option value="option2">Option 2</option>
-                            <option value="option3">Option 3</option>
-                            <option value="option4">Option 4</option>
+                            <option value="">{t('UPDATE.LIVE_STREAMING_PAGE.SELECT_CORRECT_ANSWER')}</option>
+                            <option value="option1">{t('UPDATE.LIVE_STREAMING_PAGE.OPTION_1')}</option>
+                            <option value="option2">{t('UPDATE.LIVE_STREAMING_PAGE.OPTION_2')}</option>
+                            <option value="option3">{t('UPDATE.LIVE_STREAMING_PAGE.OPTION_3')}</option>
+                            <option value="option4">{t('UPDATE.LIVE_STREAMING_PAGE.OPTION_4')}</option>
                           </select>
                           {quizErrors.correctAnswer && (
                             <p className="text-red-500 text-xs mt-1">
@@ -515,7 +518,7 @@ const page = () => {
                         {/* Duration Dropdown */}
                         <div>
                           <label className="block text-sm font-medium text-[#111111] mb-2">
-                            Duration
+                            {t('UPDATE.LIVE_STREAMING_PAGE.DURATION')}
                           </label>
                           <select
                             value={quizData.duration}
@@ -528,10 +531,10 @@ const page = () => {
                                 : "border-gray-300"
                             } focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent`}
                           >
-                            <option value={30}>30 seconds</option>
-                            <option value={60}>1 minute</option>
-                            <option value={120}>2 minutes</option>
-                            <option value={300}>5 minutes</option>
+                            <option value={30}>{t('UPDATE.LIVE_STREAMING_PAGE.30_SECONDS')}</option>
+                            <option value={60}>{t('UPDATE.LIVE_STREAMING_PAGE.1_MINUTE')}</option>
+                            <option value={120}>{t('UPDATE.LIVE_STREAMING_PAGE.2_MINUTES')}</option>
+                            <option value={300}>{t('UPDATE.LIVE_STREAMING_PAGE.5_MINUTES')}</option>
                           </select>
                           {quizErrors.duration && (
                             <p className="text-red-500 text-xs mt-1">
@@ -546,7 +549,7 @@ const page = () => {
                             onClick={handleQuizSubmit}
                             className="w-full bg-[#0F431F] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#0a2f15] transition-colors"
                           >
-                            Submit Quiz
+                            {t('UPDATE.LIVE_STREAMING_PAGE.SUBMIT_QUIZ')}
                           </button>
                           {/* <button
                             onClick={handleEndLive}
@@ -562,7 +565,7 @@ const page = () => {
                   <TabsContent value="stat" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        Poll
+                        {t('UPDATE.LIVE_STREAMING_PAGE.POLL')}
                       </h4>
 
                       {/* Poll Form */}
@@ -570,14 +573,14 @@ const page = () => {
                         {/* Question Field */}
                         <div>
                           <label className="block text-sm font-medium text-[#111111] mb-2">
-                            Question
+                            {t('UPDATE.LIVE_STREAMING_PAGE.QUESTION')}
                           </label>
                           <textarea
                             value={pollData.question}
                             onChange={(e) =>
                               handlePollChange("question", e.target.value)
                             }
-                            placeholder="Enter here..."
+                            placeholder={t('UPDATE.LIVE_STREAMING_PAGE.QUESTION_PLACEHOLDER')}
                             className={`w-full p-3 border rounded-lg resize-none h-20 ${
                               pollErrors.question
                                 ? ""
@@ -603,7 +606,7 @@ const page = () => {
                               onChange={(e) =>
                                 handlePollChange("poll1", e.target.value)
                               }
-                              placeholder="Poll 1"
+                              placeholder={t('UPDATE.LIVE_STREAMING_PAGE.POLL_1')}
                               className={`w-full p-3 border rounded-lg ${
                                 pollErrors.poll1
                                   ? ""
@@ -619,7 +622,7 @@ const page = () => {
 
                           <div>
                             <label className="block text-sm font-medium text-[#111111] mb-2">
-                              Poll 2
+                              {t('UPDATE.LIVE_STREAMING_PAGE.POLL_2')}
                             </label>
                             <input
                               type="text"
@@ -648,7 +651,7 @@ const page = () => {
                             onClick={handlePollSubmit}
                             className="w-full bg-[#0F431F] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#0a2f15] transition-colors"
                           >
-                            Submit Quiz
+                            {t('UPDATE.LIVE_STREAMING_PAGE.SUBMIT_QUIZ')}
                           </button>
                           {/* <button
                             onClick={handleEndLive}

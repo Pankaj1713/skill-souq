@@ -4,10 +4,14 @@ import dynamic from "next/dynamic";
 import "quill/dist/quill.snow.css";
 import { toast } from "sonner";
 import { updateCourseDetails } from "@/api/instructor/ApiService";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
 const CourseRequirements = ({ formData, setFormData }: any) => {
+    const { t } = useTranslation();
+
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -32,7 +36,7 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
   const handleSave = async () => {
     const requiredSkillsText = getPlainTextFromHtml(formData?.requiredSkills || "");
     if (!requiredSkillsText) {
-      toast.error("Requirements are required.");
+      toast.error(t('UPDATE.COURSE_REQUIREMENTS.TOAST_ERROR'));
       return;
     }
     try {
@@ -40,10 +44,10 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
       await saveCourseDetails();
       setIsEditing(false);
 
-      toast.success("Course details saved successfully!");
+      toast.success(t('UPDATE.COURSE_REQUIREMENTS.TOAST_SUCCESS'));
     } catch (err) {
       console.error(err);
-      toast.error("Failed to save course details. Please try again.");
+      toast.error(t('UPDATE.COURSE_REQUIREMENTS.FAILED'));
     } finally {
       setIsSaving(false);
     }
@@ -52,17 +56,17 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-        Requirements
+        {t('UPDATE.COURSE_REQUIREMENTS.HEADING')}
       </h4>
 
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
-          <h5 className="text-lg text-[#111111] font-semibold">Requirements</h5>
+          <h5 className="text-lg text-[#111111] font-semibold"> {t('UPDATE.COURSE_REQUIREMENTS.HEADING')}</h5>
           <button
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsEditing(!isEditing)}
           >
-            {isEditing ? "Cancel" : "Edit"}
+            {isEditing ? t('UPDATE.COURSE_REQUIREMENTS.CANCEL') : t('UPDATE.COURSE_REQUIREMENTS.EDIT')}
           </button>
         </div>
 
@@ -87,7 +91,7 @@ const CourseRequirements = ({ formData, setFormData }: any) => {
                 onClick={handleSave}
                 disabled={isSaving}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t('UPDATE.COURSE_REQUIREMENTS.SAVING') : t('UPDATE.COURSE_REQUIREMENTS.SAVE')}
               </button>
             </div>
           </div>
