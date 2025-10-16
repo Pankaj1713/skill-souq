@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import Image from 'next/image';
 import filterIcon from "../../../public/fitler-icon.svg"
@@ -5,10 +7,13 @@ import coinIcon from "../../../public/coin-icon.svg";
 import useTranslation from "@/hooks/useTranslation";
 
 function MyComponent() {
-  <>
+  return(
+    <>
     <Image src={filterIcon} alt="Filter Icon" />
     <Image src={coinIcon} alt="Coin Icon" />
   </>
+  )
+  
 }
 
 const page = () => {

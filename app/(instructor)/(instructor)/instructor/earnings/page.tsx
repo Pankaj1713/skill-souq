@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useEffect, useState, useCallback } from "react";
+import React from "react";
 import Image from "next/image";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
@@ -140,8 +138,190 @@ const page = () => {
                   <Image src={coinIcon} alt="Coin Icon" />
                 </td>
               </tr>
-                ))
-              )}
+              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  2
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Academic
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 2000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  3
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 3000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  4
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 4000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  5
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 5000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  6
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Academic
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 6000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  7
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 7000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="bg-[#ECF0ED] hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Academic
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 8000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
+              <tr className="hover:bg-gray-100">
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  9
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold">
+                  Artificial Intelligence In Project Management
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Finance
+                </td>
+
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  20
+                </td>
+                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                  Rs. 9000
+                </td>
+                <td>
+                  {" "}
+                  <Image src={coinIcon} alt="Coin Icon" />
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
