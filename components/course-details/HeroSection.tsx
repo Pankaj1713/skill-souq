@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   addToCart,
+  addToMyCourse,
   addToWishlist,
   removeToWishlist,
 } from "@/api/user/ApiService";
@@ -64,6 +65,7 @@ const HeroSection = ({ data, token }: any) => {
         const response = await addToCart(data?._id);
         router.push(`/cart/${data?._id}`);
       } catch (error: any) {
+        router.push(`/cart/${data?._id}`);
         toast.error(error?.response?.data?.message || "Something went wrong");
         setBuyLoading(false);
       }
@@ -81,6 +83,7 @@ const HeroSection = ({ data, token }: any) => {
         setLocalItem("guest_cart", updatedCart);
         router.push(`/cart/${data?._id}`);
       } finally {
+        router.push(`/cart/${data?._id}`);
         setBuyLoading(false);
       }
     }
@@ -103,6 +106,23 @@ const HeroSection = ({ data, token }: any) => {
       }
     } else {
       toast.error("Please login to add course to wishlist");
+    }
+  };
+
+  const addToMyCourseHandler = async () => {
+    if (token) {
+      try {
+        setAddCartLoading(true);
+        const responseCart = await addToCart(data?._id);
+        const response = await addToMyCourse({courseId: data?._id,payable:0});
+        toast.success("Course added to my course successfully!");
+        router.push(`/my-courses`);
+      } catch (error: any) {
+        toast.error(error?.response?.data?.message || "Something went wrong");
+        setAddCartLoading(false);
+      }
+    } else {
+      toast.error("Please login to add course to my course");
     }
   };
 
@@ -154,7 +174,7 @@ const HeroSection = ({ data, token }: any) => {
                     className="bg-primary text-white hover:bg-[#A2D25F] px-4 md:px-8 w-40"
                     variant="primary"
                     size="lg"
-                    onClick={() => cartHandler()}
+                    onClick={() => addToMyCourseHandler()}
                   >
                     {addCartLoading
                       ? "Adding to my course..."

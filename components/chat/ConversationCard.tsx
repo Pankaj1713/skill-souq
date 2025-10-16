@@ -17,6 +17,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
   );
 
   function handleSelectConversation(data: any) {
+    console.log(data, "data");
     const userDetails = (getItem("userDetails") as {
       id: string;
     }) || { id: " " };
@@ -26,7 +27,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
         name: data?.courseId?.title,
         Id: data?.courseId?._id,
         image: data?.courseId?.courseImages[0],
-        member: data?.member,
+        member: data?.members,
       })
     );
     const payload = {

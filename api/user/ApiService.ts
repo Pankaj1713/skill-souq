@@ -35,6 +35,11 @@ import {
   GET_FAQS,
   CHANGE_PASSWORD,
   GET_LIVES,
+  ADD_TO_MY_COURSE,
+  GET_GIFT_CARDS,
+  PURCHASE_GIFT_CARD,
+  GET_MY_GIFT_CARDS,
+  REDEEM_GIFT_CARD,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -50,21 +55,49 @@ export function getPodcastById(id: string) {
 }
 
 export function getCourses(payload: any) {
-  const { page, category, instructorId } = payload;
-  return axiosInstance.get(
-    `${GET_CATEGORY_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
-      instructorId ? `instructorId=${instructorId}` : ""
-    }`
-  );
+  const { page, category, instructorId, rating, price, search } = payload;
+  
+  const queryParams = new URLSearchParams();
+  queryParams.append('page', (page - 1).toString());
+  queryParams.append('category', category);
+  queryParams.append('limit', '12');
+  
+  if (instructorId) queryParams.append('instructorId', instructorId);
+  if (rating) queryParams.append('rating', rating);
+  if (price) queryParams.append('price', price);
+  if (search) queryParams.append('search', search);
+  
+  return axiosInstance.get(`${GET_CATEGORY_BY_ID}?${queryParams.toString()}`);
 }
 
 export function getPodcasts(payload: any) {
-  const { page, category, instructorId } = payload;
-  return axiosInstance.get(
-    `${GET_PODCAST_BY_ID}?page=${page - 1}&category=${category}&limit=12&${
-      instructorId ? `instructorId=${instructorId}` : ""
-    }`
-  );
+  const { page, category, instructorId, duration, type, search } = payload;
+  const queryParams = new URLSearchParams();
+  
+  queryParams.append('page', (page - 1).toString());
+  queryParams.append('limit', '12');
+  
+  if (category) {
+    queryParams.append('category', category);
+  }
+  
+  if (instructorId) {
+    queryParams.append('instructorId', instructorId);
+  }
+  
+  if (duration) {
+    queryParams.append('duration', duration);
+  }
+  
+  if (type) {
+    queryParams.append('type', type);
+  }
+  
+  if (search) {
+    queryParams.append('search', search);
+  }
+  
+  return axiosInstance.get(`${GET_PODCAST_BY_ID}?${queryParams.toString()}`);
 }
 
 export function getCoursesInstructor(payload: any) {
@@ -140,6 +173,10 @@ export function getCheckoutApi(payload: any) {
   };
 
   return axiosInstance.get(GET_CHECKOUT_API, { params });
+}
+
+export function addToMyCourse(payload: any) {
+  return axiosInstance.post(ADD_TO_MY_COURSE, payload);
 }
 
 export function getMyCourses(status: string) {
@@ -257,4 +294,20 @@ export function changePasswordApi(payload: {
 
 export function getLivesApi() {
   return axiosInstance.get(GET_LIVES);
+}
+
+export function getGiftCardsApi() {
+  return axiosInstance.get(GET_GIFT_CARDS);
+}
+
+export function purchaseGiftCardApi(giftCardId: string) {
+  return axiosInstance.get(`${PURCHASE_GIFT_CARD}?_id=${giftCardId}`);
+}
+
+export function getMyGiftCardsApi() {
+  return axiosInstance.get(GET_MY_GIFT_CARDS);
+}
+
+export function redeemGiftCardApi(code: string) {
+  return axiosInstance.get(`${REDEEM_GIFT_CARD}/${code}`);
 }

@@ -14,7 +14,7 @@ const MyCourseInstructor = ({ data, loading }: any) => {
                 <CourseCard
                   course={course}
                   key={course._id}
-                  link={`/course/${course._id}`}
+                  link={`/course/${course.slug}`}
                 />
               ))}
         </div>

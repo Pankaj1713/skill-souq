@@ -13,6 +13,7 @@ const ProfileSidebar = () => {
     { href: "/watched-history", label: "Watched History" },
     { href: "/buy-gift-card", label: "Buy a Gift Card" },
     { href: "/wallet", label: "Wallet" },
+    { href: "/my-gift-cards", label: "My Gift Cards" },
     { href: "/referral", label: "Referral" },
     { href: "/rewards", label: "Rewards" },
     { href: "/downloaded-courses", label: "Downloaded Courses" },

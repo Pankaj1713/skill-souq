@@ -43,3 +43,7 @@ export const SCHEDULE_LIVE = "instructor/scheduleLive";
 export const GET_SCHEDULES = "instructor/schedules";
 
 export const DELETE_LIVE = "instructor/deleteLive";
+
+export const GET_EARNINGS_LIST = "instructor/earningList";
+
+export const WITHDRAW_MONEY = "instructor/withdraw";

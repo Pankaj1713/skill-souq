@@ -21,8 +21,18 @@ import {
   updateCourseDetails,
   uploadWithProgress,
 } from "@/api/instructor/ApiService";
+import { addFileToS3Bucket } from "@/lib/Aws";
 
 const STORAGE_KEY = "instructor-step-four";
+
+interface FileItem {
+  type: string;
+  url: string;
+  name?: string;
+  size?: number;
+  uploading?: boolean;
+  uploadProgress?: number;
+}
 
 interface Part {
   title: string;
@@ -31,6 +41,7 @@ interface Part {
   progreeField: number;
   thumbnail: string;
   videoId: string;
+  files?: FileItem[];
 }
 
 interface Section {
@@ -60,6 +71,16 @@ const partSchema = yup.object({
     .min(100, "Video upload must be complete"),
   thumbnail: yup.string().required(),
   videoId: yup.string().required(),
+  files: yup.array().of(
+    yup.object({
+      type: yup.string().required(),
+      url: yup.string().required(),
+      name: yup.string().optional(),
+      size: yup.number().optional(),
+      uploading: yup.boolean().optional(),
+      uploadProgress: yup.number().optional(),
+    })
+  ).optional(),
 });
 const sectionSchema = yup.object({
   sectionTitle: yup.string().trim().required("Section title is required"),
@@ -116,6 +137,7 @@ const StepFive = ({ setStep }: any) => {
               progreeField: 0,
               thumbnail: "",
               videoId: "",
+              files: [],
             },
           ],
         },
@@ -149,6 +171,7 @@ const StepFive = ({ setStep }: any) => {
             progreeField: p.progreeField || 0,
             thumbnail: p.thumbnail || "",
             videoId: p.videoId || "",
+            files: p.files || [],
           })),
         }));
         reset({ sections });
@@ -177,6 +200,7 @@ const StepFive = ({ setStep }: any) => {
                 progreeField: 0,
                 thumbnail: "",
                 videoId: "",
+                files: [],
               },
             ],
           },
@@ -206,6 +230,7 @@ const StepFive = ({ setStep }: any) => {
                   progreeField: p?.progreeField || 0,
                   thumbnail: p?.thumbnail || "",
                   videoId: p?.videoId || "",
+                  files: p?.files || [],
                 })) || [],
             })) || [],
         },
@@ -227,6 +252,7 @@ const StepFive = ({ setStep }: any) => {
           description: part.description,
           videoUrl: part.videoUrl,
           videoId: part.videoId,
+          files: part.files || [],
         };
       }),
     }));
@@ -319,6 +345,7 @@ const StepFive = ({ setStep }: any) => {
           progreeField: 0,
           thumbnail: "",
           videoId: "",
+          files: [],
         },
       ],
     });
@@ -335,6 +362,7 @@ const StepFive = ({ setStep }: any) => {
       progreeField: 0,
       thumbnail: "",
       videoId: "",
+      files: [],
     });
     setValue("sections", updatedSections);
   };
@@ -403,9 +431,95 @@ const StepFive = ({ setStep }: any) => {
     }
   };
 
+  // File upload handlers
+  const handleFilesUpload = async (
+    sectionIndex: number,
+    partIndex: number,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const currentSections = watch("sections");
+    const updatedSections = [...currentSections];
+    
+    // Initialize files array if it doesn't exist
+    if (!updatedSections[sectionIndex].parts[partIndex].files) {
+      updatedSections[sectionIndex].parts[partIndex].files = [];
+    }
+
+    // Process each file
+    for (const file of files) {
+      try {
+        // Validate file size (max 10MB)
+        const maxSize = 10 * 1024 * 1024; // 10MB
+        if (file.size > maxSize) {
+          toast.error(`File "${file.name}" is too large. Maximum size is 10MB.`);
+          continue;
+        }
+
+        // Add file with uploading state
+        const fileItem: FileItem = {
+          type: file.type || "application/octet-stream",
+          url: "", // Will be set after upload
+          name: file.name,
+          size: file.size,
+          uploading: true,
+          uploadProgress: 0,
+        };
+        
+        const fileIndex = updatedSections[sectionIndex].parts[partIndex].files!.length;
+        updatedSections[sectionIndex].parts[partIndex].files!.push(fileItem);
+        setValue("sections", updatedSections);
+
+        // Upload to S3
+        try {
+          const response = await addFileToS3Bucket(file, "course-files");
+          
+          // Update file with S3 URL
+          const finalSections = watch("sections");
+          const finalUpdatedSections = [...finalSections];
+          finalUpdatedSections[sectionIndex].parts[partIndex].files![fileIndex] = {
+            ...fileItem,
+            url: response.imageUrl,
+            uploading: false,
+            uploadProgress: 100,
+          };
+          
+          setValue("sections", finalUpdatedSections);
+        } catch (uploadError) {
+          console.error("S3 upload failed:", uploadError);
+          toast.error(`Failed to upload file: ${file.name}`);
+          
+          // Remove failed file
+          const finalSections = watch("sections");
+          const finalUpdatedSections = [...finalSections];
+          finalUpdatedSections[sectionIndex].parts[partIndex].files!.splice(fileIndex, 1);
+          setValue("sections", finalUpdatedSections);
+        }
+      } catch (error) {
+        console.error("File processing failed:", error);
+        toast.error(`Failed to process file: ${file.name}`);
+      }
+    }
+
+    toast.success(`Processing ${files.length} file(s)...`);
+  };
+
+  const removeFile = (sectionIndex: number, partIndex: number, fileIndex: number) => {
+    const currentSections = watch("sections");
+    const updatedSections = [...currentSections];
+    
+    if (updatedSections[sectionIndex].parts[partIndex].files) {
+      updatedSections[sectionIndex].parts[partIndex].files!.splice(fileIndex, 1);
+      setValue("sections", updatedSections);
+    }
+  };
+
   useEffect(() => {
     setFormReady(true);
   }, []);
+
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>(
@@ -665,6 +779,112 @@ const StepFive = ({ setStep }: any) => {
                           {errors.sections[si]?.parts?.[pi]?.videoUrl?.message}
                         </p>
                       )}
+
+                      {/* File Upload Section */}
+                      <div className="mt-4">
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Additional Files (Optional)
+                        </label>
+                        
+                        {/* File Upload Button */}
+                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                          <label className="cursor-pointer flex flex-col items-center">
+                            <svg className="w-8 h-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                            <span className="text-sm text-gray-600">
+                              Click to upload files or drag and drop
+                            </span>
+                            <span className="text-xs text-gray-500 mt-1">
+                              PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, TXT, ZIP
+                            </span>
+                            <input
+                              type="file"
+                              multiple
+                              accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip"
+                              className="hidden"
+                              onChange={(e) => handleFilesUpload(si, pi, e)}
+                            />
+                          </label>
+                        </div>
+
+                        {/* File List */}
+                        {part.files && part.files.length > 0 && (
+                          <div className="mt-3">
+                            <h4 className="text-sm font-medium text-gray-700 mb-2">
+                              Files ({part.files.length})
+                            </h4>
+                            <div className="space-y-2">
+                              {part.files.map((file, fileIndex) => (
+                                <div
+                                  key={fileIndex}
+                                  className="flex items-center justify-between bg-gray-50 p-3 rounded-lg"
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <div className="flex-shrink-0">
+                                      {file.uploading ? (
+                                        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                                      ) : file.type.includes('pdf') ? (
+                                        <svg className="w-6 h-6 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                          <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                                        </svg>
+                                      ) : file.type.includes('word') || file.type.includes('document') ? (
+                                        <svg className="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                          <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                                        </svg>
+                                      ) : file.type.includes('sheet') || file.type.includes('excel') ? (
+                                        <svg className="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                          <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                                        </svg>
+                                      ) : file.type.includes('presentation') || file.type.includes('powerpoint') ? (
+                                        <svg className="w-6 h-6 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
+                                          <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                                        </svg>
+                                      ) : (
+                                        <svg className="w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                                          <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                                        </svg>
+                                      )}
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <p className="text-sm font-medium text-gray-900 truncate w-[200px]">
+                                        {file.name || `File ${fileIndex + 1}`}
+                                      </p>
+                                      <p className="text-xs text-gray-500">
+                                        {file.size ? `${(file.size / 1024).toFixed(1)} KB` : 'Unknown size'}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    {file.uploading ? (
+                                      <span className="text-xs text-primary">Uploading...</span>
+                                    ) : (
+                                      <>
+                                        {file.url && (
+                                          <a
+                                            href={file.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-primary hover:text-blue-800 text-sm"
+                                          >
+                                            View
+                                          </a>
+                                        )}
+                                        <button
+                                          onClick={() => removeFile(si, pi, fileIndex)}
+                                          className="text-red-600 hover:text-red-800 text-sm"
+                                        >
+                                          Remove
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   ))}
 

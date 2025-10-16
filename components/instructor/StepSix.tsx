@@ -292,6 +292,9 @@ const StepSix = ({ setStep }: any) => {
           description: part.description,
           videoUrl: part.videoUrl,
           videoId: part.videoId,
+          files: part.files.map((file: any) => {
+            return { url: file.url, type: file.type };
+          }),
         };
       }),
     }));
@@ -548,9 +551,7 @@ const StepSix = ({ setStep }: any) => {
                         !loadingCoupon &&
                         couponList.map((coupon: any, index) => (
                           <tr key={coupon._id}>
-                            <td className="py-3 text-[#111111]">
-                              {index + 1}
-                            </td>
+                            <td className="py-3 text-[#111111]">{index + 1}</td>
                             <td className="py-3 text-[#111111] text-base">
                               {coupon.code}
                             </td>
@@ -629,7 +630,10 @@ const StepSix = ({ setStep }: any) => {
                 <button
                   type="submit"
                   className="outline-secondary-button w-full md:w-auto"
-                  onClick={() => {setCoupon(true);setEditCouponData(null)}}
+                  onClick={() => {
+                    setCoupon(true);
+                    setEditCouponData(null);
+                  }}
                 >
                   Add New Coupon
                 </button>

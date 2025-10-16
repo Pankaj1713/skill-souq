@@ -107,3 +107,17 @@ export interface FAQsResponse {
     hasNextPage: boolean;
     hasPrevPage: boolean;
 }
+
+export interface EarningsData {
+    _id: {
+        courseId: string;
+        courseName: string;
+        category: string;
+    };
+    studentsEnrolled: number;
+    totalEarning: number;
+}
+
+export interface EarningsResponse {
+    data: EarningsData[];
+}

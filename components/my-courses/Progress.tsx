@@ -105,7 +105,7 @@ const Progress = ({ value }: any) => {
                         {value === "Progress"
                           ? course?.percentage
                             ? video?.title
-                            : course.course.section[0].syllabus[0].title
+                            : course.course.section[0]?.syllabus[0]?.title
                           : "Course completed successfully"}
                       </h5>
                       <p className="text-sm text-[#696E6A] mt-1">
@@ -114,12 +114,12 @@ const Progress = ({ value }: any) => {
                             ? video?.duration < 60
                               ? `${Math.round(video?.duration)} seconds`
                               : `${Math.round(video?.duration / 60)} minutes`
-                            : course.course.section[0].syllabus[0].duration < 60
+                            : course.course.section[0]?.syllabus[0]?.duration < 60
                             ? `${Math.round(
-                                course.course.section[0].syllabus[0].duration
+                                course.course.section[0]?.syllabus[0]?.duration
                               )} seconds`
                             : `${Math.round(
-                                course.course.section[0].syllabus[0].duration /
+                                course.course.section[0]?.syllabus[0]?.duration /
                                   60
                               )} minutes`
                           : moment(course.updatedAt).format("DD/MM/YYYY")}

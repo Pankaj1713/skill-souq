@@ -1,17 +1,26 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-
 import Image from "next/image";
+
+import coinIcon from "../../../public/coin-icon.svg";
 import emptyImage from "@/app/assets/images/empty.svg";
 import BackButtton from "@/components/auth/BackButtton";
-import { getTransactionsApi } from "@/api/user/ApiService";
+import { getTransactionsApi, redeemGiftCardApi, getProfileApi } from "@/api/user/ApiService";
 import { Transaction } from "@/types/common.types";
+import { useAppSelector, useAppDispatch } from "@/store/store";
+import { setProfile, updateWalletBalance } from "@/store/slice/profileSlice";
+import { toast } from "sonner";
 
 const overview = () => {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [redeemCode, setRedeemCode] = useState("");
+  const [redeemLoading, setRedeemLoading] = useState(false);
+  
+  const dispatch = useAppDispatch();
+  const profile = useAppSelector((state) => state.profile.profile);
 
   // Fetch transactions from API
   const fetchTransactions = async () => {
@@ -29,6 +38,41 @@ const overview = () => {
       setError("Failed to load transactions. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Handle gift card redemption
+  const handleRedeem = async () => {
+    if (!redeemCode.trim()) {
+      toast.error("Please enter a gift card code");
+      return;
+    }
+
+    try {
+      setRedeemLoading(true);
+      
+      const response = await redeemGiftCardApi(redeemCode.trim());
+      
+      // Update profile with new wallet balance
+      if (response.data?.data?.wallet !== undefined) {
+        dispatch(updateWalletBalance(response.data.data.wallet));
+      }
+      
+      // Refresh profile data
+      const profileResponse = await getProfileApi();
+      dispatch(setProfile(profileResponse.data.data));
+      
+      toast.success(`Successfully redeemed! You received ${response.data?.data?.coinsAdded || 0} coins.`);
+      setRedeemCode("");
+      
+      // Refresh transactions
+      fetchTransactions();
+      
+    } catch (error: any) {
+      console.error("Error redeeming gift card:", error);
+      toast.error(error.response?.data?.message || "Failed to redeem gift card. Please try again.");
+    } finally {
+      setRedeemLoading(false);
     }
   };
 
@@ -62,7 +106,17 @@ const overview = () => {
 
   useEffect(() => {
     fetchTransactions();
-  }, []);
+    // Fetch profile to ensure coins are up to date
+    const fetchProfile = async () => {
+      try {
+        const response = await getProfileApi();
+        dispatch(setProfile(response.data.data));
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+      }
+    };
+    fetchProfile();
+  }, [dispatch]);
 
   return (
     <div>
@@ -73,28 +127,51 @@ const overview = () => {
 
       {/* coin card start */}
 
-      {/* <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5">
-        <div className="flex-1 w-full md:w-auto text-center sm:text-left">
+
       <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5">
         <div className="flex-1 w-full md:w-auto text-center sm:text-start">
           <h6 className="text-base text-[#696E6A] font-semibold">
-            Available coins to gift:-
+            Available coins
           </h6>
           <div className="flex items-center justify-center sm:justify-start space-x-2 rtl:space-x-reverse mt-1">
             <div>
               <Image src={coinIcon} alt="Coin Icon" />
             </div>
-            <p className="text-2xl font-semibold text-[#111111]">100</p>
+            <p className="text-2xl font-semibold text-[#111111]">{profile?.wallet || 0}</p>
           </div>
         </div>
-
-        <div className="w-full sm:w-auto">
-          <button className="primary-button w-full sm:w-auto">
-            Buy More Coins
-          </button>
-        </div>
-      </div> */}
+      </div>
       {/* coin card end */}
+
+      {/* Redeem Gift Card Section */}
+      <div className="mt-6">
+        <h4 className="text-lg text-[#111111] font-semibold mb-3">
+          Redeem Gift Card
+        </h4>
+        
+        <div className="">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex-1">
+              <input
+                type="text"
+                placeholder="Enter gift card code"
+                value={redeemCode}
+                onChange={(e) => setRedeemCode(e.target.value)}
+                className="w-full px-4 py-3 border border-[#D6DCD8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent"
+                disabled={redeemLoading}
+              />
+            </div>
+            <button
+              onClick={handleRedeem}
+              disabled={redeemLoading || !redeemCode.trim()}
+              className="px-6 py-3 bg-[#0F431F] text-white rounded-lg font-semibold hover:bg-[#0a2e15] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {redeemLoading ? "Redeeming..." : "Redeem"}
+            </button>
+          </div>
+        </div>
+      </div>
+      {/* Redeem Gift Card Section end */}
 
       {/* table start */}
       <div className="mt-8">

@@ -10,7 +10,7 @@ export const ADD_TO_CART = "user/addToCart";
 
 export const REMOVE_FROM_CART = "user/removeFromCart";
 
-export const GET_CART = "/user/checkoutCart";
+export const GET_CART = "user/checkoutCart";
 
 export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
 
@@ -23,6 +23,8 @@ export const ADD_TO_WISHLIST = "home/addToWishlist";
 export const REMOVE_FROM_WISHLIST = "home/removeFromWishlist";
 
 export const GET_CHECKOUT_API = "user/checkoutCart";
+
+export const ADD_TO_MY_COURSE = "user/buy";
 
 export const CHECKOUT_CART_SINGLE_COURSE = "user/payment";
 
@@ -67,3 +69,11 @@ export const GET_FAQS = "home/faqs";
 export const CHANGE_PASSWORD = "user/changePassword";
 
 export const GET_LIVES = "home/lives";
+
+export const GET_GIFT_CARDS = "user/giftCards";
+
+export const PURCHASE_GIFT_CARD = "/user/buyGiftCard";
+
+export const GET_MY_GIFT_CARDS = "user/myGiftCards";
+
+export const REDEEM_GIFT_CARD = "/user/redeem";
