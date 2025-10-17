@@ -145,7 +145,7 @@ export default function Page() {
                 {t('UPDATE.PODCAST_PAGE.MARK_AS_ACTIVE')}
               </Button>
             )}
-            <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white">
+            <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white" onClick={() => router.push(`/podcast/${courseDetails.slug}`)}>
               {t('UPDATE.PODCAST_PAGE.PREVIEW_LISTING')}
             </Button>
             <Button
@@ -196,7 +196,7 @@ export default function Page() {
               <PodcastOutline formData={formData} setFormData={setFormData} />
             </TabsContent>
             <TabsContent value="comments">
-              <PodcastComment />
+              <PodcastComment courseDetails={courseDetails}/>
             </TabsContent>
           </div>
         </Tabs>

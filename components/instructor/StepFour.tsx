@@ -139,9 +139,9 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
       promoVideoThumbnail: "",
       courseTitle: "",
       courseDescription: "",
-      language: "",
+      language: "English (U.S.)",
       level: "",
-      currency: "",
+      currency: "USD",
       price: "",
       welcomeMessage: "",
       congratulationsMessage: "",
@@ -632,7 +632,6 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
                       >
                         <option value="">{t('UPDATE.STEP_FOUR.SELECT_LANGUAGE')}</option>
                         <option value="English (U.S.)">{t('UPDATE.STEP_FOUR.ENGLISH')}</option>
-                        <option value="french">{t('UPDATE.STEP_FOUR.FRENCH')}</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center h-[50px] px-4 text-gray-700">
@@ -839,8 +838,6 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
                 >
                   <option value="">{t('UPDATE.STEP_FOUR.SELECT_CURRENCY')}</option>
                   <option value="USD">{t('UPDATE.STEP_FOUR.USD')}</option>
-                  <option value="INR">{t('UPDATE.STEP_FOUR.INR')}</option>
-                  <option value="SAR">{t('UPDATE.STEP_FOUR.SAR')}</option>
                 </select>
 
                 <div className="pointer-events-none absolute h-[50px] inset-y-0 end-0 flex items-center px-4 text-gray-700">

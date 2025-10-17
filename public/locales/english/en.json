@@ -211,7 +211,8 @@
         "OLD":"Old",
         "PARA":"SkillSouq completely changed the way I approach learning. The courses are super engaging, easy to follow, and actually fun! Within weeks, Highly recommend it to anyone looking to level up",
         "FILTER":"Filter",
-        "SARA":"Sara Graptek, Dubai"
+        "SARA":"Sara Graptek, Dubai",
+        "NO_REVIEWS":"No reviews yet"
     },
     "COURSE_EARNINGS":{
         "HEADING":"Earning",
@@ -511,7 +512,8 @@
         "NO_DATA_FOUND":"No Data Found"
     },
     "PODCAST_COMMENT":{
-        "COMMENTS":"Comments"
+        "COMMENTS":"Comments",
+        "NO_COMMENTS":"No comments yet"
     },
     "PODCAST_DETAILS":{
         "TITLE_TOAST_ERROR":"Podcast title is required.",
@@ -930,7 +932,7 @@
         "WEEKLY_STUDY_MUST_BE_POSITIVE_NUMBER":"Weekly study must be a positive number",
         "COURSE_DURATION_IS_REQUIRED":"Course duration is required",
         "COURSE_DURATION_MUST_BE_POSITIVE_NUMBER":"Course duration must be a positive number",
-
+        "WRITE_A_FAIR_PRICE"  :"Write a fair price",
         "PLEASE_FILL_ALL_REQUIRED":"Please fill all required fields before proceeding.",
         "SOMETHING_WENT_WRONG":"Something went wrong",
         "INVALID_FILE_TYPE":"Invalid file type",

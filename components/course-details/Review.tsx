@@ -11,12 +11,16 @@ const Review = ({ data, totalsReviews }: any) => {
     const { t } = useTranslation();
 
   const [instuctorReviewData, setInstuctorReviewData] = useState<any>({});
+  const [loading, setLoading] = useState(true);
 
   const instructorHandler = async () => {
     try {
+      setLoading(true);
       const response = await getInstructorReviews(data?.instructor?._id);
       setInstuctorReviewData(response.data.data);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
       console.log(error);
     }
   };
@@ -33,12 +37,19 @@ const Review = ({ data, totalsReviews }: any) => {
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {instuctorReviewData.length === 0 ? (
-          <div>{t('UPDATE.COURSE_DETAILS_REVIEW.NO_REVIEWS_FOUND')}</div>
+        {loading ? (
+          <div className="col-span-full text-center py-8">
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            <p className="mt-2 text-sm text-gray-600">Loading reviews...</p>
+          </div>
+        ) : instuctorReviewData.length === 0 ? (
+          <div className="col-span-full text-center py-8 text-gray-500">
+            {t('UPDATE.COURSE_DETAILS_REVIEW.NO_REVIEWS_FOUND')}
+          </div>
         ) : (
-          [1, 2, 3, 4].map((item) => (
+          instuctorReviewData.map((review: any, index: number) => (
             <div
-              key={item}
+              key={review._id || index}
               className="bg-white border border-gray-200 rounded-lg p-4 text-sm text-gray-700 flex flex-col justify-between items-start"
             >
               <div className="">
@@ -57,24 +68,17 @@ const Review = ({ data, totalsReviews }: any) => {
                   </svg>
                 </span>
                 <p className="my-4">
-                  {item === 1 &&
-                    "SkillSouq completely changed the way I approach learning. The courses are super engaging, easy to follow, and actually fun! Within weeks, Highly recommend it to anyone looking to level up"}
-                  {item === 2 &&
-                    "I was nervous about switching careers, but SkillSouq made it feel doable. The courses were structured, supportive, and real-world focused."}
-                  {item === 3 &&
-                    "The content on SkillSouq is next-level. I took a data analytics course to stay competitive in my field, and it paid off immediately—my manager noticed the difference!"}
-                  {item === 4 &&
-                    "SkillSouq completely changed the way I approach learning. The courses are super engaging, easy to follow, and actually fun! Highly recommend."}
+                  {review.comment || review.review || "No review text available"}
                 </p>
               </div>
               <div className="flex gap-2 items-center mt-8">
-                <Image
-                  src={ReviewImage}
-                  alt="Smile Decoration"
+                <img
+                  src={review.userId?.image || ReviewImage}
+                  alt="User Profile"
                   className="w-12 h-12 object-cover rounded-full"
                 />
                 <p className="font-semibold text-[#1D1E1C]">
-                  {t('UPDATE.COURSE_DETAILS_REVIEW.SARA_GRAPTEK')}
+                  {review.userId?.name || review.name || "Anonymous User"}
                 </p>
               </div>
             </div>

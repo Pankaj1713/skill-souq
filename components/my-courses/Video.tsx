@@ -11,9 +11,7 @@ import { FaArrowLeft } from "react-icons/fa6";
 import Image from "next/image";
 import useTranslation from "@/hooks/useTranslation";
 
-import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
-import downloadIcon from "../../public/download-icon.svg";
 import { LikeIconGreen } from "@/app/assets/svg";
 import { likeUnlikeCourseVideoApi, markLectureComplete } from "@/api/user/ApiService";
 
@@ -28,6 +26,7 @@ const Video = ({
   setCourseData
 }: any) => {
   const { t } = useTranslation();
+  console.log(data, "data");
 
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -233,9 +232,11 @@ const Video = ({
           if (startTime > 0 && startTime < video.duration) {
             video.currentTime = startTime;
           }
-          playerRef.current.play().catch((err: any) => {
-            console.warn("Autoplay failed:", err);
-          });
+          if (playerRef.current && typeof playerRef.current.play === "function") {
+            playerRef.current.play().catch((err: any) => {
+              console.warn("Autoplay failed:", err);
+            });
+          }
         };
 
         const onCanPlay = () => setIsReady(true);
@@ -274,9 +275,11 @@ const Video = ({
       if (startTime > 0 && startTime < video.duration) {
         video.currentTime = startTime;
       }
-      playerRef.current.play().catch((err: any) => {
-        console.warn("Autoplay failed:", err);
-      });
+      if (playerRef.current && typeof playerRef.current.play === "function") {
+        playerRef.current.play().catch((err: any) => {
+          console.warn("Autoplay failed:", err);
+        });
+      }
       const onCanPlay = () => setIsReady(true);
       video.addEventListener("canplay", onCanPlay, { once: true });
     }
@@ -494,6 +497,46 @@ const Video = ({
         </div> */}
       </div>
 
+      {/* Files Section */}
+      {videoData?.files && videoData.files.length > 0 && (
+        <div className="mt-7">
+          <h5 className="text-lg text-[#111111] font-semibold mb-3">
+            { 'Files'}
+          </h5>
+          <div className="space-y-3">
+            {videoData.files.map((file: any, index: number) => (
+              <div key={file._id || index} className="flex items-center justify-between p-4 border border-[#D6DCD8] rounded-lg bg-gray-50">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-[#111111]">
+                      {file.type === 'application/pdf' ? 'PDF Document' : file.type}
+                    </p>
+                    <p className="text-xs text-[#696E6A]">
+                      {file.url.split('/').pop()}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={file.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-3 py-2 text-sm text-[#0F431F] border border-[#0F431F] rounded-lg hover:bg-[#0F431F] hover:text-white transition-colors"
+                  >
+                    Preview
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Description */}
       <div className="mt-7">
         <h5 className="text-lg text-[#111111] font-semibold mb-3">
@@ -508,6 +551,7 @@ const Video = ({
           <p className="text-[#696E6A] italic">{t('UPDATE.MY_COURSES_VEDIO.NO_SECTION_DESCRIPTION')}</p>
         )}
       </div>
+
     </div>
   );
 };

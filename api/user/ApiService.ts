@@ -9,6 +9,7 @@ import {
   GET_CATEGORY_BY_ID,
   GET_CHECKOUT_API,
   GET_COURSES,
+  GET_COURSE_REVIEWS,
   GET_INSTRUCTOR_DETAILS,
   GET_INSTRUCTOR_REVIEWS,
   GET_MY_COURSES,
@@ -40,6 +41,12 @@ import {
   PURCHASE_GIFT_CARD,
   GET_MY_GIFT_CARDS,
   REDEEM_GIFT_CARD,
+  GET_SEARCH_SUGGESTIONS,
+  SUBMIT_RATING,
+  GET_NOTIFICATIONS,
+  DELETE_NOTIFICATIONS,
+  READ_NOTIFICATIONS,
+  LIKE_UNLIKE_PODCAST,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -140,6 +147,10 @@ export function getInstructorDeetails(id: any) {
 
 export function getInstructorReviews(id: any) {
   return axiosInstance.get(`${GET_INSTRUCTOR_REVIEWS}?instructorId=${id}`);
+}
+
+export function getCourseReviews(courseId: string) {
+  return axiosInstance.get(`${GET_COURSE_REVIEWS}?courseId=${courseId}`);
 }
 
 export function followUser(id: any) {
@@ -310,4 +321,76 @@ export function getMyGiftCardsApi() {
 
 export function redeemGiftCardApi(code: string) {
   return axiosInstance.get(`${REDEEM_GIFT_CARD}/${code}`);
+}
+
+export function getSearchSuggestionsApi() {
+  return axiosInstance.get(GET_SEARCH_SUGGESTIONS);
+}
+
+export function searchApi(payload: { search: string; limit?: number; }) {
+  const { search, limit = 10 } = payload;
+  const queryParams = new URLSearchParams();
+  queryParams.append('search', search);
+  queryParams.append('limit', limit.toString());
+  queryParams.append('page', '0'); // Start from first page
+  
+  return axiosInstance.get(`${GET_CATEGORY_BY_ID}?${queryParams.toString()}`);
+}
+
+export function searchCoursesApi(payload: { search: string; limit?: number; }) {
+  const { search, limit = 10 } = payload;
+  const queryParams = new URLSearchParams();
+  queryParams.append('search', search);
+  queryParams.append('limit', limit.toString());
+  queryParams.append('page', '0'); // Start from first page
+  
+  return axiosInstance.get(`${GET_CATEGORY_BY_ID}?${queryParams.toString()}`);
+}
+
+export function searchPodcastsApi(payload: { search: string; limit?: number; }) {
+  const { search, limit = 10 } = payload;
+  const queryParams = new URLSearchParams();
+  queryParams.append('search', search);
+  queryParams.append('limit', limit.toString());
+  queryParams.append('page', '0'); // Start from first page
+  
+  return axiosInstance.get(`${GET_PODCAST_BY_ID}?${queryParams.toString()}`);
+}
+
+export function submitRatingApi(payload: {
+  courseId: string;
+  rating: number;
+  comment: string;
+}) {
+  return axiosInstance.post(SUBMIT_RATING, payload);
+}
+
+// Notification API functions
+export function getNotificationsApi(params: {
+  type?: 'read' | 'unread';
+  search?: string;
+  page?: number;
+  limit?: number;
+}) {
+  const { type, search, page = 1, limit = 10 } = params;
+  
+  const queryParams = new URLSearchParams();
+  if (type) queryParams.append('type', type);
+  if (search) queryParams.append('search', search);
+  queryParams.append('page', (page - 1).toString()); // Convert to 0-based indexing
+  queryParams.append('limit', limit.toString());
+
+  return axiosInstance.get(`${GET_NOTIFICATIONS}?${queryParams.toString()}`);
+}
+
+export function deleteNotificationsApi(payload: { _ids: string[] }) {
+  return axiosInstance.post(DELETE_NOTIFICATIONS, payload );
+}
+
+export function readNotificationsApi(payload: { _ids: string[] }) {
+  return axiosInstance.put(READ_NOTIFICATIONS, payload);
+}
+
+export function likeUnlikePodcastApi(payload: { _id: string }) {
+  return axiosInstance.put(`${LIKE_UNLIKE_PODCAST}?_id=${payload._id}`);
 }

@@ -184,11 +184,11 @@ export default function Page() {
   return (
     <DirectionProvider dir={dir}>
       {loading ? (
-        <div className="container mx-auto px-4 md:px-6 xl:px-0">
+        <div className="container mx-auto px-4 md:px-6 xl:px-0 min-h-screen">
           <CourseDetailsSkeleton />
         </div>
       ) : (
-        <div className="mt-[72px] border-t border-[#D6DCD8]">
+        <div className="mt-[72px] border-t border-[#D6DCD8] min-h-screen">
           <div className="container mx-auto px-4 md:px-6 xl:px-0">
             {/* Header */}
             <div className="flex flex-col xl:flex-row gap-5 items-center justify-between py-8">
@@ -227,7 +227,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("inactive")}
                   >
-                    {t('UPDATE.COURSE_DETAILS.MARK_AS_INACTIVE')}
+                    {t('UPDATE.PAGE.MARK_AS_INACTIVE')}
                   </Button>
                 )}
 
@@ -236,7 +236,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("active")}
                   >
-                    {t('UPDATE.COURSE_DETAILS.MARK_AS_ACTIVE')}
+                    {t('UPDATE.PAGE.MARK_AS_ACTIVE')}
                   </Button>
                 )}
 
@@ -245,7 +245,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("pending")}
                   >
-                    {t('UPDATE.COURSE_DETAILS.PENDING_REVIEW')}
+                    {t('UPDATE.PAGE.PENDING_REVIEW')}
                   </Button>
                 )}
 
@@ -254,7 +254,7 @@ export default function Page() {
                     className="primary-button w-full sm:w-auto"
                     onClick={() => activeInactive("draft")}
                   >
-                    {t('UPDATE.COURSE_DETAILS.TAKEDOWN_COURSE')}
+                    {t('UPDATE.PAGE.TAKEDOWN_COURSE')}
                   </Button>
                 )}
 
@@ -273,13 +273,13 @@ export default function Page() {
                       ].forEach((key) => localStorage.removeItem(key));
                     }}
                   >
-                    {t('UPDATE.COURSE_DETAILS.EDIT_COURSE')}
+                    {t('UPDATE.PAGE.EDIT_COURSE')}
                   </Link>
                 )}
 
                 {courseDetails?.status !== "draft" && (
-                  <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white">
-                    {t('UPDATE.COURSE_DETAILS.PREVIEW_LISTING')}
+                  <Button className="outline-secondary-button w-full sm:w-auto hover:bg-black hover:text-white" onClick={() => router.push(`/course/${courseDetails.slug}`)}>
+                    {t('UPDATE.PAGE.PREVIEW_LISTING')}
                   </Button>
                 )}
 
@@ -288,7 +288,7 @@ export default function Page() {
                     className="outline-secondary-button alert-btn w-full sm:w-auto hover:bg-red-100 hover:text-white"
                     onClick={deleteCourse}
                   >
-                    {t('UPDATE.COURSE_DETAILS.DELETE_COURSE')}
+                    {t('UPDATE.PAGE.DELETE_COURSE')}
                   </Button>
                 )}
               </div>
@@ -313,7 +313,7 @@ export default function Page() {
                   value="details"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  {t('UPDATE.COURSE_DETAILS.COURSE_DETAILS')}
+                  {t('UPDATE.PAGE.COURSE_DETAILS')}
                 </TabsTrigger>
 
                 {courseDetails.section.length > 0 && (
@@ -321,7 +321,7 @@ export default function Page() {
                     value="outline"
                     className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                   >
-                    {t('UPDATE.COURSE_DETAILS.COURSE_OUTLINE')}
+                    {t('UPDATE.PAGE.COURSE_OUTLINE')}
                   </TabsTrigger>
                 )}
 
@@ -329,14 +329,14 @@ export default function Page() {
                   value="requirements"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  {t('UPDATE.COURSE_DETAILS.REQUIREMENTS')}
+                  {t('UPDATE.PAGE.REQUIREMENTS')}
                 </TabsTrigger>
 
                 <TabsTrigger
                   value="price"
                   className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                 >
-                  {t('UPDATE.COURSE_DETAILS.PRICE')}
+                  {t('UPDATE.PAGE.PRICE')}
                 </TabsTrigger>
 
                 {(courseDetails.status === "active" ||
@@ -346,15 +346,15 @@ export default function Page() {
                       value="reviews"
                       className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                     >
-                      {t('UPDATE.COURSE_DETAILS.REVIEWS')}
+                      {t('UPDATE.PAGE.REVIEWS')}
                     </TabsTrigger>
 
-                    <TabsTrigger
+                    {/* <TabsTrigger
                       value="earning"
                       className="links-trigger-custom w-full data-[state=active]:bg-[#F3F6F4] data-[state=active]:font-semibold text-start !text-lg !pl-0"
                     >
-                      {t('UPDATE.COURSE_DETAILS.EARNING')}
-                    </TabsTrigger>
+                      {t('UPDATE.PAGE.EARNING')}
+                    </TabsTrigger> */}
                   </>
                 )}
               </TabsList>

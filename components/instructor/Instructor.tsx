@@ -163,6 +163,7 @@ const Instructor = () => {
             progreeField: 100,
             thumbnail: p.thumbnail,
             videoId: p.videoId,
+            files: p.files,
           })),
         })),
       },

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import useTranslation from "@/hooks/useTranslation";
@@ -235,10 +235,10 @@ export default function CourseSectionDetail({
               {t('UPDATE.COURSES_SECTION.PRICING')}
             </h3>
             <ul className="space-y-2 text-lg text-[#696E6A] dark:text-gray-300 border-s border-[#DCE3DD] dark:border-gray-700 px-2">
-              {["All", "Paid", "Free"].map((price) => (
+              {["All", "paid", "free"].map((price) => (
                 <li
                   key={price}
-                  className={`cursor-pointer hover:underline ${
+                  className={`cursor-pointer hover:underline capitalize ${
                     selectedPricing === price ? "text-primary font-bold" : ""
                   }`}
                   onClick={() => setSelectedPricing(price)}
@@ -252,7 +252,6 @@ export default function CourseSectionDetail({
 
         <div className="flex-1">
           {/* Top Rated Courses */}
-          {courseData?.length > 0 && (
             <div>
               <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
                 <h2 className="capitalize text-2xl md:text-4xl font-medium">
@@ -264,7 +263,7 @@ export default function CourseSectionDetail({
                   ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
                       <CardLoaderpage key={course} />
                     ))
-                  : courseData?.map((course: any) => (
+                  : courseData?.length > 0 && courseData?.map((course: any) => (
                       <CourseCardPage
                         key={course._id}
                         course={course}
@@ -273,7 +272,6 @@ export default function CourseSectionDetail({
                     ))}
               </div>
             </div>
-          )}
 
           {!loading && courseData?.length === 0 && (
             <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">

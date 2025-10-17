@@ -204,7 +204,7 @@ const AssignmentQuestion = ({
                 }`}
                 title="Remaining time"
               >
-                ⏳ {timeLabel}
+                {timeLabel}
               </div>
             )}
           </div>

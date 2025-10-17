@@ -56,7 +56,7 @@ const Page = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24">
+    <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24 min-h-screen">
       <div className="mt-12 mb-4">
         <h4 className="text-[24px] font-medium font-pepi text-[#111111]">
           Podcasts
@@ -83,7 +83,7 @@ const Page = () => {
                       Inactive
                     </TabsTrigger>
                     <TabsTrigger
-                      value="inreview"
+                      value="pending"
                       className="flex-1 md:flex-none md:border border-transparent md:border-[#D6DCD8] py-[10px] px-[16px] text-[#c6c6c6] md:text-[#696E6A] text-xs md:text-sm bg-transparent font-bold rounded-[5px] md:min-w-[168px] hover:border-[#0F431F] hover:text-[#0F431F] transition-colors duration-300 data-[state=active]:bg-[#0F431F] data-[state=active]:text-white"
                     >
                       In Review
@@ -128,7 +128,7 @@ const Page = () => {
             <TabsContent value="inactive">
               <MyPodcast data={courses} loading={loading} />
             </TabsContent>
-            <TabsContent value="inreview">
+            <TabsContent value="pending">
               <MyPodcast data={courses} loading={loading} />
             </TabsContent>
             <TabsContent value="draft">

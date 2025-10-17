@@ -317,8 +317,8 @@ export default function OnboardingStep1() {
                       {...register("language")}
                       className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                     >
-                      <option>{t('UPDATE.ON_BOARDING_STEP_ONE.ENGLISH')}</option>
-                      <option>{t('UPDATE.ON_BOARDING_STEP_ONE.ARABIC')}</option>
+                      <option value="English">{t('UPDATE.ON_BOARDING_STEP_ONE.ENGLISH')}</option>
+                      <option value="Arabic">{t('UPDATE.ON_BOARDING_STEP_ONE.ARABIC')}</option>
                     </select>
                     <ChevronDown
                       className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"

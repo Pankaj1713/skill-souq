@@ -17,8 +17,10 @@ import {
   getComments as getCommentsApi,
   addComment as addCommentApi,
   savePodcastProgress as savePodcastProgressApi,
+  likeUnlikePodcastApi,
  } from "@/api/user/ApiService";
 import Educator from "../course-details/Educator";
+import ShareModal from "../modal/ShareModal";
 import { useLocalGetItem } from "@/lib/localStorage";
 // @ts-ignore - plyr ships CJS/UMD; TS typings flag no default export in our setup
 import Plyr from "plyr";
@@ -34,8 +36,12 @@ const PodcastDetailPage = ({ data, token }: any) => {
   const [commentsLoading, setCommentsLoading] = useState<boolean>(false);
   const [commentText, setCommentText] = useState<string>("");
   const [commentsPage, setCommentsPage] = useState<number>(1);
+  const [totalComments, setTotalComments] = useState<number>(0);
   const [hasMoreComments, setHasMoreComments] = useState<boolean>(false);
   const [totalReviews, setTotalsReviews] = useState([]);
+  const [isLiked, setIsLiked] = useState<boolean>(false);
+  const [likesCount, setLikesCount] = useState<number>(data?.likes || 0);
+  const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const COMMENTS_LIMIT = 10;
   const getItem = useLocalGetItem();
 
@@ -353,6 +359,8 @@ const PodcastDetailPage = ({ data, token }: any) => {
         page: pageToLoad,
         limit: COMMENTS_LIMIT,
       });
+      console.log(resp, "resp");
+      setTotalComments(resp?.data?.totalRecords || 0);
       const list =
         resp?.data?.data?.list ||
         resp?.data?.data?.comments ||
@@ -403,6 +411,28 @@ const PodcastDetailPage = ({ data, token }: any) => {
     }
   };
 
+  const likeUnlikePodcast = async () => {
+    if (!data?._id) return;
+    try {
+      const resp = await likeUnlikePodcastApi({ _id: data._id });
+      const result = resp?.data?.data;
+      if (result) {
+        setIsLiked(result.isLiked);
+        setLikesCount(result.likesCount || likesCount + (result.isLiked ? 1 : -1));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const openShareModal = () => {
+    setIsShareModalOpen(true);
+  };
+
+  const closeShareModal = () => {
+    setIsShareModalOpen(false);
+  };
+
   let displayDuration;
 
   const durationSec = Number(data?.duration) || 0;
@@ -442,7 +472,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
               </span>
             </div>
           </div>
-          <div>
+          {/* <div>
             <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
               <svg
                 width="15"
@@ -463,7 +493,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
                 {t("UPDATE.PODCAST_DETAIL_PAGE.REPORT_AN_ISSUE")}
               </a>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Media (Video, Audio, or Image) */}
@@ -526,11 +556,17 @@ const PodcastDetailPage = ({ data, token }: any) => {
         <div className="flex justify-between mt-4">
           <div>
             <div>
-              <div className="inline-flex items-center">
-                <span>
-                  <Image src={likeIcon} alt="Like Icon" />
+              <div className="inline-flex items-center cursor-pointer" onClick={likeUnlikePodcast}>
+                <span className={`transition-colors duration-200 ${isLiked ? 'text-green-600' : 'text-gray-600'}`}>
+                  <Image 
+                    src={likeIcon} 
+                    alt="Like Icon" 
+                    className={`transition-all duration-200 ${isLiked ? 'scale-110' : 'scale-100'}`}
+                  />
                 </span>
-                <span className="text-[#111111] text-base ps-2">{data?.likes}</span>
+                <span className={`text-base ps-2 transition-colors duration-200 ${isLiked ? 'text-green-600 font-semibold' : 'text-[#111111]'}`}>
+                  {likesCount}
+                </span>
               </div>
               <div className="inline-flex items-center ps-6">
                 <span>
@@ -543,7 +579,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             </div>
           </div>
           <div>
-            <div className="inline-flex items-center">
+            <div className="inline-flex items-center cursor-pointer hover:opacity-80 transition-opacity" onClick={openShareModal}>
               <span>
                 <Image src={shareIcon} alt="Share Icon" />
               </span>
@@ -571,7 +607,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Comment section start */}
         <div className="mt-10">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">
-            {t("UPDATE.PODCAST_DETAIL_PAGE.COMMENTS")} ({data?.totalComments})
+            {t("UPDATE.PODCAST_DETAIL_PAGE.COMMENTS")} ({totalComments})
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -610,14 +646,14 @@ const PodcastDetailPage = ({ data, token }: any) => {
                       <img
                         className="w-[60px] h-[60px] object-cover rounded-full"
                         src={c?.userId?.image}
-                        alt="Thumb Img"
+                        alt="User Avatar"
                       />
                     ) : (
-                      <Image
-                        className="w-[60px] h-[60px] object-cover rounded-full"
-                        src={educatorThumbImg}
-                        alt="Thumb Img"
-                      />
+                      <div className="w-[60px] h-[60px] bg-[#0F431F] rounded-full flex items-center justify-center">
+                        <span className="text-white text-xl font-semibold">
+                          {c?.userId?.name?.charAt(0)?.toUpperCase() || 'U'}
+                        </span>
+                      </div>
                     )}
                   </div>
                   <div className="flex-1">
@@ -665,6 +701,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Comment section end */}
       </div>
       <JoinForFreeToday />
+      
+      {/* Share Modal */}
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={closeShareModal}
+        podcastTitle={data?.title || ""}
+        podcastUrl={typeof window !== 'undefined' ? window.location.href : ""}
+        podcastDescription={data?.description ? data.description.replace(/<[^>]*>/g, '').substring(0, 150) + '...' : ""}
+      />
     </div>
   );
 };

@@ -506,8 +506,6 @@ const StepFive = ({ setStep }: any) => {
         toast.error(`Failed to process file: ${file.name}`);
       }
     }
-
-    toast.success(`Processing ${files.length} file(s)...`);
   };
 
   const removeFile = (sectionIndex: number, partIndex: number, fileIndex: number) => {

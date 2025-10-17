@@ -121,3 +121,48 @@ export interface EarningsData {
 export interface EarningsResponse {
     data: EarningsData[];
 }
+
+// Notification types
+export interface Notification {
+    _id: string;
+    title: string;
+    message: string;
+    type: 'coins_earned' | 'like' | 'review' | 'course_published' | 'course_purchased' | 'other';
+    read: boolean;
+    createdAt: string;
+    updatedAt: string;
+    isDeleted: boolean;
+    from: any;
+    to: {
+        _id: string;
+        name: string;
+        image: string | null;
+        bio: string | null;
+    };
+    refId?: string;
+    __v: number;
+}
+
+export interface NotificationsResponse {
+    data: Notification[];
+    totalCount: number;
+    currentPage: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
+}
+
+export interface DeleteNotificationsRequest {
+    _ids: string[];
+}
+
+export interface ReadNotificationsRequest {
+    _ids: string[];
+}
+
+export interface NotificationFilters {
+    type?: 'read' | 'unread';
+    search?: string;
+    page?: number;
+    limit?: number;
+}

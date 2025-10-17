@@ -16,6 +16,8 @@ export const GET_INSTRUCTOR_DETAILS = "home/getInstructor";
 
 export const GET_INSTRUCTOR_REVIEWS = "home/reviews";
 
+export const GET_COURSE_REVIEWS = "home/reviews";
+
 export const FOLLOW_USER = "user/followUnfollow";
 
 export const ADD_TO_WISHLIST = "home/addToWishlist";
@@ -77,3 +79,15 @@ export const PURCHASE_GIFT_CARD = "/user/buyGiftCard";
 export const GET_MY_GIFT_CARDS = "user/myGiftCards";
 
 export const REDEEM_GIFT_CARD = "/user/redeem";
+
+export const GET_SEARCH_SUGGESTIONS = "home/search";
+
+export const SUBMIT_RATING = "home/rating";
+
+export const GET_NOTIFICATIONS = "user/notifications";
+
+export const DELETE_NOTIFICATIONS = "user/deleteNotifications";
+
+export const READ_NOTIFICATIONS = "user/readNotifications";
+
+export const LIKE_UNLIKE_PODCAST = "home/likeUnlikePodcast";

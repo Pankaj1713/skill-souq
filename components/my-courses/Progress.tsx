@@ -7,10 +7,10 @@ import Image from "next/image";
 import moment from "moment";
 import useTranslation from "@/hooks/useTranslation";
 
-
 import { getMyCourses } from "@/api/user/ApiService";
 import emptyImage from "@/app/assets/images/empty.svg";
 import { CourseCardSkeleton } from "../loader/MyCourseCardSkeleton";
+import RatingModal from "../modal/RatingModal";
 
 const Progress = ({ value }: any) => {
   const { t } = useTranslation();
@@ -18,6 +18,11 @@ const Progress = ({ value }: any) => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState([]);
+  const [ratingModal, setRatingModal] = useState({
+    isOpen: false,
+    courseId: "",
+    courseTitle: "",
+  });
 
   const courseHandler = async () => {
     try {
@@ -28,13 +33,37 @@ const Progress = ({ value }: any) => {
       setCourses(response.data.meta);
       setLoading(false);
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || t('UPDATE.MY_COURSES_PROGRESS.SOMETHING_WENT_WRONG'));
+      toast.error(
+        error?.response?.data?.message ||
+          t("UPDATE.MY_COURSES_PROGRESS.SOMETHING_WENT_WRONG")
+      );
     }
   };
 
   useEffect(() => {
     courseHandler();
   }, []);
+
+  const handleRatingClick = (courseId: string, courseTitle: string) => {
+    setRatingModal({
+      isOpen: true,
+      courseId,
+      courseTitle,
+    });
+  };
+
+  const handleRatingModalClose = () => {
+    setRatingModal({
+      isOpen: false,
+      courseId: "",
+      courseTitle: "",
+    });
+  };
+
+  const handleRatingSubmitted = () => {
+    // Optionally refresh the courses list or show success message
+    courseHandler();
+  };
 
   return (
     <div>
@@ -118,33 +147,52 @@ const Progress = ({ value }: any) => {
                             ? video?.duration < 60
                               ? `${Math.round(video?.duration)} seconds`
                               : `${Math.round(video?.duration / 60)} minutes`
-                            : course.course.section[0]?.syllabus[0]?.duration < 60
+                            : course.course.section[0]?.syllabus[0]?.duration <
+                              60
                             ? `${Math.round(
                                 course.course.section[0]?.syllabus[0]?.duration
                               )} seconds`
                             : `${Math.round(
-                                course.course.section[0]?.syllabus[0]?.duration /
-                                  60
+                                course.course.section[0]?.syllabus[0]
+                                  ?.duration / 60
                               )} minutes`
                           : moment(course.updatedAt).format("DD/MM/YYYY")}
                       </p>
                     </div>
-                    <button
-                      className="primary-button  w-full md:w-auto"
-                      onClick={() => {
-                        if (value === "Progress") {
-                          router.push(`/my-course/${course.course._id}`);
-                        } else {
-                          router.push(`/congratulations`);
-                        }
-                      }}
-                    >
-                      {course?.percentage
-                        ? value === "Progress"
-                          ? "Continue"
-                          : "View & Download Certificate"
-                        : "Get Started"}
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                      {value === "Progress" ? (
+                        <button
+                          className="primary-button w-full sm:w-auto"
+                          onClick={() => {
+                            router.push(`/my-course/${course.course._id}`);
+                          }}
+                        >
+                          {course?.percentage ? "Continue" : "Get Started"}
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            className="outline-secondary-button w-full sm:w-auto"
+                            onClick={() => {
+                              handleRatingClick(
+                                course.course._id,
+                                course.course.title
+                              );
+                            }}
+                          >
+                            Rate Course
+                          </button>
+                          <button
+                            className="primary-button w-full sm:w-auto"
+                            onClick={() => {
+                              router.push(`/congratulations`);
+                            }}
+                          >
+                            View & Download Certificate
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -154,10 +202,19 @@ const Progress = ({ value }: any) => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto ">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            {t('UPDATE.MY_COURSES_PROGRESS.NO_DATA_FOUND')}
+            {t("UPDATE.MY_COURSES_PROGRESS.NO_DATA_FOUND")}
           </h1>
         </div>
       )}
+
+      {/* Rating Modal */}
+      <RatingModal
+        isOpen={ratingModal.isOpen}
+        onClose={handleRatingModalClose}
+        courseId={ratingModal.courseId}
+        courseTitle={ratingModal.courseTitle}
+        onRatingSubmitted={handleRatingSubmitted}
+      />
     </div>
   );
 };

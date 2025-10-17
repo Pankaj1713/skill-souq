@@ -32,18 +32,18 @@ const stripHtmlToText = (html: string) =>
   html.replace(/<(.|\n)*?>/g, "").trim();
 
 const schema = yup.object({
-  title: yup.string().trim().required(t('PODCAST_STEP_TWO.TITLE_IS_REQUIRED')),
+  title: yup.string().trim().required(t('UPDATE.PODCAST_STEP_TWO.TITLE_IS_REQUIRED')),
   description: yup
     .string()
     .transform((value) => stripHtmlToText(value || ""))
-    .test(t('PODCAST_STEP_TWO.NON_EMPTY'), t('PODCAST_STEP_TWO.DESCRIPTION_IS_REQUIRED'), (value) => {
+    .test(t('UPDATE.PODCAST_STEP_TWO.NON_EMPTY'), t('UPDATE.PODCAST_STEP_TWO.DESCRIPTION_IS_REQUIRED'), (value) => {
       return typeof value === "string" && value.trim().length > 0;
     }),
   thumbnail: yup.string().optional(),
   videoId: yup.string().optional(),
   file: yup
     .object({
-      url: yup.string().trim().required(t('PODCAST_STEP_TWO.PLEASE_UPLOAD_AUDIO_VIDEO')),
+      url: yup.string().trim().required(t('UPDATE.PODCAST_STEP_TWO.PLEASE_UPLOAD_AUDIO_VIDEO')),
       type: yup.string().oneOf(["video", "audio"]).required(),
     })
     .required(),
@@ -122,7 +122,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
         url: data.file.url,
         type: data.file.type,
       },
-      status: "active",
+      status: "pending",
     };
 
     try {
@@ -134,7 +134,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
       router.push("/instructor/podcasts");
     } catch (error: any) {
       console.log(error);
-      toast.error(error?.response?.data?.message || t('PODCAST_STEP_TWO.SOMETHING_WENT_WRONG'));
+      toast.error(error?.response?.data?.message || t('UPDATE.PODCAST_STEP_TWO.SOMETHING_WENT_WRONG'));
       setLoading(false);
     }
   });
@@ -188,7 +188,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
       setValue("videoId", videoId, { shouldDirty: true });
       setValue("thumbnail", readyThumbnail, { shouldDirty: true });
 
-      toast.success(t('PODCAST_STEP_TWO.FILE_UPLPOADED_SUCCESSFULLY'));
+      toast.success(t('UPDATE.PODCAST_STEP_TWO.FILE_UPLPOADED_SUCCESSFULLY'));
       // Attempt autoplay for audio immediately after successful upload
       if (!file.type.startsWith("video/") && audioRef.current) {
         // Give the audio element a moment to receive the new src
@@ -198,7 +198,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
       }
     } catch (error) {
       console.error("Upload failed:", error);
-      toast.error(t('PODCAST_STEP_TWO.UPLOAD_FAILED'));
+      toast.error(t('UPDATE.PODCAST_STEP_TWO.UPLOAD_FAILED'));
     } finally {
       e.target.value = "";
       setUploading(false);
@@ -265,7 +265,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
         <div>
           <div className="hidden md:block">
             <h4 className="text-sm text-[#696E6A] font-semibold">
-              {t('PODCAST_STEP_TWO.PUBLISH_PODCAST')}
+              {t('UPDATE.PODCAST_STEP_TWO.PUBLISH_PODCAST')}
             </h4>
             <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
               <button
@@ -276,7 +276,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
                 }`}
                 onClick={() => scrollToSection("podcast-title")}
               >
-                {t('PODCAST_STEP_TWO.PODCAST_TITLE')}
+                {t('UPDATE.PODCAST_STEP_TWO.PODCAST_TITLE')}
               </button>
               <button
                 className={`text-sm block text-start ${
@@ -286,7 +286,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
                 }`}
                 onClick={() => scrollToSection("podcast-description")}
               >
-                {t('PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
+                {t('UPDATE.PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
               </button>
               <button
                 className={`text-sm block text-start ${
@@ -296,7 +296,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
                 }`}
                 onClick={() => scrollToSection("upload-audio-video")}
               >
-                {t('PODCAST_STEP_TWO.UPLOAD_AUDIO')}
+                {t('UPDATE.PODCAST_STEP_TWO.UPLOAD_AUDIO')}
               </button>
             </div>
           </div>
@@ -307,7 +307,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
           <section id="podcast-header">
             <div className="mb-6">
               <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                {t('PODCAST_STEP_TWO.ADD_NEW_PODCAST')}
+                {t('UPDATE.PODCAST_STEP_TWO.ADD_NEW_PODCAST')}
               </h3>
             </div>
           </section>
@@ -315,11 +315,11 @@ type PodcastFormValues = yup.InferType<typeof schema>;
           <section id="podcast-title">
             <div>
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                {t('PODCAST_STEP_TWO.PODCAST_TITLE')}
+                {t('UPDATE.PODCAST_STEP_TWO.PODCAST_TITLE')}
               </label>
               <input
                 type="text"
-                placeholder={t('PODCAST_STEP_TWO.ENTER_TITLE_HERE')}
+                placeholder={t('UPDATE.PODCAST_STEP_TWO.ENTER_TITLE_HERE')}
                 className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 {...register("title")}
               />
@@ -334,7 +334,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
           <section id="podcast-description">
             <div className="mt-5">
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                {t('PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
+                {t('UPDATE.PODCAST_STEP_TWO.PODCAST_DESCRIPTION')}
               </label>
               {formReady && (
                 <ReactQuill
@@ -360,7 +360,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
           <section id="upload-audio-video">
             <div className="mt-5">
               <label className="text-sm font-bold text-[#111111] mb-2 block">
-                {t('PODCAST_STEP_TWO.PODCAST_AUDIO_VIDEO')}
+                {t('UPDATE.PODCAST_STEP_TWO.PODCAST_AUDIO_VIDEO')}
               </label>
               <div
                 className="bg-[#F7F6F4] rounded-[10px] p-4 min-h-[200px] flex flex-col items-center justify-center mt-1"
@@ -374,7 +374,7 @@ type PodcastFormValues = yup.InferType<typeof schema>;
               >
                 <Image src={videoBtn2} alt="Upload Btn" />
                 <label className="outline-secondary-button bg-white cursor-pointer px-4 py-2 rounded-md mt-3">
-                  {uploading ? t('PODCAST_STEP_TWO.UPLOADING') : t('PODCAST_STEP_TWO.UPLOAD_AUDIO')}
+                  {uploading ? t('UPDATE.PODCAST_STEP_TWO.UPLOADING') : t('UPDATE.PODCAST_STEP_TWO.UPLOAD_AUDIO')}
                   <input
                     type="file"
                     accept="video/*,audio/*"
@@ -413,14 +413,14 @@ type PodcastFormValues = yup.InferType<typeof schema>;
               className="outline-secondary-button"
               onClick={handleBack}
             >
-              {t('PODCAST_STEP_TWO.BACK')}
+              {t('UPDATE.PODCAST_STEP_TWO.BACK')}
             </button>
             <button
               type="button"
               className="primary-button"
               onClick={handleSaveAndGo}
             >
-              {loading ? t('PODCAST_STEP_TWO.LOADING') : t('PODCAST_STEP_TWO.DONE')}
+              {loading ? t('UPDATE.PODCAST_STEP_TWO.LOADING') : t('UPDATE.PODCAST_STEP_TWO.DONE')}
             </button>
           </div>
         </div>

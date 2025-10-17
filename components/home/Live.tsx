@@ -136,21 +136,7 @@ const Live = () => {
   }
 
   if (liveStreams.length === 0) {
-    return (
-      <div className="bg-backgroundColor mb-12 py-12">
-        <div className="container mx-auto px-4 md:px-6 xl:px-0 ">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Live Streaming
-          </h2>
-          <div className="flex items-center justify-center py-8">
-            <div className="text-gray-500 text-center">
-              <p className="text-lg font-medium">No live streams available</p>
-              <p className="text-sm mt-1">Check back later for live content</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (

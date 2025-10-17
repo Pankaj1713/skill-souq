@@ -7,13 +7,13 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CourseDetail from "./CourseDetail";
 import Requirements from "./Requirements";
 import Educator from "./Educator";
-import Review from "./Review";
 import useTranslation from "@/hooks/useTranslation";
 
 import WhyToLearn from "./WhyToLearn";
 import CourseOutline from "./CourseOutline";
 import CourseRangeSection from "../courses/CoursesRange";
 import { getCoursesInstructor } from "@/api/user/ApiService";
+import ReviewCourse from "./ReviewCourse";
 
 const CourseTabs = ({ data }: any) => {
     const { t } = useTranslation();
@@ -140,7 +140,7 @@ const CourseTabs = ({ data }: any) => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0 mt-20">
         <DirectionProvider dir={direction}>
           <Tabs value={activeTab} className="w-full">
-            <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white">
+            <div className="sticky top-[60px] sm:top-[70px] z-40 bg-white pt-4">
               <TabsList className="flex flex-wrap md:flex-nowrap gap-2 md:justify-start bg-white">
                 <TabsTrigger
                   value="course-detail"
@@ -211,8 +211,9 @@ const CourseTabs = ({ data }: any) => {
                   ref={reviewRef}
                   className="pt-14 border-b border-gray-200 pb-10"
                 >
-                  <Review data={data} totalsReviews={totalsReviews} />
+                  <ReviewCourse data={data} totalsReviews={totalsReviews} />
                 </div>
+                
               </div>
               <div className="pt-14">
                 <WhyToLearn />

@@ -261,7 +261,6 @@ export default function ExploreAllPodcastsSection({
         </aside>
         <div className="flex-1">
           {/* Top Rated Courses */}
-          {courseData?.length > 0 && (
             <div>
               <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
                 <h2 className="capitalize text-2xl md:text-4xl font-medium">
@@ -273,12 +272,11 @@ export default function ExploreAllPodcastsSection({
                   ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((course) => (
                       <CardLoaderpage key={course} />
                     ))
-                  : courseData?.map((podcast: any) => (
+                  :courseData?.length > 0 && courseData?.map((podcast: any) => (
                       <PodcastCardPage key={podcast._id} podcast={podcast} link={`/podcast/${podcast.slug}`} />
                     ))}
               </div>
             </div>
-          )}
 
           {!loading && courseData?.length === 0 && (
             <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[40vh] mx-auto ">

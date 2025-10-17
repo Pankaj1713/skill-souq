@@ -78,7 +78,7 @@ const page = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32 min-h-[80vh]">
         <div className="flex justify-center items-center h-64">
           <div className="text-lg">Loading earnings data...</div>
         </div>

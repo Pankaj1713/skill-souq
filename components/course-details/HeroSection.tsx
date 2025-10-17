@@ -66,7 +66,7 @@ const HeroSection = ({ data, token }: any) => {
         const response = await addToCart(data?._id);
         router.push(`/cart/${data?._id}`);
       } catch (error: any) {
-        router.push(`/cart/${data?._id}`);
+        // router.push(`/cart/${data?._id}`);
         toast.error(error?.response?.data?.message || "Something went wrong");
         setBuyLoading(false);
       }

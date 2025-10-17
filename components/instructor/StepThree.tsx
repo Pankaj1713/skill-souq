@@ -126,7 +126,7 @@ const StepThree = ({ setStep }: any) => {
           <div>
             <div className="hidden md:block sticky top-36">
               <h4 className="text-sm text-[#696E6A] font-semibold">
-                {t('UPDATE.INSTRCTOR.COURSE_PLANNING')}
+                {t('UPDATE.STEP_THREE.COURSE_PLANNING')}
               </h4>
               <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
                 <button
@@ -137,7 +137,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  {t('UPDATE.INSTRCTOR.INTENDED_LEARNERS')}
+                  {t('UPDATE.STEP_THREE.INTENDED_LEARNERS')}
                 </button>
 
                 <button
@@ -148,7 +148,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  {t('UPDATE.INSTRCTOR.TIPS_AND_RESOURCES')}
+                  {t('UPDATE.STEP_THREE.TIPS_AND_RESOURCES')}
                 </button>
 
                 <button
@@ -159,7 +159,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  {t('UPDATE.INSTRCTOR.TEST_VIDEO')}
+                  {t('UPDATE.STEP_THREE.TEST_VIDEO')}
                 </button>
               </div>
             </div>
@@ -175,20 +175,20 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon01} alt="Enter Chat Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    {t('UPDATE.INSTRCTOR.INTENDED_LEARNERS')}
+                    {t('UPDATE.STEP_THREE.INTENDED_LEARNERS')}
                   </h3>
                 </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  {t('UPDATE.INSTRCTOR.PARA')}
+                  {t('UPDATE.STEP_THREE.PARA')}
                 </p>
               </div>
 
               <div className="mt-12">
                 <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  {t('UPDATE.INSTRCTOR.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
+                  {t('UPDATE.STEP_THREE.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
                 </h4>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  {t('UPDATE.INSTRCTOR.YOU_MUST_ENTER')}
+                  {t('UPDATE.STEP_THREE.YOU_MUST_ENTER')}
                 </p>
 
                 <div className="mt-4 space-y-2">
@@ -223,10 +223,10 @@ const StepThree = ({ setStep }: any) => {
 
               <div className="mt-12">
                 <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  {t('UPDATE.INSTRCTOR.REQUIREMENTS_FOR_TAKING_THIS_COURSE')}
+                  {t('UPDATE.STEP_THREE.REQUIREMENTS_FOR_TAKING_THIS_COURSE')}
                 </h4>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  {t('UPDATE.INSTRCTOR.LIST_THE_REQUIRES_SKILLS')}
+                  {t('UPDATE.STEP_THREE.LIST_THE_REQUIRES_SKILLS')}
                 </p>
                 <div className="mt-4 space-y-2">
                   <Controller
@@ -258,96 +258,96 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon02} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    {t('UPDATE.INSTRCTOR.TIPS_AND_RESOURCES')}
+                    {t('UPDATE.STEP_THREE.TIPS_AND_RESOURCES')}
                   </h3>
                 </div>
 
                 <div className="space-y-5">
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.START_WITH_YOUR_GOALS')}
+                      {t('UPDATE.STEP_THREE.START_WITH_YOUR_GOALS')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.SETTING_GOALS_FOR_WHAT')}
+                      {t('UPDATE.STEP_THREE.SETTING_GOALS_FOR_WHAT')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.CREATE_AN_OUTLINE')}
+                      {t('UPDATE.STEP_THREE.CREATE_AN_OUTLINE')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.DECIDE_WHAT_SKILLS')}
+                      {t('UPDATE.STEP_THREE.DECIDE_WHAT_SKILLS')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.INTRODUCE_YOURSELF')}
+                      {t('UPDATE.STEP_THREE.INTRODUCE_YOURSELF')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.PEOPLE_OUTLINE')}
+                      {t('UPDATE.STEP_THREE.PEOPLE_OUTLINE')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.SECTION_HAVE_A_CLEAR')}
+                      {t('UPDATE.STEP_THREE.SECTION_HAVE_A_CLEAR')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.INTRODUCE_EACH_SECTION')}
+                      {t('UPDATE.STEP_THREE.INTRODUCE_EACH_SECTION')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.LECTURES_COVER_ONE_CONCEPT')}
+                      {t('UPDATE.STEP_THREE.LECTURES_COVER_ONE_CONCEPT')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.A_GOOD_LECTURE_LENGTH')}
+                      {t('UPDATE.STEP_THREE.A_GOOD_LECTURE_LENGTH')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.MIX_AND_MATCH_YOUR_LECTURE_TYPES')}
+                      {t('UPDATE.STEP_THREE.MIX_AND_MATCH_YOUR_LECTURE_TYPES')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.ALTERNATE_BETWEEN_FILM_AND_YOUR_SCREEN')}
+                      {t('UPDATE.STEP_THREE.ALTERNATE_BETWEEN_FILM_AND_YOUR_SCREEN')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.PRACTICE_ACTIVITIES_CREATE_HANDS_ON')}
+                      {t('UPDATE.STEP_THREE.PRACTICE_ACTIVITIES_CREATE_HANDS_ON')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.HELP_LEARNERS_APPLY')}
+                      {t('UPDATE.STEP_THREE.HELP_LEARNERS_APPLY')}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-12">
                   <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                    {t('UPDATE.INSTRCTOR.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
+                    {t('UPDATE.STEP_THREE.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
                   </h4>
                   <div className="space-y-5">
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        {t('UPDATE.INSTRCTOR.SKILLQUEST_TRUST_AND_SAFETY')}
+                        {t('UPDATE.STEP_THREE.SKILLQUEST_TRUST_AND_SAFETY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        {t('UPDATE.INSTRCTOR.OUR_POLICIES_FOR_INSTRUCTORS')}
+                        {t('UPDATE.STEP_THREE.OUR_POLICIES_FOR_INSTRUCTORS')}
                       </p>
                     </div>
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        {t('UPDATE.INSTRCTOR.JOIN_THE_INSTRUCTOR_COMMUNITY')}
+                        {t('UPDATE.STEP_THREE.JOIN_THE_INSTRUCTOR_COMMUNITY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        {t('UPDATE.INSTRCTOR.A_PLACE_TO_CONNECT')}
+                        {t('UPDATE.STEP_THREE.A_PLACE_TO_CONNECT')}
                       </p>
                     </div>
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        {t('UPDATE.INSTRCTOR.OFFICIAL_UDEMY')}
+                        {t('UPDATE.STEP_THREE.OFFICIAL_UDEMY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        {t('UPDATE.INSTRCTOR.LEARN_ABOUT_COURSE')}
+                        {t('UPDATE.STEP_THREE.LEARN_ABOUT_COURSE')}
                       </p>
                     </div>
                   </div>
@@ -363,13 +363,13 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon03} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    {t('UPDATE.INSTRCTOR.ARRANGE_YOUR_IDEAL')}
+                    {t('UPDATE.STEP_THREE.ARRANGE_YOUR_IDEAL')}
                   </h3>
                 </div>
               </div>
               <div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  {t('UPDATE.INSTRCTOR.IMORTANT_TO_GET_YOUR_AUDIO')}
+                  {t('UPDATE.STEP_THREE.IMORTANT_TO_GET_YOUR_AUDIO')}
                 </p>
               </div>
 
@@ -388,10 +388,10 @@ const StepThree = ({ setStep }: any) => {
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    {t('UPDATE.INSTRCTOR.FREE_EXPERT_VIDEO_HELP')}{" "}
+                    {t('UPDATE.STEP_THREE.FREE_EXPERT_VIDEO_HELP')}{" "}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    {t('UPDATE.INSTRCTOR.GET_PERSONALISED_ADVICE')}{" "}
+                    {t('UPDATE.STEP_THREE.GET_PERSONALISED_ADVICE')}{" "}
                   </p>
                 </div>
               </div>
@@ -399,59 +399,59 @@ const StepThree = ({ setStep }: any) => {
               <div className="mt-8">
                 <div>
                   <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                    {t('UPDATE.INSTRCTOR.TIPS_FOR_THE_BEST_VIDEO_EXPERIENCE')}
+                    {t('UPDATE.STEP_THREE.TIPS_FOR_THE_BEST_VIDEO_EXPERIENCE')}
                   </h4>
                 </div>
                 <div className="space-y-5">
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.EQUIPMENT_CAN_BE_EASY')}
+                      {t('UPDATE.STEP_THREE.EQUIPMENT_CAN_BE_EASY')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.FANCY_EQUIPMENT')}
+                      {t('UPDATE.STEP_THREE.FANCY_EQUIPMENT')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.STUDENTS_NEED_TO_HEAR')}
+                      {t('UPDATE.STEP_THREE.STUDENTS_NEED_TO_HEAR')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.GOOD_MICROPHONE')}
+                      {t('UPDATE.STEP_THREE.GOOD_MICROPHONE')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.MAKE_A_STUDIO')}
+                      {t('UPDATE.STEP_THREE.MAKE_A_STUDIO')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.CLEAN_UP_YOUR_BACKGROUND')}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.LIGHT_THE_SCENE')}
-                    </h6>
-                    <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.TURN_OFF_OVERHEAD_LIGHTS')}
+                      {t('UPDATE.STEP_THREE.CLEAN_UP_YOUR_BACKGROUND')}
                     </p>
                   </div>
 
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.REDUCE_NOICE_AND_ECHO')}
+                      {t('UPDATE.STEP_THREE.LIGHT_THE_SCENE')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.FANS_OR_AIR_VENTS')}
+                      {t('UPDATE.STEP_THREE.TURN_OFF_OVERHEAD_LIGHTS')}
                     </p>
                   </div>
 
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      {t('UPDATE.INSTRCTOR.BE_CREATIVE')}
+                      {t('UPDATE.STEP_THREE.REDUCE_NOICE_AND_ECHO')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      {t('UPDATE.INSTRCTOR.PILLOWS_FORSOUNDPROOFING')}
+                      {t('UPDATE.STEP_THREE.FANS_OR_AIR_VENTS')}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h6 className="text-sm font-bold text-[#111111]">
+                      {t('UPDATE.STEP_THREE.BE_CREATIVE')}
+                    </h6>
+                    <p className="text-sm text-[#111111] leading-[1.4]">
+                      {t('UPDATE.STEP_THREE.PILLOWS_FORSOUNDPROOFING')}
                     </p>
                   </div>
                 </div>
@@ -465,14 +465,14 @@ const StepThree = ({ setStep }: any) => {
                   className="outline-secondary-button flex-1 md:flex-none"
                   onClick={handleSubmit((data) => onSubmit(data, "back"))}
                 >
-                  {t('UPDATE.INSTRCTOR.BACK')}
+                  {t('UPDATE.STEP_THREE.BACK')}
                 </button>
                 <button
                   type="button"
                   className="primary-button flex-1 md:flex-none"
                   onClick={handleSubmit((data) => onSubmit(data, "next"))}
                 >
-                  {t('UPDATE.INSTRCTOR.NEXT')}
+                  {t('UPDATE.STEP_THREE.NEXT')}
                 </button>
               </div>
             </div>
