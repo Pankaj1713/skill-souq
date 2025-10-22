@@ -3,11 +3,13 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import useTranslation from "@/hooks/useTranslation";
+import { useAppDispatch } from "@/store/store";
+import { setSidebarOpen } from "@/store/slice/authSlice";
 
 
 const ProfileSidebar = () => {
   const { t } = useTranslation();
-
+  const dispatch = useAppDispatch();
   const pathname = usePathname();
 
   const links = [
@@ -35,6 +37,7 @@ const ProfileSidebar = () => {
               pathname === href ? "text-primary font-semibold" : ""
             }`}
             data-state={pathname === href ? t('UPDATE.PROFILE_SIDEBAR.ACTIVE') : t('UPDATE.PROFILE_SIDEBAR.INACTIVE')}
+            onClick={() => dispatch(setSidebarOpen(false))}
           >
             {label}
           </Link>

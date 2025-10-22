@@ -21,15 +21,26 @@ const HeroSection = ({ data, token }: any) => {
   const [buyLoading, setBuyLoading] = useState(false);
   const [addCartLoading, setAddCartLoading] = useState(false);
   const [isWishlist, setIsWishlist] = useState(data?.isWishlisted);
+  const [isInCart, setIsInCart] = useState(data?.isInCart);
   const setLocalItem = useLocalSetItem();
   const getLocalItem = useLocalGetItem();
 
+  console.log(data, "data");
+
   const cartHandler = async () => {
+    // If item is already in cart, navigate to bag/cart page
+    if (isInCart) {
+      router.push('/cart');
+      return;
+    }
+
+    // If item is not in cart, add it to cart
     if (token) {
       try {
         setAddCartLoading(true);
         const response = await addToCart(data?._id);
         toast.success("Course added to cart successfully!");
+        setIsInCart(true); // Update state to reflect item is now in cart
         setAddCartLoading(false);
       } catch (error: any) {
         toast.error(error?.response?.data?.message || "Something went wrong");
@@ -48,6 +59,7 @@ const HeroSection = ({ data, token }: any) => {
           ? existingCart
           : [...existingCart, coursePayload];
         setLocalItem("guest_cart", updatedCart);
+        setIsInCart(true); // Update state to reflect item is now in cart
         toast.success(
           alreadyInCart
             ? "Course already in cart"
@@ -66,9 +78,8 @@ const HeroSection = ({ data, token }: any) => {
         const response = await addToCart(data?._id);
         router.push(`/cart/${data?._id}`);
       } catch (error: any) {
-        // router.push(`/cart/${data?._id}`);
-        toast.error(error?.response?.data?.message || "Something went wrong");
-        setBuyLoading(false);
+        router.push(`/cart/${data?._id}`);
+        // setBuyLoading(false);
       }
     } else {
       // Guest flow: save both single-buy and cart in localStorage
@@ -167,7 +178,12 @@ const HeroSection = ({ data, token }: any) => {
                     size="lg"
                     onClick={() => cartHandler()}
                   >
-                    {addCartLoading ? t('UPDATE.HERO_SECTION.ADDING') : t('UPDATE.HERO_SECTION.ADD_TO_CART')}
+                    {addCartLoading 
+                      ? t('UPDATE.HERO_SECTION.ADDING') 
+                      : isInCart 
+                        ? 'Go to Bag' 
+                        : t('UPDATE.HERO_SECTION.ADD_TO_CART')
+                    }
                   </Button>
                 )}
                 {!data?.isTaken && data?.price == 0 && (
@@ -221,12 +237,13 @@ const HeroSection = ({ data, token }: any) => {
               </div>
             </div>
           </div>
-          <div className="hero-img-container lg:h-screen order-1 lg:order-2">
+          <div className="hero-img-container lg:h-screen order-1 lg:order-2 relative">
             <img
               src={data?.courseImages[0]}
               className="h-full w-full object-cover"
               alt="Hero Img"
             />
+            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent"></div>
           </div>
         </div>
       </div>

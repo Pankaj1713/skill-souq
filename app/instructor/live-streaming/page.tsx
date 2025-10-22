@@ -21,6 +21,7 @@ import HelpFillIcon2 from "../../../public/help-fill-icon-2.svg";
 import StatFillIcon from "../../../public/stat-fill-icon.svg";
 import StatFillIcon2 from "../../../public/stat-fill-icon-2.svg";
 import { useLocalGetItem } from "@/lib/localStorage";
+import { updateLive } from "@/api/instructor/ApiService";
 
 // Type definitions
 interface QuizData {
@@ -105,6 +106,70 @@ const page = () => {
       joinSession();
     }
   }, [liveStreamData?._id, liveStreamData?.isLive, joinSession]);
+
+  useEffect(() => {
+    if (!liveStreamData?._id || !liveStreamData?.isLive) return;
+
+    let isRefreshing = false;
+    let refreshStartTime = 0;
+
+    // Detect refresh by monitoring keydown events
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Detect F5, Ctrl+R, Cmd+R (refresh shortcuts)
+      if (event.key === 'F5' || 
+          (event.ctrlKey && event.key === 'r') || 
+          (event.metaKey && event.key === 'r')) {
+        isRefreshing = true;
+        refreshStartTime = Date.now();
+      }
+    };
+
+    // Detect refresh by monitoring beforeunload timing
+    const handleBeforeUnload = async (event: BeforeUnloadEvent) => {
+      const currentTime = Date.now();
+      
+      // If this is a refresh (detected by keydown or very quick beforeunload)
+      if (isRefreshing || (currentTime - refreshStartTime < 100)) {
+        console.log('Page refresh detected - skipping cleanup');
+        return; // Don't call updateLive on refresh
+      }
+
+      // This is likely a tab close or window close
+      console.log('Tab/window close detected - calling cleanup');
+      
+      try {
+        await updateLive({
+          sessionId: liveStreamData?._id,
+          userId: userId
+        });
+      } catch (error) {
+        console.error("Error ending session:", error);
+      }
+      
+      // Show confirmation dialog (optional)
+      event.preventDefault();
+      event.returnValue = '';
+    };
+
+    const handlePageHide = (event: PageTransitionEvent) => {
+      // Only trigger on actual page hide, not refresh
+      if (event.persisted === false && !isRefreshing) {
+        endSession();
+      }
+    };
+
+    // Add event listeners
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('pagehide', handlePageHide);
+
+    // Cleanup event listeners
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, [liveStreamData?._id, liveStreamData?.isLive, endSession, userId]);
 
   // useEffect(() => {
   //   return () => {

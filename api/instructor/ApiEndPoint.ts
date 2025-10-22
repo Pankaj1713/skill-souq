@@ -47,3 +47,5 @@ export const DELETE_LIVE = "instructor/deleteLive";
 export const GET_EARNINGS_LIST = "instructor/earningList";
 
 export const WITHDRAW_MONEY = "instructor/withdraw";
+
+export const INSTRUCTOR_UPDATE_LIVE = "instructor/updateLive";

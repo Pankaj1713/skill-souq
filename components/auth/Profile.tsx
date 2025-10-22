@@ -23,15 +23,15 @@ const Profile = ({ children }: any) => {
 
   const didMountRef = useRef(false);
 
-  useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      dispatch(setSidebarOpen(false));
-    }
-  }, [pathname]);
+  // useEffect(() => {
+  //   if (!didMountRef.current) {
+  //     didMountRef.current = true;
+  //     return;
+  //   }
+  //   if (typeof window !== "undefined" && window.innerWidth < 1024) {
+  //     dispatch(setSidebarOpen(false));
+  //   }
+  // }, [pathname]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[18%_82%] mt-[72px] border-t border-[#D6DCD8]">

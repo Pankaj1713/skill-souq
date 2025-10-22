@@ -122,7 +122,7 @@ const BuyGiftCardContent = () => {
         setShowPaymentModal(false);
         setSelectedGiftCard(null);
         // Optionally redirect or refresh
-        router.push("/profile/wallet");
+        router.push("/my-gift-cards");
       }
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Something went wrong");

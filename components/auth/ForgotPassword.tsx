@@ -266,6 +266,31 @@ export default function ForgotPassword() {
         {/* Step 2: OTP */}
         {step === 2 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
+            {/* Back Button */}
+            <div className="mb-6">
+              <button
+                onClick={() => setStep(1)}
+                className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="rotate-180"
+                >
+                  <path
+                    d="M9 18L15 12L9 6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="text-sm font-medium">Back</span>
+              </button>
+            </div>
             <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
               {t('UPDATE.FORGOT_PASSWORD.VERFICATION')}
             </h2>

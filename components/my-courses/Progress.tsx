@@ -24,7 +24,7 @@ const Progress = ({ value }: any) => {
     courseTitle: "",
   });
 
-  const courseHandler = async () => {
+  const courseHandler = async (retryCount = 0) => {
     try {
       setLoading(true);
       const response = await getMyCourses(
@@ -33,16 +33,36 @@ const Progress = ({ value }: any) => {
       setCourses(response.data.meta);
       setLoading(false);
     } catch (error: any) {
-      toast.error(
-        error?.response?.data?.message ||
-          t("UPDATE.MY_COURSES_PROGRESS.SOMETHING_WENT_WRONG")
-      );
+      console.error("My courses API error:", error);
+      
+      // If it's a network error or 500 error, retry up to 3 times
+      if (retryCount < 3 && (
+        error?.code === 'NETWORK_ERROR' || 
+        error?.response?.status >= 500 ||
+        error?.message?.includes('timeout') ||
+        error?.message?.includes('network')
+      )) {
+        console.log(`Retrying my-courses API call (attempt ${retryCount + 1})`);
+        setTimeout(() => {
+          courseHandler(retryCount + 1);
+        }, 1000 * (retryCount + 1)); // Exponential backoff
+        return;
+      }
+      
+      // Show error only if all retries failed or it's a different type of error
+      if (retryCount >= 3) {
+        toast.error(
+          error?.response?.data?.message ||
+            t("UPDATE.MY_COURSES_PROGRESS.SOMETHING_WENT_WRONG")
+        );
+      }
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     courseHandler();
-  }, []);
+  }, [value]); // Add value as dependency to refetch when tab changes
 
   const handleRatingClick = (courseId: string, courseTitle: string) => {
     setRatingModal({

@@ -12,6 +12,8 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
 
   const allTrue = allVideosWithSection.every((item: any) => item.isCompleted);
 
+  console.log(data, "data");
+
   return (
     <div>
       <div className="hidden sm:flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
@@ -44,7 +46,10 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
             <div
               className="primary-button w-full cursor-pointer"
               onClick={() => {
-                if (allTrue) {
+                if(data?.percentage >= 95) {
+                  router.push(`/certificate/${data?._id}`);
+                }
+                else if (allTrue) {
                   router.push(`/my-course/assignment/${data?._id}`);
                 } else {
                   toast.error(
@@ -53,7 +58,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
                 }
               }}
             >
-              {data?.attempts === 0 ? t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.GET_STARTED') : t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.RETRY')}
+              { data?.percentage >= 95 ? "View Certificate" : data?.attempts === 0 ? t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.GET_STARTED') : t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.RETRY')}
             </div>
           </div>
         </div>

@@ -154,6 +154,7 @@ const ShoppingCart = ({ data }: any) => {
         });
         toast.success(t('UPDATE.CART_CART_PAGE.CHECKOUT_SUCCESSFULLY'));
         router.push("/my-courses");
+        
         return;
       }
 

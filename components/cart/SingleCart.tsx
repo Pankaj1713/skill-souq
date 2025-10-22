@@ -363,7 +363,7 @@ const SingleCart = ({ data, courseId }: any) => {
                     {t('UPDATE.CART_CART_PAGE.PROCESSING')}
                   </>
                 ) : (
-                  `Pay Rs ${cartData?.payable}`
+                  `Pay USD ${cartData?.payable}`
                 )}
               </button>
               <button
