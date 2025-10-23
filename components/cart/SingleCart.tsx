@@ -140,6 +140,15 @@ const SingleCart = ({ data, courseId }: any) => {
 
   const handleCheckout = async () => {
     try {
+      // Check if user is logged in
+      const hasWindow = typeof window !== "undefined";
+      const token = hasWindow ? localStorage.getItem("auth-token") : null;
+      
+      if (!token) {
+        toast.error(t('UPDATE.CART_CART_PAGE.LOGIN_REQUIRED'));
+        return;
+      }
+
       setLoading(true);
 
       // Call API to create payment intent

@@ -7,6 +7,7 @@ import useTranslation from "@/hooks/useTranslation";
 import coinIcon from "../../../public/coin-icon.svg";
 import emptyImage from "@/app/assets/images/empty.svg";
 import BackButtton from "@/components/auth/BackButtton";
+import TableSkeletonLoader from "@/components/loader/TableSkeletonLoader";
 import { getTransactionsApi } from "@/api/user/ApiService";
 
 const overview = () => {
@@ -75,16 +76,7 @@ const overview = () => {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
-                    <div className="flex justify-center items-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
-                      <span className="ml-2 text-[#696E6A]">
-                        {t('UPDATE.PROFILE_ORDERS_PAGE.LOADING_TRANSACTIONS')}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
+                <TableSkeletonLoader rows={5} columns={7} />
               ) : transactions?.length === 0 ? (
                 <tr className="w-full text-center">
                   <td

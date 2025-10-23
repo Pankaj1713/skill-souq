@@ -6,6 +6,8 @@ import Image from "next/image";
 import coinIcon from "../../../public/coin-icon.svg";
 import emptyImage from "@/app/assets/images/empty.svg";
 import BackButtton from "@/components/auth/BackButtton";
+import TableSkeletonLoader from "@/components/loader/TableSkeletonLoader";
+import WalletCardSkeleton from "@/components/loader/WalletCardSkeleton";
 import { getTransactionsApi, redeemGiftCardApi, getProfileApi } from "@/api/user/ApiService";
 import { Transaction } from "@/types/common.types";
 import { useAppSelector, useAppDispatch } from "@/store/store";
@@ -129,21 +131,23 @@ const overview = () => {
       <BackButtton title="Wallet" />
 
       {/* coin card start */}
-
-
-      <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5">
-        <div className="flex-1 w-full md:w-auto text-center sm:text-start">
-          <h6 className="text-base text-[#696E6A] font-semibold">
-            Available coins
-          </h6>
-          <div className="flex items-center justify-center sm:justify-start space-x-2 rtl:space-x-reverse mt-1">
-            <div>
-              <Image src={coinIcon} alt="Coin Icon" />
+      {loading ? (
+        <WalletCardSkeleton />
+      ) : (
+        <div className="flex flex-col sm:flex-row items-start  sm:items-start border border-[#D6DCD8] rounded-[10px] p-5 gap-5">
+          <div className="flex-1 w-full md:w-auto text-center sm:text-start">
+            <h6 className="text-base text-[#696E6A] font-semibold">
+              Available coins
+            </h6>
+            <div className="flex items-center justify-center sm:justify-start space-x-2 rtl:space-x-reverse mt-1">
+              <div>
+                <Image src={coinIcon} alt="Coin Icon" />
+              </div>
+              <p className="text-2xl font-semibold text-[#111111]">{profile?.wallet || 0}</p>
             </div>
-            <p className="text-2xl font-semibold text-[#111111]">{profile?.wallet || 0}</p>
           </div>
         </div>
-      </div>
+      )}
       {/* coin card end */}
 
       {/* Redeem Gift Card Section */}
@@ -153,25 +157,34 @@ const overview = () => {
         </h4>
         
         <div className="">
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="flex-1">
-              <input
-                type="text"
-                placeholder="Enter gift card code"
-                value={redeemCode}
-                onChange={(e) => setRedeemCode(e.target.value)}
-                className="w-full px-4 py-3 border border-[#D6DCD8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent"
-                disabled={redeemLoading}
-              />
+          {loading ? (
+            <div className="flex flex-col sm:flex-row gap-3 animate-pulse">
+              <div className="flex-1">
+                <div className="h-12 bg-gray-200 rounded-lg"></div>
+              </div>
+              <div className="h-12 bg-gray-200 rounded-lg w-24"></div>
             </div>
-            <button
-              onClick={handleRedeem}
-              disabled={redeemLoading || !redeemCode.trim()}
-              className="px-6 py-3 bg-[#0F431F] text-white rounded-lg font-semibold hover:bg-[#0a2e15] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              {redeemLoading ? "Redeeming..." : "Redeem"}
-            </button>
-          </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex-1">
+                <input
+                  type="text"
+                  placeholder="Enter gift card code"
+                  value={redeemCode}
+                  onChange={(e) => setRedeemCode(e.target.value)}
+                  className="w-full px-4 py-3 border border-[#D6DCD8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F431F] focus:border-transparent"
+                  disabled={redeemLoading}
+                />
+              </div>
+              <button
+                onClick={handleRedeem}
+                disabled={redeemLoading || !redeemCode.trim()}
+                className="px-6 py-3 bg-[#0F431F] text-white rounded-lg font-semibold hover:bg-[#0a2e15] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              >
+                {redeemLoading ? "Redeeming..." : "Redeem"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
       {/* Redeem Gift Card Section end */}
@@ -205,16 +218,7 @@ const overview = () => {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={5} className="p-8 text-center text-[#696E6A]">
-                    <div className="flex justify-center items-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
-                      <span className="ml-2 text-[#696E6A]">
-                        {t('UPDATE.PROFILE_WALLET_PAGE.LOADING_TRANSACTIONS')}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
+                <TableSkeletonLoader rows={5} columns={5} />
               ) : transactions.length === 0 ? (
                 <tr className="w-full text-center">
                   <td

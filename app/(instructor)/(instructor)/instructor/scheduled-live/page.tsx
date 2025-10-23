@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import deleteIcon from "../../../../../public/delete-white-icon.svg";
 import liveIcon from "../../../../../public/live-icon.svg";
+import TableSkeletonLoader from "../../../../../components/loader/TableSkeletonLoader";
 import {
   getSchedules,
   deleteLive,
@@ -95,13 +96,6 @@ const page = () => {
     });
   };
 
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24 min-h-[60vh] flex justify-center items-center">
-        <div className="text-lg">Loading schedules...</div>
-      </div>
-    );
-  }
 
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-24 min-h-[60vh]">
@@ -145,7 +139,9 @@ const page = () => {
               </tr>
             </thead>
             <tbody>
-              {schedules.length === 0 ? (
+              {loading ? (
+                <TableSkeletonLoader rows={5} columns={5} />
+              ) : schedules.length === 0 ? (
                 <tr>
                   <td
                     colSpan={5}

@@ -11,6 +11,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import BackButtton from "@/components/auth/BackButtton";
 import { getGiftCardsApi, purchaseGiftCardApi } from "@/api/user/ApiService";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
+import BuyGiftCardSkeleton from "@/components/loader/BuyGiftCardSkeleton";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -139,8 +140,14 @@ const BuyGiftCardContent = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <LoadingSpinner />
+      <div className="">
+        <div className="container mx-auto px-4 py-6">
+          <h2 className="hidden sm:block capitalize text-2xl text-[#111111] font-medium font-pep mb-6 mt-4">
+            Buy a Gift Card
+          </h2>
+          <BackButtton title="Buy a Gift Card" />
+          <BuyGiftCardSkeleton count={6} />
+        </div>
       </div>
     );
   }

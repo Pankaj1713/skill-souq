@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { getFaqsApi } from "@/api/user/ApiService";
 import { FAQ, FAQsResponse } from "@/types/common.types";
 import useTranslation from "@/hooks/useTranslation";
+import FAQSkeleton from "@/components/loader/FAQSkeleton";
 
 
 interface DynamicFAQProps {
@@ -138,11 +139,7 @@ const DynamicFAQ: React.FC<DynamicFAQProps> = ({ className = "" }) => {
   };
 
   if (loading && faqs.length === 0) {
-    return (
-      <div className="flex justify-center items-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
+    return <FAQSkeleton count={5} />;
   }
 
   if (error) {

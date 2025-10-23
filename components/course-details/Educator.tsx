@@ -107,7 +107,7 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
             {detail && (
               <div className="relative" ref={ref}>
                 {/* SVG button */}
-                <div
+                {/* <div
                   className="flex items-center gap-2 cursor-pointer"
                   onClick={() => setOpen((prev) => !prev)}
                 >
@@ -123,7 +123,7 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
                       fill="black"
                     />
                   </svg>
-                </div>
+                </div> */}
 
                 {/* Dropdown */}
                 {open && (

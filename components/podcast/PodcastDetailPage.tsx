@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import { toast } from "sonner";
 
 import Image from "next/image";
 import podcastImg from "../../public/podcast-img.png";
@@ -27,8 +28,13 @@ import Plyr from "plyr";
 import "plyr/dist/plyr.css";
 import Hls from "hls.js";
 import { usePathname } from "next/navigation";
+import { LikeIconGreen } from "@/app/assets/svg";
+import VideoLoader from "@/components/loader/VideoLoader";
 
 const PodcastDetailPage = ({ data, token }: any) => {
+
+
+  console.log(data, "data");
   const { t } = useTranslation();
 
   const pathname = usePathname();
@@ -39,7 +45,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
   const [totalComments, setTotalComments] = useState<number>(0);
   const [hasMoreComments, setHasMoreComments] = useState<boolean>(false);
   const [totalReviews, setTotalsReviews] = useState([]);
-  const [isLiked, setIsLiked] = useState<boolean>(false);
+  const [isLiked, setIsLiked] = useState<boolean>(data?.isLiked || false);
   const [likesCount, setLikesCount] = useState<number>(data?.likes || 0);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const COMMENTS_LIMIT = 10;
@@ -389,6 +395,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
   const onAddComment = async () => {
     const content = commentText.trim();
     if (!content || !data?._id) return;
+    
+    // Check if user is logged in
+    const isLoggedIn = getItem("loggedIn") || false;
+    if (!isLoggedIn) {
+      // Show toast notification
+      toast.error("Please login first to comment");
+      return;
+    }
+    
     const userDetails = (getItem("userDetails") as {
       name: string;
       image: string;
@@ -415,11 +430,22 @@ const PodcastDetailPage = ({ data, token }: any) => {
     if (!data?._id) return;
     try {
       const resp = await likeUnlikePodcastApi({ _id: data._id });
-      const result = resp?.data?.data;
-      if (result) {
-        setIsLiked(result.isLiked);
-        setLikesCount(result.likesCount || likesCount + (result.isLiked ? 1 : -1));
-      }
+      
+        // If API response doesn't have isLiked, toggle manually
+        const newIsLiked = !data.isLiked;
+        data.isLiked = newIsLiked;
+        
+        if (newIsLiked) {
+          // User liked it, so increase count
+          const newCount = (likesCount || 0) + 1;
+          data.likes = newCount;
+          setLikesCount(newCount);
+        } else {
+          // User unliked it, so decrease count
+          const newCount = Math.max(0, (likesCount || 0) - 1);
+          data.likes = newCount;
+          setLikesCount(newCount);
+        }
     } catch (error) {
       console.log(error);
     }
@@ -499,6 +525,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Media (Video, Audio, or Image) */}
         {isVideo && videoUrl ? (
           <div className="relative w-full h-[215px] md:h-[400px] overflow-hidden rounded-[20px] bg-black">
+            {!isReady && <VideoLoader />}
             <video
               key={videoUrl}
               ref={videoRef}
@@ -557,14 +584,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
           <div>
             <div>
               <div className="inline-flex items-center cursor-pointer" onClick={likeUnlikePodcast}>
-                <span className={`transition-colors duration-200 ${isLiked ? 'text-green-600' : 'text-gray-600'}`}>
-                  <Image 
-                    src={likeIcon} 
-                    alt="Like Icon" 
-                    className={`transition-all duration-200 ${isLiked ? 'scale-110' : 'scale-100'}`}
-                  />
-                </span>
-                <span className={`text-base ps-2 transition-colors duration-200 ${isLiked ? 'text-green-600 font-semibold' : 'text-[#111111]'}`}>
+               {data?.isLiked ? (
+               <span>{LikeIconGreen}</span>
+             ) : (
+               <Image
+                 src={likeIcon}
+                 alt="Like Icon"
+               />
+             )}
+                 <span className={`text-base ps-2 transition-colors duration-200 text-[#111111]}`}>
                   {likesCount}
                 </span>
               </div>

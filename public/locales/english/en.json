@@ -1401,7 +1401,9 @@
         "PROMOTIONS":"Promotions",
         "ENTER_COUPON":"Enter coupon",
         "APPLY":"Apply",
-        "NO_DATA_FOUND":" No Data Found"
+        "NO_DATA_FOUND":" No Data Found",
+        "LOGIN_REQUIRED":"Please login first to proceed with checkout",
+        "LOGIN_REQUIRED_TITLE":"Login Required"
     },
     "COURSE_RANGE":{
         "NO_COURSES_FOUND":"No Courses Found"

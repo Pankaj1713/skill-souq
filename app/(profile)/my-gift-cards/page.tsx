@@ -9,6 +9,7 @@ import { FaCopy } from "react-icons/fa";
 import BackButtton from "@/components/auth/BackButtton";
 import { getMyGiftCardsApi } from "@/api/user/ApiService";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
+import GiftCardSkeleton from "@/components/loader/GiftCardSkeleton";
 
 interface CardId {
   title: string;
@@ -73,8 +74,14 @@ const MyGiftCard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <LoadingSpinner />
+      <div className="">
+        <div className="container mx-auto px-4 py-6">
+          <h2 className="hidden sm:block capitalize text-2xl text-[#111111] font-medium font-pep mb-6 mt-4">
+            My Gift Cards
+          </h2>
+          <BackButtton title="My Gift Cards" />
+          <GiftCardSkeleton count={6} />
+        </div>
       </div>
     );
   }

@@ -14,6 +14,7 @@ import useTranslation from "@/hooks/useTranslation";
 import likeIcon from "../../public/like-icon.svg";
 import { LikeIconGreen } from "@/app/assets/svg";
 import { likeUnlikeCourseVideoApi, markLectureComplete } from "@/api/user/ApiService";
+import VideoLoader from "../loader/VideoLoader";
 
 const Video = ({
   data,
@@ -33,6 +34,7 @@ const Video = ({
   const playerRef = useRef<any>(null);
   const hlsRef = useRef<Hls | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const currentTimeRef = useRef(0);
 
   const router = useRouter();
@@ -65,6 +67,8 @@ const Video = ({
 
   // Reliable final save for mobile (pagehide/visibilitychange/popstate) using sendBeacon fallback
   const flushProgress = (time?: number) => {
+    if (typeof window === "undefined") return;
+    
     const t = typeof time === "number" ? time : currentTimeRef.current || currentTime;
     if (!t || t <= 0) return;
 
@@ -134,15 +138,21 @@ const Video = ({
     };
 
     video.addEventListener("timeupdate", updateTime);
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    if (typeof window !== "undefined") {
+      window.addEventListener("beforeunload", handleBeforeUnload);
+    }
 
     return () => {
       video.removeEventListener("timeupdate", updateTime);
-      window.removeEventListener("beforeunload", handleBeforeUnload);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("beforeunload", handleBeforeUnload);
+      }
     };
   }, [videoUrl, videoData?.duration, currentTime]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    
     const onPageHide = () => flushProgress();
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") flushProgress();
@@ -164,6 +174,7 @@ const Video = ({
     if (!videoUrl || typeof window === "undefined") return;
     setVideoShowing(true);
     setIsReady(false);
+    setIsLoading(true);
     const video = videoRef.current;
     if (!video) return;
 
@@ -239,7 +250,10 @@ const Video = ({
           }
         };
 
-        const onCanPlay = () => setIsReady(true);
+        const onCanPlay = () => {
+          setIsReady(true);
+          setIsLoading(false);
+        };
 
         video.addEventListener("loadedmetadata", onLoadedMetadata);
         video.addEventListener("canplay", onCanPlay, { once: true });
@@ -280,7 +294,10 @@ const Video = ({
           console.warn("Autoplay failed:", err);
         });
       }
-      const onCanPlay = () => setIsReady(true);
+      const onCanPlay = () => {
+        setIsReady(true);
+        setIsLoading(false);
+      };
       video.addEventListener("canplay", onCanPlay, { once: true });
     }
 
@@ -290,6 +307,7 @@ const Video = ({
       hlsRef.current?.destroy();
       hlsRef.current = null;
       setIsReady(false);
+      setIsLoading(false);
     };
   }, [videoUrl, movie, data, setVideoShowing]);
 
@@ -456,7 +474,8 @@ const Video = ({
                 autoPlay
                 poster={poster}
               />
-              {!isReady && <div className="absolute inset-0 bg-black" />}
+              {isLoading && <VideoLoader />}
+              {!isReady && !isLoading && <div className="absolute inset-0 bg-black" />}
             </div>
           </motion.div>
         </div>

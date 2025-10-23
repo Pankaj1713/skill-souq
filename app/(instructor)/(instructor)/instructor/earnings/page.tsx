@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import coinIcon from "../../../../../public/coin-icon.svg";
+import TableSkeletonLoader from "../../../../../components/loader/TableSkeletonLoader";
 import { getEarningsList, withdrawMoney } from "../../../../../api/instructor/ApiService";
 import { EarningsData, EarningsResponse } from "../../../../../types/common.types";
 import WithdrawModal from "../../../../../components/modal/WithdrawModal";
@@ -76,15 +77,6 @@ const page = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32 min-h-[80vh]">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-lg">Loading earnings data...</div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
@@ -212,7 +204,9 @@ const page = () => {
               </tr>
             </thead>
             <tbody>
-              {filteredData.length === 0 ? (
+              {loading ? (
+                <TableSkeletonLoader rows={5} columns={6} />
+              ) : filteredData.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="p-8 text-center text-gray-500">
                     No earnings data found

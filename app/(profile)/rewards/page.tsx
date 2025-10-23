@@ -8,6 +8,8 @@ import BackButtton from "@/components/auth/BackButtton";
 import { getRewardsApi, claimRewardApi } from "@/api/user/ApiService";
 import { Reward } from "@/types/common.types";
 import useTranslation from "@/hooks/useTranslation";
+import RewardCardSkeleton from "@/components/loader/RewardCardSkeleton";
+import ScratchRewardModal from "@/components/modal/ScratchRewardModal";
 
 import { useAppDispatch, useAppSelector } from "@/store/store";
 import {
@@ -27,6 +29,8 @@ const overview = () => {
   const [error, setError] = useState<string | null>(null);
   const [recentlyClaimed, setRecentlyClaimed] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [selectedReward, setSelectedReward] = useState<Reward | null>(null);
+  const [isScratchModalOpen, setIsScratchModalOpen] = useState(false);
 
   useEffect(() => {
     fetchRewards();
@@ -44,6 +48,18 @@ const overview = () => {
       setLoading(false);
       setRefreshing(false);
     }
+  };
+
+  const handleOpenScratchModal = (reward: Reward) => {
+    if (!reward.claimed) {
+      setSelectedReward(reward);
+      setIsScratchModalOpen(true);
+    }
+  };
+
+  const handleCloseScratchModal = () => {
+    setIsScratchModalOpen(false);
+    setSelectedReward(null);
   };
 
   const handleClaimReward = async (rewardId: string) => {
@@ -84,6 +100,8 @@ const overview = () => {
         setTimeout(() => {
           setRecentlyClaimed(null);
         }, 3000); // Remove animation after 3 seconds
+
+        // Don't close the modal automatically - let user close it manually
       } else {
         // If API call failed, revert the state change
         setRewards((prevRewards) =>
@@ -105,13 +123,11 @@ const overview = () => {
     return (
       <div>
         <h2 className="hidden sm:block capitalize text-2xl text-[#111111] font-medium font-pep mb-6 mt-4">
-          {t('UPDATE.PROFILE_REWARDS_PAGE.REWARDS')}
+          {t("UPDATE.PROFILE_REWARDS_PAGE.REWARDS")}
         </h2>
         <BackButtton title="Rewards" />
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F431F]"></div>
-          <span className="ml-2 text-[#696E6A]">{t('UPDATE.PROFILE_REWARDS_PAGE.LOADING_REWARDS')}</span>
-        </div>
+
+        <RewardCardSkeleton count={8} />
       </div>
     );
   }
@@ -119,7 +135,7 @@ const overview = () => {
   return (
     <div>
       <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
-      {t('UPDATE.PROFILE_REWARDS_PAGE.REWARDS')}
+        {t("UPDATE.PROFILE_REWARDS_PAGE.REWARDS")}
       </h2>
       <BackButtton title="Rewards" />
 
@@ -131,9 +147,9 @@ const overview = () => {
 
       <div className="mx-auto">
         {/* Instructions Section */}
-        <div className="mb-6 p-4 bg-primary border border-primary/20 rounded-lg">
+        {/* <div className="mb-6 p-4 bg-primary border border-primary/20 rounded-lg">
           <h3 className="text-lg font-semibold text-white mb-2">
-            {t('UPDATE.PROFILE_REWARDS_PAGE.HOW_TO_CLAIM_YOUR_REWARDS')}
+            {t("UPDATE.PROFILE_REWARDS_PAGE.HOW_TO_CLAIM_YOUR_REWARDS")}
           </h3>
           <div className="text-sm text-white/70 space-y-1">
             <p>
@@ -149,7 +165,7 @@ const overview = () => {
               • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.EXPIRATION')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.SOME_REWARDS_MAY_HAVE')}
             </p>
           </div>
-        </div>
+        </div> */}
 
         {rewards.length === 0 ? (
           <div className="text-center py-8">
@@ -163,138 +179,160 @@ const overview = () => {
               />
             </div>
             <p className="text-gray-500 text-lg">
-              {t('UPDATE.PROFILE_REWARDS_PAGE.NO_REWARDS_AVAILABLE')}
+              {t("UPDATE.PROFILE_REWARDS_PAGE.NO_REWARDS_AVAILABLE")}
             </p>
             <p className="text-gray-400 text-sm mt-2">
-              {t('UPDATE.PROFILE_REWARDS_PAGE.COMPLETE_COURSES')}
+              {t("UPDATE.PROFILE_REWARDS_PAGE.COMPLETE_COURSES")}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rewards.map((reward) => (
-              <div
-                key={reward._id}
-                className={`p-6 rounded-[20px] custom-shadow-2 transition-all duration-500 ${
-                  reward.claimed
-                    ? `opacity-60 cursor-not-allowed bg-green-50 border-2 border-green-200 ${
-                        recentlyClaimed === reward._id
-                          ? "animate-pulse bg-green-100"
-                          : ""
-                      }`
-                    : "hover:shadow-xl cursor-pointer hover:scale-105 border-2 border-transparent"
-                }`}
-                onClick={() => !reward.claimed && handleClaimReward(reward._id)}
-              >
-                {/* Reward Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-2">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                        reward.claimed ? "bg-green-100" : "bg-yellow-100"
-                      }`}
-                    >
-                      <span
-                        className={`font-bold text-sm ${
-                          reward.claimed ? "text-green-600" : "text-yellow-600"
-                        }`}
-                      >
-                        {reward.claimed ? "✅" : "💰"}
-                      </span>
-                    </div>
-                    <div>
-                      <h4
-                        className={`text-sm font-semibold ${
-                          reward.claimed ? "text-green-700" : "text-gray-800"
-                        }`}
-                      >
-                        {reward.claimed
-                          ? "Claimed Reward"
-                          : reward.type === "course_complete"
-                          ? "Course Complete"
-                          : reward.type === "referral"
-                          ? "Referral Bonus"
-                          : reward.type === "achievement"
-                          ? "Achievement"
-                          : "Reward"}
-                      </h4>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div
-                      className={`text-lg font-bold ${
-                        reward.claimed ? "text-green-600" : "text-green-600"
-                      }`}
-                    >
-                      +{reward.coins} 🪙
-                    </div>
-                    <div className="text-xs text-gray-500">coins</div>
-                  </div>
-                </div>
-
-                {/* Reward Content */}
+          <div>
+            {rewards.length === 0 ? (
+              <div className="text-center py-8">
                 <div className="mb-4">
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    {reward.message}
-                  </p>
-                  {reward.course && (
-                    <div className="mt-2 p-2 bg-blue-50 rounded-lg">
-                      <p className="text-xs text-secondary font-medium">
-                        {t('UPDATE.PROFILE_REWARDS_PAGE.COURSE')}: {reward.course.title}
-                      </p>
-                    </div>
-                  )}
+                  <Image
+                    src={rewardsIcon}
+                    alt="No rewards"
+                    width={120}
+                    height={120}
+                    className="mx-auto opacity-50"
+                  />
                 </div>
+                <p className="text-gray-500 text-lg">
+                  {t("UPDATE.PROFILE_REWARDS_PAGE.NO_REWARDS_AVAILABLE")}
+                </p>
+                <p className="text-gray-400 text-sm mt-2">
+                  {t("UPDATE.PROFILE_REWARDS_PAGE.COMPLETE_COURSES")}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                {rewards.map((reward) => (
+                  <div
+                    key={reward._id}
+                    className={`relative group ${
+                      !reward.claimed ? "cursor-pointer" : "cursor-default"
+                    }`}
+                    onClick={() => {
+                      if (!reward.claimed) {
+                        handleOpenScratchModal(reward);
+                      }
+                    }}
+                  >
+                    {/* Reward Card Container */}
+                    <div
+                      className={`relative min-h-60 overflow-hidden rounded-[20px] custom-shadow-2 transition-all duration-300 ${
+                        reward.claimed
+                          ? "bg-green-50 border-2 border-green-200"
+                          : "bg-white hover:shadow-xl hover:scale-105"
+                      }`}
+                    >
+                      {/* Gift Box Illustration - Always show this section for consistent height */}
+                      {!reward.claimed && (
+                        <div className="relative flex items-center justify-center">
+                          <div className="w-full h-full flex items-center justify-center">
+                            <Image
+                              src={"/rewards.svg"}
+                              alt="No rewards"
+                              width={200}
+                              height={200}
+                              className="mx-auto p-4"
+                            />
+                          </div>
+                        </div>
+                      )}
 
-                {/* Reward Footer */}
-                <div
-                  className={`border-t pt-3 ${
-                    reward.claimed ? "border-green-200" : "border-gray-200"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs text-gray-500">
-                      {new Date(reward.createdAt).toLocaleDateString()}
-                    </div>
-                    <div className="text-xs">
-                      {reward.claimed ? (
-                        <div className="flex items-center space-x-1">
-                          <span className="text-green-600 font-bold text-sm">
-                            ✓
-                          </span>
-                          <span className="text-green-600 font-semibold">
-                            {t('UPDATE.PROFILE_REWARDS_PAGE.CLAIMED')}
-                          </span>
+                      {/* Card Content */}
+                      <div className="p-4 text-center">
+                        {reward.claimed ? (
+                          // Claimed Reward Content
+                          <div className="space-y-3">
+                            {/* Status Badge */}
+                            <div className="flex items-center justify-center mb-3">
+                              <span className="text-green-800 font-bold text-sm">
+                                {t("UPDATE.PROFILE_REWARDS_PAGE.CLAIMED")}
+                              </span>
+                            </div>
+
+                            {/* Coins Earned - More prominent */}
+                            <div className="bg-green-100 rounded-lg p-3 mb-3">
+                              <div className="flex items-center justify-center">
+                                <span className="text-2xl mr-2">🪙</span>
+                                <span className="text-green-800 font-bold text-lg">
+                                  +{reward.coins} Coins
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Reward Title and Details */}
+                            <div className="text-center space-y-2">
+                              <h4 className="font-semibold text-gray-800 text-sm">
+                                {reward.type === "course_complete"
+                                  ? "Course Complete"
+                                  : reward.type === "referral"
+                                  ? "Referral Bonus"
+                                  : reward.type === "achievement"
+                                  ? "Achievement"
+                                  : "Special Reward"}
+                              </h4>
+                              {reward.course && (
+                                <p className="text-gray-600 text-xs font-medium">
+                                  {reward.course.title}
+                                </p>
+                              )}
+                              <p className="text-gray-400 text-xs">
+                                Claimed on{" "}
+                                {new Date(
+                                  reward.createdAt
+                                ).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          // Unclaimed Reward Content
+                          <div>
+                            <p className="text-gray-800 font-medium text-sm">
+                              Tap to claim reward
+                            </p>
+                            {reward.expiresAt && (
+                              <p className="text-xs text-gray-500 mt-1">
+                                {t("UPDATE.PROFILE_REWARDS_PAGE.EXPIRES")}{" "}
+                                {new Date(
+                                  reward.expiresAt
+                                ).toLocaleDateString()}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Hover Effect for Unclaimed */}
+                      {!reward.claimed && (
+                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 flex items-center justify-center">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div className="bg-white bg-opacity-90 text-gray-800 px-4 py-2 rounded-full text-sm font-medium">
+                              Tap to claim reward
+                            </div>
+                          </div>
                         </div>
-                      ) : claimingReward === reward._id ? (
-                        <div className="flex items-center space-x-1">
-                          <div className="w-3 h-3 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                          <span className="text-blue-600 font-medium">
-                            {t('UPDATE.PROFILE_REWARDS_PAGE.CLAIMING')}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-blue-600 font-medium hover:text-blue-800 cursor-pointer">
-                          {t('UPDATE.PROFILE_REWARDS_PAGE.CLICK_TO_CLAIM')}
-                        </span>
                       )}
                     </div>
                   </div>
-                  {reward.expiresAt && !reward.claimed && (
-                    <div className="mt-2 text-xs text-orange-600">
-                      {t('UPDATE.PROFILE_REWARDS_PAGE.EXPIRES')} {new Date(reward.expiresAt).toLocaleDateString()}
-                    </div>
-                  )}
-                  {reward.claimed && (
-                    <div className="mt-2 text-xs text-green-600 font-medium">
-                      🎉 {t('UPDATE.PROFILE_REWARDS_PAGE.SUCCESSFULLY_CLAIMED')}
-                    </div>
-                  )}
-                </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
       </div>
+
+      {/* Scratch Reward Modal */}
+      <ScratchRewardModal
+        isOpen={isScratchModalOpen}
+        onClose={handleCloseScratchModal}
+        reward={selectedReward}
+        onClaim={handleClaimReward}
+        isClaiming={claimingReward === selectedReward?._id}
+      />
     </div>
   );
 };
