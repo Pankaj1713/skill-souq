@@ -47,6 +47,8 @@ import {
   DELETE_NOTIFICATIONS,
   READ_NOTIFICATIONS,
   LIKE_UNLIKE_PODCAST,
+  GET_PLANS,
+  SUBSCRIBE_PLAN,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -393,4 +395,12 @@ export function readNotificationsApi(payload: { _ids: string[] }) {
 
 export function likeUnlikePodcastApi(payload: { _id: string }) {
   return axiosInstance.put(`${LIKE_UNLIKE_PODCAST}?_id=${payload._id}`);
+}
+
+export function getPlansApi() {
+  return axiosInstance.get(GET_PLANS);
+}
+
+export function subscribePlanApi(productId: string) {
+  return axiosInstance.get(`${SUBSCRIBE_PLAN}/${productId}`);
 }

@@ -19,12 +19,28 @@ const useTranslation = () => {
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    // Get language from localStorage or default to 'en'
-    const savedLang = localStorage.getItem('lang');
-    const currentLang = savedLang === 'Arabic' ? 'ar' : 'en';
-    setLanguage(currentLang);
-    loadTranslations(currentLang);
-    setIsLoaded(true);
+    // Initialize translations immediately with default language
+    const initializeTranslations = () => {
+      try {
+        // Get language from localStorage or default to 'en'
+        const savedLang = typeof window !== 'undefined' ? localStorage.getItem('lang') : null;
+        const currentLang = savedLang === 'Arabic' ? 'ar' : 'en';
+        
+        // Load translations immediately
+        const data = currentLang === 'en' ? enTranslations : arTranslations;
+        setTranslations(data);
+        setLanguage(currentLang);
+        setIsLoaded(true);
+      } catch (error) {
+        console.error('Error loading translations:', error);
+        // Fallback to English translations
+        setTranslations(enTranslations);
+        setLanguage('en');
+        setIsLoaded(true);
+      }
+    };
+
+    initializeTranslations();
   }, []);
 
   const loadTranslations = (lang: Language) => {
@@ -32,6 +48,7 @@ const useTranslation = () => {
       const data = lang === 'en' ? enTranslations : arTranslations;
       setTranslations(data);
     } catch (error) {
+      console.error('Error loading translations:', error);
       setTranslations({});
     }
   };
@@ -39,10 +56,13 @@ const useTranslation = () => {
   const changeLanguage = (newLang: Language) => {
     setLanguage(newLang);
     loadTranslations(newLang);
-    localStorage.setItem('lang', newLang === 'ar' ? 'Arabic' : 'English');
     
-    // Set document direction for RTL support
-    document.body.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('lang', newLang === 'ar' ? 'Arabic' : 'English');
+      
+      // Set document direction for RTL support
+      document.body.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');
+    }
     
     // Force a re-render by updating the loaded state and refresh key
     setIsLoaded(false);
@@ -51,6 +71,11 @@ const useTranslation = () => {
   };
 
   const t = (key: string): string => {
+    // If translations are not loaded yet, return the key
+    if (!isLoaded || Object.keys(translations).length === 0) {
+      return key;
+    }
+
     const keys = key.split('.');
     let value = translations;
     
@@ -58,7 +83,9 @@ const useTranslation = () => {
       if (value && typeof value === 'object' && k in value) {
         value = value[k];
       } else {
-        return key;
+        // If key is not found, return a more user-friendly fallback
+        const lastKey = keys[keys.length - 1];
+        return lastKey.replace(/_/g, ' ').toLowerCase();
       }
     }
     

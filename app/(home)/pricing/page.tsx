@@ -1,23 +1,147 @@
 "use client";
 
-import React, { useState } from 'react'
-import Image from 'next/image';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import checkIcon from "../../../public/check-icon.svg"
-import checkIcon2 from "../../../public/check-icon-2.svg"
-import crossIcon from "../../../public/cross-icon.svg"
-import CreditAddons from '@/components/modal/CreditAddones';
+import checkIcon from "../../../public/check-icon.svg";
+import checkIcon2 from "../../../public/check-icon-2.svg";
+import crossIcon from "../../../public/cross-icon.svg";
+import CreditAddons from "@/components/modal/CreditAddones";
 import useTranslation from "@/hooks/useTranslation";
-
+import { getPlansApi, subscribePlanApi } from "@/api/user/ApiService";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 
 const chooseplan = () => {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const { isLoggedIn } = useAuth();
 
   const [AddonsCredit, setAddonsCredit] = useState(false);
+  const [plansData, setPlansData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [subscribing, setSubscribing] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        setLoading(true);
+        const response = await getPlansApi();
+        console.log("Plans API Response:", response.data);
+        setPlansData(response.data.data);
+        setError(null);
+      } catch (err) {
+        console.error("Error fetching plans:", err);
+        setError("Failed to load pricing plans");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlans();
+  }, []);
+
+  // Helper functions to get plan data
+  const getFreePlan = () => {
+    if (!plansData || !Array.isArray(plansData)) return null;
+    return plansData.find(
+      (plan) => plan.type === "free" || plan.productId === "free"
+    );
+  };
+
+  const getPrimePlan = () => {
+    if (!plansData || !Array.isArray(plansData)) return null;
+    return plansData.find(
+      (plan) => plan.type === "prime" || plan.productId === "prime"
+    );
+  };
+
+  const formatPrice = (amount: number, duration: number) => {
+    if (duration === 0) return "Free";
+    if (duration === 1) return `Rs ${amount}/month`;
+    return `Rs ${amount * duration}/year`;
+  };
+
+  const hasFeature = (plan: any, feature: string) => {
+    if (!plan) return false;
+    return plan[feature] === true;
+  };
+
+  // Handle subscription
+  const handleSubscribe = async (productId: string) => {
+    console.log("Login status:", isLoggedIn);
+    console.log("LocalStorage loggedin:", localStorage.getItem("loggedin"));
+    console.log("LocalStorage auth-token:", localStorage.getItem("auth-token"));
+
+    if (!isLoggedIn) {
+      toast.error("Please login to subscribe to a plan");
+      return;
+    }
+
+    try {
+      setSubscribing(productId);
+      const response = await subscribePlanApi(productId);
+      toast.success("Successfully subscribed to the plan!");
+      console.log("Subscription response:", response.data);
+    } catch (error: any) {
+      console.error("Subscription error:", error);
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to subscribe. Please try again."
+      );
+    } finally {
+      setSubscribing(null);
+    }
+  };
+
+  // Skeleton loader component
+  const SkeletonLoader = () => (
+    <div className="w-full h-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
+      <div className="text-center mt-2">
+        <div className="animate-pulse bg-gray-300 h-8 w-32 rounded mx-auto mb-2"></div>
+        <div className="animate-pulse bg-gray-300 h-4 w-48 rounded mx-auto mb-2"></div>
+        <div className="animate-pulse bg-gray-300 h-8 w-20 rounded mx-auto mb-7"></div>
+      </div>
+
+      <div className="w-full space-y-4 flex-1">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="flex justify-between items-center">
+            <div className="animate-pulse bg-gray-300 h-4 w-3/4 rounded"></div>
+            <div className="animate-pulse bg-gray-300 h-6 w-6 rounded"></div>
+          </div>
+        ))}
+      </div>
+
+      <div className="w-full mt-8">
+        <div className="animate-pulse bg-gray-300 h-12 w-full rounded"></div>
+      </div>
+    </div>
+  );
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20 mt-[130px]">
+        <div className="flex justify-center items-center h-64">
+          <div className="text-center">
+            <p className="text-red-600 mb-4">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20 mt-[130px]">
-      <h2 className="capitalize text-[#1E242C] text-[40px] text-center font-medium mb-4 font-pepi">{t('UPDATE.PRICING_PAGE.CHOOSE_YOUR_PLAN')}</h2>
+      <h2 className="capitalize text-[#1E242C] text-[40px] text-center font-medium mb-4 font-pepi">
+        {t("UPDATE.PRICING_PAGE.CHOOSE_YOUR_PLAN")}
+      </h2>
 
       {/* tabs start */}
       <div className="pt-4">
@@ -28,13 +152,13 @@ const chooseplan = () => {
                 value="Monthly"
                 className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
               >
-                {t('UPDATE.PRICING_PAGE.MONTHLY')}
+                {t("UPDATE.PRICING_PAGE.MONTHLY")}
               </TabsTrigger>
               <TabsTrigger
                 value="Annual"
                 className="data-[state=active]:bg-[#0F431F] data-[state=active]:text-white text-[#848D9B] bg-transparent rounded-[5px] px-6 py-2 transition-colors"
               >
-                {t('UPDATE.PRICING_PAGE.ANNUAL')}
+                {t("UPDATE.PRICING_PAGE.ANNUAL")}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -43,200 +167,724 @@ const chooseplan = () => {
             <div className="mt-[30px]">
               <TabsContent value="Monthly">
                 <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-3">
+                  {/* Souq Starter - Free Plan */}
                   <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.FREE_TIER')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.FREE')}</p>
-                      </div>
+                    {loading ? (
+                      <SkeletonLoader />
+                    ) : (
+                      <div className="w-full h-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
+                        <div className="text-center mt-2">
+                          <div className="text-4xl mb-2">🎁</div>
+                          <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">
+                            {getFreePlan()?.name ||
+                              t("UPDATE.PRICING_PAGE.SOUQ_STARTER")}
+                          </h2>
+                          <p className="text-gray-600 text-sm mb-2">
+                            {t(
+                              "UPDATE.PRICING_PAGE.PERFECT_FOR_FOCUSED_LEARNERS"
+                            )}
+                          </p>
+                          <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">
+                            {formatPrice(
+                              getFreePlan()?.amount || 0,
+                              getFreePlan()?.duration || 0
+                            )}
+                          </p>
+                        </div>
 
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                        <ul className="w-full space-y-4 flex-1">
+                          {/* Features included in free plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ACCESS_FREE_COURSES")}
+                            </span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
-                            <span className="text-red-600 text-xl">
-                              <Image src={crossIcon} alt="Cross Icon" />
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.PURCHASE_INDIVIDUAL_COURSES"
+                              )}
                             </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <button onClick={() => setAddonsCredit(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.GET_STARTED')}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.ESSENTIAL')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_10_MONTH')}</p>
-                      </div>
-
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.MONEY_BACK_GUARANTEE")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.COURSE_COMPLETION_CERTIFICATES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.BASIC_COMMUNITY_ACCESS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.STANDARD_EMAIL_SUPPORT")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PODCAST_ACCESS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.BASIC_GAMIFICATION")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.LIMITED_LIVE_WORKSHOPS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          {/* Features NOT included in free plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.UNLIMITED_COURSE_ACCESS")}
+                            </span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
                           </li>
-                        ))}
-                      </ul>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PREMIUM_CERTIFICATES")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.AI_LEARNING_PATHS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PRIORITY_SUPPORT")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ADVANCED_COMMUNITY")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.FULL_LIVE_WORKSHOPS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ENHANCED_GAMIFICATION")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.OFFLINE_DOWNLOADS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DIRECT_INSTRUCTOR_MESSAGING"
+                              )}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                        </ul>
 
-                      <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
-                      </button>
-                    </div>
+                        <button
+                          onClick={() => handleSubscribe("free")}
+                          disabled={loading || subscribing === "free"}
+                          className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {subscribing === "free" ? (
+                            <div className="flex items-center justify-center">
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                              Subscribing...
+                            </div>
+                          ) : (
+                            t("UPDATE.PRICING_PAGE.GET_STARTED")
+                          )}
+                        </button>
+                      </div>
+                    )}
                   </div>
 
+                  {/* Souq Prime - Paid Plan */}
                   <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.CREDIT_ADD_ONS')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_15_MONTH')}</p>
-                      </div>
+                    {loading ? (
+                      <SkeletonLoader />
+                    ) : (
+                      <div className="w-full h-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
+                        <div className="text-center mt-2">
+                          <div className="text-4xl mb-2">⭐</div>
+                          <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">
+                            {getPrimePlan()?.name ||
+                              t("UPDATE.PRICING_PAGE.SOUQ_PRIME")}
+                          </h2>
+                          <p className="text-gray-600 text-sm mb-2">
+                            {t("UPDATE.PRICING_PAGE.UNLIMITED_LEARNING")}
+                          </p>
+                          <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">
+                            {formatPrice(
+                              getPrimePlan()?.amount || 10,
+                              getPrimePlan()?.duration || 1
+                            )}
+                          </p>
+                        </div>
 
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                        <ul className="w-full space-y-4 flex-1">
+                          {/* All features included in paid plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.EVERYTHING_IN_SOUQ_STARTER"
+                              )}
+                            </span>
                             <span className="text-green-700 text-xl">
-                              <Image src={checkIcon2} alt="Check Icon" />
+                              <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
-                            <span className="text-red-600 text-xl">
-                              <Image src={checkIcon2} alt="Cross Icon" />
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.UNLIMITED_ACCESS_ALL_COURSES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                      </ul>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.PREMIUM_VERIFIED_CERTIFICATES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.AI_POWERED_LEARNING_PATHS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PRIORITY_SUPPORT_24H")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.ADVANCED_COMMUNITY_FEATURES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.FULL_LIVE_WORKSHOP_ACCESS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.ENHANCED_GAMIFICATION_REWARDS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DOWNLOAD_OFFLINE_VIEWING"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DIRECT_MESSAGING_INSTRUCTORS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.NEW_COURSES_AUTOMATICALLY"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.CANCEL_ANYTIME")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                        </ul>
 
-                      <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
-                      </button>
-                    </div>
+                        <button
+                          disabled={loading}
+                          onClick={() => handleSubscribe("prime")}
+                          className="w-full bg-primary hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {loading ? (
+                            <div className="flex items-center justify-center">
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                              Loading...
+                            </div>
+                          ) : (
+                            t("UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT")
+                          )}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </TabsContent>
 
               <TabsContent value="Annual">
-             <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-3">
+                <div className="flex flex-col md:flex-row rtl:md:flex-row-reverse gap-3">
+                  {/* Souq Starter - Free Plan (Annual) */}
                   <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.FREE_TIER')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.FREE')}</p>
-                      </div>
+                    {loading ? (
+                      <SkeletonLoader />
+                    ) : (
+                      <div className="w-full h-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
+                        <div className="text-center mt-2">
+                          <div className="text-4xl mb-2">🎁</div>
+                          <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">
+                            {getFreePlan()?.name ||
+                              t("UPDATE.PRICING_PAGE.SOUQ_STARTER")}
+                          </h2>
+                          <p className="text-gray-600 text-sm mb-2">
+                            {t(
+                              "UPDATE.PRICING_PAGE.PERFECT_FOR_FOCUSED_LEARNERS"
+                            )}
+                          </p>
+                          <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">
+                            {formatPrice(
+                              getFreePlan()?.amount || 0,
+                              getFreePlan()?.duration || 0
+                            )}
+                          </p>
+                        </div>
 
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`free-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                        <ul className="w-full space-y-4 flex-1">
+                          {/* Features included in free plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ACCESS_FREE_COURSES")}
+                            </span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`free-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
-                            <span className="text-red-600 text-xl">
-                              <Image src={crossIcon} alt="Cross Icon" />
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.PURCHASE_INDIVIDUAL_COURSES"
+                              )}
                             </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <button onClick={() => setAddonsCredit(true)} className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.GET_STARTED')}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.ESSENTIAL')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_100_ANNUAL')}</p>
-                      </div>
-
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`ess-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
                             <span className="text-green-700 text-xl">
                               <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`ess-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.MONEY_BACK_GUARANTEE")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.COURSE_COMPLETION_CERTIFICATES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.BASIC_COMMUNITY_ACCESS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.STANDARD_EMAIL_SUPPORT")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PODCAST_ACCESS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.BASIC_GAMIFICATION")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.LIMITED_LIVE_WORKSHOPS")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          {/* Features NOT included in free plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.UNLIMITED_COURSE_ACCESS")}
+                            </span>
                             <span className="text-red-600 text-xl">
                               <Image src={crossIcon} alt="Cross Icon" />
                             </span>
                           </li>
-                        ))}
-                      </ul>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PREMIUM_CERTIFICATES")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.AI_LEARNING_PATHS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PRIORITY_SUPPORT")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ADVANCED_COMMUNITY")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.FULL_LIVE_WORKSHOPS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.ENHANCED_GAMIFICATION")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.OFFLINE_DOWNLOADS")}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DIRECT_INSTRUCTOR_MESSAGING"
+                              )}
+                            </span>
+                            <span className="text-red-600 text-xl">
+                              <Image src={crossIcon} alt="Cross Icon" />
+                            </span>
+                          </li>
+                        </ul>
 
-                      <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
-                      </button>
-                    </div>
+                        <button
+                          onClick={() => handleSubscribe("free")}
+                          disabled={loading || subscribing === "free"}
+                          className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {subscribing === "free" ? (
+                            <div className="flex items-center justify-center">
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                              Subscribing...
+                            </div>
+                          ) : (
+                            t("UPDATE.PRICING_PAGE.GET_STARTED")
+                          )}
+                        </button>
+                      </div>
+                    )}
                   </div>
 
+                  {/* Souq Prime - Paid Plan (Annual) */}
                   <div className="flex-1">
-                    <div className="w-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
-                      <div className="text-center mt-2">
-                        <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">{t('UPDATE.PRICING_PAGE.CREDIT_ADD_ONS')}</h2>
-                        <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">{t('UPDATE.PRICING_PAGE.RS_155_ANNUAL')}</p>
-                      </div>
+                    {loading ? (
+                      <SkeletonLoader />
+                    ) : (
+                      <div className="w-full h-full bg-white rounded-[24px] border p-4 flex flex-col items-center custom-shadow">
+                        <div className="text-center mt-2">
+                          <div className="text-4xl mb-2">⭐</div>
+                          <h2 className="capitalize text-[#0F431F] font-bold text-2xl font-pepi">
+                            {getPrimePlan()?.name ||
+                              t("UPDATE.PRICING_PAGE.SOUQ_PRIME")}
+                          </h2>
+                          <p className="text-gray-600 text-sm mb-2">
+                            {t("UPDATE.PRICING_PAGE.UNLIMITED_LEARNING")}
+                          </p>
+                          <p className="text-[#111111] text-[28px] font-bold mt-2 mb-7">
+                            {formatPrice(getPrimePlan()?.amount || 10, 12)}{" "}
+                            {/* Annual pricing */}
+                          </p>
+                        </div>
 
-                      <ul className="w-full space-y-4">
-                        {[...Array(4)].map((_, i) => (
-                          <li key={`pro-yes-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
+                        <ul className="w-full space-y-4 flex-1">
+                          {/* All features included in paid plan */}
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.EVERYTHING_IN_SOUQ_STARTER"
+                              )}
+                            </span>
                             <span className="text-green-700 text-xl">
-                              <Image src={checkIcon2} alt="Check Icon" />
+                              <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                        {[...Array(5)].map((_, i) => (
-                          <li key={`pro-no-${i}`} className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
-                            <span>{t('UPDATE.PRICING_PAGE.QUISQUE_POSUERE')}</span>
-                            <span className="text-red-600 text-xl">
-                              <Image src={checkIcon2} alt="Cross Icon" />
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.UNLIMITED_ACCESS_ALL_COURSES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
                             </span>
                           </li>
-                        ))}
-                      </ul>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.PREMIUM_VERIFIED_CERTIFICATES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.AI_POWERED_LEARNING_PATHS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.PRIORITY_SUPPORT_24H")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.ADVANCED_COMMUNITY_FEATURES"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.FULL_LIVE_WORKSHOP_ACCESS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.ENHANCED_GAMIFICATION_REWARDS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DOWNLOAD_OFFLINE_VIEWING"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.DIRECT_MESSAGING_INSTRUCTORS"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t(
+                                "UPDATE.PRICING_PAGE.NEW_COURSES_AUTOMATICALLY"
+                              )}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                          <li className="flex justify-between items-center text-[#696E6A] text-base rtl:flex-row-reverse">
+                            <span>
+                              {t("UPDATE.PRICING_PAGE.CANCEL_ANYTIME")}
+                            </span>
+                            <span className="text-green-700 text-xl">
+                              <Image src={checkIcon} alt="Check Icon" />
+                            </span>
+                          </li>
+                        </ul>
 
-                      <button className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors  text-white font-semibold p-[11px] rounded mt-8">
-                        {t('UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT')}
-                      </button>
-                    </div>
+                        <button
+                          onClick={() => handleSubscribe("prime")}
+                          disabled={loading || subscribing === "prime"}
+                          className="w-full bg-primary hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {subscribing === "prime" ? (
+                            <div className="flex items-center justify-center">
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                              Subscribing...
+                            </div>
+                          ) : (
+                            t("UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT")
+                          )}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </TabsContent>
@@ -246,7 +894,6 @@ const chooseplan = () => {
       </div>
       {/* tabs end */}
 
-
       {AddonsCredit && (
         <CreditAddons
           isOpen={AddonsCredit}
@@ -254,8 +901,7 @@ const chooseplan = () => {
         />
       )}
     </div>
+  );
+};
 
-  )
-}
-
-export default chooseplan
+export default chooseplan;

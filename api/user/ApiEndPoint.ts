@@ -91,3 +91,7 @@ export const DELETE_NOTIFICATIONS = "user/deleteNotifications";
 export const READ_NOTIFICATIONS = "user/readNotifications";
 
 export const LIKE_UNLIKE_PODCAST = "home/likeUnlikePodcast";
+
+export const GET_PLANS = "user/plans";
+
+export const SUBSCRIBE_PLAN = "user/subscribe";

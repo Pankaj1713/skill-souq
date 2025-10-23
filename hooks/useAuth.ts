@@ -13,8 +13,12 @@ export const useAuth = () => {
   useEffect(() => {
     // Check authentication status on mount
     const checkAuth = () => {
-      const authenticated = isAuthenticated();
-      setIsLoggedIn(authenticated);
+      // Check multiple authentication indicators
+      const token = localStorage.getItem('auth-token') || localStorage.getItem('token');
+      const loggedin = localStorage.getItem('loggedin');
+      const isAuth = isAuthenticated() || (token && token.length > 0) || loggedin === 'true';
+      
+      setIsLoggedIn(isAuth);
       setIsLoading(false);
     };
 
@@ -22,7 +26,7 @@ export const useAuth = () => {
 
     // Listen for storage changes (when token is set/removed in other tabs)
     const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'token') {
+      if (e.key === 'auth-token' || e.key === 'token' || e.key === 'loggedin') {
         checkAuth();
       }
     };
@@ -42,7 +46,7 @@ export const useAuth = () => {
   };
 
   const login = (token: string) => {
-    localStorage.setItem('token', token);
+    localStorage.setItem('auth-token', token);
     setIsLoggedIn(true);
   };
 

@@ -7,6 +7,7 @@ import { store } from "@/store/store";
 import Wrapper from "./Wrepper";
 import SocketProvider from "@/components/common/SocketProvider";
 import DirectionHandler from "@/components/common/DirectionHandler";
+import { TranslationProvider } from "@/components/common/TranslationProvider";
 
 export default function ClientProviders({
   children,
@@ -18,9 +19,11 @@ export default function ClientProviders({
       <DirectionHandler />
       <Toaster position="top-center"/>
       <Provider store={store}>
-        <SocketProvider>
-          <Wrapper>{children}</Wrapper>
-        </SocketProvider>
+        <TranslationProvider>
+          <SocketProvider>
+            <Wrapper>{children}</Wrapper>
+          </SocketProvider>
+        </TranslationProvider>
       </Provider>
     </>
   );

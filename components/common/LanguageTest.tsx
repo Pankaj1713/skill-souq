@@ -2,15 +2,16 @@
 
 import React from 'react';
 import useTranslation from '@/hooks/useTranslation';
+import Image from 'next/image';
 
 const LanguageTest = () => {
   const { t, language, changeLanguage, isRTL, isLoaded } = useTranslation();
 
   if (!isLoaded) {
     return (
-      <div className="p-4 border rounded-lg bg-gray-50 dark:bg-gray-800">
-        <div className="text-center">Loading translations...</div>
-      </div>
+      <div className="flex justify-center items-center h-screen">
+      <Image src="/loaderSkill.gif" alt="Loading..." width={300} height={300} />
+    </div>
     );
   }
 
