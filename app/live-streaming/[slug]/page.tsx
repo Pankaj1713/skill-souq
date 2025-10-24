@@ -110,6 +110,8 @@ const page = () => {
     isLive: !!subscriberData,
   });
 
+  console.log(currentQuiz,"fghcfgvbnmfgcvbn")
+
   // Initialize user ID and session ID
   useEffect(() => {
     const userDetails = getLocalItem("userDetails") as { id: string } || { id: "" };
@@ -354,22 +356,216 @@ const page = () => {
                   <TabsContent value="quiz" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.QUIZ')}
+                        Quiz
                       </h4>
-                      <div className="text-center text-gray-500">
-                        <p>Quizzes will appear here when the instructor creates them</p>
-                      </div>
+                      {currentQuiz ? (
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg shadow-lg p-6 border">
+                            {/* Quiz Header */}
+                            <div className="flex justify-between items-center mb-4">
+                              <h5 className="text-lg font-semibold text-[#0F431F]">Live Quiz</h5>
+                              {/* <button
+                                onClick={clearCurrentQuiz}
+                                className="text-gray-500 hover:text-gray-700 text-xl"
+                              >
+                                ×
+                              </button> */}
+                            </div>
+
+                            {/* Quiz Question */}
+                            <div className="mb-6">
+                              <h6 className="text-base font-medium text-[#111111] mb-2">
+                                {currentQuiz.question}
+                              </h6>
+                            </div>
+
+                            {/* Quiz Options */}
+                            <div className="space-y-3 mb-6">
+                              {currentQuiz.options.map((option, index) => {
+                                const showResults = currentQuiz.showResults || currentQuiz.isAnswered;
+                                const isCorrect = currentQuiz.correctOption === index;
+                                const isSelected = currentQuiz.userAnswer === index;
+                                
+                                return (
+                                  <div key={index} className="relative">
+                                    <button
+                                      onClick={() => {
+                                        if (!currentQuiz.isAnswered && !currentQuiz.showResults) {
+                                          submitQuizAnswer(currentQuiz._id, index);
+                                        }
+                                      }}
+                                      disabled={currentQuiz.isAnswered || currentQuiz.showResults}
+                                      className={`w-full p-3 text-left rounded-lg border transition-colors relative ${
+                                        showResults
+                                          ? isCorrect
+                                            ? 'bg-primary text-white border-green-500'
+                                            : isSelected && !isCorrect
+                                            ? 'bg-red-500 text-white border-red-500'
+                                            : 'bg-gray-100 text-gray-500 border-gray-200'
+                                          : 'bg-white text-[#111111] border-gray-300 hover:border-[#0F431F] hover:bg-gray-50'
+                                      }`}
+                                    >
+                                      <div className="flex items-center justify-between">
+                                        <div className="flex items-center">
+                                          <span className="font-medium">{String.fromCharCode(65 + index)}.</span> {option}
+                                        </div>
+                                        {showResults && (
+                                          <div className="ml-2">
+                                            {isCorrect && (
+                                              <span className="text-green-200 text-lg">✓</span>
+                                            )}
+                                            {isSelected && !isCorrect && (
+                                              <span className="text-red-200 text-lg">✗</span>
+                                            )}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </button>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Result Summary */}
+                            {currentQuiz.isAnswered && currentQuiz.correctOption !== undefined && (
+                              <div className="mb-6 p-4 rounded-lg border">
+                                <div className="flex items-center justify-center">
+                                  {currentQuiz.userAnswer === currentQuiz.correctOption ? (
+                                    <div className="text-center">
+                                      <div className="text-green-500 text-2xl mb-2">🎉</div>
+                                      <p className="text-green-600 font-semibold">Correct Answer!</p>
+                                      <p className="text-sm text-gray-600">Well done!</p>
+                                    </div>
+                                  ) : (
+                                    <div className="text-center">
+                                      <div className="text-red-500 text-2xl mb-2">😔</div>
+                                      <p className="text-red-600 font-semibold">Incorrect Answer</p>
+                                      <p className="text-sm text-gray-600">
+                                        The correct answer was: <span className="font-medium">{String.fromCharCode(65 + currentQuiz.correctOption)}</span>
+                                      </p>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center text-gray-500">
+                          <p>Quizzes will appear here when the instructor creates them</p>
+                        </div>
+                      )}
                     </div>
                   </TabsContent>
 
                   <TabsContent value="poll" className="flex-1 overflow-y-auto">
                     <div className="px-4 py-3">
                       <h4 className="text-xl text-[#111111] font-pepi mb-4">
-                        {t('UPDATE.LIVE_STREAMING_PAGE_PAGE.POLL')}
+                        Poll
                       </h4>
-                      <div className="text-center text-gray-500">
-                        <p>Polls will appear here when the instructor creates them</p>
-                      </div>
+                      {currentPoll ? (
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg shadow-lg p-6 border">
+                            {/* Poll Header */}
+                            <div className="flex justify-between items-center mb-4">
+                              <h5 className="text-lg font-semibold text-[#0F431F]">Live Poll</h5>
+                              {/* <button
+                                onClick={clearCurrentPoll}
+                                className="text-gray-500 hover:text-gray-700 text-xl"
+                              >
+                                ×
+                              </button> */}
+                            </div>
+
+                            {/* Poll Question */}
+                            <div className="mb-6">
+                              <h6 className="text-base font-medium text-[#111111] mb-2">
+                                {currentPoll.question}
+                              </h6>
+                            </div>
+
+                            {/* Poll Options */}
+                            <div className="space-y-3 mb-6">
+                              {currentPoll.options.map((option, index) => {
+                                const percentage = currentPoll.results ? parseFloat(currentPoll.results[index]) : 0;
+                                const isSelected = currentPoll.userVote === index;
+                                const showResults = currentPoll.showResults || currentPoll.hasVoted;
+                                
+                                return (
+                                  <div key={index} className="relative">
+                                    <button
+                                      onClick={() => {
+                                        if (!currentPoll.hasVoted && !currentPoll.showResults) {
+                                          votePoll(currentPoll._id, index);
+                                        }
+                                      }}
+                                      disabled={currentPoll.hasVoted || currentPoll.showResults}
+                                      className={`w-full p-3 text-left rounded-lg border transition-colors relative overflow-hidden ${
+                                        showResults
+                                          ? isSelected
+                                            ? 'bg-[#0F431F] text-white border-[#0F431F]'
+                                            : 'bg-gray-100 text-gray-500 border-gray-200'
+                                          : 'bg-white text-[#111111] border-gray-300 hover:border-[#0F431F] hover:bg-gray-50'
+                                      }`}
+                                    >
+                                      <div className="flex justify-between items-center">
+                                        <div className="flex-1">
+                                          <span className="font-medium">{String.fromCharCode(65 + index)}.</span> {option}
+                                        </div>
+                                        {showResults && currentPoll.results && (
+                                          <div className="ml-2 text-sm font-medium">
+                                            {percentage.toFixed(1)}%
+                                          </div>
+                                        )}
+                                      </div>
+                                      
+                                      {/* Progress bar for results */}
+                                      {showResults && currentPoll.results && (
+                                        <div className="absolute bottom-0 left-0 h-1 bg-white bg-opacity-30 rounded-b-lg"
+                                             style={{ width: `${percentage}%` }}>
+                                        </div>
+                                      )}
+                                    </button>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Poll Results Summary */}
+                            {currentPoll.hasVoted && currentPoll.results && (
+                              <div className="mb-6 p-4 rounded-lg border bg-green-50">
+                                <div className="text-center mb-4">
+                                  <div className="text-green-500 text-2xl mb-2">🗳️</div>
+                                  <p className="text-green-600 font-semibold">Vote Submitted!</p>
+                                  <p className="text-sm text-gray-600">Thank you for participating</p>
+                                </div>
+                                
+                                {/* Results Breakdown */}
+                                <div className="space-y-2">
+                                  <h6 className="font-medium text-gray-700 mb-2">Results:</h6>
+                                  {currentPoll.results.map((percentageStr, index) => {
+                                    const percentage = parseFloat(percentageStr);
+                                    return (
+                                      <div key={index} className="flex justify-between items-center text-sm">
+                                        <span className="font-medium">
+                                          {String.fromCharCode(65 + index)}. {currentPoll.options[index]}
+                                        </span>
+                                        <div className="flex items-center gap-2">
+                                          <span className="font-semibold text-green-600">{percentage.toFixed(1)}%</span>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center text-gray-500">
+                          <p>Polls will appear here when the instructor creates them</p>
+                        </div>
+                      )}
                     </div>
                   </TabsContent>
                 </>
