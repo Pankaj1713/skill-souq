@@ -35,8 +35,8 @@ const ShoppingCart = ({ data }: any) => {
   const [showCardElement, setShowCardElement] = useState(false);
   const [clientSecret, setClientSecret] = useState("");
 
-  const availableCoins = data?.usersCoins;
-  const payable = data?.payable;
+  const availableCoins = cartData?.usersCoins;
+  const payable = cartData?.payable;
 
   const removeHandler = async (id: string) => {
     try {
@@ -459,7 +459,7 @@ const ShoppingCart = ({ data }: any) => {
             {/* Total Section */}
             <p className="text-sm mb-2">{t('UPDATE.CART_CART_PAGE.TOTAL')}</p>
             <p className="text-2xl font-semibold mb-4">
-              {t('UPDATE.CART_CART_PAGE.RS')} {data?.total?.toLocaleString()}
+              {t('UPDATE.CART_CART_PAGE.RS')} {cartData?.total?.toLocaleString()}
             </p>
 
             {/* Coins Checkbox */}

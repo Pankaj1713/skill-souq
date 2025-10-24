@@ -17,6 +17,7 @@ axiosInstance.interceptors.request.use(
         }
 
         config.headers["Timezone"] = timeZone;
+        config.headers["language"] = localStorage.getItem("lang") === "Arabic" ? "ar" : "en";
         config.headers["deviceType"] = "web";
 
         if (!config.headers["Content-Type"]) {

@@ -95,3 +95,7 @@ export const LIKE_UNLIKE_PODCAST = "home/likeUnlikePodcast";
 export const GET_PLANS = "user/plans";
 
 export const SUBSCRIBE_PLAN = "user/subscribe";
+
+export const ADD_FREE_COURSE = "user/addFreeCourse";
+
+export const CONNECT_STRIPE = "user/connectStripe";

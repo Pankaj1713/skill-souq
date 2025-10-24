@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import useTranslation from "@/hooks/useTranslation";
+import useDebounce from "@/hooks/useDebounce";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,6 +22,8 @@ const Page = () => {
   const [activeTab, setActiveTab] = useState("active");
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
   const [mounted, setMounted] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
   // Direction detection (RTL/LTR)
   useEffect(() => {
@@ -58,7 +61,7 @@ const Page = () => {
   const coursesHandler = async () => {
     try {
       setLoading(true);
-      const response = await getCourses(activeTab);
+      const response = await getCourses(activeTab, debouncedSearchQuery);
       setCourses(response.data.data);
     } catch (error) {
       console.log(error);
@@ -69,7 +72,7 @@ const Page = () => {
 
   useEffect(() => {
     coursesHandler();
-  }, [activeTab]);
+  }, [activeTab, debouncedSearchQuery]);
 
   const createHandler = () => {
     localStorage.removeItem("instructor-step-six");
@@ -163,12 +166,14 @@ const Page = () => {
               <input
                 type="text"
                 placeholder={t('UPDATE.COURSES_PAGE.SEARCH_A_COURSE_BY_NAME')}
-                className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px]
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-icon w-full h-[50px] pl-4 py-2 text-sm rounded-[5px]
                   transition-colors duration-300 focus:outline-none focus:border focus:border-primary
                   text-[#111111] bg-[#F7F6F4]"
               />
             </div>
-            <div>
+            {/* <div>
               <a
                 href="javascript://"
                 className="text-sm text-[#0F431F] font-bold rounded-[5px] gap-2 border border-[#0F431F]
@@ -180,7 +185,7 @@ const Page = () => {
                 </i>
                 <span className="hidden sm:block">{t('UPDATE.COURSES_PAGE.FILTER')}</span>
               </a>
-            </div>
+            </div> */}
           </div>
 
           {/* Tab contents */}

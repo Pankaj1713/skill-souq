@@ -58,8 +58,50 @@ export interface TransactionsResponse {
     hasPrevPage: boolean;
 }
 
+export interface Subscription {
+    _id: string;
+    userId: string;
+    subscriptionId: {
+        _id: string;
+        name: string;
+        productId: string;
+        amount: number;
+        duration: number;
+        type: string;
+        accessToFreeCourse: boolean;
+        advancedCoins: boolean;
+        advancedCommunityAccess: boolean;
+        aiLearning: boolean;
+        annual: number;
+        basicCoins: boolean;
+        basicCommunityAccess: boolean;
+        completionCertificate: boolean;
+        description: string;
+        dmAccess: boolean;
+        limitedLiveWorkshops: boolean;
+        moneybackGuarantee: boolean;
+        offlineDownloads: boolean;
+        podcastAccess: boolean;
+        premiumCertificate: boolean;
+        priortySupport: boolean;
+        purchaseIndCourse: boolean;
+        unlimitedCourses: boolean;
+        unlimitedLiveWorkshops: boolean;
+        createdAt: string;
+        updatedAt: string;
+        __v: number;
+    };
+    trial: boolean;
+    expire: boolean;
+    expiresAt: string;
+    createdAt: string;
+    updatedAt: string;
+    __v: number;
+}
+
 export interface UserProfile {
     _id: string;
+    connectAccountStatus: boolean;
     name: string;
     image: string;
     bio: string;
@@ -81,6 +123,7 @@ export interface UserProfile {
     inviteLink: string;
     lastSeen: string | null;
     isOnline: boolean;
+    subscription?: Subscription;
 }
 
 export interface ProfileResponse {

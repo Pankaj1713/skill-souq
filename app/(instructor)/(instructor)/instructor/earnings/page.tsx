@@ -6,9 +6,20 @@ import Image from "next/image";
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import coinIcon from "../../../../../public/coin-icon.svg";
 import TableSkeletonLoader from "../../../../../components/loader/TableSkeletonLoader";
-import { getEarningsList, withdrawMoney } from "../../../../../api/instructor/ApiService";
-import { EarningsData, EarningsResponse } from "../../../../../types/common.types";
+import {
+  getEarningsList,
+  withdrawMoney,
+} from "../../../../../api/instructor/ApiService";
+import {
+  connectStripe,
+  getProfileApi,
+} from "../../../../../api/user/ApiService";
+import {
+  EarningsData,
+  EarningsResponse,
+} from "../../../../../types/common.types";
 import WithdrawModal from "../../../../../components/modal/WithdrawModal";
+import { Button } from "@/components/ui/button";
 
 const page = () => {
   const [earningsData, setEarningsData] = useState<EarningsData[]>([]);
@@ -17,6 +28,12 @@ const page = () => {
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
+  const [connectAccountStatus, setConnectAccountStatus] = useState<
+    boolean | null
+  >(null);
+  const [isConnecting, setIsConnecting] = useState(false);
+
+  console.log(connectAccountStatus, "connectAccountStatus");
 
   useEffect(() => {
     const fetchEarnings = async () => {
@@ -31,7 +48,20 @@ const page = () => {
       }
     };
 
+    const fetchProfile = async () => {
+      try {
+        const response = await getProfileApi();
+        setConnectAccountStatus(
+          response.data?.data?.connectAccountStatus || false
+        );
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+        setConnectAccountStatus(false);
+      }
+    };
+
     fetchEarnings();
+    fetchProfile();
   }, []);
 
   // Debounce search term
@@ -46,21 +76,29 @@ const page = () => {
   }, [searchTerm]);
 
   // Calculate totals
-  const totalEarnings = earningsData.reduce((sum, item) => sum + item.totalEarning, 0);
-  const totalStudents = earningsData.reduce((sum, item) => sum + item.studentsEnrolled, 0);
-  
+  const totalEarnings = earningsData.reduce(
+    (sum, item) => sum + item.totalEarning,
+    0
+  );
+  const totalStudents = earningsData.reduce(
+    (sum, item) => sum + item.studentsEnrolled,
+    0
+  );
+
   // Calculate earnings by category
   const financeEarnings = earningsData
-    .filter(item => item._id.category === "Finance")
+    .filter((item) => item._id.category === "Finance")
     .reduce((sum, item) => sum + item.totalEarning, 0);
-  
+
   const academicEarnings = earningsData
-    .filter(item => item._id.category === "Academics")
+    .filter((item) => item._id.category === "Academics")
     .reduce((sum, item) => sum + item.totalEarning, 0);
 
   // Filter data based on debounced search term
-  const filteredData = earningsData.filter(item =>
-    item._id.courseName.toLowerCase().includes(debouncedSearchTerm.toLowerCase())
+  const filteredData = earningsData.filter((item) =>
+    item._id.courseName
+      .toLowerCase()
+      .includes(debouncedSearchTerm.toLowerCase())
   );
 
   // Handle withdraw money
@@ -70,13 +108,39 @@ const page = () => {
       // Optionally refresh earnings data after successful withdrawal
       const response = await getEarningsList();
       setEarningsData(response.data.data);
-      alert(`Successfully requested withdrawal of Rs. ${amount.toLocaleString()}`);
     } catch (error) {
       console.error("Withdrawal error:", error);
       throw error;
     }
   };
 
+  // Handle connect stripe
+  const handleConnectStripe = async () => {
+    try {
+      setIsConnecting(true);
+      const response = await connectStripe();
+      // If the response contains a URL, open it in a new tab
+      if (response.data?.data?.url) {
+        window.open(response.data.data.url, "_blank");
+        // Refresh profile data after connecting
+        setTimeout(async () => {
+          try {
+            const profileResponse = await getProfileApi();
+            setConnectAccountStatus(
+              profileResponse.data?.data?.connectAccountStatus || false
+            );
+          } catch (error) {
+            console.error("Error refreshing profile:", error);
+          }
+        }, 2000); // Wait 2 seconds before refreshing
+      }
+    } catch (error) {
+      console.error("Stripe connection error:", error);
+      alert("Failed to connect to Stripe. Please try again.");
+    } finally {
+      setIsConnecting(false);
+    }
+  };
 
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-32">
@@ -86,15 +150,40 @@ const page = () => {
             Earnings
           </h3>
         </div>
-        <div>
-          <button 
-            className="primary-button"
-            onClick={() => setIsWithdrawModalOpen(true)}
-          >
-            Withdraw Money
-          </button>
+        <div className="flex gap-3">
+          <div className="flex flex-col gap-2">
+            <Button
+              className="bg-red-500 text-white"
+              onClick={handleConnectStripe}
+            >
+              {isConnecting ? "Connecting..." : "Connect Stripe"}
+            </Button>
+          </div>
         </div>
       </div>
+
+      <div className="bg-primary border border-blue-200 rounded-lg p-3 my-4">
+        <div className="flex items-start gap-2">
+          <div className="text-xs text-white">
+            <p className="font-medium mb-1">
+              Connection Status:{" "}
+              {connectAccountStatus === true
+                ? "Connected"
+                : connectAccountStatus === false
+                ? "Not Connected"
+                : "Pending Review"}
+            </p>
+            <p className="text-white">
+              {connectAccountStatus === true
+                ? "Your Stripe account is connected and ready for payments"
+                : connectAccountStatus === false
+                ? "You have connected already, please wait for response from Stripe"
+                : "Stripe is reviewing your account. This usually takes 1-2 business days."}
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
           <div className="bg-[#BFA8FF] h-auto xl:h-[196px] p-4 rounded-[20px] flex items-center px-7">
@@ -147,7 +236,7 @@ const page = () => {
                 placeholder="Search a course by name..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
+                className="search-icon w-full h-[50px] pl-4 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
               />
               {isSearching ? (
                 <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
@@ -214,29 +303,33 @@ const page = () => {
                 </tr>
               ) : (
                 filteredData.map((item, index) => (
-                  <tr 
-                    key={item._id.courseId} 
-                    className={index % 2 === 0 ? "hover:bg-gray-100" : "bg-[#ECF0ED] hover:bg-gray-100"}
+                  <tr
+                    key={item._id.courseId}
+                    className={
+                      index % 2 === 0
+                        ? "hover:bg-gray-100"
+                        : "bg-[#ECF0ED] hover:bg-gray-100"
+                    }
                   >
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                    <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                       {index + 1}
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                    </td>
+                    <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                       {item._id.courseName}
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                    </td>
+                    <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                       {item._id.category}
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                    </td>
+                    <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                       {item.studentsEnrolled}
-                </td>
-                <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
+                    </td>
+                    <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                       Rs. {item.totalEarning.toLocaleString()}
-                </td>
-                <td>
-                  <Image src={coinIcon} alt="Coin Icon" />
-                </td>
-              </tr>
+                    </td>
+                    <td>
+                      <Image src={coinIcon} alt="Coin Icon" />
+                    </td>
+                  </tr>
                 ))
               )}
             </tbody>

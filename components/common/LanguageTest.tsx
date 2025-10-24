@@ -3,6 +3,7 @@
 import React from 'react';
 import useTranslation from '@/hooks/useTranslation';
 import Image from 'next/image';
+import Cookies from "js-cookie";
 
 const LanguageTest = () => {
   const { t, language, changeLanguage, isRTL, isLoaded } = useTranslation();
@@ -21,6 +22,12 @@ const LanguageTest = () => {
     
     // Only save the language preference to localStorage
     localStorage.setItem('lang', newLangName);
+    Cookies.set("lang", newLangName, {
+      expires: 360,
+      path: "/",
+      sameSite: "Lax",
+      secure: true,
+    });
     
     // Refresh the page to ensure all components update properly
     setTimeout(() => {

@@ -49,6 +49,8 @@ import {
   LIKE_UNLIKE_PODCAST,
   GET_PLANS,
   SUBSCRIBE_PLAN,
+  ADD_FREE_COURSE,
+  CONNECT_STRIPE,
 } from "./ApiEndPoint";
 
 export function getCategory() {
@@ -403,4 +405,12 @@ export function getPlansApi() {
 
 export function subscribePlanApi(productId: string) {
   return axiosInstance.get(`${SUBSCRIBE_PLAN}/${productId}`);
+}
+
+export function addFreeCourse(_id: string) {
+  return axiosInstance.get(`${ADD_FREE_COURSE}?_id=${_id}`);
+}
+
+export function connectStripe() {
+  return axiosInstance.get(CONNECT_STRIPE);
 }

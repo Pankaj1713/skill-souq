@@ -53,7 +53,7 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                     />
                   </span>
                 </div>
-                <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl text-start">
+                <div className="font-adieu mt-2 text-3xl sm:text-3xl xl:text-5xl md:text-start text-center">
                   {t('UPDATE.WHY_CHOOSE_SECTION.ADVANCE_YOUR')} <div className="relative inline-block mt-2 text-start">
                   <span className="absolute inset-0 bg-[#D3F98B] dark:bg-[#A2D25F] -skew-y-6 rounded-sm" />
                   <span className="relative text-primary px-4">{t('UPDATE.WHY_CHOOSE_SECTION.CAREER')}</span>
@@ -62,10 +62,10 @@ const HeroSection = ({ tokenValue }: { tokenValue: string }) => {
                 
               </div>
 
-              <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed text-start">
+              <p className="mt-4 text-black dark:text-gray-300 text-md sm:text-base max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed md:text-start text-center">
                 {t('UPDATE.WHY_CHOOSE_SECTION.PARAGRAPH')}
               </p>
-             <div className="text-start">
+             <div className=" md:text-start text-center">
               <Link href="/login">
                 <Button
                   className="mt-6 sm:mt-8 md:mt-10"

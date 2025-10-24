@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import useDebounce from "@/hooks/useDebounce";
 
 import filterIcon from "../../../../../public/fitler-icon.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -16,6 +17,8 @@ const Page = () => {
   const [courses, setCourses] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("active");
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+  const [searchQuery, setSearchQuery] = useState("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
   // ✅ Sync with <body dir>
   useEffect(() => {
@@ -36,7 +39,7 @@ const Page = () => {
   const coursesHandler = async () => {
     try {
       setLoading(true);
-      const response = await getPodcasts(activeTab);
+      const response = await getPodcasts(activeTab, debouncedSearchQuery);
       setCourses(response.data.data);
       setLoading(false);
     } catch (error) {
@@ -47,7 +50,7 @@ const Page = () => {
 
   useEffect(() => {
     coursesHandler();
-  }, [activeTab]);
+  }, [activeTab, debouncedSearchQuery]);
 
   const createHandler = () => {
     localStorage.removeItem("podcast-step-one");
@@ -105,11 +108,13 @@ const Page = () => {
               <div className="flex-1">
                 <input
                   type="text"
-                  placeholder="Search a course by name..."
-                  className="search-icon w-full h-[50px] px-10 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
+                  placeholder="Search a podcast by name..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="search-icon w-full h-[50px] pl-4 py-2 text-sm rounded-[5px] transition-colors duration-300 focus:outline-none focus:border focus:border-primary text-[#111111] bg-[#F7F6F4]"
                 />
               </div>
-              <div>
+              {/* <div>
                 <a
                   className="text-sm text-[#0F431F] font-bold rounded-[5px] gap-2 border border-[#0F431F] py-[14px] px-[20px] min-w-fit md:min-w-[120px] inline-flex items-center duration-300 transition-colors hover:border-[#000000] hover:text-[#000000]"
                   href="#"
@@ -119,7 +124,7 @@ const Page = () => {
                   </i>
                   <span className="hidden sm:block">Filter</span>
                 </a>
-              </div>
+              </div> */}
             </div>
 
             <TabsContent value="active">

@@ -139,7 +139,7 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
       promoVideoThumbnail: "",
       courseTitle: "",
       courseDescription: "",
-      language: "English (U.S.)",
+      language: "en",
       level: "",
       currency: "USD",
       price: "",
@@ -630,8 +630,9 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
                         className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("language")}
                       >
-                        <option value="">{t('UPDATE.STEP_FOUR.SELECT_LANGUAGE')}</option>
-                        <option value="English (U.S.)">{t('UPDATE.STEP_FOUR.ENGLISH')}</option>
+                        <option value="en">{t('UPDATE.STEP_FOUR.SELECT_LANGUAGE')}</option>
+                        <option value="en">{t('UPDATE.STEP_FOUR.ENGLISH')}</option>
+                        <option value="ar">{t('UPDATE.STEP_FOUR.ARABIC')}</option>
                       </select>
 
                       <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center h-[50px] px-4 text-gray-700">

@@ -6,9 +6,11 @@ import Podcast from "@/components/podcast/Podcast";
 const page = async ({ searchParams }: any) => {
   const cookieStore: any = cookies();
   const token = cookieStore.get("token")?.value;
+  const language = cookieStore.get("lang")?.value === "Arabic" ? "ar" : "en";
 
   const headers = {
     token: token ? `${token}` : "",
+    language: language,
     "Content-Type": "application/json",
   };
   const { page = "1", category, duration, type, search } = searchParams;

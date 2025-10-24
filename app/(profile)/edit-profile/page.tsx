@@ -43,7 +43,7 @@ const page = () => {
       fullName: "",
       email: "",
       gender: "male",
-      language: "English",
+      language: "en",
       number: "",
       countryCode: "",
       role: "",
@@ -347,8 +347,8 @@ const page = () => {
                     {...register("language")}
                     className="w-full border border-gray-300 rounded px-4 py-4 text-[#696E6A] appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
                   >
-                    <option>{t("UPDATE.EDIT_PROFILE_PAGE.ENGLISH")}</option>
-                    <option>{t("UPDATE.EDIT_PROFILE_PAGE.ARABIC")}</option>
+                    <option value="en">{t("UPDATE.EDIT_PROFILE_PAGE.ENGLISH")}</option>
+                    <option value="ar">{t("UPDATE.EDIT_PROFILE_PAGE.ARABIC")}</option>
                   </select>
                   <ChevronDown
                     className="absolute end-3 top-1/2 transform -translate-y-1/2 text-[#696E6A]"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import Cookies from "js-cookie";
 
 type Language = 'en' | 'ar';
 
@@ -59,6 +60,12 @@ const useTranslation = () => {
     
     if (typeof window !== 'undefined') {
       localStorage.setItem('lang', newLang === 'ar' ? 'Arabic' : 'English');
+      Cookies.set("lang", newLang === 'ar' ? 'Arabic' : 'English', {
+        expires: 360,
+        path: "/",
+        sameSite: "Lax",
+        secure: true,
+      });
       
       // Set document direction for RTL support
       document.body.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');

@@ -42,8 +42,8 @@ const schema: yup.ObjectSchema<CouponForm> = yup
       .typeError(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_MUST_BE_A_NUMBER'))
       .positive(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_MUST_BE_POSITIVE'))
       .when("type", (typeValue: unknown, s: any) => {
-        const t = Array.isArray(typeValue) ? typeValue[0] : typeValue;
-        return t === "percentage" ? s.max(100, t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.PERCENTAGE_CANNOT_EXCEED_100')) : s;
+        const type = Array.isArray(typeValue) ? typeValue[0] : typeValue;
+        return type === "percentage" ? s.max(100, t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.PERCENTAGE_CANNOT_EXCEED_100')) : s;
       })
       .required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_IS_REQUIRED')),
     expiry: yup.string().trim().required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.EXPIRY_DATE_IS_REQUIRED')),

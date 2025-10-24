@@ -73,12 +73,20 @@ export async function getDashboard() {
   return axiosInstance.get(GET_DASHBOARD);
 }
 
-export async function getCourses(activeTab:string) {
-  return axiosInstance.get(`${GET_COURSES}?status=${activeTab}`);
+export async function getCourses(activeTab:string, searchQuery?: string) {
+  let url = `${GET_COURSES}?status=${activeTab}`;
+  if (searchQuery && searchQuery.trim()) {
+    url += `&search=${encodeURIComponent(searchQuery.trim())}`;
+  }
+  return axiosInstance.get(url);
 }
 
-export async function getPodcasts(activeTab:string) {
-  return axiosInstance.get(`${GET_PODCASTS}?status=${activeTab}`);
+export async function getPodcasts(activeTab:string, searchQuery?: string) {
+  let url = `${GET_PODCASTS}?status=${activeTab}`;
+  if (searchQuery && searchQuery.trim()) {
+    url += `&search=${encodeURIComponent(searchQuery.trim())}`;
+  }
+  return axiosInstance.get(url);
 }
 
 export async function getCoursesDetail(id:string) {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 
 import {
   Dialog,
@@ -42,6 +43,12 @@ const LanguageSelectorModal = ({ isOpen, onClose, onLanguageChange }: Props) => 
     
     // Only save the language preference to localStorage
     localStorage.setItem('lang', lang);
+    Cookies.set("lang", lang, {
+      expires: 360,
+      path: "/",
+      sameSite: "Lax",
+      secure: true,
+    });
     
     // Notify parent component about language change
     if (onLanguageChange) {
@@ -100,7 +107,7 @@ const currencyMap: Record<
           >
             {t('UPDATE.LANGUAGE_AND_CURRENCY.LANGUAGE_AND_REGION')}
           </button>
-          <button
+          {/* <button
             className={`px-4 py-2 rounded ${
               activeTab === "currency"
                 ? "bg-primary text-white"
@@ -109,7 +116,7 @@ const currencyMap: Record<
             onClick={() => setActiveTab("currency")}
           >
             {t('UPDATE.LANGUAGE_AND_CURRENCY.CURRENCY')}
-          </button>
+          </button> */}
         </div>
 
         {/* Language Selection */}

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useSelector } from "react-redux";
 import useTranslation from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,14 +11,17 @@ import {
   addToMyCourse,
   addToWishlist,
   removeToWishlist,
+  addFreeCourse,
 } from "@/api/user/ApiService";
 import { WishlistWithoutBg } from "@/app/assets/svg";
 import { WishlistWithBg } from "@/app/assets/svg";
 import { useLocalGetItem, useLocalSetItem } from "@/lib/localStorage";
+import { RootState } from "@/store/store";
 
 const HeroSection = ({ data, token }: any) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const profile = useSelector((state: RootState) => state.profile.profile);
   const [buyLoading, setBuyLoading] = useState(false);
   const [addCartLoading, setAddCartLoading] = useState(false);
   const [isWishlist, setIsWishlist] = useState(data?.isWishlisted);
@@ -25,7 +29,15 @@ const HeroSection = ({ data, token }: any) => {
   const setLocalItem = useLocalSetItem();
   const getLocalItem = useLocalGetItem();
 
-  console.log(data, "data");
+  // Check if user has active prime subscription
+  const hasPrimeSubscription = profile?.subscription && 
+    profile.subscription.subscriptionId?.type === "prime" && 
+    !profile.subscription.expire;
+    
+    console.log(data, "data");
+
+  const isOwnCourse = profile?._id && data?.instructor?._id && profile._id === data.instructor?._id;
+
 
   const cartHandler = async () => {
     // If item is already in cart, navigate to bag/cart page
@@ -125,8 +137,7 @@ const HeroSection = ({ data, token }: any) => {
     if (token) {
       try {
         setAddCartLoading(true);
-        const responseCart = await addToCart(data?._id);
-        const response = await addToMyCourse({courseId: data?._id,payable:0});
+        const response = await addFreeCourse(data?._id);
         toast.success("Course added to my course successfully!");
         router.push(`/my-courses`);
       } catch (error: any) {
@@ -158,8 +169,9 @@ const HeroSection = ({ data, token }: any) => {
                 dangerouslySetInnerHTML={{ __html: data?.description }}
               />
 
-              <div className="flex gap-4 justify-start items-center mt-6">
-                {!data?.isTaken && data?.price > 0 && (
+              {!isOwnCourse && (<div className="flex gap-4 justify-start items-center mt-6">
+                {/* Show buy button for paid courses (subscription-based or not) when user doesn't have prime subscription */}
+                {!data?.isTaken && data?.price > 0 && (!data?.subscriptionToggle || !hasPrimeSubscription) && (
                   <Button
                     className="bg-primary px-4 md:px-8 w-40"
                     variant="primary"
@@ -171,7 +183,8 @@ const HeroSection = ({ data, token }: any) => {
                       : `${t('UPDATE.HERO_SECTION.BUY_AT')} ${data?.currency} ${data?.price}`}
                   </Button>
                 )}
-                {!data?.isTaken && data?.price > 0 && (
+                {/* Show add to cart button for paid courses (subscription-based or not) when user doesn't have prime subscription */}
+                {!data?.isTaken && data?.price > 0 && (!data?.subscriptionToggle || !hasPrimeSubscription) && (
                   <Button
                     className="bg-[#D3F98B] text-primary hover:bg-[#A2D25F] px-4 md:px-8 w-40"
                     variant="primary"
@@ -186,7 +199,8 @@ const HeroSection = ({ data, token }: any) => {
                     }
                   </Button>
                 )}
-                {!data?.isTaken && data?.price == 0 && (
+                {/* Show add to course button for free courses or subscription-based courses with prime subscription */}
+                {!data?.isTaken && (data?.price == 0 || (data?.subscriptionToggle && hasPrimeSubscription)) && (
                   <Button
                     className="bg-primary text-white hover:bg-[#A2D25F] px-4 md:px-8 w-40"
                     variant="primary"
@@ -211,7 +225,7 @@ const HeroSection = ({ data, token }: any) => {
                 <span onClick={wishlistHandler} className="cursor-pointer hidden md:block">
                   {isWishlist ? WishlistWithBg : WishlistWithoutBg}
                 </span>
-              </div>
+              </div>)}
 
               <div className="grid grid-cols-2 gap-8 mt-20">
                 <div className="flex flex-col items-start">

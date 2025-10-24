@@ -151,7 +151,6 @@ const overview = () => {
                 dashboardData.categoryWiseCompletion.map(
                   (category: any, index: number) => {
                     const percentage = parseFloat(category.percentage || 0);
-                    const isHighProgress = percentage >= 70;
                     return (
                       <div
                         key={index}
@@ -159,13 +158,13 @@ const overview = () => {
                       >
                         <div
                           className={`${
-                            isHighProgress ? "bg-[#D3F98B]" : "bg-[#0F431F]"
+                             category.category == "Academics" ? "bg-[#0F431F]" : "bg-[#D3F98B]"
                           } h-[70px] rounded-[8px] flex items-center`}
                           style={{ width: `${percentage}%` }}
                         >
                           <p
                             className={`text-sm ${
-                              isHighProgress ? "text-[#0F431F]" : "text-white"
+                              category.category == "Academics" ? "text-white" : "text-[#0F431F]"
                             } font-bold ps-8`}
                           >
                             {category.category} {percentage}%

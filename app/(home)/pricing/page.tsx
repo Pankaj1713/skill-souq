@@ -9,13 +9,18 @@ import checkIcon2 from "../../../public/check-icon-2.svg";
 import crossIcon from "../../../public/cross-icon.svg";
 import CreditAddons from "@/components/modal/CreditAddones";
 import useTranslation from "@/hooks/useTranslation";
-import { getPlansApi, subscribePlanApi } from "@/api/user/ApiService";
+import { getPlansApi, subscribePlanApi, getProfileApi } from "@/api/user/ApiService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { useDispatch, useSelector } from "react-redux";
+import { setProfile } from "@/store/slice/profileSlice";
+import { RootState } from "@/store/store";
 
 const chooseplan = () => {
   const { t } = useTranslation();
   const { isLoggedIn } = useAuth();
+  const dispatch = useDispatch();
+  const profile = useSelector((state: RootState) => state.profile.profile);
 
   const [AddonsCredit, setAddonsCredit] = useState(false);
   const [plansData, setPlansData] = useState<any>(null);
@@ -28,7 +33,6 @@ const chooseplan = () => {
       try {
         setLoading(true);
         const response = await getPlansApi();
-        console.log("Plans API Response:", response.data);
         setPlansData(response.data.data);
         setError(null);
       } catch (err) {
@@ -39,8 +43,21 @@ const chooseplan = () => {
       }
     };
 
+    const fetchProfile = async () => {
+      try {
+        const response = await getProfileApi();
+        dispatch(setProfile(response.data.data));
+      } catch (err) {
+        console.error("Error fetching profile:", err);
+      }
+    };
+
     fetchPlans();
-  }, []);
+    if (isLoggedIn) {
+      fetchProfile();
+    }
+  }, [isLoggedIn, dispatch]);
+
 
   // Helper functions to get plan data
   const getFreePlan = () => {
@@ -68,14 +85,46 @@ const chooseplan = () => {
     return plan[feature] === true;
   };
 
+  // Check if user already has an active subscription for the same productId
+  const hasActiveSubscription = (productId: string) => {
+    if (!profile?.subscription) {
+      return false;
+    }
+    
+    const subscription = profile.subscription;
+    
+    // Check if subscription is expired
+    // For free plans, if expire is false, consider it active regardless of date
+    // For paid plans, check both expire flag and date
+    const isExpired = subscription.expire === true || 
+      (subscription.subscriptionId?.productId !== "free" && 
+       subscription.expiresAt && 
+       new Date(subscription.expiresAt) < new Date());
+    
+    return !isExpired && subscription.subscriptionId?.productId === productId;
+  };
+
+  // Get button text based on subscription status
+  const getButtonText = (productId: string) => {
+    if (hasActiveSubscription(productId)) {
+      return t("UPDATE.PRICING_PAGE.ALREADY_SUBSCRIBED") || "Already Subscribed";
+    }
+    if (productId === "free") {
+      return t("UPDATE.PRICING_PAGE.GET_STARTED");
+    }
+    return t("UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT");
+  };
+
   // Handle subscription
   const handleSubscribe = async (productId: string) => {
-    console.log("Login status:", isLoggedIn);
-    console.log("LocalStorage loggedin:", localStorage.getItem("loggedin"));
-    console.log("LocalStorage auth-token:", localStorage.getItem("auth-token"));
-
     if (!isLoggedIn) {
       toast.error("Please login to subscribe to a plan");
+      return;
+    }
+
+    // Check if user already has an active subscription for the same productId
+    if (hasActiveSubscription(productId)) {
+      toast.error("You already have an active subscription for this plan");
       return;
     }
 
@@ -83,7 +132,15 @@ const chooseplan = () => {
       setSubscribing(productId);
       const response = await subscribePlanApi(productId);
       toast.success("Successfully subscribed to the plan!");
-      console.log("Subscription response:", response.data);
+      
+      // Update profile data after successful purchase
+      try {
+        const profileResponse = await getProfileApi();
+        dispatch(setProfile(profileResponse.data.data));
+      } catch (profileError) {
+        console.error("Error updating profile after subscription:", profileError);
+        // Don't show error to user as subscription was successful
+      }
     } catch (error: any) {
       console.error("Subscription error:", error);
       toast.error(
@@ -349,7 +406,7 @@ const chooseplan = () => {
 
                         <button
                           onClick={() => handleSubscribe("free")}
-                          disabled={loading || subscribing === "free"}
+                          disabled={loading || subscribing === "free" || hasActiveSubscription("free")}
                           className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {subscribing === "free" ? (
@@ -358,7 +415,7 @@ const chooseplan = () => {
                               Subscribing...
                             </div>
                           ) : (
-                            t("UPDATE.PRICING_PAGE.GET_STARTED")
+                            getButtonText("free")
                           )}
                         </button>
                       </div>
@@ -509,17 +566,17 @@ const chooseplan = () => {
                         </ul>
 
                         <button
-                          disabled={loading}
+                          disabled={loading || subscribing === "prime" || hasActiveSubscription("prime")}
                           onClick={() => handleSubscribe("prime")}
                           className="w-full bg-primary hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                          {loading ? (
+                          {subscribing === "prime" ? (
                             <div className="flex items-center justify-center">
                               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                              Loading...
+                              Subscribing...
                             </div>
                           ) : (
-                            t("UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT")
+                            getButtonText("prime")
                           )}
                         </button>
                       </div>
@@ -712,7 +769,7 @@ const chooseplan = () => {
 
                         <button
                           onClick={() => handleSubscribe("free")}
-                          disabled={loading || subscribing === "free"}
+                          disabled={loading || subscribing === "free" || hasActiveSubscription("free")}
                           className="w-full bg-green-900 hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {subscribing === "free" ? (
@@ -721,7 +778,7 @@ const chooseplan = () => {
                               Subscribing...
                             </div>
                           ) : (
-                            t("UPDATE.PRICING_PAGE.GET_STARTED")
+                            getButtonText("free")
                           )}
                         </button>
                       </div>
@@ -871,7 +928,7 @@ const chooseplan = () => {
 
                         <button
                           onClick={() => handleSubscribe("prime")}
-                          disabled={loading || subscribing === "prime"}
+                          disabled={loading || subscribing === "prime" || hasActiveSubscription("prime")}
                           className="w-full bg-primary hover:bg-primary/90 ring-offset-background transition-colors text-white font-semibold p-[11px] rounded mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {subscribing === "prime" ? (
@@ -880,7 +937,7 @@ const chooseplan = () => {
                               Subscribing...
                             </div>
                           ) : (
-                            t("UPDATE.PRICING_PAGE.PROCEED_TO_PAYMENT")
+                            getButtonText("prime")
                           )}
                         </button>
                       </div>
