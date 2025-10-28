@@ -21,11 +21,7 @@ const RewardCardSkeleton: React.FC<RewardCardSkeletonProps> = ({ count = 6 }) =>
             </div>
 
             {/* Coins Earned Section Skeleton */}
-            <div className="bg-gray-200 rounded-lg p-3 mb-3">
-              <div className="flex items-center justify-center">
-                <div className="w-6 h-6 bg-gray-300 rounded-full mr-2"></div>
-                <div className="h-5 bg-gray-300 rounded w-20"></div>
-              </div>
+            <div className="bg-gray-200 rounded-lg p-3 mb-3 h-32 flex items-center justify-center">
             </div>
 
             {/* Reward Title and Details Skeleton */}

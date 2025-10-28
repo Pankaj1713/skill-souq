@@ -17,6 +17,7 @@ import {
   updateEarnedCoins,
   updateBalance,
 } from "@/store/slice/profileSlice";
+import { ScratchReward } from "@/app/assets/svg";
 
 const overview = () => {
   const { t } = useTranslation();
@@ -139,34 +140,7 @@ const overview = () => {
       </h2>
       <BackButtton title="Rewards" />
 
-      {error && (
-        <div className="mx-auto mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-          {error}
-        </div>
-      )}
-
       <div className="mx-auto">
-        {/* Instructions Section */}
-        {/* <div className="mb-6 p-4 bg-primary border border-primary/20 rounded-lg">
-          <h3 className="text-lg font-semibold text-white mb-2">
-            {t("UPDATE.PROFILE_REWARDS_PAGE.HOW_TO_CLAIM_YOUR_REWARDS")}
-          </h3>
-          <div className="text-sm text-white/70 space-y-1">
-            <p>
-              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.AVAILABLE_REWARDS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.CLICK_ON_ANY')}
-            </p>
-            <p>
-              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.CLIAM_PROCESS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.THE_REWARD_WILL_BE')}
-            </p>
-            <p>
-              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.COINS')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.EARNED_COINS')}
-            </p>
-            <p>
-              • <strong>{t('UPDATE.PROFILE_REWARDS_PAGE.EXPIRATION')}</strong> {t('UPDATE.PROFILE_REWARDS_PAGE.SOME_REWARDS_MAY_HAVE')}
-            </p>
-          </div>
-        </div> */}
-
         {rewards.length === 0 ? (
           <div className="text-center py-8">
             <div className="mb-4">
@@ -221,9 +195,9 @@ const overview = () => {
                   >
                     {/* Reward Card Container */}
                     <div
-                      className={`relative min-h-60 overflow-hidden rounded-[20px] custom-shadow-2 transition-all duration-300 ${
+                      className={`relative max-h-80 min-h-60 overflow-hidden rounded-[20px] custom-shadow-2 transition-all duration-300 pb-2 ${
                         reward.claimed
-                          ? "bg-green-50 border-2 border-green-200"
+                          ? "bg-primary"
                           : "bg-white hover:shadow-xl hover:scale-105"
                       }`}
                     >
@@ -234,8 +208,8 @@ const overview = () => {
                             <Image
                               src={"/rewards.svg"}
                               alt="No rewards"
-                              width={200}
-                              height={200}
+                              width={300}
+                              height={300}
                               className="mx-auto p-4"
                             />
                           </div>
@@ -246,18 +220,20 @@ const overview = () => {
                       <div className="p-4 text-center">
                         {reward.claimed ? (
                           // Claimed Reward Content
-                          <div className="space-y-3">
+                          <div className="space-y-2">
                             {/* Status Badge */}
                             <div className="flex items-center justify-center mb-3">
-                              <span className="text-green-800 font-bold text-sm">
+                              <span className="text-white font-bold text-sm">
                                 {t("UPDATE.PROFILE_REWARDS_PAGE.CLAIMED")}
                               </span>
                             </div>
 
                             {/* Coins Earned - More prominent */}
-                            <div className="bg-green-100 rounded-lg p-3 mb-3">
+                            <div className="bg-[#D3F98B] rounded-lg p-3 mb-3">
                               <div className="flex items-center justify-center">
-                                <span className="text-2xl mr-2">🪙</span>
+                                <span className="text-2xl mr-2">
+                                  {ScratchReward}
+                                </span>
                                 <span className="text-green-800 font-bold text-lg">
                                   +{reward.coins} Coins
                                 </span>
@@ -266,7 +242,7 @@ const overview = () => {
 
                             {/* Reward Title and Details */}
                             <div className="text-center space-y-2">
-                              <h4 className="font-semibold text-gray-800 text-sm">
+                              <h4 className="font-semibold text-white text-sm">
                                 {reward.type === "course_complete"
                                   ? "Course Complete"
                                   : reward.type === "referral"
@@ -276,11 +252,11 @@ const overview = () => {
                                   : "Special Reward"}
                               </h4>
                               {reward.course && (
-                                <p className="text-gray-600 text-xs font-medium">
+                                <p className="text-white text-xs font-medium">
                                   {reward.course.title}
                                 </p>
                               )}
-                              <p className="text-gray-400 text-xs">
+                              <p className="text-white text-xs">
                                 Claimed on{" "}
                                 {new Date(
                                   reward.createdAt

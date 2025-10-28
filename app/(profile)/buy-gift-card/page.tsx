@@ -12,6 +12,7 @@ import BackButtton from "@/components/auth/BackButtton";
 import { getGiftCardsApi, purchaseGiftCardApi } from "@/api/user/ApiService";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
 import BuyGiftCardSkeleton from "@/components/loader/BuyGiftCardSkeleton";
+import { MyGiftCardSvg } from "@/app/assets/svg";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -43,7 +44,8 @@ const BuyGiftCardContent = () => {
   const [loading, setLoading] = useState(true);
   const [selectedGiftCard, setSelectedGiftCard] = useState<GiftCard | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [purchasing, setPurchasing] = useState(false);
+  const [purchasingCardId, setPurchasingCardId] = useState<string | null>(null);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [clientSecret, setClientSecret] = useState("");
   const [paymentData, setPaymentData] = useState<any>(null);
   
@@ -69,7 +71,7 @@ const BuyGiftCardContent = () => {
 
   const handlePurchaseClick = async (giftCard: GiftCard) => {
     try {
-      setPurchasing(true);
+      setPurchasingCardId(giftCard._id);
       setSelectedGiftCard(giftCard);
 
       // Call API directly to get payment intent
@@ -78,7 +80,7 @@ const BuyGiftCardContent = () => {
 
       if (!paymentIntent) {
         toast.error("Failed to initialize payment");
-        setPurchasing(false);
+        setPurchasingCardId(null);
         return;
       }
 
@@ -86,17 +88,17 @@ const BuyGiftCardContent = () => {
       setPaymentData(response.data);
       setClientSecret(paymentIntent);
       setShowPaymentModal(true);
-      setPurchasing(false);
+      // Keep purchasing state true during payment flow
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Failed to initialize payment");
-      setPurchasing(false);
+      setPurchasingCardId(null);
     }
   };
 
   const handlePaymentConfirm = async () => {
     try {
-      setPurchasing(true);
-
+      setIsProcessingPayment(true);
+      
       if (!stripe || !elements) {
         throw new Error("Stripe has not loaded yet");
       }
@@ -117,17 +119,19 @@ const BuyGiftCardContent = () => {
 
       if (error) {
         toast.error(error.message || "Payment failed");
-        setPurchasing(false);
+        setIsProcessingPayment(false);
       } else if (confirmedPaymentIntent?.status === "succeeded") {
         toast.success("Gift card purchased successfully!");
         setShowPaymentModal(false);
         setSelectedGiftCard(null);
+        setPurchasingCardId(null);
+        setIsProcessingPayment(false);
         // Optionally redirect or refresh
         router.push("/my-gift-cards");
       }
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Something went wrong");
-      setPurchasing(false);
+      setIsProcessingPayment(false);
     }
   };
 
@@ -136,6 +140,8 @@ const BuyGiftCardContent = () => {
     setSelectedGiftCard(null);
     setClientSecret("");
     setPaymentData(null);
+    setPurchasingCardId(null);
+    setIsProcessingPayment(false);
   };
 
   if (loading) {
@@ -175,7 +181,7 @@ const BuyGiftCardContent = () => {
 
                 {/* Coins Badge */}
                 <div className="absolute top-4 right-4">
-                  <div className="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="bg-[#D3F98B] text-primary px-3 py-1 rounded-full text-sm font-semibold">
                     {giftCard.coins} coins
                   </div>
                 </div>
@@ -201,10 +207,10 @@ const BuyGiftCardContent = () => {
                 {/* Purchase Button */}
                 <button
                   onClick={() => handlePurchaseClick(giftCard)}
-                  disabled={purchasing}
+                  disabled={purchasingCardId === giftCard._id}
                   className="w-full py-3 px-4 rounded-lg font-semibold transition-all duration-200 bg-primary hover:bg-primary/90 text-white hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {purchasing ? (
+                  {purchasingCardId === giftCard._id ? (
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       Processing...
@@ -221,8 +227,8 @@ const BuyGiftCardContent = () => {
         {/* Empty State */}
         {giftCards.length === 0 && (
           <div className="text-center py-12">
-            <div className="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-              <FaCreditCard className="text-4xl text-gray-400" />
+               <div className="w-60 h-60 mx-auto mb-4 flex items-center justify-center">
+              {MyGiftCardSvg}
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
               No Gift Cards Available
@@ -240,7 +246,7 @@ const BuyGiftCardContent = () => {
               {/* Close button */}
               <button
                 onClick={handleClosePayment}
-                disabled={purchasing}
+                disabled={isProcessingPayment}
                 className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl disabled:opacity-50"
               >
                 <FaTimes />
@@ -318,10 +324,10 @@ const BuyGiftCardContent = () => {
               <div className="space-y-3">
                 <button
                   onClick={handlePaymentConfirm}
-                  disabled={purchasing || !stripe}
+                  disabled={isProcessingPayment || !stripe}
                   className="w-full bg-primary text-white font-semibold py-3 px-4 rounded-lg hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {purchasing ? (
+                  {isProcessingPayment ? (
                     <>
                       <svg
                         className="animate-spin h-5 w-5"
@@ -351,7 +357,7 @@ const BuyGiftCardContent = () => {
                 </button>
                 <button
                   onClick={handleClosePayment}
-                  disabled={purchasing}
+                  disabled={isProcessingPayment}
                   className="w-full bg-gray-100 text-gray-700 font-medium py-3 px-4 rounded-lg hover:bg-gray-200 transition-all disabled:opacity-50"
                 >
                   Cancel

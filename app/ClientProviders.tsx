@@ -8,6 +8,7 @@ import Wrapper from "./Wrepper";
 import SocketProvider from "@/components/common/SocketProvider";
 import DirectionHandler from "@/components/common/DirectionHandler";
 import { TranslationProvider } from "@/components/common/TranslationProvider";
+import ErrorBoundary from "@/components/common/ErrorBoundary";
 
 export default function ClientProviders({
   children,
@@ -21,7 +22,9 @@ export default function ClientProviders({
       <Provider store={store}>
         <TranslationProvider>
           <SocketProvider>
-            <Wrapper>{children}</Wrapper>
+            <ErrorBoundary>
+              <Wrapper>{children}</Wrapper>
+            </ErrorBoundary>
           </SocketProvider>
         </TranslationProvider>
       </Provider>

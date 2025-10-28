@@ -42,13 +42,20 @@ function ConversationList() {
   const debouncedFetchData = useRef(
     debounce((searchValue) => {
       fetchData(searchValue);
-    }, 1000)
+    }, 500)
   ).current;
 
   const fetchData = (searchValue = "") => {
     const userDetails = (getItem("userDetails") as {
       id: string;
     }) || { id: " " };
+    
+    // Check if user is logged in
+    if (!userDetails.id || userDetails.id === " ") {
+      setIsLoading(false);
+      return;
+    }
+    
     const payload: any = {
       page: 0,
       limit: 10,
@@ -60,41 +67,74 @@ function ConversationList() {
       payload.search = searchValue;
     }
 
-    socketServices.emit("conversations", payload);
-
+    // Always set up listener for each request to ensure it's active
     socketServices.on("conversations_response", (msg: any) => {
       const list = msg?.data || [];
       setData(list);
       setChatList(list);
       setIsLoading(false);
     });
+
+    // Emit the request
+    socketServices.emit("conversations", payload);
+
+    // Set a timeout to handle cases where no response is received
+    const timeoutId = setTimeout(() => {
+      if (isLoading) {
+        setIsLoading(false);
+      }
+    }, 10000); // 10 second timeout
+    
+    // Store timeout ID for cleanup if needed
+    return timeoutId;
   };
   // handle search change
   useEffect(() => {
-    // keep legacy `search` in sync for debounced function
     setSearch(searchText);
-    if (searchText) {
+    
+    // Cancel any pending debounced calls
+    debouncedFetchData.cancel();
+    
+    if (searchText.trim()) {
+      // Use debounced search for non-empty text
       debouncedFetchData(searchText);
     } else {
+      // Immediate fetch for empty search (show all conversations)
       fetchData("");
     }
   }, [searchText]);
 
   // socket + interval setup
   useEffect(() => {
-    // initial load
     setIsLoading(true);
-    fetchData("");
+    
+    // Try to fetch data immediately, then retry if needed
+    const attemptFetch = () => {
+      fetchData("");
+    };
+    
+    // Initial attempt
+    attemptFetch();
+    
+    // Retry after 2 seconds if still loading (in case socket wasn't ready)
+    const retryTimeout = setTimeout(() => {
+      if (isLoading) {
+        attemptFetch();
+      }
+    }, 2000);
 
     // periodic refresh only when no search text
-    if (!searchText) {
-      intervalRef.current = setInterval(() => {
-        fetchData("");
-      }, 50000);
-    }
+    // if (!searchText) {
+    //   intervalRef.current = setInterval(() => {
+    //     fetchData("");
+    //   }, 5000);
+    // }
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current as any);
+      clearTimeout(retryTimeout);
+      // Cancel any pending debounced calls
+      debouncedFetchData.cancel();
     };
   }, []);
 

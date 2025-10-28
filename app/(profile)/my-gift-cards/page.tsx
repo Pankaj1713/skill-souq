@@ -8,7 +8,7 @@ import { FaCopy } from "react-icons/fa";
 
 import BackButtton from "@/components/auth/BackButtton";
 import { getMyGiftCardsApi } from "@/api/user/ApiService";
-import { LoadingSpinner } from "@/lib/LoadingSpinner";
+import { MyGiftCardSvg } from "../../assets/svg";
 import GiftCardSkeleton from "@/components/loader/GiftCardSkeleton";
 
 interface CardId {
@@ -109,7 +109,7 @@ const MyGiftCard = () => {
 
                 {/* Coins Badge */}
                 <div className="absolute top-4 right-4">
-                  <div className="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="bg-[#D3F98B] text-primary px-3 py-1 rounded-full text-sm font-semibold">
                     {giftCard.coins} coins
                   </div>
                 </div>
@@ -127,9 +127,6 @@ const MyGiftCard = () => {
                 {/* Value and Code Section */}
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      {giftCard.coins} coins
-                    </div>
                     <div className="text-2xl font-bold text-primary">
                       ${giftCard.amount}
                     </div>
@@ -174,9 +171,9 @@ const MyGiftCard = () => {
 
         {/* Empty State */}
         {giftCards.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <div className="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-              <FaCopy className="text-4xl text-gray-400" />
+          <div className="text-center py-4">
+            <div className="w-60 h-60 mx-auto mb-4 flex items-center justify-center">
+              {MyGiftCardSvg}
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
               No Gift Cards Found
