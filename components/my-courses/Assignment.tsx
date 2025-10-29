@@ -1,20 +1,25 @@
 "use client";
 import React from "react";
 import { useRouter } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
 
 import { toast } from "sonner";
 
 const Assignment = ({ data, allVideosWithSection }: any) => {
+  const { t } = useTranslation();
+
   const router = useRouter();
 
   const allTrue = allVideosWithSection.every((item: any) => item.isCompleted);
+
+  console.log(data, "data");
 
   return (
     <div>
       <div className="hidden sm:flex flex-col sm:flex-row justify-between mt-8 mb-4 gap-4">
         <div className="flex gap-2 text-sm text-[#696E6A]">
           <div className="text-[#0F431F] underline">{data?.title}</div> &gt;{" "}
-          <div className="text-[#0F431F] underline">Assignment</div>{" "}
+          <div className="text-[#0F431F] underline">{t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.ASSIGNMENT')}</div>{" "}
         </div>
       </div>
       <h4 className="text-lg text-[#111111] font-semibold">{data?.title}</h4>
@@ -22,7 +27,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
       <div className="flex flex-col sm:flex-row gap-6 mt-6">
         <div className="bg-[#ECF0ED] p-5 flex-1 rounded-[12px] ">
           <h6 className="text-lg text-[#111111] font-semibold border-b border-b-[#C6CAC7] pb-4">
-            Assignment details
+            {t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.ASSIGNMENT_DETAILS')}
           </h6>
 
           {/* <div className="space-y-2 mt-4">
@@ -31,7 +36,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
           </div> */}
 
           <div className="space-y-2 mt-4">
-            <p className="text-base text-[#111111] font-semibold">Attempts</p>
+            <p className="text-base text-[#111111] font-semibold">{t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.ATTEMPTS')}</p>
             <p className="text-sm text-[#696E6A]">
               {/* 2 left (3 attempts every 8 hours) */}
               {data?.attempts}
@@ -41,16 +46,19 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
             <div
               className="primary-button w-full cursor-pointer"
               onClick={() => {
-                if (allTrue) {
+                if(data?.percentage >= 95) {
+                  router.push(`/certificate/${data?._id}`);
+                }
+                else if (allTrue) {
                   router.push(`/my-course/assignment/${data?._id}`);
                 } else {
                   toast.error(
-                    "Please complete all the videos before starting the assessment"
+                    t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.COMPLETE_ALL_VEDIOS')
                   );
                 }
               }}
             >
-              {data?.attempts === 0 ? "Get Started" : "Retry"}
+              { data?.percentage >= 95 ? "View Certificate" : data?.attempts === 0 ? t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.GET_STARTED') : t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.RETRY')}
             </div>
           </div>
         </div>
@@ -58,10 +66,10 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
           <div className="border border-[#D6DCD8] p-5 flex-1 rounded-[12px] ">
             <div className="border-b border-b-[#C6CAC7] pb-3">
               <h6 className="text-lg text-[#111111] font-semibold">
-                Your grades
+                {t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.YOUR_GRADES')}
               </h6>
               <p className="text-sm text-[#696E6A] mt-2">
-                We keep your highest score.
+                  {t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.KEEP_YOUR_HIGHEST')}
               </p>
             </div>
             <div className="space-y-2 mt-4">
@@ -70,7 +78,7 @@ const Assignment = ({ data, allVideosWithSection }: any) => {
                 <span className="text-[40px]">/{data?.totalMarks}</span>
               </p>
               <p className="text-base text-[#0F431F] font-semibold">
-                Keep it up. Your score is just excellent.
+                {t('UPDATE.MY_COURSES_ASSIGNMENT_PAGE.KEEP_IT_UP')}
               </p>
             </div>
           </div>

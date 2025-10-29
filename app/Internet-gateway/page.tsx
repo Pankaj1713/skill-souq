@@ -4,6 +4,7 @@ import React from 'react'
 import Image from 'next/image';
 
 import backArrow from "../../public/back-arrow-dark-icon.svg"
+import useTranslation from "@/hooks/useTranslation";
 
 function MyComponent() {
   <>
@@ -12,6 +13,8 @@ function MyComponent() {
 }
 
 const page = () => {
+    const { t } = useTranslation();
+
   return (
 
     <div>
@@ -20,17 +23,17 @@ const page = () => {
           <div className="flex flex-col sm:flex-row gap-5 justify-between items-center">
             <div className="flex gap-10 items-center">
               <div>
-                <a href="">
-                  <Image src={backArrow} alt="Stat Fill Icon" />
+                <a href="" >
+                  <Image className="rtl:scale-x-[-1]" src={backArrow} alt="Stat Fill Icon" />
                 </a>
               </div>
               <div className="flex-1">
-                <h3 className="text-[24px] text-[#111111] font-medium font-pepi">My PC’s Internet & Gateway</h3>
-                <p className="text-sm text-[#696E6A]">Graded assignment: 30 mins</p>
+                <h3 className="text-[24px] text-[#111111] font-medium font-pepi">{t('UPDATE.INTERNET_GATEWAY_PAGE.MY_PC_INTERNET')}</h3>
+                <p className="text-sm text-[#696E6A]">{t('UPDATE.INTERNET_GATEWAY_PAGE.GRADED_ASSIGNMENT')} 30 mins</p>
               </div>
             </div>
             <div>
-              <p className="text-base text-[#696E6A]"><strong className="text-[#111111]">Due:-</strong> May 10, 11:59AM IST</p>
+              <p className="text-base text-[#696E6A]"><strong className="text-[#111111]">{t('UPDATE.INTERNET_GATEWAY_PAGE.DUE')}</strong> May 10, 11:59AM IST</p>
             </div>
           </div>
         </div>
@@ -166,7 +169,7 @@ const page = () => {
 
       <div className="border-t border-t-#D6DCD8 pt-6 pb-10 mt-6">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
-          <button className="primary-button w-full">Submit</button>
+          <button className="primary-button w-full">{t('UPDATE.INTERNET_GATEWAY_PAGE.SUBMIT')}</button>
         </div>
       </div>
     </div>

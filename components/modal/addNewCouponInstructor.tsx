@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
+import useTranslation from "@/hooks/useTranslation";
 
 import { modalVariants } from "@/lib/utils";
 import { addCoupon, updateCoupon } from "@/api/instructor/ApiService";
@@ -25,27 +26,29 @@ type CouponForm = {
   expiry: string;
 };
 
+
+const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: IProps) => {
+    const { t } = useTranslation();
+
 const schema: yup.ObjectSchema<CouponForm> = yup
   .object({
-    code: yup.string().trim().required("Coupon code is required"),
-    description: yup.string().trim().required("Description is required"),
+    code: yup.string().trim().required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.COUPON_CODE_IS_REQUIRED')),
+    description: yup.string().trim().required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.DESCRIPTION_IS_REQUIRED')),
     type: yup
       .mixed<"flat" | "percentage">()
       .oneOf(["flat", "percentage"]) as yup.Schema<"flat" | "percentage">,
     value: yup
       .number()
-      .typeError("Value must be a number")
-      .positive("Value must be positive")
+      .typeError(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_MUST_BE_A_NUMBER'))
+      .positive(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_MUST_BE_POSITIVE'))
       .when("type", (typeValue: unknown, s: any) => {
-        const t = Array.isArray(typeValue) ? typeValue[0] : typeValue;
-        return t === "percentage" ? s.max(100, "Percentage cannot exceed 100") : s;
+        const type = Array.isArray(typeValue) ? typeValue[0] : typeValue;
+        return type === "percentage" ? s.max(100, t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.PERCENTAGE_CANNOT_EXCEED_100')) : s;
       })
-      .required("Value is required"),
-    expiry: yup.string().trim().required("Expiry date is required"),
+      .required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE_IS_REQUIRED')),
+    expiry: yup.string().trim().required(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.EXPIRY_DATE_IS_REQUIRED')),
   })
   .required();
-
-const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: IProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const today = new Date().toISOString().split("T")[0];
 
@@ -81,17 +84,17 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
         const updatedData : any= { ...data };
         delete updatedData.code;
         await updateCoupon({ ...updatedData, _id: initialData._id });
-        toast.success("Coupon updated successfully!");
+        toast.success(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.COUPON_UPDATED_SUCCESSFULLY'));
       } else {
         await addCoupon({ ...data, courseId: coureseId });
-        toast.success("Coupon added successfully!");
+        toast.success(t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.COUPON_ADDED_SUCCESSFULLY'));
       }
       CouponHandler();
       reset();
       onClose();
     } catch (error: any) {
       console.log(error);
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      toast.error(error?.response?.data?.message || t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.SOMETHING_WENT_WRONG'));
     } finally {
       setIsLoading(false);
     }
@@ -113,20 +116,20 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="capitalize text-[20px] font-bold text-[#111111] font-pepi">
-              Add New Coupon
+              {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ADD_NEW_COUPON')}
             </h2>
 
             <div className="mt-4 space-y-3">
               {/* Coupon Code */}
               <div>
                 <label className="block text-sm text-secondary mb-1">
-                  Coupon Code
+                  {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.COUPON_CODE')}
                 </label>
                 <input
                   type="text"
                   {...register("code")}
                   readOnly={!!initialData?._id}
-                  placeholder="Enter coupon code"
+                  placeholder={t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ENTER_COUPON_CODE')}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 {errors.code && (
@@ -137,11 +140,11 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
               {/* Description */}
               <div>
                 <label className="block text-sm text-secondary mb-1">
-                  Description
+                  {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.DESCRIPTION')}
                 </label>
                 <textarea
                   {...register("description")}
-                  placeholder="Enter description"
+                  placeholder={t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ENTER_DESCRIPTION')}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary max-h-[150px]"
                 />
                 {errors.description && (
@@ -152,21 +155,21 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
               {/* Type */}
               <div>
                 <label className="block text-sm text-secondary mb-1">
-                  Type
+                  {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.TYPE')}
                 </label>
                 <select
                   {...register("type")}
                   className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="flat">Flat</option>
-                  <option value="percentage">Percentage</option>
+                  <option value="percentage">{t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.PERCENTAGE')}</option>
                 </select>
               </div>
 
               {/* Value */}
               <div>
                 <label className="block text-sm text-secondary mb-1">
-                  Value
+                  {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.VALUE')}
                 </label>
                 <div className="relative">
                   <input
@@ -174,7 +177,7 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
                     min="0"
                     step="1"
                     {...register("value")}
-                    placeholder="Enter discount value"
+                    placeholder={t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ENTER_DISCOUNT_VALUE')}
                     className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 mb-1 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {watch("type") === "percentage" && (
@@ -191,7 +194,7 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
               {/* Expiry Date */}
               <div>
                 <label className="block text-sm text-secondary mb-1">
-                  Expiry Date
+                  {t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.EXPIRY_DATE')}
                 </label>
                 <input
                   type="date"
@@ -213,7 +216,7 @@ const AddNewCouponInstructor = ({ isOpen, onClose,CouponHandler, initialData }: 
                 disabled={isLoading}
                 className="w-full bg-green-900 hover:bg-primary/90 transition-colors text-sm text-white font-bold p-3 rounded disabled:opacity-60"
               >
-                {isLoading ? (initialData?._id ? "Updating..." : "Adding...") : (initialData?._id ? "Update Coupon" : "Add Coupon Code")}
+                {isLoading ? (initialData?._id ? t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.UPDATING') : t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ADDING')) : (initialData?._id ? t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.UPDATE_COUPON') : t('UPDATE.MODAL_ADD_NEW_COUPON_INSTRUCTOR.ADD_COUPON_CODE'))}
               </button>
             </div>
           </motion.div>

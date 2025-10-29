@@ -1,6 +1,11 @@
+"use client";
+import useTranslation from "@/hooks/useTranslation";
+
 import React from "react";
 
 const CardLoader = () => {
+    const { t } = useTranslation();
+
   return (
     <div
       role="status"
@@ -27,7 +32,7 @@ const CardLoader = () => {
           <div className="w-48 h-2 bg-gray-200 rounded-full dark:bg-gray-700"></div>
         </div>
       </div>
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{t('UPDATE.CARD_LOADER.LOADING')}</span>
     </div>
   );
 };

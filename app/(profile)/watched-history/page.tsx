@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { toast } from "sonner";
 import moment from "moment";
+import useTranslation from "@/hooks/useTranslation";
 
 import { getWatchHistoryApi, deleteWatchHistoryApi } from "@/api/user/ApiService";
 import BackButtton from "@/components/auth/BackButtton";
@@ -41,6 +42,8 @@ interface WatchHistoryItem {
 }
 
 const WatchedHistoryPage = () => {
+  const { t } = useTranslation();
+
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [watchHistory, setWatchHistory] = useState<WatchHistoryItem[]>([]);
@@ -54,7 +57,7 @@ const WatchedHistoryPage = () => {
       const response = await getWatchHistoryApi();
       setWatchHistory(response.data.data || []);
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Failed to fetch watch history");
+      toast.error(error?.response?.data?.message || t("UPDATE.PROFILE_WATCHED_HISTORY_PAGE.FAILED_TO_FETCH_WATCH_HISTORY"));
     } finally {
       setLoading(false);
     }
@@ -82,19 +85,19 @@ const WatchedHistoryPage = () => {
 
   const handleDeleteSelected = async () => {
     if (selectedItems.length === 0) {
-      toast.error("Please select items to delete");
+      toast.error(t("UPDATE.PROFILE_WATCHED_HISTORY_PAGE.PLEASE_SELECT_AN_ITEM"));
       return;
     }
 
     try {
       setIsDeleting(true);
       await deleteWatchHistoryApi({ _ids: selectedItems });
-      toast.success("Watch history deleted successfully");
+      toast.success(t("UPDATE.PROFILE_WATCHED_HISTORY_PAGE.WATCH_HISTORY_DELETED_SUCCESSFULLY"));
       setSelectedItems([]);
       setIsSelectionMode(false);
       await fetchWatchHistory();
     } catch (error: any) {
-      toast.error(error?.response?.data?.message || "Failed to delete watch history");
+      toast.error(error?.response?.data?.message || t("UPDATE.PROFILE_WATCHED_HISTORY_PAGE.FAILED_TO_DELETE_WATCH_HISTORY"));
     } finally {
       setIsDeleting(false);
     }
@@ -128,7 +131,7 @@ const WatchedHistoryPage = () => {
       <div>
         <div className="w-full hidden sm:block flex flex-row justify-between items-center mb-6 mt-4">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pep">
-            Watched History
+            {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.WATCHED_HISTORY')}
           </h2>
         </div>
         <BackButtton title="Watched History" />
@@ -155,14 +158,14 @@ const WatchedHistoryPage = () => {
       {/* Header with parallel Select button */}
       <div className="w-full flex flex-row justify-between items-center mb-6 mt-4">
         <h2 className="capitalize text-2xl text-[#111111] font-medium font-pep">
-          Watched History
+          {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.WATCHED_HISTORY')}
         </h2>
         {!isSelectionMode && (
           <button
             onClick={() => setIsSelectionMode(true)}
             className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
           >
-            Select
+            {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.SELECT')}
           </button>
         )}
       </div>
@@ -172,21 +175,21 @@ const WatchedHistoryPage = () => {
       {isSelectionMode && (
         <div className="flex justify-between items-center mb-4">
           <div className="text-sm text-[#696E6A]">
-            {selectedItems.length} selected
+            {selectedItems.length} {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.SELECTED')}
           </div>
           <div className="flex gap-2">
             <button
               onClick={handleSelectAll}
               className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
             >
-              {selectedItems.length === watchHistory.length ? "Deselect All" : "Select All"}
+              {selectedItems.length === watchHistory.length ? t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.DESELECT_ALL') : t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.SELECT_ALL')}
             </button>
             <button
               onClick={handleDeleteSelected}
               disabled={selectedItems.length === 0 || isDeleting}
               className="px-4 py-2 bg-red-500 text-white rounded-lg text-sm hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.DELETING') : t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.DELETE')}
             </button>
             <button
               onClick={() => {
@@ -195,7 +198,7 @@ const WatchedHistoryPage = () => {
               }}
               className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
             >
-              Cancel
+              {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.CANCEEL')}
             </button>
           </div>
         </div>
@@ -235,7 +238,7 @@ const WatchedHistoryPage = () => {
                       </p>
                     </div>
                     <p className="text-sm text-[#696E6A] mt-3">
-                      Course • {formatProgress(item.watchPercentage)} completed
+                      {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.COURSE')} • {formatProgress(item.watchPercentage)} {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.COMPLETED')}
                     </p>
                   </div>
                 </div>
@@ -258,7 +261,7 @@ const WatchedHistoryPage = () => {
               {!isSelectionMode && lastVideo && (
                 <div className="bg-[#ECF0ED] p-5 rounded-[5px] border border-[#0F431F] mt-4 block">
                   <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-                    <div className="text-center sm:text-left">
+                    <div className="text-center sm:text-start">
                       <h5 className="text-[18px] text-[#111111] font-medium">
                         {lastVideo.title}
                       </h5>
@@ -270,7 +273,7 @@ const WatchedHistoryPage = () => {
                       onClick={() => handleContinueVideo(item)}
                       className="primary-button w-full md:w-auto"
                     >
-                      Continue Video
+                      {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.CONTINUE_VIDEO')}
                     </button>
                   </div>
                 </div>
@@ -285,7 +288,7 @@ const WatchedHistoryPage = () => {
         <div className="w-full flex flex-col justify-center items-center gap-8 mt-8 h-[60vh] mx-auto">
           <Image src={emptyImage} alt="empty" width={164} height={160} />
           <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
-            No Watch History Found
+            {t('UPDATE.PROFILE_WATCHED_HISTORY_PAGE.NO_DATA_FOUND')}
           </h1>
         </div>
       )}

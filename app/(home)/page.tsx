@@ -7,6 +7,7 @@ import CourseSection from "../../components/home/CourseSection";
 import TestimonialSection from "../../components/home/testimonialSection";
 import PodcastSection from "../../components/home/podcastSection";
 import HappyCreatorsSection from "../../components/home/happyCreatorsSection";
+import Live from "@/components/home/Live";
 
 export default function Home() {
   const cookieStore: any = cookies();
@@ -16,6 +17,7 @@ export default function Home() {
     <div>
       <HeroSection tokenValue={token} />
       <WhyChooseSection />
+      {token && <Live />}
       <CourseSection />
       <TestimonialSection />
       <PodcastSection />

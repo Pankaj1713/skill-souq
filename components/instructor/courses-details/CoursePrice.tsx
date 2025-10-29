@@ -2,6 +2,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { toast } from "sonner";
 import moment from "moment";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import { createPortal } from "react-dom";
 import {
@@ -13,6 +15,7 @@ import AddNewCouponInstructorPage from "@/components/modal/addNewCouponInstructo
 
 // Dropdown Menu Component (renders outside the table)
 function DropdownMenu({ children, anchorEl, onClose }: any) {
+
   const menuRef: any = useRef(null);
 
   useEffect(() => {
@@ -55,6 +58,8 @@ function DropdownMenu({ children, anchorEl, onClose }: any) {
 }
 
 const CoursePrice = ({ formData, setFormData, param }: any) => {
+      const { t } = useTranslation();
+
   const [isVisible, setIsVisible] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [Coupon, setCoupon] = useState(false);
@@ -81,11 +86,11 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
     const rawPrice = (formData?.price ?? "").toString().trim();
     const priceNumber = parseFloat(rawPrice);
     if (!rawPrice) {
-      toast.error("Price is required.");
+      toast.error(t('UPDATE.COURSE_PRICE.TOAST_PRICE_REQUIRED'));
       return;
     }
     if (isNaN(priceNumber) || priceNumber < 0) {
-      toast.error("Price must be zero or a positive number.");
+      toast.error(t('UPDATE.COURSE_PRICE.TOAST_PRICE_POSITIVE'));
       return;
     }
     try {
@@ -93,10 +98,10 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
       await saveCourseDetails();
       setIsVisible(false);
 
-      toast.success("Course details saved successfully!");
+      toast.success(t('UPDATE.COURSE_PRICE.TOAST_SAVED_SUCCESSFULLY'));
     } catch (err) {
       console.error(err);
-      toast.error("Failed to save course details. Please try again.");
+      toast.error(t('UPDATE.COURSE_PRICE.TOAST_SAVE_FAILED'));
     } finally {
       setIsSaving(false);
     }
@@ -129,7 +134,6 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
   };
 
   useEffect(() => {
-    console.log(param,'fghjkghjdfgdsgsdfgsdfg')
     CouponHandler();
   }, []);
 
@@ -147,7 +151,7 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] hover:underline"
             onClick={() => setIsVisible(!isVisible)}
           >
-            {isVisible ? "Cancel" : "Edit"}
+            {isVisible ? t('UPDATE.COURSE_PRICE.CANCEL') : t('UPDATE.COURSE_PRICE.EDIT')}
           </button>
         </div>
         {!isVisible && (
@@ -165,7 +169,7 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 const value = e.target.value;
                 setFormData((prev: any) => ({ ...prev, price: value }));
               }}
-              placeholder="Course Price"
+              placeholder={t('UPDATE.COURSE_PRICE.COURSE_PRICE')}
               min={0}
               step="0.01"
               inputMode="decimal"
@@ -178,7 +182,7 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 disabled={isSaving}
               >
                 {" "}
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t('UPDATE.COURSE_PRICE.SAVING') : t('UPDATE.COURSE_PRICE.SAVE')}
               </button>
             </div>
           </div>
@@ -189,7 +193,7 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
       <div className="border border-[#0F431F] rounded-[12px] p-5 mt-[10px]">
         <div className="flex justify-between">
           <h5 className="text-lg text-[#111111] font-semibold leading-tight">
-            Promotions & Coupons
+            {t('UPDATE.COURSE_PRICE.PROMOTION_AND_COUPONS')}
           </h5>
           <button
             className="text-base text-[#0F431F] font-semibold duration-300 transition-colors hover:text-[#275535] leading-tight hover:underline"
@@ -198,7 +202,7 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
               setEditCouponData(null);
             }}
           >
-            Add New Coupon
+            {t('UPDATE.COURSE_PRICE.ADD_NEW_COUPON')}
           </button>
         </div>
 
@@ -210,26 +214,26 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
               <table className="w-full min-w-max">
                 <thead>
                   <tr className="bg-[#F4F4F4] text-sm font-medium">
-                    <th className="text-sm text-[#696E6A] font-medium text-center pl-5 py-3">
-                      Sr. no.
+                    <th className="text-sm text-[#696E6A] font-medium ps-5 py-3 text-start">
+                      {t('UPDATE.COURSE_PRICE.SR_NO')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Coupon Code
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.COUPON_CODE')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Description
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.DESCRIPTION')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Type
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.TYPE')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Value
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.VALUE')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Expiry
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.EXPIRY')}
                     </th>
-                    <th className="text-sm text-[#696E6A] font-medium text-center">
-                      Action
+                    <th className="text-sm text-[#696E6A] font-medium text-start">
+                      {t('UPDATE.COURSE_PRICE.ACTION')}
                     </th>
                   </tr>
                 </thead>
@@ -237,13 +241,13 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 {couponList.length === 0 && !loading && (
                   <tbody>
                     <tr>
-                      <td className="pl-5 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="py-3 text-[#111111] text-base text-center">-</td>
-                      <td className="text-center">-</td>
+                      <td className="ps-5 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td className="py-3 text-[#111111] text-base">-</td>
+                      <td>-</td>
                     </tr>
                   </tbody>
                 )}
@@ -251,13 +255,13 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                 {loading && (
                   <tbody>
                     <tr>
-                      <td className="pl-5 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="py-3 text-[#111111] text-base text-center">Loading</td>
-                      <td className="text-center">Loading</td>
+                      <td className="ps-5 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td className="py-3 text-[#111111] text-base">Loading</td>
+                      <td>{t('UPDATE.COURSE_PRICE.LOADING')}</td>
                     </tr>
                   </tbody>
                 )}
@@ -267,22 +271,22 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                     !loading &&
                     couponList.map((coupon: any, index) => (
                       <tr key={coupon._id}>
-                        <td className="py-3 text-[#111111] text-center">
+                        <td className="py-3 text-[#111111]">
                           {index + 1}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.code}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.description}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.type}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {coupon.value}
                         </td>
-                        <td className="py-3 text-[#111111] text-base text-center">
+                        <td className="py-3 text-[#111111] text-base">
                           {moment(coupon.expiry).format("DD/MM/YYYY")}
                         </td>
 
@@ -323,14 +327,14 @@ const CoursePrice = ({ formData, setFormData, param }: any) => {
                                   setCoupon(true);
                                 }}
                               >
-                                Edit
+                                {t('UPDATE.COURSE_PRICE.EDIT')}
                               </span>
                               <div className="border-t border-t-[#D6DCD8] my-3"></div>
                               <span
                                 className="block text-sm font-bold text-[#111111] duration-300 transition-colors hover:text-[#FF4242] cursor-pointer"
                                 onClick={() => onDelete(coupon._id)}
                               >
-                                {deleteCouponLoading ? "Deleting..." : "Delete"}
+                                {deleteCouponLoading ? t('UPDATE.COURSE_PRICE.DELETING') : t('UPDATE.COURSE_PRICE.DELETE')}
                               </span>
                             </div>
                           </DropdownMenu>

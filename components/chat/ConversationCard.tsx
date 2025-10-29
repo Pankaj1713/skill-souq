@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 
@@ -7,8 +9,12 @@ import { selectConversationForChat } from "@/store/slice/chat.slice";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
 import socketServices from "@/lib/services/SocketServices";
 import { useLocalGetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
+  const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const getItem = useLocalGetItem();
 
@@ -17,6 +23,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
   );
 
   function handleSelectConversation(data: any) {
+    console.log(data, "data");
     const userDetails = (getItem("userDetails") as {
       id: string;
     }) || { id: " " };
@@ -26,7 +33,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
         name: data?.courseId?.title,
         Id: data?.courseId?._id,
         image: data?.courseId?.courseImages[0],
-        member: data?.member,
+        member: data?.members,
       })
     );
     const payload = {
@@ -61,7 +68,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
               >
                 <Link href={""} className="cursor-pointer">
                   <div className="flex relative">
-                    <div className="relative self-center mr-3 shrink-0">
+                    <div className="relative self-center me-3 shrink-0">
                       <img
                         src={
                           item?.courseId?.courseImages[0]
@@ -136,7 +143,7 @@ const ConversationCard = ({ chatList, isLoading, setChatList }: any) => {
           })}
       </ul>
       {(!chatList || chatList.length == 0) && !isLoading && (
-        <h5 className="text-center text-white">No chats found</h5>
+        <h5 className="text-center text-white">{t('UPDATE.CHAT_CONVERSATION_CARD.NO_CHATS_FOUND')}</h5>
       )}
       {isLoading && (
         <div className="flex items-center justify-center w-full ">

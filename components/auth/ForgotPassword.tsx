@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import useTranslation from "@/hooks/useTranslation";
 
 import SmileEmoji from "../../app/assets/images/smile-emoji.svg";
 import Helix from "../../app/assets/images/helix.svg";
@@ -28,6 +29,8 @@ interface FormData {
 }
 
 export default function ForgotPassword() {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const [otp, setOtp] = useState<string[]>(new Array(4).fill(""));
@@ -109,9 +112,9 @@ export default function ForgotPassword() {
       setStep(2);
       localStorage.setItem("forgot_id", response.data.data._id);
       setLoading(false);
-      toast.success("Otp sent successfully");
+      toast.success(t('UPDATE.FORGOT_PASSWORD.TOAST_SUCCESS'));
     } catch (error: any) {
-      const message = error?.response?.data?.message || "Something went wrong";
+      const message = error?.response?.data?.message || t('UPDATE.FORGOT_PASSWORD.TOAST_ERROR');
       toast.error(message);
       setLoading(false);
     }
@@ -119,7 +122,7 @@ export default function ForgotPassword() {
 
   const onOtpSubmit = async () => {
     if (otp.join("").length < 4) {
-      setError("email", { type: "manual", message: "Enter all 4 digits" });
+      setError("email", { type: "manual", message: t('UPDATE.FORGOT_PASSWORD.DIGITS_VALIDATION') });
       return;
     }
     setLoading(true);
@@ -129,11 +132,11 @@ export default function ForgotPassword() {
         code: otp.join(""),
       });
       localStorage.setItem("forgot_token", response.data.data.token);
-      toast.success("Otp verified successfully");
+      toast.success(t('UPDATE.FORGOT_PASSWORD.OTP_VALIDATION'));
       setStep(3);
       setLoading(false);
     } catch (error: any) {
-      const message = error?.response?.data?.message || "Something went wrong";
+      const message = error?.response?.data?.message || t('UPDATE.FORGOT_PASSWORD.OTP_ERROR');
       toast.error(message);
       setLoading(false);
     }
@@ -143,7 +146,7 @@ export default function ForgotPassword() {
     if (data.password !== data.confirmPassword) {
       setError("confirmPassword", {
         type: "manual",
-        message: "Passwords do not match",
+        message: t('UPDATE.FORGOT_PASSWORD.PASSWORD_VALIDATION'),
       });
       return;
     }
@@ -164,7 +167,7 @@ export default function ForgotPassword() {
       );
       setStep(4);
       setLoading(false);
-      toast.success("Password reset successfully");
+      toast.success(t('UPDATE.FORGOT_PASSWORD.PASSWORD_SUCCESS'));
     } catch (error: any) {
       const message = error?.response?.data?.message || "Something went wrong";
       toast.error(message);
@@ -190,7 +193,7 @@ export default function ForgotPassword() {
         });
         setCounter(30);
         setIsResendDisabled(true);
-        toast.success("Otp resent successfully!");
+        toast.success(t('UPDATE.FORGOT_PASSWORD.OTP_RESENT'));
       } catch {
         console.log("error");
       }
@@ -217,7 +220,7 @@ export default function ForgotPassword() {
               width={30}
               height={30}
             />
-            <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
+            <h1 className="capitalize font-semibold text-xl">{t('UPDATE.FORGOT_PASSWORD.SKILLSOUQ')}</h1>
           </div>
         </div>
         <div className="w-full h-[2px] bg-[#D6DCD8] relative mb-8"></div>
@@ -226,26 +229,25 @@ export default function ForgotPassword() {
         {step === 1 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
             <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
-              Forgot Password
+              {t('UPDATE.FORGOT_PASSWORD.FORGOT_PASSWORD')}
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
-              Enter your email for the verification process, we will send 4
-              digit code to your email. Its very easy and simple
+              {t('UPDATE.FORGOT_PASSWORD.PARA')}
             </p>
             <form onSubmit={handleSubmit(onEmailSubmit)}>
               <label className="block text-sm text-secondary mb-1">
-                Email Address
+                {t('UPDATE.FORGOT_PASSWORD.EMAIL')}
               </label>
               <input
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "Email is invalid",
+                    message: t('UPDATE.FORGOT_PASSWORD.EMAIL_INVALID_VAIDATION'),
                   },
                 })}
                 type="email"
-                placeholder="Example@gmail.com"
+                placeholder={t('UPDATE.FORGOT_PASSWORD.EMAIL_PLACEHOLDER')}
                 className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
               />
               {errors.email && (
@@ -264,11 +266,36 @@ export default function ForgotPassword() {
         {/* Step 2: OTP */}
         {step === 2 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
+            {/* Back Button */}
+            <div className="mb-6">
+              <button
+                onClick={() => setStep(1)}
+                className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="rotate-180"
+                >
+                  <path
+                    d="M9 18L15 12L9 6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="text-sm font-medium">Back</span>
+              </button>
+            </div>
             <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
-              Verification
+              {t('UPDATE.FORGOT_PASSWORD.VERFICATION')}
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
-              Enter 4 digits code that you received on your email.
+              {t('UPDATE.FORGOT_PASSWORD.PARA')}
             </p>
             <div className="flex justify-between mt-12 mb-4">
               {otp.map((digit, idx) => (
@@ -296,14 +323,14 @@ export default function ForgotPassword() {
               onClick={onOtpSubmit}
               className="px-8 py-3 bg-primary text-white rounded w-full mt-6"
             >
-              {loading ? "Sending..." : "Continue"}
+              {loading ? t('UPDATE.FORGOT_PASSWORD.SENDING') : t('UPDATE.FORGOT_PASSWORD.CONTINUE')}
             </button>
             <div className="flex justify-between items-center mt-4 text-sm">
               <span className="text-black font-medium">
                 00:{counter.toString().padStart(2, "0")}
               </span>
               <span className="text-paragraph">
-                If you didn’t received the code.{" "}
+                {t('UPDATE.FORGOT_PASSWORD.IF_YOU_DIDNT_RECEIVED')}{" "}
                 <button
                   onClick={handleResend}
                   className={`font-semibold ${
@@ -313,7 +340,7 @@ export default function ForgotPassword() {
                   }`}
                   disabled={isResendDisabled}
                 >
-                  Resend
+                  {t('UPDATE.FORGOT_PASSWORD.RESEND')}
                 </button>
               </span>
             </div>
@@ -324,35 +351,34 @@ export default function ForgotPassword() {
         {step === 3 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
             <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
-              New Password
+              {t('UPDATE.FORGOT_PASSWORD.NEW_PASSWORD')}
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
-              Set the new password for your account so you can login and access
-              all features
+              {t('UPDATE.FORGOT_PASSWORD.SET_THE_NEW_PASSWORD')}
             </p>
             <form onSubmit={handleSubmit(onPasswordSubmit)}>
               <div className="mt-12 relative">
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Enter New Password
+                    {t('UPDATE.FORGOT_PASSWORD.ENTER_NEW_PASSWORD')}
                   </label>
                   <div className="relative flex items-center">
                     <input
                       {...register("password", {
-                        required: "Password is required",
+                        required: t('UPDATE.FORGOT_PASSWORD.PASSWORD_VALIDATION_REQUIRED'),
                         minLength: {
                           value: 8,
-                          message: "At least 8 characters",
+                          message: t('UPDATE.FORGOT_PASSWORD.PASSWORD_VALIDATION_CHARACTER'),
                         },
                         pattern: {
                           value:
                             /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
                           message:
-                            "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                            t('UPDATE.FORGOT_PASSWORD.PASSWORD_UNIQUE_VALIDATION'),
                         },
                       })}
                       type={!showNewPassword ? "text" : "password"}
-                      placeholder="Enter New Password"
+                      placeholder={t('UPDATE.FORGOT_PASSWORD.PASSWORD_PLACEHOLDER')}
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
                     />
                     <button
@@ -388,15 +414,15 @@ export default function ForgotPassword() {
                 </div>
                 <div className="mb-4">
                   <label className="block text-sm text-secondary mb-1">
-                    Confirm Password
+                    {t('UPDATE.FORGOT_PASSWORD.CONFIRM_PASSWORD')}
                   </label>
                   <div className="relative flex items-center">
                     <input
                       {...register("confirmPassword", {
-                        required: "Confirm your password",
+                        required: t('UPDATE.FORGOT_PASSWORD.VALIDATION_CONFIRM_PASSWORD'),
                       })}
                       type={!showConfirmPassword ? "text" : "password"}
-                      placeholder="Confirm Password"
+                      placeholder={t('UPDATE.FORGOT_PASSWORD.PASSWORD_PLACEHOLDER_CONFIRM')}
                       className="w-full border border-gray-300 text-[#696E6A] rounded-md px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary mb-1"
                     />
                     <button
@@ -435,7 +461,7 @@ export default function ForgotPassword() {
                   type="submit"
                   className="px-8 py-3 bg-primary text-white rounded w-full mt-4"
                 >
-                  {loading ? "Loading..." : "Update Password"}
+                  {loading ? t('UPDATE.FORGOT_PASSWORD.LOADING') : t('UPDATE.FORGOT_PASSWORD.UPDATE_PASSWORD')}
                 </button>
               </div>
             </form>
@@ -446,10 +472,10 @@ export default function ForgotPassword() {
         {step === 4 && (
           <div className="w-full md:w-2/3 lg:w-1/3 mx-auto mt-8 px-6 md:px-0">
             <h2 className="capitalize text-3xl mb-2 font-medium text-secondary text-center">
-              Successful!
+              {t('UPDATE.FORGOT_PASSWORD.SUCCESSFUL')}
             </h2>
             <p className="text-blacks text-md max-w-xl text-center mx-auto mb-12">
-              Your password has been reset successfully.
+              {t('UPDATE.FORGOT_PASSWORD.PASSWORD_RESENT_SUCCESSFULLY')}
             </p>
             <div className="flex justify-center items-center">
               <Image
@@ -464,7 +490,7 @@ export default function ForgotPassword() {
               className="mt-4 px-8 py-3 bg-primary text-white rounded w-full"
               onClick={handleSuccessful}
             >
-              Login
+              {t('UPDATE.FORGOT_PASSWORD.LOGIN')}
             </button>
           </div>
         )}

@@ -9,6 +9,8 @@ import {
   uploadWithProgress,
 } from "@/api/instructor/ApiService";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
@@ -28,6 +30,8 @@ interface Section {
 }
 
 export default function CourseOutline({ formData, setFormData }: any) {
+    const { t } = useTranslation();
+  
   const [openSection, setOpenSection] = useState<number | null>(0);
   const [uploadProgress, setUploadProgress] = useState<{
     [key: string]: number;
@@ -65,11 +69,8 @@ export default function CourseOutline({ formData, setFormData }: any) {
   };
 
   const handleFileUpload = async (sIndex: number, lIndex: number, e: any) => {
-    console.log("handleFileUpload", e);
     const file = e.target.files[0];
     if (!file) return;
-
-    console.log("file", file);
 
     // Reset progress
     setUploadProgress((prev) => ({
@@ -124,7 +125,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
   const handleSave = async () => {
     // Validation: ensure all required fields are present
     if (!formData?.section || formData.section.length === 0) {
-      toast.error("At least one section is required.");
+      toast.error(t('UPDATE.COURSE_OUTLINE.TOAST_ERROR'));
       return;
     }
 
@@ -134,17 +135,17 @@ export default function CourseOutline({ formData, setFormData }: any) {
       const sectionDescText = getPlainTextFromHtml(section?.description || "");
 
       if (!sectionTitle) {
-        toast.error(`Section ${sIndex + 1} title is required.`);
+        toast.error(`${t('UPDATE.COURSE_OUTLINE.SECTION')} ${sIndex + 1} ${t('UPDATE.COURSE_OUTLINE.TITLE_IS_REQUIRED')}`);
         return;
       }
 
       if (!sectionDescText) {
-        toast.error(`Section ${sIndex + 1} description is required.`);
+        toast.error(`${t('UPDATE.COURSE_OUTLINE.SECTION')} ${sIndex + 1} ${t('UPDATE.COURSE_OUTLINE.DESCRIPTION_IS_REQUIRED')}`);
         return;
       }
 
       if (!section?.syllabus || section.syllabus.length === 0) {
-        toast.error(`Section ${sIndex + 1} must have at least one lecture.`);
+        toast.error(`${t('UPDATE.COURSE_OUTLINE.SECTION')} ${sIndex + 1} ${t('UPDATE.COURSE_OUTLINE.ONE_LECTURE')}`);
         return;
       }
 
@@ -154,17 +155,17 @@ export default function CourseOutline({ formData, setFormData }: any) {
         const lectureDescText = getPlainTextFromHtml(lecture?.description || "");
 
         if (!lectureTitle) {
-          toast.error(`Lecture ${lIndex + 1} title is required in section ${sIndex + 1}.`);
+          toast.error(`${t('UPDATE.COURSE_OUTLINE.LECTURE')} ${lIndex + 1} ${t('UPDATE.COURSE_OUTLINE.TITLE_IS_REQUIRED_IN_SECTION')}`);
           return;
         }
 
         if (!lectureDescText) {
-          toast.error(`Lecture ${lIndex + 1} description is required in section ${sIndex + 1}.`);
+          toast.error(`${t('UPDATE.COURSE_OUTLINE.LECTURE')} ${lIndex + 1} ${t('UPDATE.COURSE_OUTLINE.DESCRIPTION_IS_REQUIRED_IN_SECTION')}`);
           return;
         }
 
         if (!lecture?.videoUrl) {
-          toast.error(`Lecture ${lIndex + 1} video is required in section ${sIndex + 1}.`);
+          toast.error(`${t('UPDATE.COURSE_OUTLINE.LECTURE')} ${lIndex + 1} ${t('UPDATE.COURSE_OUTLINE.VIDEO_IS_REQUIRED')}`);
           return;
         }
       }
@@ -175,10 +176,10 @@ export default function CourseOutline({ formData, setFormData }: any) {
       await updateCourseOutline();
       setEditingSection(null);
       setEditingLecture(null);
-      toast.success("Course outline updated!");
+      toast.success(t('UPDATE.COURSE_OUTLINE.COURSE_OUTLINE_UPDATED'));
     } catch (error) {
       console.error(error);
-      toast.error("Failed to save outline. Please try again.");
+      toast.error(t('UPDATE.COURSE_OUTLINE.FAILED_TO_SAVE'));
     } finally {
       setSaving(false);
     }
@@ -187,7 +188,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
   return (
     <div>
       <h4 className="text-2xl text-[#111111] font-medium font-pepi mb-5">
-        Course Outline
+        {t('UPDATE.COURSE_OUTLINE.HEADING')}
       </h4>
 
       {formData?.section?.map((section: any, sIndex: any) => (
@@ -202,7 +203,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
           >
             <div className="flex items-center gap-2">
               <h5 className="text-lg font-semibold text-[#111111]">
-                Session {sIndex + 1}: {section.title}
+                {t('UPDATE.COURSE_OUTLINE.SESSION')} {sIndex + 1}: {section.title}
               </h5>
               <button
                 onClick={(e) => {
@@ -266,13 +267,13 @@ export default function CourseOutline({ formData, setFormData }: any) {
                       onClick={handleSave}
                       disabled={saving}
                     >
-                      {saving ? "Saving..." : "Save"}
+                      {saving ? t('UPDATE.COURSE_OUTLINE.SAVING') : t('UPDATE.COURSE_OUTLINE.SAVE')}
                     </button>
                     <button
                       className="border border-[#D6DCD8] rounded px-4 py-2 flex-1"
                       onClick={() => setEditingSection(null)}
                     >
-                      Cancel
+                      {t('UPDATE.COURSE_OUTLINE.CANCEL')}
                     </button>
                   </div>
                 </div>
@@ -285,7 +286,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                     />
                   ) : (
                     <p className="text-[#696E6A] italic">
-                      No section description.
+                      {t('UPDATE.COURSE_OUTLINE.NO_SECTION_DESCRIPTION')}
                     </p>
                   )}
                 </div>
@@ -299,7 +300,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                   {/* Lecture Header */}
                   <div className="flex justify-between items-center mb-3">
                     <h6 className="text-md font-semibold text-[#111111]">
-                      {lecture.title || `Syllabus ${lIndex + 1}`}
+                      {lecture.title || `${t('UPDATE.COURSE_OUTLINE.SYLLABUS')} ${lIndex + 1}`}
                     </h6>
                     <button
                       onClick={(e) => {
@@ -344,7 +345,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                           {editingLecture?.sIndex === sIndex &&
                           editingLecture?.lIndex === lIndex ? (
                             <label className="cursor-pointer bg-[#0F431F] text-white px-3 py-2 rounded text-sm">
-                              Change Video
+                              {t('UPDATE.COURSE_OUTLINE.CHANGE_VEDIO')}
                               <input
                                 type="file"
                                 accept="video/*"
@@ -378,7 +379,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                       </div>
                     ) : (
                       <label className="border border-dashed border-[#0F431F] rounded-[12px] h-[200px] flex flex-col gap-2 items-center justify-center text-[#696E6A] text-sm cursor-pointer">
-                        Upload Video
+                        {t('UPDATE.COURSE_OUTLINE.UPLOAD_VEDIO')}
                         <input
                           type="file"
                           accept="video/*"
@@ -434,7 +435,7 @@ export default function CourseOutline({ formData, setFormData }: any) {
                           onClick={handleSave}
                           disabled={saving}
                         >
-                          {saving ? "Saving..." : "Save"}
+                          {saving ? t('UPDATE.COURSE_OUTLINE.SAVING') : t('UPDATE.COURSE_OUTLINE.SAVE')}
                         </button>
                         <button
                           className="border border-[#D6DCD8] rounded px-4 py-2 flex-1"

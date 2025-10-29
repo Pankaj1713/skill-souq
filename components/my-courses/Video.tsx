@@ -9,12 +9,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
-import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
-import downloadIcon from "../../public/download-icon.svg";
 import { LikeIconGreen } from "@/app/assets/svg";
 import { likeUnlikeCourseVideoApi, markLectureComplete } from "@/api/user/ApiService";
+import VideoLoader from "../loader/VideoLoader";
 
 const Video = ({
   data,
@@ -26,11 +26,15 @@ const Video = ({
   onBack,
   setCourseData
 }: any) => {
+  const { t } = useTranslation();
+  console.log(data, "data");
+
   const [videoData, setVideoData] = useState(data);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<any>(null);
   const hlsRef = useRef<Hls | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const currentTimeRef = useRef(0);
 
   const router = useRouter();
@@ -63,6 +67,8 @@ const Video = ({
 
   // Reliable final save for mobile (pagehide/visibilitychange/popstate) using sendBeacon fallback
   const flushProgress = (time?: number) => {
+    if (typeof window === "undefined") return;
+    
     const t = typeof time === "number" ? time : currentTimeRef.current || currentTime;
     if (!t || t <= 0) return;
 
@@ -132,15 +138,21 @@ const Video = ({
     };
 
     video.addEventListener("timeupdate", updateTime);
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    if (typeof window !== "undefined") {
+      window.addEventListener("beforeunload", handleBeforeUnload);
+    }
 
     return () => {
       video.removeEventListener("timeupdate", updateTime);
-      window.removeEventListener("beforeunload", handleBeforeUnload);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("beforeunload", handleBeforeUnload);
+      }
     };
   }, [videoUrl, videoData?.duration, currentTime]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    
     const onPageHide = () => flushProgress();
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") flushProgress();
@@ -162,6 +174,7 @@ const Video = ({
     if (!videoUrl || typeof window === "undefined") return;
     setVideoShowing(true);
     setIsReady(false);
+    setIsLoading(true);
     const video = videoRef.current;
     if (!video) return;
 
@@ -230,12 +243,17 @@ const Video = ({
           if (startTime > 0 && startTime < video.duration) {
             video.currentTime = startTime;
           }
-          playerRef.current.play().catch((err: any) => {
-            console.warn("Autoplay failed:", err);
-          });
+          if (playerRef.current && typeof playerRef.current.play === "function") {
+            playerRef.current.play().catch((err: any) => {
+              console.warn("Autoplay failed:", err);
+            });
+          }
         };
 
-        const onCanPlay = () => setIsReady(true);
+        const onCanPlay = () => {
+          setIsReady(true);
+          setIsLoading(false);
+        };
 
         video.addEventListener("loadedmetadata", onLoadedMetadata);
         video.addEventListener("canplay", onCanPlay, { once: true });
@@ -271,10 +289,15 @@ const Video = ({
       if (startTime > 0 && startTime < video.duration) {
         video.currentTime = startTime;
       }
-      playerRef.current.play().catch((err: any) => {
-        console.warn("Autoplay failed:", err);
-      });
-      const onCanPlay = () => setIsReady(true);
+      if (playerRef.current && typeof playerRef.current.play === "function") {
+        playerRef.current.play().catch((err: any) => {
+          console.warn("Autoplay failed:", err);
+        });
+      }
+      const onCanPlay = () => {
+        setIsReady(true);
+        setIsLoading(false);
+      };
       video.addEventListener("canplay", onCanPlay, { once: true });
     }
 
@@ -284,6 +307,7 @@ const Video = ({
       hlsRef.current?.destroy();
       hlsRef.current = null;
       setIsReady(false);
+      setIsLoading(false);
     };
   }, [videoUrl, movie, data, setVideoShowing]);
 
@@ -358,7 +382,7 @@ const Video = ({
             </div>{" "}
             &gt;{" "}
             <div className="text-[#0F431F] underline">
-              Module {videoData?.sectionIndex}
+              {t('UPDATE.MY_COURSES_VEDIO.MODULE')} {videoData?.sectionIndex}
             </div>{" "}
             &gt; {videoData.title}
           </div>
@@ -405,7 +429,7 @@ const Video = ({
               onClick={() =>
                 typeof onBack === "function" ? (flushProgress(), onBack()) : (flushProgress(), router.back())
               }
-              className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
+              className="absolute top-4 start-4 rtl:rotate-180 z-50 text-white hover:bg-opacity-80 transition"
             >
               <FaArrowLeft size={24} />
             </button>
@@ -450,7 +474,8 @@ const Video = ({
                 autoPlay
                 poster={poster}
               />
-              {!isReady && <div className="absolute inset-0 bg-black" />}
+              {isLoading && <VideoLoader />}
+              {!isReady && !isLoading && <div className="absolute inset-0 bg-black" />}
             </div>
           </motion.div>
         </div>
@@ -491,10 +516,50 @@ const Video = ({
         </div> */}
       </div>
 
+      {/* Files Section */}
+      {videoData?.files && videoData.files.length > 0 && (
+        <div className="mt-7">
+          <h5 className="text-lg text-[#111111] font-semibold mb-3">
+            { 'Files'}
+          </h5>
+          <div className="space-y-3">
+            {videoData.files.map((file: any, index: number) => (
+              <div key={file._id || index} className="flex items-center justify-between p-4 border border-[#D6DCD8] rounded-lg bg-gray-50">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-[#111111]">
+                      {file.type === 'application/pdf' ? 'PDF Document' : file.type}
+                    </p>
+                    <p className="text-xs text-[#696E6A]">
+                      {file.url.split('/').pop()}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={file.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-3 py-2 text-sm text-[#0F431F] border border-[#0F431F] rounded-lg hover:bg-[#0F431F] hover:text-white transition-colors"
+                  >
+                    Preview
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Description */}
       <div className="mt-7">
         <h5 className="text-lg text-[#111111] font-semibold mb-3">
-          Description
+          {t('UPDATE.MY_COURSES_VEDIO.DESCRIPTION')}
         </h5>
         {videoData.description ? (
           <div
@@ -502,9 +567,10 @@ const Video = ({
             dangerouslySetInnerHTML={{ __html: videoData.description }}
           />
         ) : (
-          <p className="text-[#696E6A] italic">No section description.</p>
+          <p className="text-[#696E6A] italic">{t('UPDATE.MY_COURSES_VEDIO.NO_SECTION_DESCRIPTION')}</p>
         )}
       </div>
+
     </div>
   );
 };

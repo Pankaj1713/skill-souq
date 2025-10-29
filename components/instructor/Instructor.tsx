@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter, useSearchParams } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
 
 import StepTwo from "./StepTwo";
 import StepThree from "./StepThree";
@@ -19,6 +20,8 @@ import StepFive from "./StepFive";
 const STORAGE_KEY = "instructor-step-one";
 
 const Instructor = () => {
+  const { t } = useTranslation();
+
   const router = useRouter();
   const searchparam = useSearchParams();
   const [step, setStep] = useState<number>(1);
@@ -71,8 +74,8 @@ const Instructor = () => {
       : "100%";
 
   const handleNext = () => {
-    if (!subCategory && step === 1) {
-      toast.error("Please select Sub-Category");
+    if (!category && step === 1) {
+      toast.error("Please select category");
       return;
     }
     setStep((prev) => prev + 1);
@@ -115,7 +118,6 @@ const Instructor = () => {
   const courseDetailHandler = async () => {
     const coureseId: any = localStorage.getItem("course-id");
     const response = await getCoursesDetail(coureseId);
-    console.log(response.data.data.objective1,response.data.data.objective2,response.data.data.requiredSkills);
     const updatedData = {
       stepThree: {
         learningObjective1: response.data.data.objective1,
@@ -161,6 +163,7 @@ const Instructor = () => {
             progreeField: 100,
             thumbnail: p.thumbnail,
             videoId: p.videoId,
+            files: p.files,
           })),
         })),
       },
@@ -198,7 +201,7 @@ const Instructor = () => {
               SkillSouq
             </h1>
           </div>
-          <div className="text-sm text-gray-500">Step {step} of 6</div>
+          <div className="text-sm text-gray-500">{t('UPDATE.INSTRCTOR.STEP')} {step} {t('UPDATE.INSTRCTOR.OF')} 6</div>
         </div>
 
         {/* Progress Bar */}
@@ -215,17 +218,16 @@ const Instructor = () => {
         <div className="w-full max-w-[510px] mx-auto px-4 sm:px-6 lg:px-0 mt-8 md:mt-12">
           <div className="text-center">
             <h4 className="text-xl md:text-2xl font-medium font-pepi text-[#111111]">
-              Add course Category
+              {t('UPDATE.INSTRCTOR.ADD_COURSE_CATEGORY')}
             </h4>
             <p className="text-black text-sm md:text-base mt-2">
-              Give a title that makes your course stand out in the crowd. Choose
-              respective category to make it stand out in the crowd.
+              {t('UPDATE.INSTRCTOR.SUB_HEADING')}
             </p>
           </div>
 
           {/* Category Selection */}
           <div className="mt-8">
-            <p className="text-sm text-[#696E6A] mb-2">Choose A Category</p>
+            <p className="text-sm text-[#696E6A] mb-2">{t('UPDATE.INSTRCTOR.CHOOSE_A_CATEGORY')}</p>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-3">
               {loadingCategories
                 ? Array.from({ length: 2 }).map((_, i) => (
@@ -258,7 +260,7 @@ const Instructor = () => {
           {category && (
             <div className="mt-8">
               <p className="text-sm text-[#696E6A] mb-2">
-                Choose A Sub-Category
+                {t('UPDATE.INSTRCTOR.CHOOSE_A_SUB_CATEGORY')}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {loadingSubCategories
@@ -292,14 +294,14 @@ const Instructor = () => {
               className="outline-secondary-button flex-1 md:flex-none"
               onClick={handleBack}
             >
-              Back
+              {t('UPDATE.INSTRCTOR.BACK')}
             </button>
             <button
               type="button"
               className="primary-button flex-1 md:flex-none"
               onClick={handleNext}
             >
-              Next
+              {t('UPDATE.INSTRCTOR.NEXT')}
             </button>
           </div>
         </div>

@@ -7,8 +7,12 @@ import patternBg from "../../public/pattern-bg.svg";
 import logoDark from "../../public/logo-dark.svg";
 import award from "../../public/award.svg";
 import { useLocalGetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const page = () => {
+  const { t } = useTranslation();
+
   const getItem = useLocalGetItem();
   const [name, setName] = React.useState("");
 
@@ -27,12 +31,12 @@ const page = () => {
           <div className="flex justify-between flex-col md:flex-row items-center gap-4">
             <div className="flex-1">
               <h3 className="text-[32px] font-pepi text-[#111111] font-medium">
-                Certificate
+                {t('UPDATE.CERTIFICATE_PAGE.CERTIFICATE')}
               </h3>
             </div>
             <div className="flex gap-3">
-              <button className="primary-button">Download</button>
-              <button className="outline-secondary-button">Share</button>
+              <button className="primary-button">{t('UPDATE.CERTIFICATE_PAGE.DOWNLOAD')}</button>
+              <button className="outline-secondary-button">{t('UPDATE.CERTIFICATE_PAGE.SHARE')}</button>
             </div>
           </div>
         </div>
@@ -42,17 +46,14 @@ const page = () => {
           <div className="flex-1 pt-12">
             <Image src={logoDark} alt="Logo" />
             <h3 className="sorts-mill-goudy-regular text-[30px] xl:text-[45px] text-[#111111] mb-0 leading-tight mt-10  sm:mt-36">
-              CERTIFICATE OF EXCELLENCE TO
+              {t('UPDATE.CERTIFICATE_PAGE.CERTIFICATE_OF_EXECELLENCE_TO')}
             </h3>
             <div className="border-2 border-[#0F431F] max-w-[433px]"></div>
             <h4 className="niconne-regular text-[50px] lg:text-[100px] text-[#0F431F] mt-8">
               {name ? name : "User"}
             </h4>
             <p className="text-[20px] text-[#696E6A] max-w-[720px] mt-4">
-              Etiam metus metus, lacinia sed tellus et, convallis luctus ipsum.
-              Nunc feugiat, tellus quis dictum hendrerit, erat libero
-              pellentesque enim, vitae varius dui sapien id ex. Proin mollis
-              justo neque, id egestas enim ultrices vel.
+              {t('UPDATE.CERTIFICATE_PAGE.PARA')}
             </p>
 
             <div className="flex flex-col  sm:flex-row justify-between items-center mt-16">

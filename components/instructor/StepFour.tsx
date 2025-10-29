@@ -9,6 +9,7 @@ import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
 import { useForm, Controller } from "react-hook-form";
 import * as yup from "yup";
+import useTranslation from "@/hooks/useTranslation";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import filledCircleIcon06 from "../../public/filled-circle-icon-06.svg";
@@ -48,50 +49,53 @@ type StepFourForm = {
   courseDuration: string;
 };
 
+const StepFour = ({ setStep }: any) => {
+    const { t } = useTranslation();
+
 const schema: yup.ObjectSchema<StepFourForm> = yup
   .object({
-    courseImage: yup.string().required("Course image is required"),
-    promoVideo: yup.string().required("Promo video is required"),
+    courseImage: yup.string().required(t('UPDATE.STEP_FOUR.COURSE_IMAGE_IS_REQUIRED')),
+    promoVideo: yup.string().required(t('UPDATE.STEP_FOUR.PROMO_VEDIO_IS_REQUIRED')),
     promoVideoThumbnail: yup.string().optional(),
-    courseTitle: yup.string().trim().required("Course title is required"),
+    courseTitle: yup.string().trim().required(t('UPDATE.STEP_FOUR.COURSE_TITLE_IS_REQUIRED')),
     courseDescription: yup
       .string()
-      .required("Course description is required")
-      .test("not-empty-html", "Course description is required", (value) => {
+      .required(t('UPDATE.STEP_FOUR.COURSE_DESCRIPTION_IS_REQUIRED'))
+      .test(t('UPDATE.STEP_FOUR.NON_EMPTY_HTML'), t('UPDATE.STEP_FOUR.COURSE_DESCRIPTION_IS_REQUIRED'), (value) => {
         if (typeof value !== "string") return false;
         const clean = value.replace(/<(.|\n)*?>/g, "").trim();
         return clean.length > 0;
       }),
-    language: yup.string().trim().required("Language is required"),
-    level: yup.string().trim().required("Level is required"),
+    language: yup.string().trim().required(t('UPDATE.STEP_FOUR.LANGUAGE_IS_REQUIRED')),
+    level: yup.string().trim().required(t('UPDATE.STEP_FOUR.LEVEL_IS_REQUIRED')),
     // category: yup.string().trim().required("Category is required"),
     // subCategory: yup.string().trim().required("Subcategory is required"),
-    currency: yup.string().trim().required("Currency is required"),
+    currency: yup.string().trim().required(t('UPDATE.STEP_FOUR.CURRENCY_IS_REQUIRED')),
     price: yup
       .string()
       .trim()
-      .required("Price is required")
+      .required(t('UPDATE.STEP_FOUR.PRICE_IS_REQUIRED'))
       .test(
-        "is-positive-number",
-        "Price must be a positive number",
+        t('UPDATE.STEP_FOUR.IS_POSITIVE_NUMBER'),
+        t('UPDATE.STEP_FOUR.PRICE_MUST_BE_ZERO_OR_POSITIVE_NUMBER'),
         (value) => {
           if (!value) return false;
           const num = parseFloat(value);
           return !isNaN(num) && num >= 0;
         }
       ),
-    welcomeMessage: yup.string().trim().required("Welcome message is required"),
+    welcomeMessage: yup.string().trim().required(t('UPDATE.STEP_FOUR.WELCOME_MESSAGE_IS_REQUIRED')),
     congratulationsMessage: yup
       .string()
       .trim()
-      .required("Congratulations message is required"),
+      .required(t('UPDATE.STEP_FOUR.CPNGRAGRATE_MESSAGE_IS_REQUIRED')),
     weeklyStudy: yup
       .string()
       .trim()
-      .required("Weekly study is required")
+      .required(t('UPDATE.STEP_FOUR.WEEKLY_STUDY_IS_REQUIRED'))
       .test(
-        "is-positive-number",
-        "Weekly study must be a positive number",
+        t('UPDATE.STEP_FOUR.IS_POSITIVE_NUMBER'),
+        t('UPDATE.STEP_FOUR.WEEKLY_STUDY_MUST_BE_POSITIVE_NUMBER'),
         (value) => {
           if (!value) return false;
           const num = parseFloat(value);
@@ -101,10 +105,10 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
     courseDuration: yup
       .string()
       .trim()
-      .required("Course duration is required")
+      .required(t('UPDATE.STEP_FOUR.COURSE_DURATION_IS_REQUIRED'))
       .test(
-        "is-positive-number",
-        "Course duration must be a positive number",
+        t('UPDATE.STEP_FOUR.IS_POSITIVE_NUMBER'),
+        t('UPDATE.STEP_FOUR.COURSE_DURATION_MUST_BE_POSITIVE_NUMBER'),
         (value) => {
           if (!value) return false;
           const num = parseFloat(value);
@@ -114,7 +118,6 @@ const schema: yup.ObjectSchema<StepFourForm> = yup
   })
   .required();
 
-const StepFour = ({ setStep }: any) => {
   const [activeId, setActiveId] = useState("course-landing-page");
   const [formReady, setFormReady] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
@@ -136,11 +139,9 @@ const StepFour = ({ setStep }: any) => {
       promoVideoThumbnail: "",
       courseTitle: "",
       courseDescription: "",
-      language: "",
+      language: "en",
       level: "",
-      // category: "",
-      // subCategory: "",
-      currency: "",
+      currency: "USD",
       price: "",
       welcomeMessage: "",
       congratulationsMessage: "",
@@ -187,7 +188,7 @@ const StepFour = ({ setStep }: any) => {
     if (direction === "next") {
       const { courseImage, promoVideo, price } = getValues();
       if (!courseImage || !promoVideo || !price?.trim()) {
-        toast.error("Please fill all required fields before proceeding.");
+        toast.error(t('UPDATE.STEP_FOUR.PLEASE_FILL_ALL_REQUIRED'));
         return;
       }
       const stepOneRaw = localStorage.getItem("instructor-step-one");
@@ -219,6 +220,11 @@ const StepFour = ({ setStep }: any) => {
         weeklyStudy: stepFive?.weeklyStudy || "",
         courseDuration: stepFive?.courseDuration || "",
       };
+      if (stepOne?.subCategory){
+        payload.subCategory = stepOne?.subCategory;
+      }else{
+        delete payload.subCategory;
+      }
       setLoading(true);
       const coureseId = localStorage.getItem("course-id");
       if (coureseId) {
@@ -231,7 +237,7 @@ const StepFour = ({ setStep }: any) => {
           setStep((prev: number) => prev + 1);
         } catch (error: any) {
           console.log(error);
-          toast.error(error?.response?.data?.message || "Something went wrong");
+          toast.error(error?.response?.data?.message || t('UPDATE.STEP_FOUR.SOMETHING_WENT_WRONG'));
           setLoading(false);
         }
       } else {
@@ -241,7 +247,7 @@ const StepFour = ({ setStep }: any) => {
           setStep((prev: number) => prev + 1);
         } catch (error: any) {
           console.log(error);
-          toast.error(error?.response?.data?.message || "Something went wrong");
+          toast.error(error?.response?.data?.message || t('UPDATE.STEP_FOUR.SOMETHING_WENT_WRONG'));
           setLoading(false);
         }
       }
@@ -256,8 +262,8 @@ const StepFour = ({ setStep }: any) => {
 
     // ✅ validate type
     if (!VALID_FILE_TYPES.includes(file.type)) {
-      toast.error("Invalid file type", {
-        description: "Only PNG, JPG, and JPEG are allowed.",
+      toast.error(t('UPDATE.STEP_FOUR.INVALID_FILE_TYPE'), {
+        description: t('UPDATE.STEP_FOUR.ONLY_PNG_JPG'),
       });
       e.target.value = ""; // reset input
       return;
@@ -265,8 +271,8 @@ const StepFour = ({ setStep }: any) => {
 
     // ✅ validate size
     if (file.size > MAX_FILE_SIZE) {
-      toast.error("File too large", {
-        description: "File size must not exceed 10MB.",
+      toast.error(t('UPDATE.STEP_FOUR.FILE_TOO_LARGE'), {
+        description: t('UPDATE.STEP_FOUR.FILE_SIZE_MUST_NOT_EXCEED'),
       });
       e.target.value = ""; // reset input
       return;
@@ -280,7 +286,7 @@ const StepFour = ({ setStep }: any) => {
         shouldValidate: true,
       });
     } catch (err) {
-      toast.error("Upload failed", { description: "Could not upload file." });
+      toast.error( t('UPDATE.STEP_FOUR.UPLOAD_FAILED'), { description: t('UPDATE.STEP_FOUR.COULD_NOT_UPLOAD_FILE') });
       console.error(err);
     } finally {
       setImageLoading(false);
@@ -367,7 +373,7 @@ const StepFour = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -382,9 +388,9 @@ const StepFour = ({ setStep }: any) => {
           <div>
             <div className="hidden md:block sticky top-36">
               <h4 className="text-sm text-[#696E6A] font-semibold">
-                Publish Course
+                {t('UPDATE.STEP_FOUR.PUBLISH_COURSE')}
               </h4>
-              <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+              <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
                 <button
                   className={linkStyle("course-landing-page")}
                   onClick={() =>
@@ -393,7 +399,7 @@ const StepFour = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Course Landing Page
+                  {t('UPDATE.STEP_FOUR.COURSE_LANDING_PAGE')}
                 </button>
 
                 <button
@@ -404,7 +410,7 @@ const StepFour = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Pricing
+                  {t('UPDATE.STEP_FOUR.PRICING')}
                 </button>
 
                 <button
@@ -415,7 +421,7 @@ const StepFour = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Course Messages
+                  {t('UPDATE.STEP_FOUR.COURSE_MESSAGES')}
                 </button>
               </div>
             </div>
@@ -431,22 +437,16 @@ const StepFour = ({ setStep }: any) => {
                     <Image src={filledCircleIcon06} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Course Landing Page
+                    {t('UPDATE.STEP_FOUR.COURSE_LANDING_PAGE')}
                   </h3>
                 </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  Your course landing page is crucial to your success on Udemy.
-                  If it’s done right, it can also help you gain visibility in
-                  search engines like Google. As you complete this section,
-                  think about creating a compelling Course Landing Page that
-                  demonstrates why someone would want to enroll in your course.
-                  Learn more about creating your course landing page and course
-                  title standards.
+                  {t('UPDATE.STEP_FOUR.PARA')}
                 </p>
               </div>
               <div className="mt-6">
                 <label className="text-sm font-bold text-[#111111] mb-2 block ">
-                  Course Image
+                  {t('UPDATE.STEP_FOUR.COURSE_IMAGE')}
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
                   <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
@@ -465,14 +465,11 @@ const StepFour = ({ setStep }: any) => {
                   </div>
                   <div className="flex-1 gap-2">
                     <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
-                      Upload your course image here. It must meet our course
-                      image quality standards to be accepted. Important
-                      guidelines: 750x422 pixels; .jpg, .jpeg,. gif, or .png. no
-                      text on the image.
+                      {t('UPDATE.STEP_FOUR.UPLOAD_YOUR_COURSE_IMAGE_HERE')}
                     </p>
                     <div className="flex gap-2 items-center">
                       <span className="outline-secondary-button w-full md:w-auto bg-white cursor-pointer">
-                        {imageLoading ? "Uploading..." : "Upload"}
+                        {imageLoading ? t('UPDATE.STEP_FOUR.UPLOADING') : t('UPDATE.STEP_FOUR.UPLOAD')}
                       </span>
                       {watch("courseImage") && (
                         <span
@@ -484,7 +481,7 @@ const StepFour = ({ setStep }: any) => {
                             })
                           }
                         >
-                          Remove
+                          {t('UPDATE.STEP_FOUR.REMOVE')}
                         </span>
                       )}
                     </div>
@@ -504,7 +501,7 @@ const StepFour = ({ setStep }: any) => {
               </div>
               <div className="mt-6">
                 <label className="text-sm font-bold text-[#111111] mb-2 block ">
-                  Promotional Video
+                  {t('UPDATE.STEP_FOUR.PROMOTIONAL_VIDEO')}
                 </label>
                 <label className="flex gap-5 items-start sm:items-center flex-col sm:flex-row">
                   <div className="bg-[#F7F6F4] rounded-[10px] w-full sm:w-[320px] h-[200px] flex justify-center items-center relative overflow-hidden">
@@ -523,14 +520,11 @@ const StepFour = ({ setStep }: any) => {
 
                   <div className="flex-1">
                     <p className="text-sm text-[#696E6A] leading-[1.4] mb-4">
-                      Your promo video is a quick and compelling way for
-                      students to preview what they’ll learn in your course.
-                      Students considering your course are more likely to enroll
-                      if your promo video is well-made
+                      {t('UPDATE.STEP_FOUR.YOUR_PROMO_VIDEO')}
                     </p>
                     <div className="flex gap-2 items-center">
                       <span className="outline-secondary-button bg-white w-full md:w-auto cursor-pointer">
-                        {!videoProgress ? "Upload" : "Uploading..."}
+                        {!videoProgress ? t('UPDATE.STEP_FOUR.UPLOAD') : t('UPDATE.STEP_FOUR.UPLOADING')}
                       </span>
                       {watch("promoVideo") && (
                         <span
@@ -545,7 +539,7 @@ const StepFour = ({ setStep }: any) => {
                             });
                           }}
                         >
-                          Remove
+                          {t('UPDATE.STEP_FOUR.REMOVE')}
                         </span>
                       )}
                     </div>
@@ -572,24 +566,23 @@ const StepFour = ({ setStep }: any) => {
                     <Image src={filledCircleIcon07} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Course Details
+                    {t('UPDATE.STEP_FOUR.COURSE_DETAILS')}
                   </h3>
                 </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  You must enter at least 2 learning objectives or outcomes that
-                  learners can expect to achieve after completing your course
+                  {t('UPDATE.STEP_FOUR.YOU_MUST_ENTER_AT_LEAST')}
                 </p>
               </div>
 
               <div className="mt-3">
                 <div>
-                  <label className="text-sm text-[#111111]">Course Title</label>
+                  <label className="text-sm text-[#111111]">{t('UPDATE.STEP_FOUR.COURSE_TITLE')}</label>
                   <div className="relative">
                     <input
                       type="text"
                       placeholder="Course Title"
                       {...(register as any)("courseTitle")}
-                      className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     />
                     {errors.courseTitle && (
                       <p className="text-xs text-red-500 mt-1">
@@ -603,7 +596,7 @@ const StepFour = ({ setStep }: any) => {
                 </div>
                 <div className="mt-4">
                   <label className="text-sm text-[#111111]">
-                    Course Description
+                    {t('UPDATE.STEP_FOUR.COURSE_DESCRIPTION')}
                   </label>
                   <div className="relative">
                     {formReady && (
@@ -629,20 +622,20 @@ const StepFour = ({ setStep }: any) => {
                 </div>
                 <div className="mt-4">
                   <h6 className="text-[#111111] text-sm font-bold mb-2">
-                    Basic Information
+                    {t('UPDATE.STEP_FOUR.BASIC_INFORMATION')}
                   </h6>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("language")}
                       >
-                        <option value="">Select Language</option>
-                        <option value="English (U.S.)">English (U.S.)</option>
-                        <option value="french">French</option>
+                        <option value="en">{t('UPDATE.STEP_FOUR.SELECT_LANGUAGE')}</option>
+                        <option value="en">{t('UPDATE.STEP_FOUR.ENGLISH')}</option>
+                        <option value="ar">{t('UPDATE.STEP_FOUR.ARABIC')}</option>
                       </select>
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center h-[50px] px-4 text-gray-700">
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -665,16 +658,16 @@ const StepFour = ({ setStep }: any) => {
                     </div>
                     <div className="relative">
                       <select
-                        className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                         {...(register as any)("level")}
                       >
-                        <option value="">Select Level</option>
-                        <option value="Beginner">Beginner</option>
-                        <option value="Intermediate">Intermediate</option>
-                        <option value="Advanced">Advanced</option>
+                        <option value="">{t('UPDATE.STEP_FOUR.SELECT_LEVEL')}</option>
+                        <option value="Beginner">{t('UPDATE.STEP_FOUR.BEGINNER')}</option>
+                        <option value="Intermediate">{t('UPDATE.STEP_FOUR.INTERMEDIATE')}</option>
+                        <option value="Advanced">{t('UPDATE.STEP_FOUR.ADVANCED')}</option>
                       </select>
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 h-[50px] end-0 flex items-center px-4 text-gray-700">
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -779,13 +772,13 @@ const StepFour = ({ setStep }: any) => {
                         type="number"
                         min="0"
                         step="1"
-                        placeholder="Weekly Study"
+                        placeholder={t('UPDATE.STEP_FOUR.WEEKLY_STUDY')}
                         {...(register as any)("weeklyStudy")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
-                        Hour
+                      <div className="pointer-events-none absolute inset-y-0 h-[50px] end-0 flex items-center px-4 text-gray-700">
+                        {t('UPDATE.STEP_FOUR.HOUR')}
                       </div>
                       {errors.weeklyStudy && (
                         <p className="text-xs text-red-500 mt-1">
@@ -801,11 +794,11 @@ const StepFour = ({ setStep }: any) => {
                         step="1"
                         placeholder="Course Duration"
                         {...(register as any)("courseDuration")}
-                        className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                        className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                       />
 
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
-                        Week
+                      <div className="pointer-events-none absolute inset-y-0 end-0 h-[50px] flex items-center px-4 text-gray-700">
+                        {t('UPDATE.STEP_FOUR.WEEK')}
                       </div>
                       {errors.courseDuration && (
                         <p className="text-xs text-red-500 mt-1">
@@ -824,35 +817,31 @@ const StepFour = ({ setStep }: any) => {
                   <Image src={filledCircleIcon08} alt="Filled Circle Icon" />
                 </i>
                 <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                  Set Price For Your Course
+                  {t('UPDATE.STEP_FOUR.SET_PRICE_FOR_YOUR_COURSE')}
                 </h3>
               </div>
               <p className="text-sm text-[#111111] leading-[1.4]">
-                Please select the currency and the price tier for your course.
-                If you’d like to offer your course for free, it must have a
-                total video length of less than 2 hours.
+                {t('UPDATE.STEP_FOUR.SELECT_THE_CURRENCY')}
               </p>
             </div>
             <div className="flex justify-between items-center border border-[#0F431F] bg-[#ECF0ED] rounded-[5px] px-5 py-4 mt-4">
               <h6 className="text-lg text-[#111111] font-medium mb-0">
-                Suggested Price
+                {t('UPDATE.STEP_FOUR.SUGGESTED_PRICE')}
               </h6>
-              <p className="text-sm text-[#696E6A] mb-0">Rs. 200- Rs. 500</p>
+              <p className="text-sm text-[#696E6A] mb-0">{t('UPDATE.STEP_FOUR.RS')}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
               <div className="relative">
                 <select
-                  className="appearance-none w-full h-[50px] px-5 pr-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                  className="appearance-none w-full h-[50px] px-5 pe-10 py-2 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                   {...(register as any)("currency")}
                 >
-                  <option value="">Select Currency</option>
-                  <option value="USD">USD</option>
-                  <option value="INR">INR</option>
-                  <option value="SAR">SAR</option>
+                  <option value="">{t('UPDATE.STEP_FOUR.SELECT_CURRENCY')}</option>
+                  <option value="USD">{t('UPDATE.STEP_FOUR.USD')}</option>
                 </select>
 
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                <div className="pointer-events-none absolute h-[50px] inset-y-0 end-0 flex items-center px-4 text-gray-700">
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -878,9 +867,9 @@ const StepFour = ({ setStep }: any) => {
                   type="number"
                   min="0"
                   step="0.01"
-                  placeholder="Write a fair price"
+                  placeholder={t('UPDATE.STEP_FOUR.WRITE_A_FAIR_PRICE')}
                   {...(register as any)("price")}
-                  className="w-full h-[50px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                  className="w-full h-[50px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                 />
                 {errors.price && (
                   <p className="text-xs text-red-500 mt-1">
@@ -898,26 +887,22 @@ const StepFour = ({ setStep }: any) => {
                     <Image src={filledCircleIcon10} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Course Messages
+                    {t('UPDATE.STEP_FOUR.COURSE_MESSAGES')}
                   </h3>
                 </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  Write messages to your students (optional) that will be sent
-                  automatically when they join or complete your course to
-                  encourage students to engage with course content. If you do
-                  not wish to send a welcome or congratulations message, leave
-                  the text box blank.
+                  {t('UPDATE.STEP_FOUR.WRITE_MESSAGES')}
                 </p>
 
                 <div className="mt-4">
                   <label className="text-sm text-[#111111]">
-                    Welcome Message
+                    {t('UPDATE.STEP_FOUR.WELCOME_MESSAGE')}
                   </label>
                   <div className="relative">
                     <textarea
                       {...(register as any)("welcomeMessage")}
-                      placeholder="Insert your catchy welcome message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      placeholder={t('UPDATE.STEP_FOUR.INSERT_YOUR_CATCHY_WELCOME_MESSAGE')}
+                      className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
                     {errors.welcomeMessage && (
                       <p className="text-xs text-red-500 mt-1">
@@ -932,13 +917,13 @@ const StepFour = ({ setStep }: any) => {
                 </div>
                 <div className="mt-3">
                   <label className="text-sm text-[#111111]">
-                    Congratulations Message
+                    {t('UPDATE.STEP_FOUR.CONGRATULATIONS_MESSAGE')}
                   </label>
                   <div className="relative">
                     <textarea
                       {...(register as any)("congratulationsMessage")}
-                      placeholder="Insert your catchy congratulations message"
-                      className="w-full h-[110px] px-5 py-2 pr-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
+                      placeholder={t('UPDATE.STEP_FOUR.INSERT_YOUR_CATCHY_CONGRATULATIONS_MESSAGE')}
+                      className="w-full h-[110px] px-5 py-2 pe-16 text-sm border border-[#D6DCD8] rounded-[5px] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary text-[#111111]"
                     ></textarea>
                     {errors.congratulationsMessage && (
                       <p className="text-xs text-red-500 mt-1">
@@ -961,7 +946,7 @@ const StepFour = ({ setStep }: any) => {
                   className="outline-secondary-button flex-1 md:flex-none"
                   onClick={handleBack}
                 >
-                  Back
+                  {t('UPDATE.STEP_FOUR.BACK')}
                 </button>
                 <button
                   type="submit"
@@ -969,7 +954,7 @@ const StepFour = ({ setStep }: any) => {
                   onClick={handleNext}
                   disabled={loading}
                 >
-                  {loading ? "Loading..." : "Next"}
+                  {loading ? t('UPDATE.STEP_FOUR.LOADING') : t('UPDATE.STEP_FOUR.NEXT')}
                 </button>
               </div>
             </div>

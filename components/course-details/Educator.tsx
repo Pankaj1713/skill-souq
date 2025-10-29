@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 import EducatorImage from "../../app/assets/images/Educator.svg";
 import { followUser, getInstructorDeetails } from "@/api/user/ApiService";
@@ -10,6 +11,8 @@ import { Button } from "../ui/button";
 import { toast } from "sonner";
 
 const Educator = ({ data, setTotalsReviews, detail }: any) => {
+    const { t } = useTranslation();
+
   const [followLoading, setFollowLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -104,7 +107,7 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
             {detail && (
               <div className="relative" ref={ref}>
                 {/* SVG button */}
-                <div
+                {/* <div
                   className="flex items-center gap-2 cursor-pointer"
                   onClick={() => setOpen((prev) => !prev)}
                 >
@@ -120,13 +123,13 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
                       fill="black"
                     />
                   </svg>
-                </div>
+                </div> */}
 
                 {/* Dropdown */}
                 {open && (
                   <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded shadow-lg z-10">
                     <button
-                      className="flex gap-2 items-center justify-start w-full text-left px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
+                      className="flex gap-2 items-center justify-start w-full text-start px-4 py-2 text-sm text-[#111111] hover:bg-gray-100"
                       onClick={() => alert("Report this profile clicked")}
                     >
                       <svg
@@ -141,7 +144,7 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
                           fill="#111111"
                         />
                       </svg>
-                      <span> Report this profile</span>
+                      <span> {t('UPDATE.COURSE_DETAILS_EDUCATOR.REPORT_THIS_PROFILE')}</span>
                     </button>
                   </div>
                 )}
@@ -159,17 +162,17 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
               {instuctorData?.company ? instuctorData?.company : "-"}
             </div> */}
             <div>
-              No of Courses
+              {t('UPDATE.COURSE_DETAILS_EDUCATOR.NO_OF_COURSES')}
               <br />
               {instuctorData?.totalCourses ? instuctorData?.totalCourses : "0"}
             </div>
             <div>
-              No of Learners
+              {t('UPDATE.COURSE_DETAILS_EDUCATOR.NO_OF_LEARNERS')}
               <br />
               {instuctorData?.learners ? instuctorData?.learners : "0"}
             </div>
             <div>
-              Reviewed By
+              {t('UPDATE.COURSE_DETAILS_EDUCATOR.REVIEWED_BY')}
               <br />
               {instuctorData?.totalReviews ? instuctorData?.totalReviews : "0"}
             </div>
@@ -188,10 +191,10 @@ const Educator = ({ data, setTotalsReviews, detail }: any) => {
                 onClick={handleFollow}
               >
                 {followLoading
-                  ? "Loading..."
+                  ? t('UPDATE.COURSE_DETAILS_EDUCATOR.LOADING')
                   : instuctorData?.isFollow
-                  ? "Following"
-                  : "Follow"}
+                  ? t('UPDATE.COURSE_DETAILS_EDUCATOR.FOLLOWING')
+                  : t('UPDATE.COURSE_DETAILS_EDUCATOR.FOLLOW')}
               </Button>
             </div>
           )}

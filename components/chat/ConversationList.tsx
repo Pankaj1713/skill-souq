@@ -1,11 +1,17 @@
+"use client";
+
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { debounce } from "lodash";
 import ConversationCard from "./ConversationCard";
 import socketServices from "@/lib/services/SocketServices";
 import { useLocalGetItem } from "@/lib/localStorage";
 import { LoadingSpinner } from "@/lib/LoadingSpinner";
+import useTranslation from "@/hooks/useTranslation";
+
 
 function ConversationList() {
+  const { t } = useTranslation();
+
   const scrollContainerRef = useRef<any>();
 
   const bottomRef = useRef<any>(null);
@@ -36,13 +42,20 @@ function ConversationList() {
   const debouncedFetchData = useRef(
     debounce((searchValue) => {
       fetchData(searchValue);
-    }, 1000)
+    }, 500)
   ).current;
 
   const fetchData = (searchValue = "") => {
     const userDetails = (getItem("userDetails") as {
       id: string;
     }) || { id: " " };
+    
+    // Check if user is logged in
+    if (!userDetails.id || userDetails.id === " ") {
+      setIsLoading(false);
+      return;
+    }
+    
     const payload: any = {
       page: 0,
       limit: 10,
@@ -54,47 +67,76 @@ function ConversationList() {
       payload.search = searchValue;
     }
 
-    socketServices.emit("conversations", payload);
-
+    // Always set up listener for each request to ensure it's active
     socketServices.on("conversations_response", (msg: any) => {
-      console.log("msg", msg);
       const list = msg?.data || [];
       setData(list);
       setChatList(list);
       setIsLoading(false);
     });
+
+    // Emit the request
+    socketServices.emit("conversations", payload);
+
+    // Set a timeout to handle cases where no response is received
+    const timeoutId = setTimeout(() => {
+      if (isLoading) {
+        setIsLoading(false);
+      }
+    }, 10000); // 10 second timeout
+    
+    // Store timeout ID for cleanup if needed
+    return timeoutId;
   };
   // handle search change
   useEffect(() => {
-    // keep legacy `search` in sync for debounced function
     setSearch(searchText);
-    if (searchText) {
+    
+    // Cancel any pending debounced calls
+    debouncedFetchData.cancel();
+    
+    if (searchText.trim()) {
+      // Use debounced search for non-empty text
       debouncedFetchData(searchText);
     } else {
+      // Immediate fetch for empty search (show all conversations)
       fetchData("");
     }
   }, [searchText]);
 
   // socket + interval setup
   useEffect(() => {
-    // initial load
     setIsLoading(true);
-    fetchData("");
+    
+    // Try to fetch data immediately, then retry if needed
+    const attemptFetch = () => {
+      fetchData("");
+    };
+    
+    // Initial attempt
+    attemptFetch();
+    
+    // Retry after 2 seconds if still loading (in case socket wasn't ready)
+    const retryTimeout = setTimeout(() => {
+      if (isLoading) {
+        attemptFetch();
+      }
+    }, 2000);
 
     // periodic refresh only when no search text
-    if (!searchText) {
-      intervalRef.current = setInterval(() => {
-        fetchData("");
-      }, 50000);
-    }
+    // if (!searchText) {
+    //   intervalRef.current = setInterval(() => {
+    //     fetchData("");
+    //   }, 5000);
+    // }
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current as any);
-      // listeners are auto-removed in WSService.on via removeListener before re-on
+      clearTimeout(retryTimeout);
+      // Cancel any pending debounced calls
+      debouncedFetchData.cancel();
     };
   }, []);
-
-  console.log(chatList,"fdghjkghj")
 
   return (
     <div className="conversationList relative overflow-hidden w-full lg:w-[380px] lg:flex-shrink-0 lg:border-r border-[#E5E5E5] pb-24 sm:pb-[130px] mt-16 border-t border-[#E5E5E5] bg-[#ffffff]">
@@ -122,7 +164,7 @@ function ConversationList() {
                 id="default-search"
                 value={searchText}
                 className="block w-full p-3 ps-10 text-sm text-[#5E5E5E] border-0 rounded-lg focus:outline-0 placeholder:text-[#5E5E5E]"
-                placeholder="Search here..."
+                placeholder={t('UPDATE.CHAT_CONVERSATION_LIST.SEARCH_PLACEHOLDER')}
                 onChange={(e) => setSearchText(e.target.value)}
               ></input>
             </div>
@@ -140,7 +182,7 @@ function ConversationList() {
 
         {(!chatList || chatList.length == 0) && !isLoading && (
           <h5 className="text-center text-primary font-semibold text-[20px]">
-            No chats found
+            {t('UPDATE.CHAT_CONVERSATION_LIST.NO_CHATS_FOUND')}
           </h5>
         )}
 

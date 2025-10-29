@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+import useTranslation from "@/hooks/useTranslation";
 import CourseCard from "../card/CourseCard";
 import { getCategory, getCategoryById } from "@/api/user/ApiService";
 import CardLoader from "../loader/CardLoader";
@@ -12,6 +12,7 @@ export default function CourseSection() {
   const [categories, setCategories] = useState([]);
   const [categoryData, setCategoryData] = useState([]);
   const [activeCategory, setActiveCategory] = useState("");
+  const { t } = useTranslation();
 
   const categoryHandler = async () => {
     try {
@@ -46,9 +47,9 @@ export default function CourseSection() {
   return (
     <div className="py-4 md:py-12 bg-backgroundColor dark:bg-gray-900">
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
-        <h2 className="capitalize font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-left mb-6">
-          Choose From A Range Of Courses <br className="hidden md:block" />
-          Available To Inspire You
+        <h2 className="capitalize font-pepi text-xl md:text-4xl font-medium text-gray-900 text-center md:text-start mb-6">
+          {t('UPDATE.COURSE_SECTION.CHOOSE_FROM_A_RANGE')} <br className="hidden md:block" />
+          {t('UPDATE.COURSE_SECTION.AVAILABLE_TO_INSPIRE_YOU')}
         </h2>
 
         {/* Tabs */}
@@ -89,7 +90,7 @@ export default function CourseSection() {
           <div className="flex justify-center items-center h-[20vh]">
             <div className="flex flex-col items-center justify-center">
               <h1 className="capitalize text-3xl font-bold text-center">
-                No Courses Found
+                {t('UPDATE.COURSE_SECTION.NO_COURSES')}
               </h1>
             </div>
           </div>

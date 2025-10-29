@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { FaApple } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -16,6 +16,8 @@ import { useLocalSetItem } from "@/lib/localStorage";
 import { signInWithGoogle } from "@/lib/firebaseAuth";
 import { setLoginModal } from "@/store/slice/authSlice";
 import { useAppDispatch } from "@/store/store";
+import useTranslation from "@/hooks/useTranslation";
+
 import closeEye from "@/app/assets/images/closeEye.svg";
 import openEye from "@/app/assets/images/openEye.svg";
 
@@ -23,19 +25,40 @@ type FormData = {
   email: string;
   password: string;
   terms: boolean;
+  referralCode?: string;
+  hasInviteCode?: boolean;
 };
 
 export default function SignupPage() {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const dispatch = useAppDispatch();
   const setItem = useLocalSetItem();
+  const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasInviteCode, setHasInviteCode] = useState(false);
+  const [inviteCodeFromUrl, setInviteCodeFromUrl] = useState("");
+  
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<FormData>();
+
+  // Check for invite code in URL parameters
+  useEffect(() => {
+    const inviteCode = searchParams.get('Invitecode');
+    if (inviteCode) {
+      setInviteCodeFromUrl(inviteCode);
+      setHasInviteCode(true);
+      setValue('referralCode', inviteCode);
+      setValue('hasInviteCode', true);
+    }
+  }, [searchParams, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -43,18 +66,18 @@ export default function SignupPage() {
       const response = await signUp({
         email: data.email,
         password: data.password,
-        referralCode: "",
+        referralCode: data.referralCode || "",
       });
-      toast.success("Signup successful!");
-      setItem("userDetails", {
-        id: response.data.data._id,
-        email: response.data.data.email,
-        profileComplete: response.data.data.profileComplete,
-      });
-      setItem("token-form", response.data.data.token);
-      router.push("/onboarding");
+      toast.success(t('UPDATE.SIGN_UP.TOAST_SUCCESS_SIGN'));
+      // setItem("userDetails", {
+      //   id: response.data.data._id,
+      //   email: response.data.data.email,
+      //   profileComplete: response.data.data.profileComplete,
+      // });
+      // setItem("token-form", response.data.data.token);
+      router.push("/login");
     } catch (error: any) {
-      const message = error?.response?.data?.message || "Signup failed!";
+      const message = error?.response?.data?.message || t('UPDATE.SIGN_UP.TOAST_SIGNUP_FAILED');
       toast.error(message);
       setIsLoading(false);
     }
@@ -64,7 +87,6 @@ export default function SignupPage() {
     try {
       setIsLoading(true);
       const user = await signInWithGoogle();
-      console.log("User Info:", user);
       const payload = {
         email: user.email,
         type: "google",
@@ -94,10 +116,8 @@ export default function SignupPage() {
         dispatch(setLoginModal(true));
       } else {
         setItem("token-form", response.data.data.token);
-        router.push("/onboarding");
       }
     } catch (error) {
-      console.log("Login failed", error);
       setIsLoading(false);
     }
   };
@@ -110,7 +130,7 @@ export default function SignupPage() {
           <div className="md:flex items-center gap-2 hidden">
             <Image src="/logo.svg" alt="Logo" width={50} height={50} />
             <span className="text-2xl lg:text-6xl font-bold text-black">
-              SkillSouq
+              {t('UPDATE.SIGN_UP.SKILLSOUQ')}
             </span>
           </div>
         </div>
@@ -130,7 +150,7 @@ export default function SignupPage() {
       <div className="w-full md:w-1/2 bg-white flex flex-col justify-center items-center px-6 md:px-12 py-12 md:py-0">
         <div className="max-w-xl w-full">
           <h2 className="capitalize text-2xl md:text-4xl mb-8 leading-snug text-center font-pepi">
-            Join And Become Part Of <br /> Educational Revolution
+            {t('UPDATE.SIGN_UP.HEADING_ONE')} <br /> {t('UPDATE.SIGN_UP.HEADING_TWO')}
           </h2>
 
           <form
@@ -144,19 +164,19 @@ export default function SignupPage() {
                 htmlFor="email"
                 className="block text-sm text-secondary mb-1"
               >
-                Email
+                {t('UPDATE.SIGN_UP.EMAIL')}
               </label>
               <input
                 type="email"
-                placeholder="Example@gmail.com"
+                placeholder={t('UPDATE.SIGN_UP.EMAIL_PLACEHOLDER')}
                 className={`w-full border ${
                   errors.email ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                 } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                 {...register("email", {
-                  required: "Email is required",
+                  required: t('UPDATE.SIGN_UP.EMAIL_VALIDATION'),
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "Email is invalid",
+                    message: t('UPDATE.SIGN_UP.EMAIL_INVALID_VAIDATION'),
                   },
                 })}
               />
@@ -171,7 +191,7 @@ export default function SignupPage() {
                 htmlFor="password"
                 className="block text-sm text-secondary mb-1"
               >
-                Password
+                {t('UPDATE.SIGN_UP.PASSWORD')}
               </label>
               <div className="relative flex items-center">
                 <input
@@ -181,16 +201,16 @@ export default function SignupPage() {
                     errors.password ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
                   } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
                   {...register("password", {
-                    required: "Password is required",
+                    required: t('UPDATE.SIGN_UP.PASSWORD_VALIDATION'),
                     minLength: {
                       value: 8,
-                      message: "Password must be at least 8 characters",
+                      message: t('UPDATE.SIGN_UP.PASSWORD_LENGTH_VALIDATION'),
                     },
                     pattern: {
                       value:
                         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\S]{8,}$/,
                       message:
-                        "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character",
+                        t('UPDATE.SIGN_UP.PASSWORD_UNIQUE_VALIDATION'),
                     },
                   })}
                 />
@@ -226,6 +246,57 @@ export default function SignupPage() {
               )}
             </div>
 
+            {/* Invite Code Checkbox */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="checkbox"
+                  id="hasInviteCode"
+                  className="accent-[#D3F98B] w-5 h-5"
+                  checked={hasInviteCode}
+                  onChange={(e) => {
+                    setHasInviteCode(e.target.checked);
+                    setValue('hasInviteCode', e.target.checked);
+                    if (!e.target.checked) {
+                      setValue('referralCode', '');
+                    }
+                  }}
+                />
+                <label htmlFor="hasInviteCode" className="text-gray-600 text-sm">
+                    {t('UPDATE.SIGN_UP.INVITATION')}
+                </label>
+              </div>
+            </div>
+
+            {/* Invite Code Input - Only show when checkbox is checked */}
+            {hasInviteCode && (
+              <div className="mb-4">
+                <label
+                  htmlFor="referralCode"
+                  className="block text-sm text-secondary mb-1"
+                >
+                  {t('UPDATE.SIGN_UP.CODE')}
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter invitation code"
+                  className={`w-full border ${
+                    errors.referralCode ? "focus:outline-none focus:ring-2 focus:ring-primary" : "border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                  } text-[#696E6A] rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary mb-1`}
+                  {...register("referralCode", {
+                    required: hasInviteCode ? t('UPDATE.SIGN_UP.INVITATION_REQUIRED') : false,
+                    minLength: {
+                      value: 3,
+                      message: t('UPDATE.SIGN_UP.INVITATION_CHARACTER'),
+                    },
+                  })}
+                />
+                {errors.referralCode && (
+                  <p className="text-red-500 text-xs">{errors.referralCode.message}</p>
+                )}
+              </div>
+            )}
+
             {/* Terms */}
             <div className="text-sm gap-2 mt-2 mb-8">
               <div className="flex items-center gap-2 mb-1">
@@ -234,11 +305,11 @@ export default function SignupPage() {
                   id="terms"
                   className="accent-[#D3F98B] w-5 h-5"
                   {...register("terms", {
-                    required: "You must accept the terms",
+                    required: t('UPDATE.SIGN_UP.ACCEPT'),
                   })}
                 />
                 <label htmlFor="terms" className="text-gray-600 text-sm">
-                  I accept the Terms & Conditions
+                  {t('UPDATE.SIGN_UP.TERMS_AND_CONDITIONS')}
                 </label>
               </div>
               {errors.terms && (
@@ -252,7 +323,7 @@ export default function SignupPage() {
               disabled={isLoading}
               className="w-full bg-primary text-white py-4 px-8 rounded-md hover:bg-green-950 transition text-lg"
             >
-              {isLoading ? "Signing up..." : "Sign Up"}
+              {isLoading ? t('UPDATE.SIGN_UP.SIGNING_UP') : t('UPDATE.SIGN_UP.SIGN_UP')}
             </button>
           </form>
 
@@ -278,12 +349,12 @@ export default function SignupPage() {
 
           {/* Bottom Link */}
           <p className="text-center text-base text-[#696E6A]">
-            No Account yet?{" "}
+            {t('UPDATE.SIGN_UP.NO_ACCOUNT')}{" "}
             <Link
               href="/login"
               className="text-primary font-semibold hover:underline"
             >
-              Login
+              {t('UPDATE.SIGN_UP.LOGIN')}
             </Link>
           </p>
         </div>

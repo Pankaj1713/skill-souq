@@ -16,8 +16,11 @@ import { auth } from "@/lib/firebaseConfig";
 import { useAppSelector } from "@/store/store";
 import LanguageSelectorModal from "./languageSelector";
 import { useLocalGetItem } from "@/lib/localStorage";
+import useTranslation from "@/hooks/useTranslation";
 
 const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
+    const { t } = useTranslation();
+
   const getItem = useLocalGetItem();
   const router = useRouter();
   const pathname = usePathname();
@@ -30,6 +33,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
   const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const [localIsLoggedIn, setLocalIsLoggedIn] = useState(false);
 
   useEffect(() => {
     if (tokenValue) {
@@ -38,6 +42,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
       const token: any = localStorage.getItem("auth-token");
       setToken(token);
     }
+    setLocalIsLoggedIn(true)
   }, [isLoggedInValue]);
 
   useEffect(() => {
@@ -106,6 +111,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
     setSidebarOpen(!isSidebarOpen);
   };
 
+
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50  py-4 transition-all duration-300 text-gray-800 dark:text-white ${
@@ -166,7 +172,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
               >
-                Courses
+                {t('UPDATE.HEADER_DASHBOARD.COURSES')}
               </Link>
 
               <Link
@@ -182,7 +188,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
               >
-                Podcasts
+                {t('UPDATE.HEADER_DASHBOARD.PODCASTS')}
               </Link>
 
               <Link
@@ -198,7 +204,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                         : "text-gray-700 hover:text-white hover:bg-primary hover:rounded-sm"
                     }`}
               >
-                Earnings
+                {t('UPDATE.HEADER_DASHBOARD.EARNINGS')}
               </Link>
 
               <Link
@@ -306,7 +312,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Podcast</span>
+              <span>{t('UPDATE.HEADER_DASHBOARD.PODCASTS')}</span>
             </Link>
 
             <Link
@@ -314,14 +320,14 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Courses</span>
+              <span>{t('UPDATE.HEADER_DASHBOARD.COURSES')}</span>
             </Link>
             <Link
               href={"/instructor/earnings"}
               onClick={handleLinkClick}
               className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
             >
-              <span>Earnings</span>
+              <span>{t('UPDATE.HEADER_DASHBOARD.EARNINGS')}</span>
             </Link>
             {token && (
               <Link
@@ -329,7 +335,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 onClick={handleLinkClick}
                 className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
               >
-                <span>Profile</span>
+                <span>{t('UPDATE.HEADER_DASHBOARD.PROFILE')}</span>
               </Link>
             )}
             {token && (
@@ -338,7 +344,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
                 onClick={handleLinkClick}
                 className="flex items-center text-textGray font-bold mb-4 p-2 gap-2 rounded-lg hover:bg-gray-300 hover:text-black transition-all duration-500"
               >
-                <span>Switch to Learner</span>
+                <span>{t('UPDATE.HEADER_DASHBOARD.SWITCH_TO_LEARNER')}</span>
               </Link>
             )}
           </div>
@@ -368,7 +374,7 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
               className="md:hidden font-bold cursor-pointer text-white"
               onClick={() => router.push("/login")}
             >
-              Register/Login
+              {t('UPDATE.HEADER_DASHBOARD.REGISTER_AND_LOGIN')}
             </Button>
           )}
         </div>
@@ -377,6 +383,9 @@ const HeaderDashboard = ({ tokenValue }: { tokenValue: string }) => {
         <LanguageSelectorModal
           isOpen={langMenuOpen}
           onClose={() => setLangMenuOpen(false)}
+          onLanguageChange={(language) => {
+            setLangMenuOpen(false);
+          }}
         />
       )}
     </header>

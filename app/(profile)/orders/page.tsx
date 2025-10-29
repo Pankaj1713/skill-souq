@@ -2,14 +2,17 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import useTranslation from "@/hooks/useTranslation";
 
 import coinIcon from "../../../public/coin-icon.svg";
-import backArrow from "../../../public/back-arrow-dark-icon.svg";
+import emptyImage from "@/app/assets/images/empty.svg";
 import BackButtton from "@/components/auth/BackButtton";
+import TableSkeletonLoader from "@/components/loader/TableSkeletonLoader";
 import { getTransactionsApi } from "@/api/user/ApiService";
 
 const overview = () => {
-  const [FollowingTotal, setFollowingTotal] = useState(false);
+  const { t } = useTranslation();
+
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,8 +22,8 @@ const overview = () => {
       setLoading(true);
       const response = await getTransactionsApi({
         type: "course", // Filter by transaction type
-        page: 1,        // Current page
-        limit: 10       // Items per page
+        page: 1, // Current page
+        limit: 10, // Items per page
       });
       setTransactions(response.data.data);
     } catch (error) {
@@ -34,10 +37,13 @@ const overview = () => {
     // Uncomment to fetch real data
     fetchTransactions();
   }, []);
+
   return (
     <div>
-      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">Orders</h2>
-      <BackButtton title="Orders"/>
+      <h2 className="hidden sm:block capitalize text-2xl text-[#111111]	font-medium font-pep mb-6 mt-4">
+        {t('UPDATE.PROFILE_ORDERS_PAGE.ORDERS')}
+      </h2>
+      <BackButtton title="Orders" />
 
       {/* table start */}
       <div>
@@ -45,40 +51,48 @@ const overview = () => {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  Sr. no.
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.SR_NO')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  Order id
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.ORDER_ID')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  Date & Time
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.DATE_AND_TIME')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  No. of courses
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.NO_OF_COURSES')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  Total amount
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.TOTAL_AMOUNT')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-left whitespace-nowrap">
-                  Coins used
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium p-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.COINS_USED')}
                 </th>
-                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pr-4 text-left whitespace-nowrap">
-                  Action
+                <th className="bg-[#F4F4F4] text-sm text-[#696E6A] font-medium pe-4 text-start whitespace-nowrap">
+                  {t('UPDATE.PROFILE_ORDERS_PAGE.ACTION')}
                 </th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
-                    Loading transactions...
-                  </td>
-                </tr>
+                <TableSkeletonLoader rows={5} columns={7} />
               ) : transactions?.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#696E6A]">
-                    No transactions found
+                <tr className="w-full text-center">
+                  <td
+                    colSpan={7}
+                    className="w-full gap-8 mt-8 h-[40vh] text-center"
+                  >
+                    <Image
+                      src={emptyImage}
+                      alt="empty"
+                      width={164}
+                      height={160}
+                      className="mx-auto text-center mb-4"
+                    />
+                    <h1 className="capitalize mx-auto text-3xl font-bold text-secondary">
+                      {t('UPDATE.PROFILE_ORDERS_PAGE.NO_DATA_FOUND')}
+                    </h1>
                   </td>
                 </tr>
               ) : (
@@ -86,32 +100,37 @@ const overview = () => {
                   // Format date
                   const formatDate = (dateString: string) => {
                     const date = new Date(dateString);
-                    return date.toLocaleDateString('en-GB', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      hour12: true
+                    return date.toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: true,
                     });
                   };
 
                   // Format amount with currency
                   const formatAmount = (amount: number, currency: string) => {
-                    const currencySymbol = currency === 'usd' ? '$' : 'Rs.';
+                    const currencySymbol = currency === "usd" ? "$" : "Rs.";
                     return `${currencySymbol} ${amount}`;
                   };
 
                   return (
-                    <tr 
-                      key={transaction._id} 
-                      className={index % 2 === 0 ? "hover:bg-gray-100" : "bg-[#ECF0ED] hover:bg-gray-100"}
+                    <tr
+                      key={transaction._id}
+                      className={
+                        index % 2 === 0
+                          ? "hover:bg-gray-100"
+                          : "bg-[#ECF0ED] hover:bg-gray-100"
+                      }
                     >
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                         {index + 1}
                       </td>
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
-                        {transaction.transactionId || `#${transaction._id.slice(-4)}`}
+                        {transaction.transactionId ||
+                          `#${transaction._id.slice(-4)}`}
                       </td>
                       <td className="p-4 text-[#111111] text-[16px] font-semibold whitespace-nowrap">
                         {formatDate(transaction.createdAt)}

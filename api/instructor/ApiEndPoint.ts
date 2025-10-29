@@ -33,3 +33,19 @@ export const GET_PODCAST_DETAIL = "instructor/podcastDetail";
 export const UPDATE_COURSE_DETAILS = "instructor/updateCourse";
 
 export const UPDATE_PODCAST_DETAILS = "instructor/updatePodcast";
+
+export const GO_LIVE = "instructor/goLive";
+
+export const INSTRUCTOR_SUBSCRIBER = "instructor/subscriber";
+
+export const SCHEDULE_LIVE = "instructor/scheduleLive";
+
+export const GET_SCHEDULES = "instructor/schedules";
+
+export const DELETE_LIVE = "instructor/deleteLive";
+
+export const GET_EARNINGS_LIST = "instructor/earningList";
+
+export const WITHDRAW_MONEY = "instructor/withdraw";
+
+export const INSTRUCTOR_UPDATE_LIVE = "instructor/updateLive";

@@ -9,6 +9,8 @@ import * as yup from "yup";
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 import "quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
+import useTranslation from "@/hooks/useTranslation";
+
 
 import videoImg from "../../public/video-img-2.png";
 import videoBtn from "../../public/video-btn.svg";
@@ -38,6 +40,8 @@ const schema = yup.object().shape({
 type FormValues = yup.InferType<typeof schema>;
 
 const StepThree = ({ setStep }: any) => {
+  const { t } = useTranslation();
+
   const [activeId, setActiveId] = useState<string>("intended-learners");
   const {
     register,
@@ -110,7 +114,7 @@ const StepThree = ({ setStep }: any) => {
   }, []);
 
   const linkStyle = (id: string) =>
-    `block text-sm text-left font-bold transition-colors ${
+    `block text-sm text-start font-bold transition-colors ${
       activeId === id ? "text-[#0F431F]" : "text-[#696E6A]"
     }`;
 
@@ -122,9 +126,9 @@ const StepThree = ({ setStep }: any) => {
           <div>
             <div className="hidden md:block sticky top-36">
               <h4 className="text-sm text-[#696E6A] font-semibold">
-                Course Planning
+                {t('UPDATE.STEP_THREE.COURSE_PLANNING')}
               </h4>
-              <div className="text-[#DCE3DD] border-l border-l-[#DCE3DD] pl-2 mt-3 space-y-2">
+              <div className="text-[#DCE3DD] border-s border-s-[#DCE3DD] ps-2 mt-3 space-y-2">
                 <button
                   className={linkStyle("intended-learners")}
                   onClick={() =>
@@ -133,7 +137,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Intended Learners
+                  {t('UPDATE.STEP_THREE.INTENDED_LEARNERS')}
                 </button>
 
                 <button
@@ -144,7 +148,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Tips And Resources
+                  {t('UPDATE.STEP_THREE.TIPS_AND_RESOURCES')}
                 </button>
 
                 <button
@@ -155,7 +159,7 @@ const StepThree = ({ setStep }: any) => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                 >
-                  Test Video
+                  {t('UPDATE.STEP_THREE.TEST_VIDEO')}
                 </button>
               </div>
             </div>
@@ -171,25 +175,20 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon01} alt="Enter Chat Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Intended Learners
+                    {t('UPDATE.STEP_THREE.INTENDED_LEARNERS')}
                   </h3>
                 </div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  The following descriptions will be publicly visible on
-                  your Course Landing Page and will have a direct impact on your
-                  course performance. These descriptions will help learners
-                  decide if your course is right for them or not.
+                  {t('UPDATE.STEP_THREE.PARA')}
                 </p>
               </div>
 
               <div className="mt-12">
                 <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  What Will Student Learn In Your Course
+                  {t('UPDATE.STEP_THREE.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
                 </h4>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  You must enter at least 2 learning objectives or outcomes that
-                  learners can expect to achieve after completing your course.
-                  It will help you achieve your task.
+                  {t('UPDATE.STEP_THREE.YOU_MUST_ENTER')}
                 </p>
 
                 <div className="mt-4 space-y-2">
@@ -224,13 +223,10 @@ const StepThree = ({ setStep }: any) => {
 
               <div className="mt-12">
                 <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                  Requirements For Taking This Course
+                  {t('UPDATE.STEP_THREE.REQUIREMENTS_FOR_TAKING_THIS_COURSE')}
                 </h4>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  List the required skills, experience, tools or equipment
-                  learners should have prior to taking your course. If there are
-                  no requirements, use this space as an opportunity to lower the
-                  barrier for beginners.
+                  {t('UPDATE.STEP_THREE.LIST_THE_REQUIRES_SKILLS')}
                 </p>
                 <div className="mt-4 space-y-2">
                   <Controller
@@ -262,114 +258,96 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon02} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Tips And Resources
+                    {t('UPDATE.STEP_THREE.TIPS_AND_RESOURCES')}
                   </h3>
                 </div>
 
                 <div className="space-y-5">
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Start with your goals.
+                      {t('UPDATE.STEP_THREE.START_WITH_YOUR_GOALS')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Setting goals for what learners will accomplish in your
-                      course (also known as learning objectives) at the
-                      beginning will help you determine what content to include
-                      in your course and how you will teach the content to help
-                      your learners achieve the goals.
+                      {t('UPDATE.STEP_THREE.SETTING_GOALS_FOR_WHAT')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Create an outline.
+                      {t('UPDATE.STEP_THREE.CREATE_AN_OUTLINE')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Decide what skills you’ll teach and how you’ll teach them.
-                      Group related lectures into sections. Each section should
-                      have at least 3 lectures, and include at least one
-                      assignment or practical activity. Learn more.
+                      {t('UPDATE.STEP_THREE.DECIDE_WHAT_SKILLS')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Introduce yourself and create momentum.
+                      {t('UPDATE.STEP_THREE.INTRODUCE_YOURSELF')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      People online want to start learning quickly. Make an
-                      introduction section that gives learners something to be
-                      excited about in the first 10 minutes.
+                      {t('UPDATE.STEP_THREE.PEOPLE_OUTLINE')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Sections have a clear learning objective.
+                      {t('UPDATE.STEP_THREE.SECTION_HAVE_A_CLEAR')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Introduce each section by describing the section's goal
-                      and why it’s important. Give lectures and sections titles
-                      that reflect their content and have a logical flow.
+                      {t('UPDATE.STEP_THREE.INTRODUCE_EACH_SECTION')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Lectures cover one concept.
+                      {t('UPDATE.STEP_THREE.LECTURES_COVER_ONE_CONCEPT')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      A good lecture length is 2-7 minutes to keep students
-                      interested and help them study in short bursts. Cover a
-                      single topic in each lecture so learners can easily find
-                      and re-watch them later.
+                      {t('UPDATE.STEP_THREE.A_GOOD_LECTURE_LENGTH')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Mix and match your lecture types.
+                      {t('UPDATE.STEP_THREE.MIX_AND_MATCH_YOUR_LECTURE_TYPES')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Alternate between filming yourself, your screen, and
-                      slides or other visuals. Showing yourself can help
-                      learners feel connected.
+                      {t('UPDATE.STEP_THREE.ALTERNATE_BETWEEN_FILM_AND_YOUR_SCREEN')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Practice activities create hands-on learning.
+                      {t('UPDATE.STEP_THREE.PRACTICE_ACTIVITIES_CREATE_HANDS_ON')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Help learners apply your lessons to their real world with
-                      projects, assignments, coding exercises, or worksheets.
+                      {t('UPDATE.STEP_THREE.HELP_LEARNERS_APPLY')}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-12">
                   <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                    What Will Student Learn In Your Course
+                    {t('UPDATE.STEP_THREE.WHAT_WILL_STUDENT_LEARN_IN_YOUR_COURSE')}
                   </h4>
                   <div className="space-y-5">
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        Skillquest Trust & Safety
+                        {t('UPDATE.STEP_THREE.SKILLQUEST_TRUST_AND_SAFETY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        Our policies for instructors and students
+                        {t('UPDATE.STEP_THREE.OUR_POLICIES_FOR_INSTRUCTORS')}
                       </p>
                     </div>
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        Join the instructor community
+                        {t('UPDATE.STEP_THREE.JOIN_THE_INSTRUCTOR_COMMUNITY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        A place to connect with other instructors
+                        {t('UPDATE.STEP_THREE.A_PLACE_TO_CONNECT')}
                       </p>
                     </div>
                     <div>
                       <h6 className="text-sm font-bold text-[#111111]">
-                        Official Udemy Course: How to Create an Online Course
+                        {t('UPDATE.STEP_THREE.OFFICIAL_UDEMY')}
                       </h6>
                       <p className="text-sm text-[#697077] leading-[1.4]">
-                        Learn about course creation from the Udemy Instructor
-                        Team and experienced instructors
+                        {t('UPDATE.STEP_THREE.LEARN_ABOUT_COURSE')}
                       </p>
                     </div>
                   </div>
@@ -385,16 +363,13 @@ const StepThree = ({ setStep }: any) => {
                     <Image src={filledCircleIcon03} alt="Filled Circle Icon" />
                   </i>
                   <h3 className="text-2xl font-medium text-[#111111] font-pepi">
-                    Arrange your ideal studio and get early feedback
+                    {t('UPDATE.STEP_THREE.ARRANGE_YOUR_IDEAL')}
                   </h3>
                 </div>
               </div>
               <div>
                 <p className="text-sm text-[#111111] leading-[1.4]">
-                  It's important to get your audio and video set up correctly
-                  now, because it's much more difficult to fix your videos after
-                  you’ve recorded. There are many creative ways to use what you
-                  have to create professional looking video.
+                  {t('UPDATE.STEP_THREE.IMORTANT_TO_GET_YOUR_AUDIO')}
                 </p>
               </div>
 
@@ -413,11 +388,10 @@ const StepThree = ({ setStep }: any) => {
                 </div>
                 <div>
                   <h6 className="text-sm font-bold text-[#111111]">
-                    Free Expert Video Help{" "}
+                    {t('UPDATE.STEP_THREE.FREE_EXPERT_VIDEO_HELP')}{" "}
                   </h6>
                   <p className="text-sm text-[#111111] leading-[1.4]">
-                    A Get personalized advice on your audio and video. Elevate
-                    your course look and feel{" "}
+                    {t('UPDATE.STEP_THREE.GET_PERSONALISED_ADVICE')}{" "}
                   </p>
                 </div>
               </div>
@@ -425,72 +399,59 @@ const StepThree = ({ setStep }: any) => {
               <div className="mt-8">
                 <div>
                   <h4 className="text-lg text-[#111111] font-medium font-pepi mb-2">
-                    Tips For The Best Video Experience
+                    {t('UPDATE.STEP_THREE.TIPS_FOR_THE_BEST_VIDEO_EXPERIENCE')}
                   </h4>
                 </div>
                 <div className="space-y-5">
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Equipment can be easy.
+                      {t('UPDATE.STEP_THREE.EQUIPMENT_CAN_BE_EASY')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      You don’t need to buy fancy equipment. Most smartphone
-                      cameras can capture video in HD, and you can record audio
-                      on another phone or external microphone.
+                      {t('UPDATE.STEP_THREE.FANCY_EQUIPMENT')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Students need to hear you.
+                      {t('UPDATE.STEP_THREE.STUDENTS_NEED_TO_HEAR')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      A good microphone is the most important piece of equipment
-                      you will choose. There are lot of affordable options..
-                      Make sure it’s correctly plugged in and 6-12 inches (15-30
-                      cm) from you.
+                      {t('UPDATE.STEP_THREE.GOOD_MICROPHONE')}
                     </p>
                   </div>
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Make a studio.
+                      {t('UPDATE.STEP_THREE.MAKE_A_STUDIO')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Clean up your background and arrange props. Almost any
-                      small space can be transformed with a backdrop made of
-                      colored paper or an ironed bed sheet.
+                      {t('UPDATE.STEP_THREE.CLEAN_UP_YOUR_BACKGROUND')}
                     </p>
                   </div>
 
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Light the scene and your face.
+                      {t('UPDATE.STEP_THREE.LIGHT_THE_SCENE')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Turn off overhead lights. Experiment with three point
-                      lighting by placing two lamps in front of you and one
-                      behind aimed on the background.
+                      {t('UPDATE.STEP_THREE.TURN_OFF_OVERHEAD_LIGHTS')}
                     </p>
                   </div>
 
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Reduce noise and echo.
+                      {t('UPDATE.STEP_THREE.REDUCE_NOICE_AND_ECHO')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Turn off fans or air vents, and record at a time when it’s
-                      quiet. Place acoustic foam or blankets on the walls, and
-                      bring in rugs or furniture to dampen echo.
+                      {t('UPDATE.STEP_THREE.FANS_OR_AIR_VENTS')}
                     </p>
                   </div>
 
                   <div>
                     <h6 className="text-sm font-bold text-[#111111]">
-                      Be creative.
+                      {t('UPDATE.STEP_THREE.BE_CREATIVE')}
                     </h6>
                     <p className="text-sm text-[#111111] leading-[1.4]">
-                      Students won’t see behind the scenes. No one will know if
-                      you’re surrounded by pillows for soundproofing...unless
-                      you tell other instructors in the community!
+                      {t('UPDATE.STEP_THREE.PILLOWS_FORSOUNDPROOFING')}
                     </p>
                   </div>
                 </div>
@@ -504,14 +465,14 @@ const StepThree = ({ setStep }: any) => {
                   className="outline-secondary-button flex-1 md:flex-none"
                   onClick={handleSubmit((data) => onSubmit(data, "back"))}
                 >
-                  Back
+                  {t('UPDATE.STEP_THREE.BACK')}
                 </button>
                 <button
                   type="button"
                   className="primary-button flex-1 md:flex-none"
                   onClick={handleSubmit((data) => onSubmit(data, "next"))}
                 >
-                  Next
+                  {t('UPDATE.STEP_THREE.NEXT')}
                 </button>
               </div>
             </div>

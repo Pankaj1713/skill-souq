@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import { toast } from "sonner";
 
 import Image from "next/image";
 import podcastImg from "../../public/podcast-img.png";
@@ -11,27 +12,42 @@ import shareIcon from "../../public/share-icon.svg";
 import likeIcon from "../../public/like-icon.svg";
 import enterChatIcon from "../../public/enter-chat-icon.svg";
 import JoinForFreeToday from "@/components/courses/JoinForFreeToday";
+import useTranslation from "@/hooks/useTranslation";
+
 import {
   getComments as getCommentsApi,
   addComment as addCommentApi,
   savePodcastProgress as savePodcastProgressApi,
+  likeUnlikePodcastApi,
  } from "@/api/user/ApiService";
 import Educator from "../course-details/Educator";
+import ShareModal from "../modal/ShareModal";
 import { useLocalGetItem } from "@/lib/localStorage";
 // @ts-ignore - plyr ships CJS/UMD; TS typings flag no default export in our setup
 import Plyr from "plyr";
 import "plyr/dist/plyr.css";
 import Hls from "hls.js";
 import { usePathname } from "next/navigation";
+import { LikeIconGreen } from "@/app/assets/svg";
+import VideoLoader from "@/components/loader/VideoLoader";
 
 const PodcastDetailPage = ({ data, token }: any) => {
+
+
+  console.log(data, "data");
+  const { t } = useTranslation();
+
   const pathname = usePathname();
   const [comments, setComments] = useState<any[]>([]);
   const [commentsLoading, setCommentsLoading] = useState<boolean>(false);
   const [commentText, setCommentText] = useState<string>("");
   const [commentsPage, setCommentsPage] = useState<number>(1);
+  const [totalComments, setTotalComments] = useState<number>(0);
   const [hasMoreComments, setHasMoreComments] = useState<boolean>(false);
   const [totalReviews, setTotalsReviews] = useState([]);
+  const [isLiked, setIsLiked] = useState<boolean>(data?.isLiked || false);
+  const [likesCount, setLikesCount] = useState<number>(data?.likes || 0);
+  const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const COMMENTS_LIMIT = 10;
   const getItem = useLocalGetItem();
 
@@ -61,10 +77,6 @@ const PodcastDetailPage = ({ data, token }: any) => {
     : undefined;
   const poster: string | undefined = data?.banner?.url || data?.thumbnail || undefined;
   const startAtSeconds: number = Number(data?.lastTimeStamp) || 0;
-
-  useEffect(() => {
-    console.log(data, "ghjkl");
-  }, [data]);
 
   // Helper: compute isComplete window
   const isCompleteWindow = (mediaEl: HTMLMediaElement | null, time: number) => {
@@ -353,6 +365,8 @@ const PodcastDetailPage = ({ data, token }: any) => {
         page: pageToLoad,
         limit: COMMENTS_LIMIT,
       });
+      console.log(resp, "resp");
+      setTotalComments(resp?.data?.totalRecords || 0);
       const list =
         resp?.data?.data?.list ||
         resp?.data?.data?.comments ||
@@ -381,6 +395,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
   const onAddComment = async () => {
     const content = commentText.trim();
     if (!content || !data?._id) return;
+    
+    // Check if user is logged in
+    const isLoggedIn = getItem("loggedIn") || false;
+    if (!isLoggedIn) {
+      // Show toast notification
+      toast.error("Please login first to comment");
+      return;
+    }
+    
     const userDetails = (getItem("userDetails") as {
       name: string;
       image: string;
@@ -401,6 +424,39 @@ const PodcastDetailPage = ({ data, token }: any) => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const likeUnlikePodcast = async () => {
+    if (!data?._id) return;
+    try {
+      const resp = await likeUnlikePodcastApi({ _id: data._id });
+      
+        // If API response doesn't have isLiked, toggle manually
+        const newIsLiked = !data.isLiked;
+        data.isLiked = newIsLiked;
+        
+        if (newIsLiked) {
+          // User liked it, so increase count
+          const newCount = (likesCount || 0) + 1;
+          data.likes = newCount;
+          setLikesCount(newCount);
+        } else {
+          // User unliked it, so decrease count
+          const newCount = Math.max(0, (likesCount || 0) - 1);
+          data.likes = newCount;
+          setLikesCount(newCount);
+        }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const openShareModal = () => {
+    setIsShareModalOpen(true);
+  };
+
+  const closeShareModal = () => {
+    setIsShareModalOpen(false);
   };
 
   let displayDuration;
@@ -442,7 +498,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
               </span>
             </div>
           </div>
-          <div>
+          {/* <div>
             <div className="flex items-center text-sm text-gray-500 dark:text-gray-300 gap-2">
               <svg
                 width="15"
@@ -460,15 +516,16 @@ const PodcastDetailPage = ({ data, token }: any) => {
                 href="javascript://"
                 className="text-[#111111] text-base block underline transition-colors duration-300 hover:text-[#0F431F]"
               >
-                Report an issue
+                {t("UPDATE.PODCAST_DETAIL_PAGE.REPORT_AN_ISSUE")}
               </a>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Media (Video, Audio, or Image) */}
         {isVideo && videoUrl ? (
           <div className="relative w-full h-[215px] md:h-[400px] overflow-hidden rounded-[20px] bg-black">
+            {!isReady && <VideoLoader />}
             <video
               key={videoUrl}
               ref={videoRef}
@@ -525,29 +582,36 @@ const PodcastDetailPage = ({ data, token }: any) => {
 
         <div className="flex justify-between mt-4">
           <div>
-            <div className="space-x-6">
-              <div className="inline-flex space-x-2 items-center">
-                <span>
-                  <Image src={likeIcon} alt="Like Icon" />
+            <div>
+              <div className="inline-flex items-center cursor-pointer" onClick={likeUnlikePodcast}>
+               {data?.isLiked ? (
+               <span>{LikeIconGreen}</span>
+             ) : (
+               <Image
+                 src={likeIcon}
+                 alt="Like Icon"
+               />
+             )}
+                 <span className={`text-base ps-2 transition-colors duration-200 text-[#111111]}`}>
+                  {likesCount}
                 </span>
-                <span className="text-[#111111] text-base">{data?.likes}</span>
               </div>
-              <div className="inline-flex space-x-2 items-center">
+              <div className="inline-flex items-center ps-6">
                 <span>
                   <Image src={chatIcon} alt="Chat Icon" />
                 </span>
-                <span className="text-[#111111] text-base">
+                <span className="text-[#111111] text-base ps-2">
                   {data?.totalComments}
                 </span>
               </div>
             </div>
           </div>
           <div>
-            <div className="inline-flex space-x-2 items-center">
+            <div className="inline-flex items-center cursor-pointer hover:opacity-80 transition-opacity" onClick={openShareModal}>
               <span>
                 <Image src={shareIcon} alt="Share Icon" />
               </span>
-              <span className="text-[#111111] text-base">Share</span>
+              <span className="text-[#111111] text-base ps-2">Share</span>
             </div>
           </div>
         </div>
@@ -560,7 +624,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Educator section start */}
         <div className="mt-10">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">
-            Educator
+            {t("UPDATE.PODCAST_DETAIL_PAGE.EDUCATOR")}
           </h2>
 
           <Educator data={data} detail={false} setTotalsReviews={setTotalsReviews}/>
@@ -571,7 +635,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Comment section start */}
         <div className="mt-10">
           <h2 className="capitalize text-2xl text-[#111111] font-medium font-pepi mb-3">
-            Comments ({data?.totalComments})
+            {t("UPDATE.PODCAST_DETAIL_PAGE.COMMENTS")} ({totalComments})
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -596,7 +660,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             )}
             {!commentsLoading && comments.length === 0 && (
               <div className="text-center text-sm text-[#696E6A] col-span-2">
-                No comments yet.
+                {t("UPDATE.PODCAST_DETAIL_PAGE.NO_COMMENTS")}
               </div>
             )}
             {!commentsLoading &&
@@ -610,14 +674,14 @@ const PodcastDetailPage = ({ data, token }: any) => {
                       <img
                         className="w-[60px] h-[60px] object-cover rounded-full"
                         src={c?.userId?.image}
-                        alt="Thumb Img"
+                        alt="User Avatar"
                       />
                     ) : (
-                      <Image
-                        className="w-[60px] h-[60px] object-cover rounded-full"
-                        src={educatorThumbImg}
-                        alt="Thumb Img"
-                      />
+                      <div className="w-[60px] h-[60px] bg-[#0F431F] rounded-full flex items-center justify-center">
+                        <span className="text-white text-xl font-semibold">
+                          {c?.userId?.name?.charAt(0)?.toUpperCase() || 'U'}
+                        </span>
+                      </div>
                     )}
                   </div>
                   <div className="flex-1">
@@ -639,15 +703,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
                 }
                 className="px-4 py-2 border border-[#D6DCD8] rounded-md text-sm hover:bg-gray-50"
               >
-                See more
+                {t("UPDATE.PODCAST_DETAIL_PAGE.SEE_MORE")}
               </button>
             </div>
           )}
-          <div className="flex space-x-2 pb-2 mt-8">
+          <div className="flex pb-2 mt-8">
             <input
               className="flex-1 border border-[#D6DCD8] rounded-[5px] p-4 h-[50px] placeholder:text-[14px] placeholder:text-[#696E6A] focus:outline-none focus:ring-2 focus:ring-primary"
               type="text"
-              placeholder="Write a comment..."
+              placeholder={t("UPDATE.PODCAST_DETAIL_PAGE.COMMENT_PLACEHOLDER")}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               onKeyDown={(e) => {
@@ -656,7 +720,7 @@ const PodcastDetailPage = ({ data, token }: any) => {
             />
             <button
               onClick={onAddComment}
-              className="bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300"
+              className="ms-2 bg-[#0F431F] rounded-[5px] w-[50px] h-[50px] flex justify-center hover:bg-primary/90 transition-colors duration-300"
             >
               <Image src={enterChatIcon} alt="Enter Chat Icon" />
             </button>
@@ -665,6 +729,15 @@ const PodcastDetailPage = ({ data, token }: any) => {
         {/* Comment section end */}
       </div>
       <JoinForFreeToday />
+      
+      {/* Share Modal */}
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={closeShareModal}
+        podcastTitle={data?.title || ""}
+        podcastUrl={typeof window !== 'undefined' ? window.location.href : ""}
+        podcastDescription={data?.description ? data.description.replace(/<[^>]*>/g, '').substring(0, 150) + '...' : ""}
+      />
     </div>
   );
 };

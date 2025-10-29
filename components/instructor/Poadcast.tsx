@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import useTranslation from "@/hooks/useTranslation";
 
 import { getCategoryApi } from "@/api/instructor/ApiService";
 import PoadcastSteptwo from "./PoadcastSteptwo";
@@ -11,6 +12,8 @@ import PoadcastSteptwo from "./PoadcastSteptwo";
 const STORAGE_KEY = "podcast-step-one";
 
 const Poadcast = () => {
+    const { t } = useTranslation();
+
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const [categories, setCategories] = useState<any>([]);
@@ -42,7 +45,7 @@ const Poadcast = () => {
 
   const handleNext = () => {
     if (!category) {
-      toast.error("Please select a category");
+      toast.error(t('UPDATE.PODCAST.PLEASE_SELECT_A_CATEGORY'));
       return;
     }
     setStep((prev) => prev + 1);
@@ -80,7 +83,7 @@ const Poadcast = () => {
             <h1 className="capitalize font-semibold text-xl">SkillSouq</h1>
           </div>
           <div className="text-sm text-gray-500 flex items-center gap-2">
-            Step {step} of 2
+            {t('UPDATE.PODCAST.STEP')} {step} {t('UPDATE.PODCAST.OF')} 2
           </div>
         </div>
 
@@ -96,17 +99,16 @@ const Poadcast = () => {
         <div className="w-[510px] mx-auto px-4 md:px-6 xl:px-0">
           <div className="text-center">
             <h4 className="text-2xl font-medium font-pepi text-[#111111]">
-              Add podcast Category
+              {t('UPDATE.PODCAST.ADD_PODCAST_CATEGORY')}
             </h4>
             <p className="text-black text-sm">
-              Give a title that makes your course stand out in the crowd. Choose
-              respective category to make it stand out in the crowd.
+              {t('UPDATE.PODCAST.GIVE_A_TITLE')}
             </p>
           </div>
 
           {/* Category Selection */}
           <div className="mt-9">
-            <p className="text-sm text-[#696E6A] mb-2">Choose A Category</p>
+            <p className="text-sm text-[#696E6A] mb-2">{t('UPDATE.PODCAST.CHOOSE_A_CATEGORY')}</p>
             <div className="flex gap-[10px] flex-col sm:flex-row justify-center border-primary">
               {loadingCategories
                 ? Array.from({ length: 2 }).map((_, i) => (
@@ -141,14 +143,14 @@ const Poadcast = () => {
               className="outline-secondary-button flex-1 md:flex-none"
               onClick={handleBack}
             >
-              Back
+              {t('UPDATE.PODCAST.BACK')}
             </button>
             <button
               type="button"
               className="primary-button flex-1 md:flex-none"
               onClick={handleNext}
             >
-              Next
+              {t('UPDATE.PODCAST.NEXT')}
             </button>
           </div>
         </div>

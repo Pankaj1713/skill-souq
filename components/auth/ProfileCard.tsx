@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 import { useLocalGetItem } from "@/lib/localStorage";
 import { useAppDispatch, useAppSelector } from "@/store/store";
-import { setProfileUpdate } from "@/store/slice/authSlice";
+import { setProfileUpdate, setSidebarOpen } from "@/store/slice/authSlice";
 
 const ProfileCard = () => {
+    const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
@@ -59,13 +62,14 @@ const ProfileCard = () => {
         <Link
           href="/edit-profile"
           className="border border-[#0F431F] p-[10px] text-[#0F431F] text-sm font-bold rounded-[5px] block w-full  hover:border-black hover:text-black transition-colors duration-300"
+          onClick={() => dispatch(setSidebarOpen(false))}
         >
-          Edit Profile
+          {t('UPDATE.AUTH_PROFILE_CARD.EDIT_PROFILE')}
         </Link>
       </div>
       <div className="w-full block lg:hidden mt-4">
         <button className="bg-[#0F431F] hidden lg:block text-sm text-white p-[15px] w-full">
-          Logout
+          {t('UPDATE.AUTH_PROFILE_CARD.LOGOUT')}
         </button>
       </div>
     </div>

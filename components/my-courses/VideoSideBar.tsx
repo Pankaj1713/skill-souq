@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FaArrowLeft } from "react-icons/fa6";
+import useTranslation from "@/hooks/useTranslation";
 
 import Video from "@/components/my-courses/Video";
 import { markLectureComplete } from "@/api/user/ApiService";
@@ -12,6 +13,8 @@ import { symbol } from "zod";
 
 const VideoSideBar = ({ data, courseId }: any) => {
   const router = useRouter();
+    const { t } = useTranslation();
+
   const [courseData, setCourseData] = useState(data);
   const [selectedVideo, setSelectedVideo] = useState<any>({});
   const [videoShowing, setVideoShowing] = useState(false);
@@ -188,7 +191,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
               className="grid grid-cols-1 lg:grid-cols-[18%_82%]"
             >
               {/* Left Side links */}
-              <div className="custom-vertical-tabs flex flex-col rounded-none border-r border-r-[#D6DCD8] mb-4 lg:mb-0">
+              <div className="custom-vertical-tabs flex flex-col rounded-none border-e border-e-[#D6DCD8] mb-4 lg:mb-0">
                 <div className="overflow-x-auto mt-8">
                   <div className="flex flex-row lg:flex-col">
                     {allVideosWithSection?.map((video: any) => {
@@ -227,7 +230,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <p className="max-w-[190px] whitespace-nowrap lg:whitespace-normal">
-                                Video: {video.title}
+                                {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.VIDEO')}: {video.title}
                               </p>
                               <p className="text-sm text-[#696E6A] font-[400] mt-1">
                                 {displayDuration}
@@ -262,10 +265,10 @@ const VideoSideBar = ({ data, courseId }: any) => {
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <p className="max-w-[190px] whitespace-nowrap lg:whitespace-normal">
-                                Graded Assignment: {data?.title}
+                                {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.GRADED_ASSIGNMENT')}: {data?.title}
                               </p>
                               <p className="text-sm text-[#696E6A] font-[400] mt-1">
-                                {data?.assementDuration} mins
+                                {data?.assementDuration} {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.MINS')}
                               </p>
                             </div>
                             <span className={`inline-block text-[10px] px-2 py-1 rounded-full whitespace-nowrap ${assignmentStatusClass}`}>
@@ -281,7 +284,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
 
               {/* Right Side Content */}
               {selectedVideo.sectionTitle && (
-                <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+                <div className="flex-1 px-4 md:px-6 xl:ps-8 xl:pe-0 mb-20">
                   <Video
                     data={selectedVideo}
                     videoShowing={videoShowing}
@@ -294,7 +297,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
                 </div>
               )}
               {isAssisgment && (
-                <div className="flex-1 px-4 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+                <div className="flex-1 px-4 md:px-6 xl:ps-8 xl:pe-0 mb-20">
                   <Assignment
                     data={data}
                     allVideosWithSection={allVideosWithSection}
@@ -303,7 +306,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
               )}
             </div>
           ) : (
-            <div className="px-1 md:px-6 xl:pl-8 xl:pr-0 mb-20">
+            <div className="px-1 md:px-6 xl:ps-8 xl:pe-0 mb-20">
               {videoShowing && selectedVideo.sectionTitle ? (
                 <Video
                   data={selectedVideo}
@@ -387,7 +390,7 @@ const VideoSideBar = ({ data, courseId }: any) => {
                             <div className="flex flex-col items-start justify-between gap-3">
                               <div>
                                 <p className="max-w-[300px] whitespace-normal break-normal">
-                                  Video: {video.title}
+                                  {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.VIDEO')}: {video.title}
                                 </p>
                                 <p className="text-sm text-[#696E6A] font-[400] mt-1">
                                   {displayDuration}
@@ -422,10 +425,10 @@ const VideoSideBar = ({ data, courseId }: any) => {
                             <div className="flex flex-col items-start justify-between gap-3">
                               <div>
                                 <p className="max-w-[300px] whitespace-normal break-normal">
-                                  Graded Assignment: {data?.title}
+                                  {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.GRADED_ASSIGNMENT')}: {data?.title}
                                 </p>
                                 <p className="text-sm text-[#696E6A] font-[400] mt-1">
-                                  {data?.assementDuration} mins
+                                  {data?.assementDuration} {t('UPDATE.MY_COURSES_VEDIO_SIDEBAR.MINS')}
                                 </p>
                               </div>
                               <span className={`max-w-[190px] inline-block text-[10px] px-2 py-1 rounded-full ${assignmentStatusClass}`}>

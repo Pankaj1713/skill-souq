@@ -3,10 +3,14 @@ import Image from "next/image";
 import dollerIcon from "../../public/dollar-icon.svg";
 import greenLeafIcon from "../../public/green-leaf.svg";
 import leadershipImg from "../../public/lm.png";
+import useTranslation from "@/hooks/useTranslation";
+
 
 const STORAGE_KEY = "instructor-step-one";
 
 const StepTwo = ({ setStep }: any) => {
+    const { t } = useTranslation();
+
   const updateStep = (newStep: number) => {
     setStep(newStep);
 
@@ -35,8 +39,8 @@ const StepTwo = ({ setStep }: any) => {
       <div className="container mx-auto px-4 md:px-6 xl:px-0">
         <section className="zig-zag-bg">
           <h3 className="text-4xl font-pepi font-medium text-[#111111] max-w-[450px] text-center">
-            How Our Creators Are Earning Money In{""}
-            <span className="skew-bg">Lakhs</span>
+            {t('UPDATE.STEP_TWO.HOW_OUR_CREATORS_ARE_EARNING_MONEY')}{""}
+            <span className="skew-bg">{t('UPDATE.STEP_TWO.LAKHS')}</span>
           </h3>
         </section>
       </div>
@@ -54,11 +58,9 @@ const StepTwo = ({ setStep }: any) => {
             <span className="block mb-[-33px] ml-[-15px]">
               <Image src={greenLeafIcon} alt="Green Leaf" />
             </span>
-            Earn Consistently by Creating and Selling Your Own Online Courses on
-            SkillSouq’s Creator-First Marketplace. Turn Your Knowledge Into{" "}
-            <span className="text-[#5AC485]">Income</span> with SkillSouq’s
-            Simple and Transparent Creator{" "}
-            <span className="text-[#5AC485]">Earning</span> Model
+            {t('UPDATE.STEP_TWO.EARN_CONSISTENTLY_BY')}{""}
+            <span className="text-[#5AC485]">{t('UPDATE.STEP_TWO.INCOME')}</span> {t('UPDATE.STEP_TWO.WITH_SKILLSOUQS_SIMPLE_AND')}{" "}
+            <span className="text-[#5AC485]">{t('UPDATE.STEP_TWO.EARNING')}</span> {t('UPDATE.STEP_TWO.MODEL')}
           </h3>
         </div>
       </section>
@@ -66,7 +68,7 @@ const StepTwo = ({ setStep }: any) => {
       <section className="pt-16 pb-20">
         <div className="container mx-auto px-4 md:px-6 xl:px-0">
           <h4 className="text-2xl font-medium font-pepi text-[#111111] mb-4">
-            Leadership Manage Courses Inspiration
+            {t('UPDATE.STEP_TWO.LEADERSHIP_MANAGE_COURSES')}
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -104,14 +106,14 @@ const StepTwo = ({ setStep }: any) => {
               className="outline-secondary-button flex-1 md:flex-none"
               onClick={handleBack}
             >
-              Back
+              {t('UPDATE.STEP_TWO.BACK')}
             </button>
             <button
               type="button"
               className="primary-button flex-1 md:flex-none"
               onClick={handleNext}
             >
-              Next
+              {t('UPDATE.STEP_TWO.NEXT')}
             </button>
           </div>
         </div>

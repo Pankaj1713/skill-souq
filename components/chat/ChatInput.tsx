@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { toast } from "sonner";
+import useTranslation from "@/hooks/useTranslation";
 
 import socketServices from "@/lib/services/SocketServices";
 import { useAppSelector } from "@/store/store";
@@ -10,6 +11,8 @@ import { addFileToS3Bucket } from "@/lib/Aws";
 const maxInputHeight = 100;
 
 function ChatInput({ userId }: any) {
+  const { t } = useTranslation();
+
   const [inputMessage, setInputMessage] = useState("");
   const [imageUploading, setImageUploading] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -93,9 +96,9 @@ function ChatInput({ userId }: any) {
         <div className="relative flex  items-center gap-2 w-full">
           <textarea
             // ref={textareaRef}
-            className="w-100 no-scroll chat-input-container_input bg-[##FFFFFF] shadow-md text-[#5E5E5E]  border border-[#E5E5E5] rounded-md py-2 px-4"
+            className="w-100 no-scroll chat-input-container_input bg-[##FFFFFF] shadow-md text-[#5E5E5E]  border border-[#E5E5E5] rounded-md py-2 ps-4 pe-12"
             value={inputMessage}
-            placeholder={"Write message here..."}
+            placeholder={t('UPDATE.CHAT_INPUT.WRITE_MESSAGE_PLACEHOLDER')}
             onChange={(e) => setInputMessage(e.target.value)}
             style={{
               maxHeight: `${maxInputHeight}px`,
@@ -109,7 +112,7 @@ function ChatInput({ userId }: any) {
             }}
             disabled={loading}
           />
-          <div className="absolute right-20 top-1/2 transform -translate-y-1/2 flex justify-between gap-2 items-center">
+          <div className="absolute end-20 top-1/2 transform -translate-y-1/2 flex justify-between gap-2 items-center">
             <div
               className="cursor-pointer"
               onClick={() => setUploadingModal(true)}
@@ -140,6 +143,7 @@ function ChatInput({ userId }: any) {
                 viewBox="0 0 23 23"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                className="rtl:rotate-180"
               >
                 <path
                   d="M3.35417 1.28949C3.43491 1.28949 3.51434 1.30989 3.58509 1.3488L21.2783 11.08C21.5102 11.2076 21.5948 11.4989 21.4672 11.7308C21.4234 11.8105 21.3579 11.876 21.2783 11.9198L3.58509 21.651C3.35321 21.7786 3.06185 21.694 2.93431 21.4621C2.8954 21.3913 2.875 21.312 2.875 21.2312V1.76866C2.875 1.50402 3.08953 1.28949 3.35417 1.28949ZM4.79167 4.19986V10.5415H9.58333V12.4582H4.79167V18.8L18.0645 11.4999L4.79167 4.19986Z"
@@ -165,7 +169,7 @@ function ChatInput({ userId }: any) {
               ✕
             </button>
 
-            <h2 className="text-lg font-semibold mb-4">Upload Image</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('UPDATE.CHAT_INPUT.UPLOAD_IMAGE')}</h2>
             {!url ? (
               <label
                 className="w-full h-60 rounded-lg flex items-center justify-center text-4xl text-gray-300 mb-6 cursor-pointer bg-[#F6F6F6]"
@@ -217,14 +221,14 @@ function ChatInput({ userId }: any) {
                       onClick={sendMessage}
                       className="bg-primary text-white px-4 py-2 rounded w-full"
                     >
-                      Send Image
+                      {t('UPDATE.CHAT_INPUT.SEND_IMAGE')}
                     </button>
 
                     <label
                       htmlFor="certificationsUpload"
                       className="text-center text-primary px-4 py-2 rounded w-full cursor-pointer border border-primary"
                     >
-                      Reupload Image
+                      {t('UPDATE.CHAT_INPUT.REUPLOAD_IMAGE')}
                     </label>
 
                     {/* Hidden File Input */}

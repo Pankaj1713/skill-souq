@@ -1,13 +1,18 @@
+"use client";
+
 import React from 'react'
 import Image from 'next/image';
 import COURSES from "@/components/common/common";
 import CourseCard from "@/components/card/CourseCard"; 
 import coinIcon from "../../../public/coin-icon-3.svg"
+import useTranslation from "@/hooks/useTranslation";
 
 const page = () => {
+    const { t } = useTranslation();
+
   return (
     <div className="container mx-auto px-4 md:px-6 xl:px-0 my-20">
-      <h4 className="text-[24px] font-medium mb-7 font-pepi">Order history (#4532)</h4>
+      <h4 className="text-[24px] font-medium mb-7 font-pepi">{t('UPDATE.HOME_ORDER_HISTORY_PAGE.ORDER_HISTORY')} (#4532)</h4>
 
       <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] xl:grid-cols-[70%_30%] mb-[50px] gap-4">
         {/* left section start */}
@@ -93,10 +98,10 @@ const page = () => {
       <div>
         <div className="flex space-x-3 mb-4">
           <div className="flex-1">
-            <h4 className="text-[24px] font-medium font-pepi">You might also like</h4>
+            <h4 className="text-[24px] font-medium font-pepi">{t('UPDATE.HOME_ORDER_HISTORY_PAGE.YOU_MIGHT_ALSO_LIKE')}</h4>
           </div>
           <div>
-            <button className="text-base font-bold text-[#0F431F]">See all</button>
+            <button className="text-base font-bold text-[#0F431F]">{t('UPDATE.HOME_ORDER_HISTORY_PAGE.SEE_ALL')}</button>
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
